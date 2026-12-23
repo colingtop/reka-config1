@@ -1,0 +1,562 @@
+schema-version: 1
+
+routing:
+  mode: rule
+
+sniff:
+  enabled: true
+  override-destination: true
+  protocols: [http, tls, quic]
+  skip-domains: [Mijia Cloud, +.apple.com, +.icloud.com]
+
+dns:
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  ipv6: false
+  use-system-hosts: true
+  respect-rules: true
+  default-nameserver: [223.5.5.5, 119.29.29.29]
+  direct-nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  proxy-server-nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  nameserver: [https://1.1.1.1/dns-query#proxy, https://8.8.8.8/dns-query#proxy]
+  nameserver-policy:
+    geosite:cn: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+    geosite:private: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  fake-ip-filter: [
+    +.lan, +.local, +.localdomain, +.home.arpa, +.msftconnecttest.com,
+    +.msftncsi.com, time.*.com, time.*.gov, time.*.apple.com, ntp.*.com,
+    +.pool.ntp.org, stun.*.*, stun.*.*.*, +.stun.*.*, +.stun.*.*.*,
+    +.stun.*.*.*.*, localhost.ptlogin2.qq.com, +.music.163.com, +.126.net,
+    +.srv.nintendo.net, +.stun.playstation.net, xbox.*.microsoft.com,
+    +.xboxlive.com, +.battlenet.com.cn, +.wotgame.cn, +.wggames.cn,
+    +.wowsgame.cn, +.wargaming.net]
+
+groups:
+  proxy: select, name=手动优选, include-all=true, category=优选, card-symbol=globe
+
+  auto:
+    name: 自动优选
+    type: url-test
+    category: 优选
+    include-all: true
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    card: { icon: { symbol: bolt.fill } }
+
+  ai:
+    name: AI 服务
+    type: select
+    category: 分流
+    members: [proxy, sg, tw, us, jp, hk, 韩国, 英国, other, auto]
+    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT.png } }
+
+  media:
+    name: Youtube
+    type: select
+    category: 分流
+    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/YouTube_01.png } }
+
+  telegram:
+    name: Telegram
+    type: select
+    category: 分流
+    members: [proxy, hk, tw, sg, jp, us, 韩国, 英国, other, auto]
+    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Telegram_02.png } }
+
+  apple:
+    name: Apple 服务
+    type: select
+    category: 分流
+    members: [direct, proxy, hk, us, tw, jp, sg, 韩国, 英国, other]
+    card: { icon: { symbol: apple.logo } }
+
+  ads: select, reject, direct, name=广告拦截, category=分流, card-symbol=hand.raised.fill
+
+  hk:
+    name: 香港
+    type: url-test
+    category: 优选
+    include-all: true
+    filter: (?i)(港|HK|Hong\s*Kong|🇭🇰)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/HK.png } }
+
+  tw:
+    name: 台湾
+    type: url-test
+    category: 优选
+    include-all: true
+    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/TW.png } }
+
+  jp:
+    name: 日本
+    type: url-test
+    category: 优选
+    include-all: true
+    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/JP.png } }
+
+  sg:
+    name: 新加坡
+    type: url-test
+    category: 优选
+    include-all: true
+    filter: (?i)(新|新加坡|狮城|SG|Singapore|🇸🇬)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
+    url: http://www.gstatic.com/generate_204
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/SG.png } }
+
+  us:
+    name: 美国
+    type: url-test
+    category: 优选
+    include-all: true
+    filter: (?i)(美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/US.png } }
+
+  other:
+    name: 其他地区
+    type: url-test
+    category: 优选
+    include-all: true
+    exclude-filter: (?i)(港|HK|Hong\s*Kong|🇭🇰|台|TW|Taiwan|Taipei|🇹🇼|日|JP|Japan|Tokyo|Osaka|🇯🇵|新|坡|狮城|SG|Singapore|🇸🇬|美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸|英国|UK|Britain|London|🇬🇧|伦敦|韩|KR|Korea|🇰🇷|首尔|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/Global.png } }
+
+  twitter:
+    name: Twitter
+    type: select
+    category: 分流
+    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Twitter_03.png } }
+
+  instagram-2:
+    name: "Instagram "
+    type: select
+    category: 分流
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Instagram.png
+    members: [proxy, sg, tw, us, jp, hk, 韩国, 英国, other, auto]
+
+  tiktok-2:
+    name: "Tiktok "
+    type: select
+    category: 分流
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Tiktok_06.png
+    members: [proxy, tw, jp, sg, us, 韩国, 英国, other, auto, direct]
+
+  spotify-2:
+    name: Spotify
+    type: select
+    category: 分流
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Spotify_03.png
+    members: [direct, proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+
+  韩国:
+    type: url-test
+    category: 优选
+    icon: https://raw.githubusercontent.com/Orz-3/face/master/KR.png
+    include-all: true
+    filter: (?i)(韩|KR|Korea|🇰🇷|首尔)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/KR.png } }
+
+  英国:
+    type: select
+    category: 优选
+    icon: https://raw.githubusercontent.com/Orz-3/face/master/UK.png
+    include-all: true
+    filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
+
+  github-2:
+    name: Github
+    type: select
+    category: 分流
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/github_01.png
+    members: [proxy, hk, jp, tw, us, sg, 韩国, 英国, other, auto]
+
+  google-2:
+    name: "Google "
+    type: select
+    category: 分流
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Google.png
+    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+
+  国外流媒体:
+    type: select
+    category: 分流
+    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Netflix_01.png } }
+
+  国外平台:
+    type: select
+    category: 分流
+    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/Twoandz9/Boom.png } }
+
+  emby-2:
+    name: Emby
+    type: select
+    category: 分流
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Emby.png
+    members: [direct, proxy, hk, tw, jp, sg, us, 韩国, 英国, other]
+
+rules:
+  - RULE-SET, 转转, direct
+  - RULE-SET, 知乎, direct
+  - RULE-SET, 优酷, direct
+  - RULE-SET, 携程, direct
+  - RULE-SET, 微博, direct
+  - RULE-SET, vk, 国外平台
+  - RULE-SET, tmdb, 国外平台
+  - RULE-SET, terabox, 国外平台
+  - RULE-SET, taptap, direct
+  - RULE-SET, snap, 国外平台
+  - RULE-SET, siri, direct
+  - RULE-SET, protonmail, 国外平台
+  - RULE-SET, pinterest, 国外平台
+  - RULE-SET, pikpak, 国外平台
+  - RULE-SET, 高德地图, direct
+  - RULE-SET, 多邻国, direct
+  - RULE-SET, hulu, 国外流媒体
+  - RULE-SET, hbo, 国外流媒体
+  - RULE-SET, googlevoice, media
+  - RULE-SET, appstore, direct
+  - RULE-SET, proxy-2, proxy
+  - RULE-SET, chinamedia, direct
+  - RULE-SET, bilibili, direct
+  - RULE-SET, 百度, direct
+  - RULE-SET, paypal, 国外平台
+  - RULE-SET, onedrive, 国外平台
+  - RULE-SET, 咪咕, direct
+  - RULE-SET, line, 国外平台
+  - RULE-SET, lastfm, 国外平台
+  - RULE-SET, kakaotalk, 韩国
+  - RULE-SET, 京东, direct
+  - RULE-SET, globalmedia, 国外平台
+  - RULE-SET, facebook, instagram-2
+  - RULE-SET, 豆瓣, direct
+  - RULE-SET, emby, direct
+  - RULE-SET, github, github-2
+  - RULE-SET, icloud, direct
+  - RULE-SET, 小红书, direct
+  - RULE-SET, 咸鱼, direct
+  - RULE-SET, whatsapp, telegram
+  - RULE-SET, wechat, direct
+  - RULE-SET, tiktok, tiktok-2
+  - RULE-SET, threads, instagram-2
+  - RULE-SET, testflight, direct
+  - RULE-SET, telegram-2, telegram
+  - RULE-SET, spotify, spotify-2
+  - RULE-SET, reddit, media
+  - RULE-SET, pixiv, 国外平台
+  - RULE-SET, 酷狗-酷我, direct
+  - RULE-SET, 快手, direct
+  - RULE-SET, instagram, instagram-2
+  - RULE-SET, google, media
+  - RULE-SET, 抖音, direct
+  - RULE-SET, twitter-2, twitter
+  - GEOSITE, category-ads-all, ads
+  - GEOSITE, private, direct
+  - GEOIP, LAN, direct, no-resolve
+  - GEOSITE, openai, ai
+  - GEOSITE, anthropic, ai
+  - GEOSITE, google-gemini, ai
+  - GEOSITE, perplexity, ai
+  - GEOSITE, category-ai-!cn, ai
+  - GEOSITE, discord, 国外平台
+  - GEOSITE, youtube, media
+  - GEOSITE, netflix, 国外流媒体
+  - GEOSITE, disney, 国外流媒体
+  - GEOSITE, apple@cn, direct
+  - GEOSITE, apple, apple
+  - GEOSITE, microsoft@cn, direct
+  - GEOSITE, microsoft, direct
+  - GEOSITE, cn, direct
+  - GEOIP, CN, direct, no-resolve
+  - MATCH, proxy
+
+rule-sets:
+  twitter-2:
+    name: Twitter
+    format: surge
+    download: { url: https://github.com/fmz200/wool_scripts/raw/main/Loon/rule/Twitter.list, interval: 86400 }
+
+  抖音: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouYin/DouYin.yaml, 86400
+
+  google:
+    name: Google
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml
+    interval: 86400
+
+  instagram:
+    name: Instagram
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml
+    interval: 86400
+
+  快手: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KuaiShou/KuaiShou.yaml, 86400
+
+  酷狗-酷我:
+    name: 酷狗/酷我
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KugouKuwo/KugouKuwo.yaml
+    interval: 86400
+
+  pixiv:
+    name: Pixiv
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pixiv/Pixiv.yaml
+    interval: 86400
+
+  reddit:
+    name: Reddit
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml
+    interval: 86400
+
+  spotify:
+    name: Spotify
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
+    interval: 86400
+
+  telegram-2:
+    name: Telegram
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
+    interval: 86400
+
+  testflight:
+    name: TestFlight
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TestFlight/TestFlight.yaml
+    interval: 86400
+
+  threads:
+    name: Threads
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Threads/Threads.yaml
+    interval: 86400
+
+  tiktok:
+    name: TikTok
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml
+    interval: 86400
+
+  wechat:
+    name: WeChat
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WeChat/WeChat.yaml
+    interval: 86400
+
+  whatsapp:
+    name: Whatsapp
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Whatsapp/Whatsapp.yaml
+    interval: 86400
+
+  咸鱼: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XianYu/XianYu.yaml, 86400
+  小红书: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml, 86400
+
+  icloud:
+    name: iCloud
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/iCloud/iCloud.yaml
+    interval: 86400
+
+  github:
+    name: GitHub
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml
+    interval: 86400
+
+  emby:
+    name: Emby
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Emby/Emby.yaml
+    interval: 86400
+
+  豆瓣: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouBan/DouBan.yaml, 86400
+
+  facebook:
+    name: Facebook
+    behavior: classical
+    url: https://ghproxy.com/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml
+    interval: 86400
+
+  globalmedia:
+    name: GlobalMedia
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia.yaml
+    interval: 86400
+
+  京东: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/JingDong/JingDong.yaml, 86400
+
+  kakaotalk:
+    name: KakaoTalk
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KakaoTalk/KakaoTalk.yaml
+    interval: 86400
+
+  lastfm:
+    name: LastFM
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/LastFM/LastFM.yaml
+    interval: 86400
+
+  line:
+    name: Line
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Line/Line.yaml
+    interval: 86400
+
+  咪咕: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Migu/Migu.yaml, 86400
+
+  onedrive:
+    name: OneDrive
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OneDrive/OneDrive.yaml
+    interval: 86400
+
+  paypal:
+    name: PayPal
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml
+    interval: 86400
+
+  百度: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Baidu/Baidu.yaml, 86400
+
+  bilibili:
+    name: BiliBili
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml
+    interval: 86400
+
+  chinamedia:
+    name: ChinaMedia
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMedia/ChinaMedia.yaml
+    interval: 86400
+
+  proxy-2:
+    name: Proxy
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy.yaml
+    interval: 86400
+
+  appstore:
+    name: AppStore
+    behavior: classical
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml
+    interval: 86400
+
+  googlevoice:
+    name: GoogleVoice
+    behavior: classical
+    url: https://rule.kelee.one/Clash/GoogleVoice.yaml
+    interval: 86400
+
+  hbo:
+    name: HBO
+    behavior: classical
+    url: https://rule.kelee.one/Clash/HBO.yaml
+    interval: 86400
+
+  hulu:
+    name: Hulu
+    behavior: classical
+    url: https://rule.kelee.one/Clash/Hulu.yaml
+    interval: 86400
+
+  多邻国: classical, https://rule.kelee.one/Clash/Duolingo.yaml, 86400
+  高德地图: classical, https://rule.kelee.one/Clash/GaoDe.yaml, 86400
+
+  pikpak:
+    name: PikPak
+    behavior: classical
+    url: https://rule.kelee.one/Clash/PikPak.yaml
+    interval: 86400
+
+  pinterest:
+    name: Pinterest
+    behavior: classical
+    url: https://rule.kelee.one/Clash/Pinterest.yaml
+    interval: 86400
+
+  protonmail:
+    name: Protonmail
+    behavior: classical
+    url: https://rule.kelee.one/Clash/Protonmail.yaml
+    interval: 86400
+
+  siri:
+    name: Siri
+    behavior: classical
+    url: https://rule.kelee.one/Clash/Siri.yaml
+    interval: 86400
+
+  snap:
+    name: Snap
+    behavior: classical
+    url: https://rule.kelee.one/Clash/Snap.yaml
+    interval: 86400
+
+  taptap:
+    name: TapTap
+    behavior: classical
+    url: https://rule.kelee.one/Clash/TapTap.yaml
+    interval: 86400
+
+  terabox:
+    name: TeraBox
+    behavior: classical
+    url: https://rule.kelee.one/Clash/TeraBox.yaml
+    interval: 86400
+
+  tmdb:
+    name: Tmdb
+    behavior: classical
+    url: https://rule.kelee.one/Clash/Tmdb.yaml
+    interval: 86400
+
+  vk:
+    name: VK
+    behavior: classical
+    url: https://rule.kelee.one/Clash/VK.yaml
+    interval: 86400
+
+  微博: classical, https://rule.kelee.one/Clash/Weibo.yaml, 86400
+  携程: classical, https://rule.kelee.one/Clash/XieCheng.yaml, 86400
+  优酷: classical, https://rule.kelee.one/Clash/Youku.yaml, 86400
+  知乎: classical, https://rule.kelee.one/Clash/Zhihu.yaml, 86400
+  转转: classical, https://rule.kelee.one/Clash/ZhuanZhuan.yaml, 86400
+
+imports:
+  - { source: "YOUR_SUBSCRIPTION", outbounds: true }
