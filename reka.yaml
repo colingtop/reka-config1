@@ -1,0 +1,406 @@
+schema-version: 1
+dns:
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  enhanced-mode: fake-ip
+  fake-ip-filter:
+  - localhost
+  - +.lan
+  - +.local
+  - +.home.arpa
+  - captive.apple.com
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - +.cmpassport.com
+  - id6.me
+  - open.e.189.cn
+  - mdn.open.wo.cn
+  - opencloud.wostore.cn
+  - auth.wosms.cn
+  - +.10099.com.cn
+  - yunbusiness.ccb.com
+  - www.abchina.com.cn
+  - login-service.mobile-bank.psbc.com
+  - mobile-bank.psbc.com
+  - passenger.t3go.cn
+  - wxh.wo.cn
+  - gate.lagou.com
+  - time.*.com
+  - ntp.*.com
+  - localhost.ptlogin2.qq.com
+  - +.srv.nintendo.net
+  - +.stun.playstation.net
+  - xbox.*.microsoft.com
+  - +.xboxlive.com
+  - lancache.steamcontent.com
+  - www.baidu.com
+  - e.crashlytics.com
+  hosts:
+  - id: iosapps.itunes.apple.com
+    addresses:
+    - iosapps.itunes.apple.com.download.ks-cdn.com
+groups:
+- id: 手动选择
+  type: select
+  include-all: true
+  members:
+  - 日本节点
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 台湾节点
+  - 韩国节点
+  - direct
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+  name: 手动选择
+- id: 海外影视
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+- id: 微软服务
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
+- id: 谷歌服务
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+- id: 人工智能
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+- id: 通用软件
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Facebook.png
+- id: 国外飞机
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+- id: 游戏服务
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  - direct
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+- id: 狂热影视
+  type: select
+  members:
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  - 手动选择
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
+- id: 声田音乐
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+- id: 黑白名单
+  type: select
+  members:
+  - 手动选择
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - direct
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+  name: 黑白名单
+- id: 香港节点
+  type: smart
+  include-all: true
+  filter: (?i)🇭🇰|香港|(\b(HK|Hong)\b)
+  url: http://cp.cloudflare.com/generate_204
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+  name: 香港节点
+- id: 美国节点
+  type: smart
+  include-all: true
+  filter: (?i)🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b)
+  url: http://cp.cloudflare.com/generate_204
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+  name: 美国节点
+- id: 狮城节点
+  type: smart
+  include-all: true
+  filter: (?i)🇸🇬|新加坡|狮|(\b(SG|Singapore)\b)
+  url: http://cp.cloudflare.com/generate_204
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+  name: 狮城节点
+- id: 日本节点
+  type: smart
+  include-all: true
+  filter: (?i)🇯🇵|日本|东京|(\b(JP|Japan)\b)
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+  name: 日本节点
+  url: http://cp.cloudflare.com/generate_204
+- id: 台湾节点
+  type: smart
+  include-all: true
+  filter: (?i)🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b)
+  url: http://cp.cloudflare.com/generate_204
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
+  name: 台湾节点
+- id: 韩国节点
+  type: smart
+  include-all: true
+  filter: 韩国|韩|KR|🇰🇷|(?i)Korea
+  url: http://cp.cloudflare.com/generate_204
+  card:
+    icon:
+      image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+  name: 韩国节点
+- type: smart
+  include-all: true
+  id: 我的机场
+  name: 我的机场
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Airport.png
+- type: select
+  members:
+  - direct
+  - 香港节点
+  - 美国节点
+  - 狮城节点
+  - 日本节点
+  - 台湾节点
+  - 韩国节点
+  - 我的机场
+  id: 苹果服务
+  name: 苹果服务
+  icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/Apple-v2.png
+
+rule-sets:
+  Direct:
+    name: Direct
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Direct.list
+    interval: 86400
+  Lan:
+    name: Lan
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Lan.list
+    interval: 86400
+  Reject:
+    name: Reject
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Reject.list
+    interval: 86400
+  AppleServers:
+    name: AppleServers
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AppleServers.list
+    interval: 86400
+  Microsoft:
+    name: Microsoft
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Microsoft.list
+    interval: 86400
+  Github:
+    name: Github
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Github.list
+    interval: 86400
+  Google:
+    name: Google
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Google.list
+    interval: 86400
+  Telegram:
+    name: Telegram
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Telegram.list
+    interval: 86400
+  Twitter:
+    name: Twitter
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Twitter.list
+    interval: 86400
+  Facebook:
+    name: Facebook
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Facebook.list
+    interval: 86400
+  Steam:
+    name: Steam
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Steam.list
+    interval: 86400
+  Epic:
+    name: Epic
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Epic.list
+    interval: 86400
+  AI:
+    name: AI
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AI.list
+    interval: 86400
+  Emby:
+    name: Emby
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Emby.list
+    interval: 86400
+  Spotify:
+    name: Spotify
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Spotify.list
+    interval: 86400
+  Bahamut:
+    name: Bahamut
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Bahamut.list
+    interval: 86400
+  Netflix:
+    name: Netflix
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Netflix.list
+    interval: 86400
+  Disney:
+    name: Disney
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Disney.list
+    interval: 86400
+  PrimeVideo:
+    name: PrimeVideo
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/PrimeVideo.list
+    interval: 86400
+  HBO:
+    name: HBO
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/HBO.list
+    interval: 86400
+  TikTok:
+    name: TikTok
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/TikTok.list
+    interval: 86400
+  Proxy:
+    name: Proxy
+    behavior: classical
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Proxy.list
+    interval: 86400
+rules:
+- AND, ((NETWORK, udp), (DST-PORT, 3478)), reject
+- RULE-SET, Direct, direct
+- RULE-SET, Reject, reject
+- RULE-SET, AI, 人工智能
+- RULE-SET, Telegram, 国外飞机
+- RULE-SET, Twitter, 通用软件
+- RULE-SET, Facebook, 通用软件
+- RULE-SET, TikTok, 通用软件
+- RULE-SET, Steam, 游戏服务
+- RULE-SET, Epic, 游戏服务
+- RULE-SET, Google, 谷歌服务
+- RULE-SET, Github, 微软服务
+- RULE-SET, Microsoft, 微软服务
+- RULE-SET, Emby, 狂热影视
+- RULE-SET, Spotify, 声田音乐
+- RULE-SET, Bahamut, 海外影视
+- RULE-SET, Netflix, 海外影视
+- RULE-SET, Disney, 海外影视
+- RULE-SET, PrimeVideo, 海外影视
+- RULE-SET, HBO, 海外影视
+- RULE-SET, Proxy, 手动选择
+- RULE-SET, AppleServers, direct
+- RULE-SET, Lan, direct
+- GEOIP, CN, direct
+- MATCH, 黑白名单
