@@ -266,16 +266,7 @@ groups:
   id: 苹果服务
   name: 苹果服务
   icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/Apple-v2.png
-- id: 测速
-  name: 测速
-  type: smart
-  proxies:
-  - 香港节点
-  - 日本节点
-  - 狮城节点
-  - 美国节点
-  - 台湾节点
-  url: http://cp.cloudflare.com/generate_204
+
 rule-sets:
   Direct:
     name: Direct
