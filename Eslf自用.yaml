@@ -557,6 +557,3 @@ rule-sets:
   优酷: classical, https://rule.kelee.one/Clash/Youku.yaml, 86400
   知乎: classical, https://rule.kelee.one/Clash/Zhihu.yaml, 86400
   转转: classical, https://rule.kelee.one/Clash/ZhuanZhuan.yaml, 86400
-
-imports:
-  - { source: "YOUR_SUBSCRIPTION", outbounds: true }
