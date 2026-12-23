@@ -1,0 +1,3 @@
+2d05d84e073821d96791f5ead44c0bab2802ca83261377bdfdb7532a84d3ff46 *openwrt-24.10.8-ramips-mt7621-xiaomi_mi-router-3g-squashfs-kernel1.bin
+58245f864ae3a6866770006d5ecafc826f1f534b65721f95663ad5362fc91456 *openwrt-24.10.8-ramips-mt7621-xiaomi_mi-router-3g-squashfs-rootfs0.bin
+72736e7dc9362d33b2d637a886346dfdedec09620ee910696356074ed08bb5cc *openwrt-24.10.8-ramips-mt7621-xiaomi_mi-router-3g-squashfs-sysupgrade.bin
