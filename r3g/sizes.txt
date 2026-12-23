@@ -1,0 +1,3 @@
+3196428 openwrt-24.10.8-ramips-mt7621-xiaomi_mi-router-3g-squashfs-kernel1.bin
+34996224 openwrt-24.10.8-ramips-mt7621-xiaomi_mi-router-3g-squashfs-rootfs0.bin
+36189306 openwrt-24.10.8-ramips-mt7621-xiaomi_mi-router-3g-squashfs-sysupgrade.bin
