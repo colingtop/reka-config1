@@ -10,6 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 def head(url):
+    # cdn.jsdelivr.net 在部分出口 403，探活走 fastly 镜像（同一文件）
+    url = url.replace("https://cdn.jsdelivr.net/", "https://fastly.jsdelivr.net/")
     req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "jingjing-rules-check"})
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
