@@ -2,6 +2,7 @@ schema-version: 1
 
 routing:
   mode: rule
+  udp-fallback: reject
 
 sniff:
   enabled: true
@@ -10,222 +11,574 @@ sniff:
   skip-domains: [Mijia Cloud, +.apple.com, +.icloud.com]
 
 dns:
+  cache-size: 1024
   enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  ipv6: false
-  use-system-hosts: true
-  respect-rules: true
-  default-nameserver: [223.5.5.5, 119.29.29.29]
-  direct-nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-  proxy-server-nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-  nameserver: [https://1.1.1.1/dns-query#proxy, https://8.8.8.8/dns-query#proxy]
-  nameserver-policy:
-    geosite:cn: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-    geosite:private: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
   fake-ip-filter: [
-    +.lan, +.local, +.localdomain, +.home.arpa, +.msftconnecttest.com,
-    +.msftncsi.com, time.*.com, time.*.gov, time.*.apple.com, ntp.*.com,
-    +.pool.ntp.org, stun.*.*, stun.*.*.*, +.stun.*.*, +.stun.*.*.*,
-    +.stun.*.*.*.*, localhost.ptlogin2.qq.com, +.music.163.com, +.126.net,
-    +.srv.nintendo.net, +.stun.playstation.net, xbox.*.microsoft.com,
-    +.xboxlive.com, +.battlenet.com.cn, +.wotgame.cn, +.wggames.cn,
-    +.wowsgame.cn, +.wargaming.net]
+    "*.lan", "*.localdomain", "*.example", "*.invalid", "*.localhost",
+    "*.test", "*.local", "*.home.arpa", "*.ts.net", "*.tailscale.com",
+    time.*.com, time.*.gov, time.*.edu.cn, time.*.apple.com, time1.*.com,
+    time2.*.com, time3.*.com, time4.*.com, time5.*.com, time6.*.com,
+    time7.*.com, ntp.*.com, ntp1.*.com, ntp2.*.com, ntp3.*.com, ntp4.*.com,
+    ntp5.*.com, ntp6.*.com, ntp7.*.com, "*.time.edu.cn", "*.ntp.org.cn",
+    +.pool.ntp.org, time1.cloud.tencent.com, stun.*.*, stun.*.*.*,
+    swscan.apple.com, mesu.apple.com, music.163.com, "*.music.163.com",
+    "*.126.net", musicapi.taihe.com, music.taihe.com, songsearch.kugou.com,
+    trackercdn.kugou.com, "*.kuwo.cn", api-jooxtt.sanook.com, api.joox.com,
+    y.qq.com, "*.y.qq.com", streamoc.music.tc.qq.com,
+    mobileoc.music.tc.qq.com, isure.stream.qqmusic.qq.com,
+    dl.stream.qqmusic.qq.com, aqqmusic.tc.qq.com, amobile.music.tc.qq.com,
+    localhost.ptlogin2.qq.com, "*.msftconnecttest.com", "*.msftncsi.com",
+    "*.xiami.com", "*.music.migu.cn", music.migu.cn, +.wotgame.cn,
+    +.wggames.cn, +.wowsgame.cn, +.wargaming.net, "*.*.*.srv.nintendo.net",
+    "*.*.stun.playstation.net", xbox.*.*.microsoft.com, "*.*.xboxlive.com",
+    "*.ipv6.microsoft.com", teredo.*.*.*, teredo.*.*,
+    speedtest.cros.wr.pvp.net, +.jjvip8.com, www.douyu.com,
+    activityapi.huya.com, activityapi.huya.com.w.cdngslb.com,
+    www.bilibili.com, api.bilibili.com, a.w.bilicdn1.com, +.apt-agent.com,
+    +.aws-agent.biz]
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-ttl: 5
+  hosts:
+    91612bj3-b76c.aws-agent.biz: 76996bj6-09x5.apt-agent.com
+    b96c5sh0-fde6.aws-agent.biz: 18233sh6-02d1.apt-agent.com
+    fde93gz6-1y61.aws-agent.biz: 89571gz6-06k1.apt-agent.com
+  ipv6: false
+  max-concurrent-upstreams: 2
+  nameserver: [https://1.1.1.1/dns-query#final, https://8.8.8.8/dns-query#final]
+  proxy-server-nameserver: [udp://223.5.5.5:53, udp://119.29.29.29:53]
+  use-hosts: true
+  use-system-hosts: false
+  default-nameserver: [223.5.5.5, 119.29.29.29]
+  nameserver-policy:
+    - id: dns-89a2b6802b41d2b935f87548
+      pattern: +.口.com
+      servers: [https://223.5.5.5/dns-query]
+    - pattern: +.tailscale.com
+      servers: [https://dns.alidns.com/dns-query#direct, https://doh.pub/dns-query#direct]
+    - pattern: +.ts.net
+      servers: [https://dns.alidns.com/dns-query#direct, https://doh.pub/dns-query#direct]
+    - pattern: geosite:cn
+      servers: [https://dns.alidns.com/dns-query#direct, https://doh.pub/dns-query#direct]
+    - pattern: +.openai.com
+      servers: [https://1.1.1.1/dns-query#jp, https://8.8.8.8/dns-query#jp]
+    - pattern: +.chatgpt.com
+      servers: [https://1.1.1.1/dns-query#jp, https://8.8.8.8/dns-query#jp]
+    - pattern: +.claude.ai
+      servers: [https://1.1.1.1/dns-query#jp, https://8.8.8.8/dns-query#jp]
+    - pattern: +.anthropic.com
+      servers: [https://1.1.1.1/dns-query#jp, https://8.8.8.8/dns-query#jp]
+    - pattern: geosite:geolocation-!cn
+      servers: [https://1.1.1.1/dns-query#final, https://8.8.8.8/dns-query#final]
+  respect-rules: true
+  direct-nameserver: [https://dns.alidns.com/dns-query#direct, https://doh.pub/dns-query#direct]
 
 groups:
-  proxy: select, name=手动优选, include-all=true, category=优选, card-symbol=globe
+  proxy: select, hk, us, jp, 韩国, tw, sg, other, name=Proxy, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
 
-  auto:
-    name: 自动优选
-    type: url-test
-    category: 优选
-    include-all: true
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    card: { icon: { symbol: bolt.fill } }
+  manual-dual:
+    name: 手动双机场
+    type: select
+    category: 分流
+    members:
+      - hk-hua
+      - hk-enet
+      - jp-hua
+      - jp-enet
+      - sg-hua
+      - sg-enet
+      - tw-hua
+      - tw-enet
+      - us-hua
+      - us-enet
+      - kr-hua
+      - kr-enet
+      - uk-hua
+      - uk-enet
+      - other-hua
+      - other-enet
+      - auto-hua
+      - auto-enet
+    card: { icon: { emoji: 🎛️ } }
 
   ai:
     name: AI 服务
-    type: select
+    type: fallback
     category: 分流
-    members: [proxy, sg, tw, us, jp, hk, 韩国, 英国, other, auto]
-    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT.png } }
+    members: [jp, sg, us, tw]
+    url: http://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png } }
 
-  media:
-    name: Youtube
-    type: select
-    category: 分流
-    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
-    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/YouTube_01.png } }
-
-  telegram:
-    name: Telegram
-    type: select
-    category: 分流
-    members: [proxy, hk, tw, sg, jp, us, 韩国, 英国, other, auto]
-    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Telegram_02.png } }
+  media: select, proxy, hk, tw, jp, sg, us, 韩国, other, name=Youtube, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+  telegram: select, sg, hk, tw, jp, name=Telegram, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
 
   apple:
     name: Apple 服务
     type: select
     category: 分流
-    members: [direct, proxy, hk, us, tw, jp, sg, 韩国, 英国, other]
-    card: { icon: { symbol: apple.logo } }
+    members: [direct, proxy, hk, us, tw, jp, sg, 韩国, other]
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png } }
 
-  ads: select, reject, direct, name=广告拦截, category=分流, card-symbol=hand.raised.fill
-
-  hk:
-    name: 香港
-    type: url-test
-    category: 优选
-    include-all: true
-    filter: (?i)(港|HK|Hong\s*Kong|🇭🇰)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/HK.png } }
-
-  tw:
-    name: 台湾
-    type: url-test
-    category: 优选
-    include-all: true
-    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/TW.png } }
-
-  jp:
-    name: 日本
-    type: url-test
-    category: 优选
-    include-all: true
-    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/JP.png } }
-
-  sg:
-    name: 新加坡
-    type: url-test
-    category: 优选
-    include-all: true
-    filter: (?i)(新|新加坡|狮城|SG|Singapore|🇸🇬)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
-    url: http://www.gstatic.com/generate_204
-    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/SG.png } }
-
-  us:
-    name: 美国
-    type: url-test
-    category: 优选
-    include-all: true
-    filter: (?i)(美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/US.png } }
-
-  other:
-    name: 其他地区
-    type: url-test
-    category: 优选
-    include-all: true
-    exclude-filter: (?i)(港|HK|Hong\s*Kong|🇭🇰|台|TW|Taiwan|Taipei|🇹🇼|日|JP|Japan|Tokyo|Osaka|🇯🇵|新|坡|狮城|SG|Singapore|🇸🇬|美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸|英国|UK|Britain|London|🇬🇧|伦敦|韩|KR|Korea|🇰🇷|首尔|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/Global.png } }
-
-  twitter:
-    name: Twitter
-    type: select
-    category: 分流
-    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
-    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Twitter_03.png } }
+  ads: select, reject, direct, name=广告拦截, category=分流, card-image=https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Advertising.png
+  twitter: select, proxy, hk, tw, jp, sg, us, 韩国, other, name=Twitter, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
 
   instagram-2:
     name: "Instagram "
     type: select
     category: 分流
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Instagram.png
-    members: [proxy, sg, tw, us, jp, hk, 韩国, 英国, other, auto]
+    members: [proxy, sg, tw, us, jp, hk, 韩国, other]
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Instagram.png } }
 
   tiktok-2:
     name: "Tiktok "
-    type: select
+    type: fallback
     category: 分流
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Tiktok_06.png
-    members: [proxy, tw, jp, sg, us, 韩国, 英国, other, auto, direct]
+    members: [sg, tw, jp, us]
+    url: http://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png } }
 
   spotify-2:
     name: Spotify
     type: select
     category: 分流
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Spotify_03.png
-    members: [direct, proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+    members: [direct, proxy, hk, tw, jp, sg, us, 韩国, other]
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png } }
 
-  韩国:
-    type: url-test
-    category: 优选
-    icon: https://raw.githubusercontent.com/Orz-3/face/master/KR.png
-    include-all: true
-    filter: (?i)(韩|KR|Korea|🇰🇷|首尔)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/face/master/KR.png } }
-
-  英国:
-    type: select
-    category: 优选
-    icon: https://raw.githubusercontent.com/Orz-3/face/master/UK.png
-    include-all: true
-    filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic)
-
-  github-2:
-    name: Github
-    type: select
-    category: 分流
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/github_01.png
-    members: [proxy, hk, jp, tw, us, sg, 韩国, 英国, other, auto]
+  github-2: select, proxy, hk, jp, tw, us, sg, 韩国, other, name=Github, category=分流, card-image=https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
 
   google-2:
     name: "Google "
     type: select
     category: 分流
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Google.png
-    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google(2).png
+    members: [proxy, hk, tw, jp, sg, us, 韩国, other]
+    card:
+      icon: { image: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google(2).png }
 
-  国外流媒体:
-    type: select
-    category: 分流
-    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
-    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Netflix_01.png } }
-
-  国外平台:
-    type: select
-    category: 分流
-    members: [proxy, hk, tw, jp, sg, us, 韩国, 英国, other, auto]
-    card: { icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/Twoandz9/Boom.png } }
+  国外流媒体: select, proxy, hk, tw, jp, sg, us, 韩国, other, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ForeignMedia.png
+  国外平台: select, proxy, hk, tw, jp, sg, us, 韩国, other, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
 
   emby-2:
     name: Emby
     type: select
     category: 分流
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Emby.png
-    members: [direct, proxy, hk, tw, jp, sg, us, 韩国, 英国, other]
+    members: [direct, proxy, hk, tw, jp, sg, us, 韩国, other]
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png } }
+
+  final:
+    name: 兜底
+    type: fallback
+    category: 分流
+    members: [jp-hua, jp-enet, sg-hua, sg-enet, tw-hua, tw-enet, us-hua, us-enet, auto-hua, auto-enet]
+    url: http://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png } }
+
+  hk:
+    name: 香港节点
+    type: smart
+    category: 地区
+    members: [hk-hua, hk-enet]
+    timeout: 5000
+    benchmark-disabled: false
+    region: HK
+    policy-priority: 主力:0.5
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png } }
+
+  us:
+    name: 美国节点
+    type: smart
+    category: 地区
+    members: [us-hua, us-enet]
+    timeout: 5000
+    benchmark-disabled: false
+    region: US
+    policy-priority: 主力:0.5
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png } }
+
+  jp:
+    name: 日本节点
+    type: smart
+    category: 地区
+    members: [jp-hua, jp-enet]
+    timeout: 5000
+    benchmark-disabled: false
+    region: JP
+    policy-priority: 主力:0.5
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png } }
+
+  tw:
+    name: 台湾节点
+    type: smart
+    category: 地区
+    members: [tw-hua, tw-enet]
+    timeout: 5000
+    benchmark-disabled: false
+    policy-priority: 主力:0.5
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png } }
+
+  韩国:
+    name: 韩国节点
+    type: smart
+    category: 地区
+    members: [kr-hua, kr-enet]
+    timeout: 5000
+    benchmark-disabled: false
+    region: KR
+    policy-priority: 主力:0.5
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png } }
+
+  sg:
+    name: 新加坡节点
+    type: smart
+    category: 地区
+    members: [sg-hua, sg-enet]
+    timeout: 5000
+    benchmark-disabled: false
+    region: SG
+    policy-priority: 主力:0.5
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png } }
+
+  auto-hua:
+    name: 主力机场
+    type: fallback
+    category: 机场
+    include-all: true
+    filter: IEPL
+    timeout: 5000
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Flower.png } }
+
+  auto-enet:
+    name: 备用机场
+    type: fallback
+    category: 机场
+    include-all: true
+    exclude-filter: (?i)(2x|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice|IEPL)
+    url: http://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Enet.png } }
+
+  hk-hua:
+    name: 主力香港节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(港|HK|Hong\s*Kong|🇭🇰).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: HK
+    policy-priority: 实验性:0.5
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png } }
+
+  hk-enet:
+    name: 备用香港节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(港|HK|Hong\s*Kong|🇭🇰)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: HK
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png } }
+
+  us-hua:
+    name: 主力美国节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: US
+    policy-priority: 实验性:0.5
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png } }
+
+  us-enet:
+    name: 备用美国节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: US
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png } }
+
+  jp-hua:
+    name: 主力日本节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: JP
+    policy-priority: 实验性:0.5
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png } }
+
+  jp-enet:
+    name: 备用日本节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: JP
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png } }
+
+  tw-hua:
+    name: 主力台湾节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png } }
+
+  tw-enet:
+    name: 备用台湾节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: TW
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png } }
+
+  kr-hua:
+    name: 主力韩国节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(韩|KR|Korea|🇰🇷|首尔).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: KR
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png } }
+
+  kr-enet:
+    name: 备用韩国节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(韩|KR|Korea|🇰🇷|首尔)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: KR
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png } }
+
+  sg-hua:
+    name: 主力新加坡节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: SG
+    policy-priority: 实验性:0.5
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png } }
+
+  sg-enet:
+    name: 备用新加坡节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: SG
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png } }
+
+  uk-hua:
+    name: 主力英国节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: GB
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png } }
+
+  uk-enet:
+    name: 备用英国节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: GB
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png } }
+
+  other-hua:
+    name: 主力其他地区节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: IEPL
+    exclude-filter: (?i)(实验性|2x|港|HK|Hong\s*Kong|🇭🇰|台|TW|Taiwan|Taipei|🇹🇼|日|JP|Japan|Tokyo|Osaka|🇯🇵|新加坡|狮城|SG|Singapore|🇸🇬|美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸|英国|UK|Britain|London|🇬🇧|伦敦|韩|KR|Korea|🇰🇷|首尔|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)
+    timeout: 5000
+    benchmark-disabled: false
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png } }
+
+  other-enet:
+    name: 备用其他地区节点
+    type: smart
+    category: 其他
+    include-all: true
+    exclude-filter: (?i)(2x|港|HK|Hong\s*Kong|🇭🇰|台|TW|Taiwan|Taipei|🇹🇼|日|JP|Japan|Tokyo|Osaka|🇯🇵|新加坡|狮城|SG|Singapore|🇸🇬|美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸|英国|UK|Britain|London|🇬🇧|伦敦|韩|KR|Korea|🇰🇷|首尔|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    card: { icon: { image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png } }
+
+  other:
+    name: 其他地区节点
+    type: fallback
+    category: 其他
+    members: [other-hua, other-enet]
+    url: http://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png } }
 
 rules:
+  - DOMAIN-KEYWORD, stun, reject, pre-matching
+  - DOMAIN-SUFFIX, ads.bytedance.com, reject, pre-matching
+  - DOMAIN-SUFFIX, tailscale.com, direct
+  - DOMAIN-SUFFIX, ts.net, direct
+  - IP-CIDR, 100.64.0.0/10, direct, no-resolve
+  - DOMAIN-SUFFIX, ad.toutiao.com, ads
+  - DOMAIN-SUFFIX, ad.xiaomi.com, ads
+  - DOMAIN-SUFFIX, ads.oppomobile.com, ads
+  - DOMAIN-SUFFIX, e.kuaishou.com, ads
+  - DOMAIN-SUFFIX, ad.qq.com, ads
+  - DOMAIN-SUFFIX, pgdt.gtimg.cn, ads
+  - DOMAIN-SUFFIX, adsmind.gdtimg.com, ads
+  - DOMAIN-SUFFIX, ads.tiktok.com, ads
+  - DOMAIN-SUFFIX, ads-api.tiktok.com, ads
+  - DOMAIN-SUFFIX, an.facebook.com, ads
+  - DOMAIN-SUFFIX, ads-twitter.com, ads
+  - DOMAIN-SUFFIX, ads-api.twitter.com, ads
+  - DOMAIN-SUFFIX, ads.pinterest.com, ads
+  - DOMAIN-SUFFIX, ads.snapchat.com, ads
+  - DOMAIN-SUFFIX, ads.reddit.com, ads
+  - DOMAIN-SUFFIX, amazon-adsystem.com, ads
+  - DOMAIN-SUFFIX, ads.yahoo.com, ads
+  - DOMAIN-SUFFIX, admob.googleapis.com, ads
+  - DOMAIN-SUFFIX, api-adservices.apple.com, ads
+  - DOMAIN-SUFFIX, iadsdk.apple.com, ads
+  - DOMAIN-SUFFIX, app-ads-services.com, ads
+  - DOMAIN-SUFFIX, adcolony.com, ads
+  - DOMAIN-SUFFIX, applovin.com, ads
+  - DOMAIN-SUFFIX, ironsrc.com, ads
+  - DOMAIN-SUFFIX, unityads.unity3d.com, ads
+  - DOMAIN-SUFFIX, vungle.com, ads
+  - DOMAIN-SUFFIX, chartboost.com, ads
+  - DOMAIN-SUFFIX, inmobi.com, ads
+  - DOMAIN-SUFFIX, mintegral.com, ads
+  - DOMAIN-SUFFIX, pangle.io, ads
+  - DOMAIN-SUFFIX, sigmob.cn, ads
+  - DOMAIN-SUFFIX, beizi.biz, ads
+  - DOMAIN-SUFFIX, anythinktech.com, ads
+  - DOMAIN-SUFFIX, adukwai.com, ads
+  - DOMAIN-SUFFIX, tanx.com, ads
+  - DOMAIN-SUFFIX, alimama.com, ads
+  - DOMAIN-SUFFIX, cupid.iqiyi.com, ads
+  - DOMAIN-SUFFIX, ad.weibo.com, ads
+  - DOMAIN-SUFFIX, ads.zhihu.com, ads
+  - DOMAIN-SUFFIX, ads.jd.com, ads
+  - DOMAIN-SUFFIX, ads.taobao.com, ads
+  - DOMAIN-SUFFIX, ads.pinduoduo.com, ads
+  - DOMAIN-SUFFIX, mobads.baidu.com, ads
+  - DOMAIN-SUFFIX, cpro.baidu.com, ads
+  - DOMAIN-SUFFIX, pos.baidu.com, ads
+  - DOMAIN, api.mixpanel.com, telegram
+  - DOMAIN, events-gateway.ncdev.site, telegram
+  - DOMAIN-SUFFIX, cdn-telegram.org, telegram
+  - DOMAIN-SUFFIX, comments.app, telegram
+  - DOMAIN-SUFFIX, contest.com, telegram
+  - DOMAIN-SUFFIX, graph.org, telegram
+  - DOMAIN-SUFFIX, imem.app, telegram
+  - DOMAIN-SUFFIX, iturrit.com, telegram
+  - DOMAIN-SUFFIX, legra.ph, telegram
+  - DOMAIN-SUFFIX, mbrx.app, telegram
+  - DOMAIN-SUFFIX, quiz.directory, telegram
+  - DOMAIN-SUFFIX, stel.com, telegram
+  - DOMAIN-SUFFIX, swiftgram.app, telegram
+  - DOMAIN-SUFFIX, t.me, telegram
+  - DOMAIN-SUFFIX, tdesktop.com, telegram
+  - DOMAIN-SUFFIX, telega.one, telegram
+  - DOMAIN-SUFFIX, telegra.ph, telegram
+  - DOMAIN-SUFFIX, telegram-cdn.org, telegram
+  - DOMAIN-SUFFIX, telegram.dog, telegram
+  - DOMAIN-SUFFIX, telegram.me, telegram
+  - DOMAIN-SUFFIX, telegram.org, telegram
+  - DOMAIN-SUFFIX, telegram.space, telegram
+  - DOMAIN-SUFFIX, telegramdownload.com, telegram
+  - DOMAIN-SUFFIX, telesco.pe, telegram
+  - DOMAIN-SUFFIX, tg.dev, telegram
+  - DOMAIN-SUFFIX, tx.me, telegram
+  - DOMAIN-SUFFIX, usercontent.dev, telegram
+  - DOMAIN-SUFFIX, walletbot.me, telegram
+  - DOMAIN-KEYWORD, nicegram, telegram
+  - DOMAIN-KEYWORD, telegram, telegram
+  - IP-CIDR, 149.154.160.0/20, telegram, no-resolve
+  - IP-CIDR, 185.76.151.0/24, telegram, no-resolve
+  - IP-CIDR, 194.221.250.50/32, telegram, no-resolve
+  - IP-CIDR, 5.28.192.0/18, telegram, no-resolve
+  - IP-CIDR, 91.105.192.0/23, telegram, no-resolve
+  - IP-CIDR, 91.108.12.0/22, telegram, no-resolve
+  - IP-CIDR, 91.108.16.0/22, telegram, no-resolve
+  - IP-CIDR, 91.108.20.0/22, telegram, no-resolve
+  - IP-CIDR, 91.108.4.0/22, telegram, no-resolve
+  - IP-CIDR, 91.108.56.0/22, telegram, no-resolve
+  - IP-CIDR, 91.108.8.0/22, telegram, no-resolve
+  - IP-CIDR, 2001:67c:4e8::/48, telegram, no-resolve
+  - IP-CIDR, 2001:b28:f23c::/48, telegram, no-resolve
+  - IP-CIDR, 2001:b28:f23d::/48, telegram, no-resolve
+  - IP-CIDR, 2001:b28:f23f::/48, telegram, no-resolve
+  - IP-CIDR, 2a0a:f280::/32, telegram, no-resolve
+  - IP-ASN, 211157, telegram, no-resolve
+  - IP-ASN, 44907, telegram, no-resolve
+  - IP-ASN, 59930, telegram, no-resolve
+  - IP-ASN, 62014, telegram, no-resolve
+  - IP-ASN, 62041, telegram, no-resolve
+  - GEOSITE, openai, ai
+  - GEOSITE, anthropic, ai
+  - GEOSITE, google-gemini, ai
+  - GEOSITE, perplexity, ai
+  - GEOSITE, category-ai-!cn, ai
+  - GEOSITE, category-ads-all, ads
+  - GEOSITE, private, direct
+  - GEOIP, LAN, direct, no-resolve
+  - GEOSITE, youtube, media
+  - GEOSITE, netflix, 国外流媒体
+  - GEOSITE, disney, 国外流媒体
+  - GEOSITE, discord, 国外平台
+  - GEOSITE, apple@cn, direct
+  - GEOSITE, apple, apple
   - RULE-SET, 转转, direct
   - RULE-SET, 知乎, direct
   - RULE-SET, 优酷, direct
@@ -246,8 +599,6 @@ rules:
   - RULE-SET, hbo, 国外流媒体
   - RULE-SET, googlevoice, media
   - RULE-SET, appstore, direct
-  - RULE-SET, proxy-2, proxy
-  - RULE-SET, chinamedia, direct
   - RULE-SET, bilibili, direct
   - RULE-SET, 百度, direct
   - RULE-SET, paypal, 国外平台
@@ -257,7 +608,6 @@ rules:
   - RULE-SET, lastfm, 国外平台
   - RULE-SET, kakaotalk, 韩国
   - RULE-SET, 京东, direct
-  - RULE-SET, globalmedia, 国外平台
   - RULE-SET, facebook, instagram-2
   - RULE-SET, 豆瓣, direct
   - RULE-SET, emby, direct
@@ -265,7 +615,7 @@ rules:
   - RULE-SET, icloud, direct
   - RULE-SET, 小红书, direct
   - RULE-SET, 咸鱼, direct
-  - RULE-SET, whatsapp, telegram
+  - RULE-SET, whatsapp, final
   - RULE-SET, wechat, direct
   - RULE-SET, tiktok, tiktok-2
   - RULE-SET, threads, instagram-2
@@ -280,25 +630,14 @@ rules:
   - RULE-SET, google, media
   - RULE-SET, 抖音, direct
   - RULE-SET, twitter-2, twitter
-  - GEOSITE, category-ads-all, ads
-  - GEOSITE, private, direct
-  - GEOIP, LAN, direct, no-resolve
-  - GEOSITE, openai, ai
-  - GEOSITE, anthropic, ai
-  - GEOSITE, google-gemini, ai
-  - GEOSITE, perplexity, ai
-  - GEOSITE, category-ai-!cn, ai
-  - GEOSITE, discord, 国外平台
-  - GEOSITE, youtube, media
-  - GEOSITE, netflix, 国外流媒体
-  - GEOSITE, disney, 国外流媒体
-  - GEOSITE, apple@cn, direct
-  - GEOSITE, apple, apple
   - GEOSITE, microsoft@cn, direct
   - GEOSITE, microsoft, direct
+  - RULE-SET, chinamedia, direct
+  - RULE-SET, globalmedia, 国外平台
   - GEOSITE, cn, direct
   - GEOIP, CN, direct, no-resolve
-  - MATCH, proxy
+  - RULE-SET, proxy-2, proxy
+  - MATCH, final
 
 rule-sets:
   twitter-2:
@@ -557,3 +896,4 @@ rule-sets:
   优酷: classical, https://rule.kelee.one/Clash/Youku.yaml, 86400
   知乎: classical, https://rule.kelee.one/Clash/Zhihu.yaml, 86400
   转转: classical, https://rule.kelee.one/Clash/ZhuanZhuan.yaml, 86400
+
