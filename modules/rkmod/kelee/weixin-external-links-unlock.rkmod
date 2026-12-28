@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Weixin_external_links_unlock.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Weixin_external_links_unlock.lpx
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-weixin-external-links-unlock
+  name:
+    zh-Hans: 微信外部链接解锁
+  description: 解锁微信外部链接访问限制，跳过中间界面。支付宝链接、被封禁链接进行通知弹窗跳转，在微信中用快照显示被封禁的链接（可选），在微信中进行强制重定向（可选），群聊及扫码均可使用，可选项可在脚本的2~3行更改，也可在BoxJs中更改。
+  version: 1.0.0
+  author: zZPiglet
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: unlock
+  tags:
+  - 解锁
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - security.wechat.com
+  - weixin110.qq.com
+script-sources:
+  src-6991fe7555:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Weixin/Weixin_external_links_unlock.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 微信外部链接解锁
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-6991fe7555

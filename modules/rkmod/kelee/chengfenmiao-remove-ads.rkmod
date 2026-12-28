@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ChengFenMiao_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ChengFenMiao_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-chengfenmiao-remove-ads
+  name:
+    zh-Hans: 成分喵去广告
+  description: 移除首页推广活动、广告组件请求、移除被查商品购买链接、搜索发现。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.chengfenmiao.com
+http-rewrites:
+- match: ^https:\/\/app\.chengfenmiao\.com\/Listing\/LiveHots\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.chengfenmiao\.com\/helper\/VersionCheck\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.chengfenmiao\.com\/item\/closet\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.chengfenmiao\.com\/Helper\/HotWords\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app\.chengfenmiao\.com\/helper\/setting\?
+  phase: response
+  jq: del(.detail_buy_sites, .bottom_sites)

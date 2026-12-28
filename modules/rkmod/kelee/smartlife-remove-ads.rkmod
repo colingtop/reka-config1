@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/SmartLife_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/SmartLife_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-smartlife-remove-ads
+  name:
+    zh-Hans: 慧生活798去广告
+  description: 移除开屏广告、横幅广告，精简底栏。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - i.ilife798.com
+http-rewrites:
+- match: ^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/score\/mission-lst$
+  action: reject
+  response: dict
+- match: ^https:\/\/i\.ilife798\.com\/api\/v\d\/ep\/lst-simple\?
+  action: reject
+  response: dict
+- match: ^https:\/\/i\.ilife798\.com\/api\/v\d\/ui\/app\/master$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$
+  phase: response
+  jq: del(.data.ar, .data.showAd)

@@ -1,0 +1,27 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/HongKongToolbar_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/HongKongToolbar_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-hongkongtoolbar-remove-ads
+  name:
+    zh-Hans: HongKongToolbar_remove_ads
+  description: 移除开屏互动广告、直播前贴片广告及视频广告
+  version: 1.0.0
+  author: C.Hiang
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - a.881903.com
+rules:
+- URL-REGEX, "^https:\/\/a\.881903\.com\/live\/preroll\/.*\/.*", REJECT-DROP
+- URL-REGEX, "^https:\/\/a\.881903\.com\/v\d\/app\/game\/.*", REJECT-DROP

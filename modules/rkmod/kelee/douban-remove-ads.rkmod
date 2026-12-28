@@ -1,0 +1,45 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/DouBan_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/DouBan_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-douban-remove-ads
+  name:
+    zh-Hans: 豆瓣去广告
+  description: 移除开屏广告、各页面信息流广告、首页横幅、搜索填充词。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.douban.com
+  - frodo.douban.com
+  - m.douban.com
+http-rewrites:
+- match: ^https:\/\/api\.douban\.com\/v\d\/app_ads\/splash
+  action: reject
+  response: dict
+- match: ^https:\/\/frodo\.douban\.com\/api\/v\d\/erebor\/feed_ad
+  action: reject
+  response: dict
+- match: ^https:\/\/m\.douban\.com\/rexxar\/api\/v\d\/market\/products\/
+  action: reject
+  response: dict
+- match: ^https:\/\/frodo\.douban\.com\/api\/v\d\/movie\/ad
+  action: reject
+  response: dict
+- match: ^https:\/\/frodo\.douban\.com\/api\/v\d\/home_banner
+  action: reject
+  response: dict
+- match: ^https:\/\/frodo\.douban\.com\/api\/v\d\/search\/found_words
+  action: reject
+  response: dict

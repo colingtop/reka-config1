@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/DREAME_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/DREAME_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-dreame-remove-ads
+  name:
+    zh-Hans: DREAME去广告
+  description: 移除开屏广告、首页大图推广、横幅推广，精简底栏，阻止桌面图标替换。仅支持2.5.1版。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - cn-mall.dreame.tech
+  - cn-wxmall.dreame.tech
+  - cn.iot.dreame.tech
+http-rewrites:
+- match: ^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/advertisement\/
+  action: reject
+  response: dict
+- match: ^https:\/\/cn-mall\.dreame\.tech\/dreame-mall\/api\/v1\/tag\/list$
+  action: reject
+  response: dict
+- match: ^https:\/\/cn-wxmall\.dreame\.tech\/main\/goods\/get-topgoods$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$
+  phase: response
+  jq: del(.data.appIconConfig)
+map-local:
+- match: ^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/common-plugin$
+  data-type: json
+  data: '{"code":0,"success":true,"data":{"version":1144,"appVer":20,"url":"http://10.0.0.5:3100/isous/ProxyResource/raw/branch/main/Resource/Zip/DREAME/d6996fee95380affdf740ee44a85fbe9___UNI__EDB922E.zip","md5":"e0cc9cb77d9e0cf275e41e73dba3f988","validDate":"","changeLog":"","status":""},"msg":"操作成功"}'

@@ -1,0 +1,76 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/SevenCat_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/SevenCat_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-sevencat-remove-ads
+  name:
+    zh-Hans: 七猫小说去广告
+  description: 移除大部分七猫小说广告，但受限于七猫小说自身对MitM和VPN状态的检测，部分页面广告无法移除。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-bc.wtzw.com
+  - api-cfg.wtzw.com
+  - api-gw.wtzw.com
+  - cdn.wtzw.com
+  - sf3-fe-tos.pglstatp-toutiao.com
+rules:
+- DOMAIN, cdn-ad.wtzw.com, REJECT
+- DOMAIN, cdn-new-ad.wtzw.com, REJECT
+- DOMAIN-SUFFIX, gdt.qq.com, REJECT
+http-rewrites:
+- match: ^https:\/\/api-cfg\.wtzw\.com\/v\d\/splash\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-bc\.wtzw\.com\/api\/v4\/search\/dispose
+  action: reject
+  response: dict
+- match: ^https:\/\/api-bc\.wtzw\.com\/api\/v\d\/book-store\/config
+  action: reject
+  response: dict
+- match: ^https:\/\/api-bc\.wtzw\.com\/api\/v\d\/book-store\/push-book
+  action: reject
+  response: dict
+- match: ^https:\/\/api-bc\.wtzw\.com\/api\/v\d\/operation
+  action: reject
+  response: dict
+- match: ^https:\/\/sf3-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/
+  action: reject
+  response: error
+- match: ^https:\/\/api-gw\.wtzw\.com\/welf\/app\/v\d\/task\/red-packet
+  action: reject
+  response: dict
+- match: ^https:\/\/cdn\.wtzw\.com\/bookimg\/free\/api\/v\d\/reader\/reader-copy-paragraph-all\.json
+  action: reject
+  response: dict
+- match: ^https:\/\/api-cfg\.wtzw\.com\/v\d\/reward\/
+  action: reject
+  response: error
+- match: ^https:\/\/api-cfg\.wtzw\.com\/v\d\/adv\/
+  action: reject
+  response: error
+- match: ^https:\/\/api-cfg\.wtzw\.com\/v\d\/offline-adv\/index
+  action: reject
+  response: dict
+- match: ^https:\/\/api-cfg\.wtzw\.com\/v\d\/operation\/index\?ad_personal_switch
+  action: reject
+  response: dict
+- match: ^https:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/withdraw\/init
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/user\/my-center\?
+  phase: response
+  jq: del(.data.func_area[1], .data.func_area[2])

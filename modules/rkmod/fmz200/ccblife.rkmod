@@ -1,0 +1,90 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partJ/CCBLife.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partJ/CCBLife.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-ccblife
+  name:
+    zh-Hans: 建行生活
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  jhsh-enable-true:
+    type: string
+    default: ''
+    label: jhsh_enable:true
+mitm:
+  hostnames:
+  - g.alicdn.com
+  - waimai-guide.ele.me
+  - yunbusiness.ccb.com
+rules:
+- DOMAIN,o2o-ad-log-gateway.alibaba.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/waimai-guide\.ele\.me\/\w+\/mtop\.alsc\.wamai\.store\.detail\.miniapp\.popup
+  action: reject
+  response: error
+- match: ^https?:\/\/waimai-guide\.ele\.me\/\w+\/mtop\.venus\.shopcouponpopupservice\.getshopcouponspopup
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https?:\/\/yunbusiness\.ccb\.com\/basic_service\/txCtrl\?
+  phase: response
+  replace:
+  - pattern: '"TAG_AD_INFO"'
+    value: '"fmz200"'
+- match: ^https?:\/\/waimai-guide\.ele\.me\/\w+\/mtop\.venus\.shopresourceservice\.getshopresource
+  phase: response
+  replace:
+  - pattern: posterList
+    value: fmz200
+map-local:
+- match: ^https?:\/\/yunbusiness\.ccb\.com\/clp_service\/txCtrl\?txcode=A3341A(002|006|009|119|120)
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/yunbusiness\.ccb\.com\/clp_service\/txCtrl\?txcode=A3341C147
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/waimai-guide\.ele\.me\/\w+\/mtop\.alsc\.eleme\.\w+\.trigger\.respond
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/yunbusiness\.ccb\.com\/basic_service\/txCtrl\?txcode=A3341AB05
+  data-type: file data="https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/ccbLife/A3341AB05.json" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-c38d71ce19:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/ccbLife/ccbLifeAds.js
+    interval: 86400
+  src-d1f3d0cd36:
+    url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/alicdn.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 建行生活
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/yunbusiness\.ccb\.com\/basic_service\/txCtrl\?txcode=A3341AB04
+  requires-body: true
+  timeout: 60
+  source: src-c38d71ce19
+- id: mod-2
+  name: 建行生活内置饿了么
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/g\.alicdn\.com\/.*o2o-ad
+  requires-body: true
+  timeout: 60
+  source: src-d1f3d0cd36

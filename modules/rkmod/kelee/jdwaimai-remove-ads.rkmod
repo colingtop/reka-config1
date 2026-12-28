@@ -1,0 +1,45 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/JDWaimai_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/JDWaimai_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-jdwaimai-remove-ads
+  name:
+    zh-Hans: 京东外卖去广告
+  description: 移除首页推广、点评页面非美食内容、购物车及我的页面推荐、搜索发现、搜索榜单，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.m.jd.com
+  - color.jddj.com
+http-rewrites:
+- match: ^https:\/\/color\.jddj\.com\/client\.action\?functionId=uniformRecommend
+  action: reject
+  response: dict
+- match: ^https:\/\/color\.jddj\.com\/client\.action\?functionId=search_recommendRanking$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/color\.jddj\.com\/client\.action\?functionId=hours_home$
+  phase: response
+  jq: del(.result.config.searchFloor.data[].searchWords) | .result.data |= map(if .tnConfigVO?.businessCode == "nearby_HourlyGo_Operation_Tags" then empty else . end)
+- match: ^https:\/\/color\.jddj\.com\/client\.action\?functionId=wmHome$
+  phase: response
+  jq: (.floors |= map(del(.data.tnData.newsInfo?))) | .floors |= (map(select(.mId != "newWalletIdFloor" and .mId != "recommendfloor"))) | .floors |= (map(.data |= (if .tnData? then del(.tnData.cardList, .tnData.cardListStatic, .tnData.walletList) else . end)))
+- match: ^https:\/\/api\.m\.jd\.com\/client\.action$
+  phase: response
+  jq: del(.data.searchDTO.searchWords, .data.wishlistDTO.bubbleTip)
+- match: ^https:\/\/api\.m\.jd\.com\/client\.action$
+  phase: response
+  jq: .data.tabList |= (map(select(.code == "recommendation" or .code == "find_food")) | map(if .code == "recommendation" then .dpHomeFeedTabResultDTOList = .dpHomeFeedTabResultDTOList[0:2] else . end | .dpHomeBannerResultDTOList = []))

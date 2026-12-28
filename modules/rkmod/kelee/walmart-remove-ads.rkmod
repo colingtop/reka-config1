@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Walmart_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Walmart_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-walmart-remove-ads
+  name:
+    zh-Hans: 沃尔玛去广告
+  description: 移除操作引导、商品详情页用户调研、搜索填充词和搜索发现，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-hyper.walmartmobile.cn
+http-rewrites:
+- match: ^https:\/\/api-hyper\.walmartmobile\.cn\/search\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-hyper\.walmartmobile\.cn\/cms-web\/frontapi\/shadedWords\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api-hyper\.walmartmobile\.cn\/search\/frontapi\/discovery-words\/list$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api-hyper\.walmartmobile\.cn\/cms-web\/frontapi\/common\/page\/get\?.*&type=26$
+  phase: response
+  jq: .data |= (.moduleList | map(select(.templateCode == "nav-bar-title" or .templateCode == "member-info" or .templateCode == "distribution-center" or .templateCode == "wallet" or .templateCode == "swiper" or .templateCode == "my-order")))

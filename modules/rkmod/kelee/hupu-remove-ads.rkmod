@@ -1,0 +1,85 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/HUPU_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/HUPU_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-hupu-remove-ads
+  name:
+    zh-Hans: 虎扑去广告
+  description: 移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。
+  version: 1.0.0
+  author: ZenmoFeiShi
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - bbs.mobileapi.hupu.com
+  - fairy.mobileapi.hupu.com
+  - games.mobileapi.hupu.com
+  - goblin.hupu.com
+http-rewrites:
+- match: ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/reddot\/v1\/app\/getReddot
+  action: reject
+  response: dict
+- match: ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/(bbsallapi\/tag\/v1\/heatTag|bbsrankapi\/v1\/rating\/list)
+  action: reject
+  response: dict
+- match: ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/(hintkeylist|hotkeylist)
+  action: reject
+  response: dict
+- match: ^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther\/v\d
+  action: reject
+  response: dict
+- match: ^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther\/batch
+  action: reject
+  response: dict
+- match: ^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2
+  action: reject
+  response: '200'
+- match: ^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.0\.86\/bplcommentapi\/bpl\/score_tab\/groups
+  action: reject
+  response: dict
+- match: ^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.0\.86\/bplapi\/banner\/getLocationBanners
+  action: reject
+  response: dict
+script-sources:
+  src-c8c721c4fb:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/HUPU/HUPU_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除虎扑广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-c8c721c4fb
+- id: mod-2
+  name: 移除虎扑广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-c8c721c4fb
+- id: mod-3
+  name: 移除虎扑广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-c8c721c4fb
+- id: mod-4
+  name: 移除虎扑广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-c8c721c4fb

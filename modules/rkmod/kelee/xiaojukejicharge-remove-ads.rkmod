@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/XiaojukejiCharge_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/XiaojukejiCharge_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unparsed DSL rewrite: response if ${url} ~= /^https:\/\/am\.didistatic\.com\/static\/am\/cf-terminal\/epower\/epower-thanos-app\/\d+\.\d+\.\d+
+schema-version: 1
+kind: module
+meta:
+  id: kelee-xiaojukejicharge-remove-ads
+  name:
+    zh-Hans: 小桔充电去广告
+  description: 移除横幅广告、弹窗广告，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - am.didistatic.com
+  - energy.xiaojukeji.com
+http-rewrites:
+- match: ^https:\/\/energy\.xiaojukeji\.com\/energy\/hummer\/api\/resource\/display($|\?)
+  action: reject
+  response: dict
+- match: ^https:\/\/energy\.xiaojukeji\.com\/lego\/api\/orderSprint\/stair\/info($|\?)
+  action: reject
+  response: dict
+- match: ^https:\/\/energy\.xiaojukeji\.com\/station-api\/search\/preWords$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center\?
+  phase: response
+  jq: del(.data)

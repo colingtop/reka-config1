@@ -1,0 +1,43 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Dayima_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Dayima_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-dayima-remove-ads
+  name:
+    zh-Hans: 大姨妈月经期助手去广告
+  description: 移除信息流广告，精简首页金刚位及我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - dataapi.yoloho.com
+  - forumapi.yoloho.com
+  - shop18476221.m.youzan.com
+http-rewrites:
+- match: ^https:\/\/forumapi\.yoloho\.com\/topic\/relate\/recommend\/flow\/getList\?
+  action: reject
+  response: dict
+- match: ^https:\/\/shop18476221\.m\.youzan\.com\/wscshop\/showcase\/feature\?
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/forumapi\.yoloho\.com\/index\/recommend\/listV\d\?
+  phase: response
+  jq: .recommendList |= map(select(.voType == 0))
+- match: ^https:\/\/dataapi\.yoloho\.com\/tool\/bubble\/event\/new\/iconList\?
+  phase: response
+  jq: .data |= map(select(.id == 21 or .id == 23 or .id == 24 or .id == 40))
+- match: ^https:\/\/dataapi\.yoloho\.com\/tool\/card\/mine\/app\?
+  phase: response
+  jq: .data |= map(select(.type == "1"))

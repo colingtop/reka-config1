@@ -1,0 +1,35 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/WPS_Documents_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/WPS_Documents_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-wps-documents-remove-ads
+  name:
+    zh-Hans: 金山文档去广告
+  description: 移除首页横幅推广、表单收集页面推广和我的页面推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - f-api.kdocs.cn
+  - www.kdocs.cn
+http-rewrites:
+- match: ^https:\/\/www\.kdocs\.cn\/kdg\/api\/v1\/cards\/type\/3\?iosVer=\d+\.\d+\.\d+&isGetList=1
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.kdocs\.cn\/kdg\/api\/v1\/cards\/type\/27\?iosVer=\d+\.\d+\.\d+&isGetList=1
+  action: reject
+  response: dict
+- match: ^https:\/\/f-api\.kdocs\.cn\/godfather\/api\/thirdparty\/v1\/viewpager\?showLocal=mobileWebIndex
+  action: reject
+  response: dict

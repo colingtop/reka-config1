@@ -1,0 +1,64 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/WPS_checkin.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/WPS_checkin.lpx
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unparsed script: cron ${CRONEXP} then script("https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/WPS/W
+# - unsupported section [argument] (6 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-wps-checkin
+  name:
+    zh-Hans: WPS每日签到
+  description: WPS每日签到并兑换会员，需要进入此插件的主页链接，阅读使用说明操作。
+  version: 1.0.0
+  author: 小白脸
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: unlock
+  tags:
+  - 解锁
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  capturecookie:
+    type: string
+    default: switch, false, true, tag=捕获Cookie, desc=此开关控制插件是否捕获Cookie
+    label: CaptureCookie
+  ak:
+    type: string
+    default: input, "", tag=百度API Key, desc=这里需要输入有效的百度API Key
+    label: AK
+  sk:
+    type: string
+    default: input, "", tag=百度Secret Key, desc=这里需要输入有效的百度Secret Key
+    label: SK
+  day:
+    type: string
+    default: input, "1", tag=兑换天数, desc=每日签到时自动兑换的天数，可不做更改。
+    label: DAY
+  max-retries:
+    type: string
+    default: input, "5", tag=失败重试次数, desc=仅允许填写阿拉伯数字
+    label: MAX_RETRIES
+  cronexp:
+    type: string
+    default: input, "0 8 * * *", tag=定时参数, desc=这里需要输入符合CRON表达式的参数
+    label: CRONEXP
+mitm:
+  hostnames:
+  - moapi.wps.cn
+script-sources:
+  src-8d91eb16cf:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/WPS/WPS_checkin.js
+    interval: 86400
+scripts:
+- id: cookie
+  name: 捕获Cookie
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  source: src-8d91eb16cf

@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/redirect.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/redirect.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-redirect
+  name:
+    zh-Hans: Redirect
+  description: URL Redirect
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.google.cn
+http-rewrites:
+- match: ^https?:\/\/(www.)?(g|google)\.cn
+  action: '307'
+  target: https://www.google.com

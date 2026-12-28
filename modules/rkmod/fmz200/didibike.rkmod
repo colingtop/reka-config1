@@ -1,0 +1,34 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partD/DiDiBike.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partD/DiDiBike.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-didibike
+  name:
+    zh-Hans: DiDiBike
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: enhance
+  tags:
+  - 功能增强
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - omgup*.xiaojukeji.com
+  - pt-starimg.didistatic.com
+rules:
+- IP-CIDR,203.107.1.1/24,REJECT,no-resolve
+map-local:
+- match: ^https?:\/\/pt-starimg\.didistatic\.com\/static\/starimg\/node\/.*.(jpg|png|gif)
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/omgup[0-9]{1}\.xiaojukeji\.com\/api
+  data-type: text data=" " status-code=200
+  data: ''

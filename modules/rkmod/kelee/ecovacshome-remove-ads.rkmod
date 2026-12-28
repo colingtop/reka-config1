@@ -1,0 +1,36 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/EcovacsHome_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/EcovacsHome_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-ecovacshome-remove-ads
+  name:
+    zh-Hans: ECOVACS HOME去广告
+  description: 移除横幅推广，精简底栏。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-app.dc-cn.cn.ecouser.net
+  - gl-cn-api.ecovacs.cn
+http-rewrites:
+- match: ^https:\/\/api-app\.dc-cn\.cn\.ecouser\.net\/api\/ecms\/app\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/gl-cn-api\.ecovacs\.cn\/v1\/private\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/gl-cn-api\.ecovacs\.cn\/v3\/private\/
+  phase: response
+  jq: .data.navigateInfoResponseList |= map(select(.positionType == "Robot" or .positionType == "Mine"))

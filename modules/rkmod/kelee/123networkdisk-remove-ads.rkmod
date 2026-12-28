@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/123NetWorkDisk_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/123NetWorkDisk_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-123networkdisk-remove-ads
+  name:
+    zh-Hans: 123云盘去广告
+  description: 移除开屏广告、应用内横幅广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.123pan.com
+http-rewrites:
+- match: ^https:\/\/www\.123pan\.com\/api\/config\/get
+  action: reject
+  response: dict

@@ -1,0 +1,65 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Soul_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Soul_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-soul-remove-ads
+  name:
+    zh-Hans: Soul去广告
+  description: 移除开屏广告、移除话题页面热Soul话题、移除评论区礼物榜、移除更新提示、移除青少年弹窗、移除我的页面推广、移除悬浮部件。
+  version: 1.0.0
+  author: ZenmoFeiShi, RuCu6, 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api*.soulapp.cn
+  - gateway-mobile-gray.soulapp.cn
+  - post.soulapp.cn
+  - ssp.soulapp.cn
+rules:
+- DOMAIN-SUFFIX, soulapp.cn, DIRECT
+- IP-CIDR, 8.210.3.170/32, DIRECT, no-resolve
+- IP-CIDR, 47.75.72.47/32, DIRECT, no-resolve
+- DOMAIN, ad-h5-cdn.soulapp.cn, REJECT
+- DOMAIN, ad-h5-station-cdn.soulapp.cn, REJECT
+- DOMAIN, ad-r.soulapp.cn, REJECT
+- DOMAIN, soul-ad.soulapp.cn, REJECT
+- IP-CIDR, 47.56.131.76/32, REJECT, no-resolve
+- IP-CIDR, 47.97.215.55/32, REJECT, no-resolve
+- IP-CIDR, 47.99.42.29/32, REJECT, no-resolve
+- IP-CIDR, 47.110.187.87/32, REJECT, no-resolve
+- IP-CIDR, 47.243.147.125/32, REJECT, no-resolve
+- IP-CIDR, 120.27.235.201/32, REJECT, no-resolve
+- IP-CIDR, 121.196.197.147/32, REJECT, no-resolve
+http-rewrites:
+- match: ^https:\/\/ssp\.soulapp\.cn\/api\/q
+  action: reject
+  response: dict
+- match: ^https:\/\/chat-live\.soulapp\.cn\/live\/planet\/recListV2
+  action: reject
+  response: '200'
+body-rewrites:
+- match: ^https:\/\/(?:api-\w+|gateway-mobile-gray|post)\.soulapp\.cn\/(?:furion\/position\/content|hot\/soul\/rank|mobile\/app\/version\/queryIos|official\/scene\/module|teenager\/config|v2\/post\/gift\/list|v\d\/post\/homepage\/guide\/card)
+  phase: response
+  jq: del(.data)
+script-sources:
+  src-8ad87efc35:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Soul/Soul_remove_ads.js
+    interval: 86400
+scripts:
+- id: soul
+  name: 移除Soul广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-8ad87efc35

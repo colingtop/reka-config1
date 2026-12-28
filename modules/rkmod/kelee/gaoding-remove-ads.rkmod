@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/GaoDing_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/GaoDing_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-gaoding-remove-ads
+  name:
+    zh-Hans: 稿定设计去广告
+  description: 移除稿定设计开屏广告、首页轮播图和弹窗，移除功能入口角标。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.gaoding.com
+http-rewrites:
+- match: ^https:\/\/www\.gaoding\.com\/api\/v\d\/oc\/v\d\/delivery-pits\/ios-splash\/modules$
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.gaoding\.com\/api\/v\d\/oc\/delivery-pits\/(template|mine|home)-page-dialog\/modules$
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.gaoding\.com\/api\/v\d\/cp\/search-words\/v2\/placeholder
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/www\.gaoding\.com\/api\/v\d\/oc\/exhibitions\/template\/resources$
+  phase: response
+  jq: .pits |= map(select(.module_type != "BANNER"))
+- match: ^https:\/\/www\.gaoding\.com\/api\/v\d\/oc\/exhibitions\/app_mine\/resources$
+  phase: response
+  jq: .pits |= map(select(.module_type != "BANNER"))
+- match: ^https:\/\/www\.gaoding\.com\/api\/v\d\/oc\/exhibitions\/(templates|all_editor_tools)\/resources$
+  phase: response
+  jq: walk(if type == "object" and .badge_img_url? then .badge_img_url="" else . end)

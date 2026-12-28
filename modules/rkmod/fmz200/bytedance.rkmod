@@ -1,0 +1,73 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partZ/ByteDance.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partZ/ByteDance.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-bytedance
+  name:
+    zh-Hans: 字节跳动
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.pstatp.com'
+  - amemv.com
+  - dsp.toutiao.com
+  - musical.com
+  - snssdk.com
+  - tiktokv.com
+rules:
+- DOMAIN,ad.zijieapi.com,REJECT
+- DOMAIN,applog.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,-normal-lq.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,dm.bytedance.com,REJECT
+- DOMAIN-SUFFIX,xlog-va.byteoversea.com,REJECT
+- DOMAIN-SUFFIX,tosv.byted.org,REJECT
+- DOMAIN-SUFFIX,tosv.boe.byted.org,REJECT
+- DOMAIN-SUFFIX,extlog.snssdk.com,REJECT
+- DOMAIN-SUFFIX,sdfp.snssdk.com,REJECT
+- DOMAIN-SUFFIX,temai.snssdk.com,REJECT
+- DOMAIN-SUFFIX,xlog.snssdk.com,REJECT
+- DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+- DOMAIN-SUFFIX,dm.toutiao.com,REJECT
+- DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
+- DOMAIN-SUFFIX,nativeapp.toutiao.com,REJECT
+- DOMAIN-SUFFIX,partner.toutiao.com,REJECT
+- DOMAIN-SUFFIX,track.toutiao.com,REJECT
+- DOMAIN-SUFFIX,dm.pstatp.com,REJECT
+- DOMAIN-SUFFIX,pb3.pstatp.com,REJECT
+- DOMAIN-SUFFIX,s3a.pstatp.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/[\w-]+\.amemv\.com\/aweme\/v\d\/ad\/
+  action: reject
+  response: error
+- match: ^https?:\/\/[\w-]+\.snssdk\.com\/.+_ad\/
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/.+\.(amemv|musical|snssdk|tiktokv)\.com\/(api|motor)\/ad\/
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/.+\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/.+\.amemv\.com\/.+app_log
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https?:\/\/.+\.amemv\.com\/.+report
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https?:\/\/.+\.amemv\.com\/.+stats
+  data-type: tiny-gif status-code=200
+  data: ''

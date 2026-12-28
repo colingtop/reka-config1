@@ -1,0 +1,46 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/IPATool.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/IPATool.lpx
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-ipatool
+  name:
+    zh-Hans: IPA工具箱助手
+  description: 这是IPA工具箱的辅助插件，用于下载IPA包和应用降级。IPA工具箱是运行在Scripting应用中的脚本，需要购买Scripting的Pro版本才能运行。
+  version: 1.0.0
+  author: 小白脸
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 工具
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apple-api.com
+  - xiaobai.app
+script-sources:
+  src-44637ef488:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/IPATool/AppStoreAPI.js
+    interval: 86400
+  src-58779e9f2d:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/IPATool/Installer.js
+    interval: 86400
+scripts:
+- id: app-store-api
+  name: App Store API
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  source: src-44637ef488
+- id: mod
+  name: 安装器
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-58779e9f2d

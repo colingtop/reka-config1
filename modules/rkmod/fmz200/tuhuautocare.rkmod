@@ -1,0 +1,87 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partT/TuhuAutoCare.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partT/TuhuAutoCare.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-tuhuautocare
+  name:
+    zh-Hans: 途虎养车
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - cl-gateway.tuhu.cn
+  - gateway.tuhu.cn
+  - mkt-gateway.tuhu.cn
+rules:
+- DOMAIN,analytics.tuhu.com,REJECT
+- DOMAIN,ta.tuhu.cn,REJECT
+http-rewrites:
+- match: ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-cms\/circle\/recommend\/
+  action: reject
+  response: error
+- match: ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-scene-marketing-service\/api\/scene\/queryScheme
+  action: reject
+  response: error
+- match: ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-push-message-box\/banner\/cms\/getIndexBanner
+  action: reject
+  response: error
+- match: ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mlp-product-search-api\/search\/helper\/defaultAndHotWord
+  action: reject
+  response: error
+- match: ^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/ext-website-cl-beauty-api\/beautyIndex\/getBeautyIndex
+  action: reject
+  response: error
+- match: ^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/ext-website-cl-beauty-api\/channelPage\/v\d\/channelPageCouponPromptComponent
+  action: reject
+  response: error
+- match: ^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-common-api\/api\/personalCenter\/getAutoSuperConfig
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/[a-z-]+\/recommend
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-8446c7172e:
+    url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tuhu.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 途虎养车去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-common-api\/api\/personalCenter\/getCmsModuleList
+  requires-body: true
+  timeout: 60
+  source: src-8446c7172e
+- id: mod-2
+  name: 途虎养车去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/[a-z-]+\/homePage\/getHomePageInfo
+  requires-body: true
+  timeout: 60
+  source: src-8446c7172e
+- id: mod-3
+  name: 途虎养车去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-shop-api\/shopTab\/getModuleForC
+  requires-body: true
+  timeout: 60
+  source: src-8446c7172e

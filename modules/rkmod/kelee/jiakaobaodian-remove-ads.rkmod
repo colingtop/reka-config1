@@ -1,0 +1,65 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/JiaKaoBaoDian_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/JiaKaoBaoDian_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-jiakaobaodian-remove-ads
+  name:
+    zh-Hans: 驾考宝典去广告
+  description: 移除开屏广告、横幅广告、悬浮窗广告、社区帖子广告，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - cheyouquan.kakamobi.com
+  - jiakao-misc.kakamobi.cn
+  - jiaxiao-awd.kakamobi.cn
+  - mcbd.maiche.com
+  - monkey.kakamobi.cn
+  - scs.kakamobi.cn
+  - squirrel.kakamobi.cn
+  - swallow.kakamobi.cn
+http-rewrites:
+- match: ^https:\/\/scs\.kakamobi\.cn\/api\/open\/v3\/advert-sdk\/
+  action: reject
+  response: dict
+- match: ^https:\/\/cheyouquan\.kakamobi\.com\/api\/open\/group\/recommend-subscribe-tag\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/swallow\.kakamobi\.cn\/api\/open\/config\/get-config\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/monkey\.kakamobi\.cn\/api\/open\/live\/get-recommend-live-protocol\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/jiaxiao-awd\.kakamobi\.cn\/api\/h5\/v4\/home-lead-advertise\/abtest\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/mcbd\.maiche\.com\/api\/open\/v3\/user\/get-popup-window\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/jiakao-misc\.kakamobi\.cn\/api\/open\/my-tab-config\/selection-list\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/jiakao-misc\.kakamobi\.cn\/api\/open\/my-tab-config\/banner-list\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/squirrel\.kakamobi\.cn\/api\/open\/recommend-goods\/get-my-page-banner\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/mcbd\.maiche\.com\/api\/open\/v2\/jiakao-business\/get-naben-advert\.htm
+  action: reject
+  response: dict
+- match: ^https:\/\/monkey\.kakamobi\.cn\/api\/open\/live-room\/get-resource\.htm
+  action: reject
+  response: dict

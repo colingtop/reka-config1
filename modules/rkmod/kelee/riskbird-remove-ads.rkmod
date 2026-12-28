@@ -1,0 +1,43 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/RiskBird_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/RiskBird_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-riskbird-remove-ads
+  name:
+    zh-Hans: 风鸟去广告
+  description: 移除首页信息流和轮播图
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - m.riskbird.com
+http-rewrites:
+- match: ^https:\/\/m\.riskbird\.com\/prod-qbb-api\/user\/getBannerList
+  action: reject
+  response: dict
+- match: ^https:\/\/m\.riskbird\.com\/prod-qbb-api\/searchHotEnt
+  action: reject
+  response: dict
+script-sources:
+  src-37bbb08be5:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/RiskBird/RiskBird_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除推荐老板
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-37bbb08be5

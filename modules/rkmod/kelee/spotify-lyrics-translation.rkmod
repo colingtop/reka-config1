@@ -1,0 +1,88 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Spotify_lyrics_translation.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Spotify_lyrics_translation.lpx
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-spotify-lyrics-translation
+  name:
+    zh-Hans: Spotify歌词增强
+  description: 将Spotify的外语歌词翻译为简体中文，并提供双语翻译支持。
+  version: 1.0.0
+  author: VirgilClyne
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: enhance
+  tags:
+  - 功能增强
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.spotify.com
+  - spclient.wg.spotify.com
+script-sources:
+  src-9e26d214b9:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Spotify/Spotify_response.js
+    interval: 86400
+  src-e7d9f1f1a5:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Spotify/Spotify_request.js
+    interval: 86400
+  src-ab1928a617:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Spotify/Translate_response.js
+    interval: 86400
+  src-f5ce6a9b28:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Spotify/External_Lyrics_response.js
+    interval: 86400
+scripts:
+- id: json
+  name: 跟踪响应·JSON
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-9e26d214b9
+- id: json-2
+  name: 歌词请求·JSON
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  source: src-e7d9f1f1a5
+- id: proto
+  name: 歌词请求·Proto
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  source: src-e7d9f1f1a5
+- id: json-3
+  name: 翻译歌词响应·JSON
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-ab1928a617
+- id: proto-2
+  name: 翻译歌词响应·Proto
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-ab1928a617
+- id: json-4
+  name: 外部歌词响应·JSON
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f5ce6a9b28
+- id: proto-3
+  name: 外部歌词响应·Proto
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f5ce6a9b28

@@ -1,0 +1,59 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partM/MaiDanBa.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partM/MaiDanBa.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-maidanba
+  name:
+    zh-Hans: 买单吧
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  mddjba-enable-true:
+    type: string
+    default: ''
+    label: mddjba_enable:true
+mitm:
+  hostnames:
+  - creditcard.bankcomm.cn
+  - creditcard.bankcomm.com
+  - creditcardapp.bankcomm.cn
+  - creditcardapp.bankcomm.com
+rules:
+- DOMAIN-KEYWORD,c-hzgt2.getui.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/creditcard\.bankcomm\.(com|cn)\/tfimg\/public00\/M00\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9-]{30}\.(jpg|jpeg)
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interface\/common\/(qryPopAds|qryLaunchAds)\.do
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interaction\/appInfo\/appNewestVersion
+  data-type: text data=" " status-code=200
+  data: ''
+script-sources:
+  src-87452d45e1:
+    url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mdb.js
+    interval: 86400
+scripts:
+- id: mdb
+  name: mdb
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/rcg\/index\.html\?callbackurl=rcg\/index\.html&orclogin=1&
+  requires-body: true
+  timeout: 60
+  source: src-87452d45e1

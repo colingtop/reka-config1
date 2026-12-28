@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partL/LeEco.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partL/LeEco.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-leeco
+  name:
+    zh-Hans: 乐视
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN,emma-414870e223.huodonghezi.com,REJECT
+- DOMAIN-SUFFIX,webp2p.letv.com,REJECT
+- DOMAIN-SUFFIX,ark.letv.com,REJECT
+- DOMAIN-SUFFIX,dc.letv.com,REJECT
+- DOMAIN-SUFFIX,fz.letv.com,REJECT
+- DOMAIN-SUFFIX,g3.letv.com,REJECT
+- DOMAIN-SUFFIX,minisite.letv.com,REJECT
+- DOMAIN-SUFFIX,pro.letv.com,REJECT
+- DOMAIN-SUFFIX,stat.letv.com,REJECT
+- DOMAIN-SUFFIX,pro.hoye.letv.com,REJECT
+- DOMAIN-SUFFIX,msg.m.letv.com,REJECT
+- DOMAIN-SUFFIX,static.app.m.letv.com,REJECT
+- DOMAIN-SUFFIX,n.mark.letv.com,REJECT
+- DOMAIN-SUFFIX,1.letvlive.com,REJECT
+- DOMAIN-SUFFIX,2.letvlive.com,REJECT
+- DOMAIN-SUFFIX,api.game.letvstore.com,REJECT
+- DOMAIN-SUFFIX,api.push.le.com,REJECT
+- DOMAIN-SUFFIX,cn.api.push.le.com,REJECT
+- DOMAIN-SUFFIX,guang.lesports.com,REJECT

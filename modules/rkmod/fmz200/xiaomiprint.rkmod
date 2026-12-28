@@ -1,0 +1,32 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partX/XiaomiPrint.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partX/XiaomiPrint.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-xiaomiprint
+  name:
+    zh-Hans: 小米打印
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: tool
+  tags:
+  - 工具
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-miprint.hannto.com
+  - api.indeedpower.com
+map-local:
+- match: ^https?:\/\/api-miprint\.hannto\.com\/v1\/c\/res\/app\/ad\/\?app_version
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.indeedpower\.com\/v1\/m\/edu\/module\/homepage_banner\/\?randomStr
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

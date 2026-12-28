@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/91Porn_ads.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/91Porn_ads.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-91porn-ads
+  name:
+    zh-Hans: 91Porn_ads
+  description: ''
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - 91porn.com
+http-rewrites:
+- match: https?:\/\/91porn\.com(\/|)$
+  action: '302'
+  target: https://91porn.com/index.php

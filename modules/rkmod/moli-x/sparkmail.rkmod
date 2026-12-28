@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/SparkMail.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/SparkMail.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-sparkmail
+  name:
+    zh-Hans: SparkMail
+  description: ''
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.revenuecat.com
+script-sources:
+  src-7337daf2b0:
+    url: https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/SparkMail.js
+    interval: 86400
+scripts:
+- id: sparkmail-13
+  name: SparkMail_13
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/(\$RCAnonymousID%)?(\w)*$)
+  requires-body: true
+  timeout: 60
+  source: src-7337daf2b0

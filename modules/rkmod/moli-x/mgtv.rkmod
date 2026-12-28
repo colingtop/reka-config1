@@ -1,0 +1,53 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Mgtv.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Mgtv.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-mgtv
+  name:
+    zh-Hans: 芒果TV
+  description: 芒果TV,Vip+会员画质+去广告,页面优化
+  version: 1.0.0
+  author: WeiGiegie
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*mgtv.com'
+http-rewrites:
+- match: ^https?://mobile.da.mgtv.com\/m\/page
+  action: reject
+  response: error
+script-sources:
+  src-7c7d045447:
+    url: https://raw.githubusercontent.com/WeiGiegie/666/main/mgtv.js
+    interval: 86400
+  src-0640c8ed5e:
+    url: https://raw.githubusercontent.com/WeiGiegie/666/main/mgtk.js
+    interval: 86400
+scripts:
+- id: tv
+  name: 芒果TV
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/.*mgtv.com.*(GetUserInfo|module\/list\?_support|app\/bdboot|pullReleaseInfo|floor\/detail|video\/source|entry\?_support).*$
+  requires-body: true
+  timeout: 60
+  source: src-7c7d045447
+- id: tv-2
+  name: 芒果TV
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source\?
+  timeout: 60
+  source: src-0640c8ed5e

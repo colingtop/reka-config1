@@ -33,3 +33,4 @@
 
 - `catalog.json` + `CATALOG.md`：5 个公开上游去重后 1058 个适合 reka 的候选模块，分类/风险/现装匹配齐全，只登记未安装。
 - `LINKS.md` + `links/`：1058 个候选每模块单独 CDN 链接，按分类分文件；`links.txt` 每行名称+链接，`links.json` 结构化清单。
+- `rkmod/`：1058 个候选全部转换成 reka 原生 `.rkmod`，按上游库分类（kelee 274 / fmz200 717 / moli-x 45 / sparkle 15 / maasea 7），每模块单独 CDN 链接见 `rkmod/<库>/README.md`；转换报告 `rkmod-report.json`，转换器 `scripts/convert.py`。未安装，装前看 Import Report。

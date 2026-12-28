@@ -1,0 +1,45 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ZAKER_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ZAKER_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-zaker-remove-ads
+  name:
+    zh-Hans: ZAKER去广告
+  description: 移除开屏广告、置顶轮播图广告和文末广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - ggs.myzaker.com
+  - iphone.myzaker.com
+http-rewrites:
+- match: ^https:\/\/iphone\.myzaker\.com\/zaker\/cover\.php\?
+  action: reject
+  response: dict
+- match: ^https:\/\/iphone\.myzaker\.com\/zaker\/block_top_ad\.php\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/iphone\.myzaker\.com\/zaker\/article_mongo_sec\.php\?
+  phase: response
+  jq: del(.data.ad_url)
+- match: ^https:\/\/ggs\.myzaker\.com\/zk_article_ad\.php\?
+  phase: response
+  jq: del(.data.article_bottom, .data.recommend_ad)
+- match: ^https:\/\/iphone\.myzaker\.com\/zaker\/follow_promote\.php\?
+  phase: response
+  jq: .data.list |= map(select(.type != "web"))
+- match: ^https:\/\/iphone\.myzaker\.com\/zaker\/car_tab\/index\.php\?
+  phase: response
+  jq: .data.gallery |= map(select(.type != "web"))

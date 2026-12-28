@@ -1,0 +1,59 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partY/YouXiAPP.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partY/YouXiAPP.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-youxiapp
+  name:
+    zh-Hans: 悠洗APP
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  yzxiapp-enable-true:
+    type: string
+    default: ''
+    label: yzxiapp_enable:true
+mitm:
+  hostnames:
+  - api.ulife.group
+map-local:
+- match: ^https?:\/\/api\.ulife\.group\/signintask\/adServing
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.ulife\.group\/auth\/account\/getUpgradeStrategy
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.ulife\.group\/market\/frontEntrance\/getThirdAdvertising\?displayPort=1&type=15
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.ulife\.group\/market\/memberCard\/listMemberCard\?isShowSecondaryCard=1
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.ulife\.group\/auth\/account\/entrance
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-b85f61766e:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/yx.js
+    interval: 86400
+scripts:
+- id: app
+  name: 悠洗APP
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.ulife\.group\/market\/homeIconDetail\/list\/v7
+  requires-body: true
+  timeout: 60
+  source: src-b85f61766e

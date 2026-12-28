@@ -1,0 +1,53 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/scheduled-tasks.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/scheduled-tasks.sgmodule
+# Category: 功能增强 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-scheduled-tasks
+  name:
+    zh-Hans: 定时任务
+  description: Scheduled tasks
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  substore-0-5:
+    type: string
+    default: ''
+    label: SubStore同步:0 5 * * *
+  55-2:
+    type: string
+    default: ''
+    label: 毛怪俱乐部签到:55 2 * * *
+script-sources:
+  src-4c2c0ab1d9:
+    url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/cron-sync-artifacts.min.js
+    interval: 86400
+  src-02c66c3243:
+    url: https://raw.githubusercontent.com/kokoryh/Script/master/js/ihan.js
+    interval: 86400
+scripts:
+- id: substore-substore
+  name: '{{{SubStore同步}}} substore'
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: '{{{SubStore同步}}}'
+  timeout: 120
+  source: src-4c2c0ab1d9
+- id: mgclub
+  name: '{{{毛怪俱乐部签到}}} mgclub'
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: '{{{毛怪俱乐部签到}}}'
+  source: src-02c66c3243

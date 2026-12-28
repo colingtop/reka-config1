@@ -1,0 +1,50 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partY/CCTV.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partY/CCTV.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-cctv
+  name:
+    zh-Hans: 央视网
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.cntv.cn
+rules:
+- DOMAIN,galaxy.bjcathay.com,REJECT
+- DOMAIN,mdrecv.app.cntvwb.cn,REJECT
+- DOMAIN,sdapprecv.app.cntvwb.cn,REJECT
+- DOMAIN,vdapprecv.app.cntvwb.cn,REJECT
+- DOMAIN-SUFFIX,a.cctv.com,REJECT
+- DOMAIN-SUFFIX,ad.cctv.com,REJECT
+- DOMAIN-SUFFIX,ad.cntv.cn,REJECT
+- DOMAIN-SUFFIX,ad-cdn.cctv.com,REJECT
+- DOMAIN-SUFFIX,ad-cdn_core.cctv.com,REJECT
+- DOMAIN-SUFFIX,ad_core.cctv.com,REJECT
+- DOMAIN-SUFFIX,ad_m.cctv.com,REJECT
+- DOMAIN-SUFFIX,adguanggao.eee114.com,REJECT
+- DOMAIN-SUFFIX,afp.qiyi.com,REJECT
+- DOMAIN-SUFFIX,cctv.adsunion.com,REJECT
+- DOMAIN-SUFFIX,d.cntv.cn,REJECT
+- DOMAIN-SUFFIX,de.pandora.xiaomi.com,REJECT
+- DOMAIN-SUFFIX,mishop.pandora.xiaomi.com,REJECT
+- DOMAIN-SUFFIX,cws-cctv.conviva.com,REJECT
+- DOMAIN-SUFFIX,mdrecv.app.cntvwb.cn,REJECT
+- DOMAIN-SUFFIX,sdapprecv.app.cntvwb.cn,REJECT
+- DOMAIN-SUFFIX,vdapprecv.app.cntvwb.cn,REJECT
+map-local:
+- match: ^https?:\/\/www\.cntv\.cn\/nettv\/adp\/
+  data-type: text data=" " status-code=200
+  data: ''

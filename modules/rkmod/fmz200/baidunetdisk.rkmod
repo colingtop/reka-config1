@@ -1,0 +1,82 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partB/BaiduNetdisk.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partB/BaiduNetdisk.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-baidunetdisk
+  name:
+    zh-Hans: 百度网盘
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - fc-video.cdn.bcebos.com
+  - issuecdn.baidupcs.com
+  - ndstatic.cdn.bcebos.com
+  - pan.baidu.com
+  - rp.hpplay.cn
+  - staticsns.cdn.bcebos.com
+  - update.pan.baidu.com
+http-rewrites:
+- match: ^https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adx
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/rest\/.+\/pcs\/adx
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/api\/useractivity\/activity
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/act\/.+\/bchannel\/list
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/api\/certuser\/get
+  action: reject
+  response: error
+- match: ^https?:\/\/pan\.baidu\.com\/component\/view\/(1510|1130)\?vip
+  action: reject
+  response: error
+- match: ^https?:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/js\/.+\.js
+  action: reject
+  response: error
+- match: ^https?:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/index\.html
+  action: reject
+  response: error
+- match: ^https?:\/\/staticsns\.cdn\.bcebos\.com\/amis\/.+/banner.png
+  action: reject
+  response: error
+- match: ^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao
+  action: reject
+  response: error
+- match: ^https?:\/\/update\.pan\.baidu\.com\/statistics
+  action: reject
+  response: error
+- match: ^https?:\/\/fc-video\.cdn\.bcebos\.com
+  action: reject
+  response: error
+- match: ^https?:\/\/rp\.hpplay\.cn\/logouts
+  action: reject
+  response: error

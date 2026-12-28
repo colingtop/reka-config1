@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partG/ICBCELifeMiniProgram.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partG/ICBCELifeMiniProgram.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-icbcelifeminiprogram
+  name:
+    zh-Hans: 工银e生活小程序
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: tool
+  tags:
+  - 工具
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - elife.icbc.com.cn
+map-local:
+- match: ^https?:\/\/elife\.icbc\.com\.cn\/OFSTNEWBASE\/floorinfo\/getMantlePages\.do
+  data-type: text data=" " status-code=200
+  data: ''

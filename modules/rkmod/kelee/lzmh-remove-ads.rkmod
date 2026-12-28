@@ -1,0 +1,60 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/LZMH_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/LZMH_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-lzmh-remove-ads
+  name:
+    zh-Hans: 联掌门户去广告
+  description: 移除开屏广告、弹窗，移除首页、服务和发现页面无用内容。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - lzmh.lz-qs.com
+  - yuudnn.lz-qs.com
+http-rewrites:
+- match: ^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v1\/app3rd\/getApp3rdGenreList\?
+  action: reject
+  response: dict
+- match: ^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v1\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/yuudnn\.lz-qs\.com:9220\/mssp-api\/api\/v1\/mrtb\/getAdSlotList$
+  action: reject
+  response: dict
+- match: ^https:\/\/yuudnn\.lz-qs\.com:9220\/mssp-api\/api\/v1\/mrtb\/requestAd$
+  action: reject
+  response: dict
+- match: ^https:\/\/yuudnn\.lz-qs\.com:9220\/mssp-api\/api\/v1\/mrtb\/getSdkStartConfigList$
+  action: reject
+  response: dict
+- match: ^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v1\/index\/getRecommendList\?
+  action: reject
+  response: dict
+- match: ^https:\/\/yuudnn\.lz-qs\.com\/lzmh_app_api\/o2o\/api\/v2\/o2o\/homeInfo$
+  action: reject
+  response: dict
+- match: ^https:\/\/yuudnn\.lz-qs\.com\/lzmh_app_api\/o2o\/api\/v2\/o2o\/homeShopList$
+  action: reject
+  response: dict
+- match: ^https:\/\/yuudnn\.lz-qs\.com:9220\/mssp-api\/api\/v1\/mrtb\/getSdkAdSlotList$
+  action: reject
+  response: dict
+- match: ^http:\/\/lzmh\.lz-qs\.com:5090\/resource\/download\/
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v2\/user\/getUserBaseInfoAndConfig\?
+  phase: response
+  jq: del(.value.config)

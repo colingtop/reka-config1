@@ -1,0 +1,23 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/SnailSleep_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/SnailSleep_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-snailsleep-remove-ads
+  name:
+    zh-Hans: 蜗牛睡眠去广告
+  description: 移除音乐页面横幅、日报告解决方案商品推广，移除我的页面服务推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN, ad.snailsleep.net, REJECT

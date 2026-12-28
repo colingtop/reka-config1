@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/PICOOC_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/PICOOC_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-picooc-remove-ads
+  name:
+    zh-Hans: PICOOC去广告
+  description: 移除开屏广告、悬浮广告，拦截发现页，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - a.picooc.com
+  - api2.picooc.com
+http-rewrites:
+- match: ^https:\/\/api2\.picooc\.com\/v\d\/api\/focus\/strategy\/execute\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api2\.picooc\.com\/v\d\/api\/dietGuide\/query\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api2\.picooc\.com\/program\/listMainProgram\?
+  action: reject
+  response: dict
+- match: ^https:\/\/a\.picooc\.com\/v\d\/api\/camp\/sys\/config\/coupon\/pattern\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api2\.picooc\.com\/v\d\/api\/account\/getTabsInfo\?
+  action: reject
+  response: dict

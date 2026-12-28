@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Account.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Account.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-account
+  name:
+    zh-Hans: TestFlight账户管理
+  description: 自动存储/合并多个TestFlight账户
+  version: 1.0.0
+  author: NobyDa
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - testflight.apple.com
+script-sources:
+  src-8d3f7350e1:
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/TestFlight/TestFlightAccount.js
+    interval: 86400
+scripts:
+- id: testflight
+  name: TestFlight账户管理
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/testflight\.apple\.com\/v\d\/(app|account|invite)s\/
+  requires-body: true
+  source: src-8d3f7350e1

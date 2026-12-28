@@ -1,0 +1,74 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partX/XueQiu.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partX/XueQiu.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-xueqiu
+  name:
+    zh-Hans: 雪球
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - 101.201.175.228
+  - 101.201.62.20
+  - 101.201.62.26
+  - 124.250.48.3
+  - 182.92.145.50
+  - 182.92.251.113
+  - 39.103.79.14
+  - 39.106.97.84
+  - 47.95.49.75
+  - api.xueqiu.com
+  - open.xueqiu.com
+  - stock.xueqiu.com
+rules:
+- DOMAIN-SUFFIX,ad.xueqiu.com,REJECT
+map-local:
+- match: ^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&height=932
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+home_visitor_relation_config
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&location=0&model=6&page=4
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&location=0&model=1&page=(4|6)
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/ucprofile\/api\/user\/batchGetUserBasicInfo\.json
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/lightsnow\/launch\/plan\/bee\/query\.json\?channel=1&ip_label=&label_json=.+new_customer=1
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/lightsnow\/optional\/banner\/query\.json
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+cube_detail_bottom_operation_trade_button
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/zj_card\.json\?feed_id=207
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/portfolio_tab_symbol\.json
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/stock\.xueqiu\.com\/v5\/stock\/group\/recommend\/default\/list\.json
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

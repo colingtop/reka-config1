@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MeetYou_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MeetYou_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-meetyou-remove-ads
+  name:
+    zh-Hans: MeetYou_remove_ads
+  description: 移除开屏广告、弹窗推广和信息流推广，移除青少年模式弹窗和我的页面推广。
+  version: 1.0.0
+  author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - circle.seeyouyima.com
+  - circle.xmseeyouyima.com
+  - common.seeyouyima.com
+rules:
+- DOMAIN, ad.seeyouyima.com, REJECT
+- DOMAIN, axxd.xmseeyouyima.com, REJECT
+http-rewrites:
+- match: ^https:\/\/circle\.(xm)?seeyouyima\.com\/v\d\/article_recommend\?
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/common\.seeyouyima\.com\/v2\/conf_list$
+  phase: response
+  jq: del(.data.confList.Minor_mode_card)

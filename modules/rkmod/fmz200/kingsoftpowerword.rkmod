@@ -1,0 +1,53 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partJ/KingsoftPowerWord.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partJ/KingsoftPowerWord.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-kingsoftpowerword
+  name:
+    zh-Hans: 金山词霸
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.kingsoft-office-service.com'
+  - dict-mobile.iciba.com
+  - mobile-pic.cache.iciba.com
+  - service.iciba.com
+rules:
+- DOMAIN,ad-stat.ksosoft.com,REJECT
+- DOMAIN,img.auction-ads.wpscdn.cn,REJECT
+- DOMAIN,counter.kingsoft.com,REJECT
+- DOMAIN,counter.ksosoft.com,REJECT
+- DOMAIN,minfo.wps.cn,REJECT
+- DOMAIN,mobad.ijinshan.com,REJECT
+- DOMAIN,ups.ksmobile.net,REJECT
+- DOMAIN,ws.ksmobile.net,REJECT
+http-rewrites:
+- match: ^https?:\/\/dict-mobile\.iciba\.com\/interface\/index\.php\?.+(c=ad|collectFeedsAdShowCount|KSFeedsAdCardViewController)
+  action: reject
+  response: error
+- match: ^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/
+  action: reject
+  response: error
+- match: ^https?:\/\/.+?\.kingsoft-office-service\.com
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/service\.iciba\.com\/popo\/open\/screens\/v\d\?adjson
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/\w+?\.kingsoft-office-service\.com\/ad
+  data-type: text data=" " status-code=200
+  data: ''

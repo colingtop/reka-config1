@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/PerfectWorldEsport_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/PerfectWorldEsport_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-perfectworldesport-remove-ads
+  name:
+    zh-Hans: 完美世界电竞去广告
+  description: 移除开屏广告，精简搜索页。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.wmpvp.com
+  - appactivity.wmpvp.com
+http-rewrites:
+- match: ^https:\/\/appactivity\.wmpvp\.com\/hotsearch\/all\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$
+  phase: response
+  jq: del(.data.ad)

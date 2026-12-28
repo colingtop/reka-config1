@@ -1,0 +1,114 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/CaixinWeekly.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/CaixinWeekly.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-caixinweekly
+  name:
+    zh-Hans: 财新周刊
+  description: 解锁订阅，财新去广告
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - e*.caixin.com
+  - g*.caixin.com
+  - ipadcms.caixin.com
+  - m*.caixin.com
+http-rewrites:
+- match: ^https:\/\/entities\.caixin\.com\/api\/(dataplus\/promotionHints|public\/push\/appIndex|public\/recommendNews)
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.caixin\.com\/api\/app-api\/cxAdInfo\/selectIndexAdInfo
+  action: reject
+  response: dict
+- match: ^https:\/\/mappsv5\.caixin\.com\/channelv5\/article_ad_ios_info\.json
+  action: reject
+  response: dict
+- match: ^https:\/\/gg\.caixin\.com\/s\?z=caixin&slot=\d+
+  action: reject
+  response: dict
+- match: ^https:\/\/msgapi\.caixin\.com\/msg_api\/annmsg\/annlist
+  action: reject
+  response: dict
+script-sources:
+  src-57dbf32b66:
+    url: https://gist.githubusercontent.com/yqc007/eadf2d5a7465fb759dc7dec436151a79/raw/CaixinWeekly.js
+    interval: 86400
+  src-83e257b89d:
+    url: https://raw.githubusercontent.com/RuCu6/QuanX/main/Scripts/break/caixin.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 财新周刊
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/ipadcms\.caixin\.com\/(api\/article\/getMagazineArticleList|tmp\/articles)\/\d+
+  requires-body: true
+  timeout: 60
+  source: src-57dbf32b66
+- id: caixin-6
+  name: caixin_6
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/entities\.caixin\.com\/api\/dataplus\/columns
+  requires-body: true
+  timeout: 60
+  source: src-83e257b89d
+- id: caixin-8
+  name: caixin_8
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/gateway\.caixin\.com\/api\/app-api\/(caixinapp\/appinfo|search\/getkeyword)
+  requires-body: true
+  timeout: 60
+  source: src-83e257b89d
+- id: caixin-13
+  name: caixin_13
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/gateway\.caixin\.com\/api\/app-content\/fm\/index\/list\?
+  requires-body: true
+  timeout: 60
+  source: src-83e257b89d
+- id: caixin-15
+  name: caixin_15
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/gg\.caixin\.com\/s\?z=caixin&op=\d
+  requires-body: true
+  timeout: 60
+  source: src-83e257b89d
+- id: caixin-18
+  name: caixin_18
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/mappsv5\.caixin\.com\/articlev5\/\d+\/\d+\.json$
+  requires-body: true
+  timeout: 60
+  source: src-83e257b89d
+- id: caixin-19
+  name: caixin_19
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/mapps?v5\.caixin\.com\/(channelv5\/list|\/?index_page_v5\/)\w+
+  requires-body: true
+  timeout: 60
+  source: src-83e257b89d

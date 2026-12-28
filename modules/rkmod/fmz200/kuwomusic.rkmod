@@ -1,0 +1,106 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partK/KuwoMusic.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partK/KuwoMusic.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-kuwomusic
+  name:
+    zh-Hans: 酷我音乐
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  kuwoybyt-enable-true:
+    type: string
+    default: ''
+    label: kuwoybyt_enable:true
+mitm:
+  hostnames:
+  - audiobookpay.kuwo.cn
+  - mgxhtj.kuwo.cn
+  - musicpay.kuwo.cn
+  - nmobi.kuwo.cn
+  - searchrecterm.kuwo.cn
+  - vip1.kuwo.cn
+rules:
+- DOMAIN,mobilead.kuwo.cn,REJECT
+- DOMAIN,rich.kuwo.cn,REJECT
+- DOMAIN-KEYWORD,rich.kuwo.cn,REJECT
+- DOMAIN-KEYWORD,mobilead.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,c.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,deliver.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,game.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,kuwoyy.com,REJECT
+- DOMAIN-SUFFIX,kwmsg.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,msclick2.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,msphoneclick.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,updatepage.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,wa.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,webstat.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,mobilead.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,rich.kuwo.cn,REJECT
+- DOMAIN-SUFFIX,ad.kuwo.cn,REJECT
+map-local:
+- match: ^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p\?op=get_advertright_endtime
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-aa0e4beecc:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 酷我音乐
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(mgxhtj|nmobi|searchrecterm)\.kuwo\.cn\/(mgxh|mobi|recterm)\.s
+  requires-body: true
+  timeout: 60
+  source: src-aa0e4beecc
+- id: mod-2
+  name: 酷我音乐
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p
+  requires-body: true
+  timeout: 60
+  source: src-aa0e4beecc
+- id: mod-3
+  name: 酷我音乐
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/musicpay\.kuwo\.cn\/music\.pay
+  requires-body: true
+  timeout: 60
+  source: src-aa0e4beecc
+- id: mod-4
+  name: 酷我音乐
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/vip1\.kuwo\.cn\/vip\/(enc\/user\/vip\?op=ui|v\d\/theme\?op=gd)
+  requires-body: true
+  timeout: 60
+  source: src-aa0e4beecc
+- id: mod-5
+  name: 酷我音乐
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/vip1\.kuwo\.cn\/vip\/v\d\/user\/vip\?op=ui
+  requires-body: true
+  timeout: 60
+  source: src-aa0e4beecc

@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MeiShiJie_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MeiShiJie_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-meishijie-remove-ads
+  name:
+    zh-Hans: 美食杰去广告
+  description: 移除开屏广告和信息流广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - newapi.meishi.cc
+body-rewrites:
+- match: ^https:\/\/newapi\.meishi\.cc\/indexnew\/home_feeds
+  phase: response
+  jq: if .data.items then .data.items |= map(select(.type | . != "101" and . != "12")) else . end

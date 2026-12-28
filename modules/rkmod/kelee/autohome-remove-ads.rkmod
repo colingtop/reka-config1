@@ -1,0 +1,140 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/AutoHome_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/AutoHome_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-autohome-remove-ads
+  name:
+    zh-Hans: AutoHome_remove_ads
+  description: 移除开屏广告、各类广告横幅、各类信息流广告、各类弹窗推广、各类浮窗、我的页面广告。
+  version: 1.0.0
+  author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - a.athm.cn
+  - adproxy.autohome.com.cn
+  - apiautoappusc.che168.com
+  - autoapi.autohome.com.cn
+  - cars.app.autohome.com.cn
+  - clientlive.api.autohome.com.cn
+  - club.app.autohome.com.cn
+  - dealer.m.autohome.com.cn
+  - maam.pingan.com.cn
+  - mobile.app.autohome.com.cn
+  - news.app.autohome.com.cn
+  - pcmx.autohome.com.cn
+http-rewrites:
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/findEquitysV5
+  action: reject
+  response: dict
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/mycardv6
+  action: reject
+  response: dict
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/chat\/gse\/recquery
+  action: reject
+  response: dict
+- match: ^https:\/\/autoapi\.autohome\.com\.cn\/ypttd\/yjc\/web\/mkgt\/act\/seckillInfo
+  action: reject
+  response: dict
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/gethotactcards
+  action: reject
+  response: dict
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/extendedcards
+  action: reject
+  response: dict
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/getwashcarlist
+  action: reject
+  response: dict
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/getdealertab
+  action: reject
+  response: dict
+- match: ^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/getoillist
+  action: reject
+  response: dict
+- match: ^https:\/\/pcmx\.autohome\.com\.cn\/queryCreativeList
+  action: reject
+  response: dict
+- match: ^https:\/\/maam\.pingan\.com\.cn\/maam\/buoy\/getBuoyList\.do
+  action: reject
+  response: dict
+- match: ^https:\/\/news\.app\.autohome\.com\.cn\/cont_v\d+(?:\.\d+){2}\/api\/article\/extenddata
+  action: reject
+  response: dict
+- match: ^https:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/AppHandler\.ashx
+  action: reject
+  response: dict
+- match: ^https:\/\/club\.app\.autohome\.com\.cn\/club_v\d+(?:\.\d+){2}\/club\/channelqa\/header
+  action: reject
+  response: dict
+- match: ^https:\/\/dealer\.m\.autohome\.com\.cn\/handler\/other\/getdata\?__action=super\.list
+  action: reject
+  response: dict
+- match: ^https:\/\/autoapi\.autohome\.com\.cn\/arvr-dealercloud-api\/online\/aggregation\/exhibitionList
+  action: reject
+  response: dict
+- match: ^https:\/\/dealer\.m\.autohome\.com\.cn\/handler\/other\/getdata\?__action=vrcore\.list
+  action: reject
+  response: dict
+- match: ^https:\/\/dealer\.m\.autohome\.com\.cn\/handler\/other\/getdata\?__action=platform\.search
+  action: reject
+  response: dict
+- match: ^https:\/\/a\.athm\.cn\/clientlive\.api\.autohome\.com\.cn\/api\/live\/getserieswindowsinfo
+  action: reject
+  response: dict
+script-sources:
+  src-0a36330a51:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/AutoHome/AutoHome_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 精简我的页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0a36330a51
+- id: mod-2
+  name: 精简我的页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0a36330a51
+- id: mod-3
+  name: 社区广场去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0a36330a51
+- id: mod-4
+  name: 移除直播浮窗
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0a36330a51
+- id: mod-5
+  name: 移除报价页面直播内容
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0a36330a51
+- id: mod-6
+  name: 移除二手车竖版轮播图
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0a36330a51

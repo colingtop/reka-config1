@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/OnTheWay_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/OnTheWay_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-ontheway-remove-ads
+  name:
+    zh-Hans: 行者户外去广告
+  description: 移除弹窗广告、发现页面横幅推广的推广金刚位，移除我的页面横幅推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.imxingzhe.com
+http-rewrites:
+- match: ^https:\/\/www\.imxingzhe\.com\/api\/v1\/pop\/window\/\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/www\.imxingzhe\.com\/api\/v4\/account\/get_user_info\?
+  phase: response
+  jq: del(.banner)
+- match: ^https:\/\/www\.imxingzhe\.com\/api\/v4\/discovery\/ios\/\?
+  phase: response
+  jq: del(.banners, .ad)
+- match: ^https:\/\/www\.imxingzhe\.com\/api\/v4\/discovery\/ios\/\?
+  phase: response
+  jq: .display_areas |= map(select(.name == "赛事" or .name == "行者帮" or .name == "头条" or .name == "排行榜" or .name == "约伴"))

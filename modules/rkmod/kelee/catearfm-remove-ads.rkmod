@@ -1,0 +1,67 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/CatEarFM_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/CatEarFM_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-catearfm-remove-ads
+  name:
+    zh-Hans: 猫耳FM去广告
+  description: 移除开屏广告、青少年模式弹窗、首页顶部入口，替换底栏的直播入口为发现入口。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.missevan.com
+  - data.missevan.com
+  - fm.missevan.com
+http-rewrites:
+- match: ^https:\/\/data\.missevan\.com\/site\/ad-track$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.missevan\.com\/x\/recommend\/get-popup$
+  action: reject
+  response: dict
+- match: ^https:\/\/fm\.missevan\.com\/api\/v2\/meta\/banner$
+  action: reject
+  response: dict
+- match: ^https:\/\/fm\.missevan\.com\/api\/v2\/recommended\/top\?
+  action: reject
+  response: dict
+- match: ^https:\/\/fm\.missevan\.com\/api\/v2\/chatroom\/sound\/recommend\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app\.missevan\.com\/site\/launch\?
+  phase: response
+  jq: del(.info.splash, .info.splash_ready)
+- match: ^https:\/\/app\.missevan\.com\/site\/config$
+  phase: response
+  jq: del(.info.tab_bar_live, .0, .info.enable_tab_bar_live_notice, .false, .info.teenager_popup_mode, .0)
+- match: ^https:\/\/app\.missevan\.com\/site\/config$
+  phase: response
+  jq: del(.info.httpdns, .info.homepage_top_task_button)
+- match: ^https:\/\/app\.missevan\.com\/site\/config$
+  phase: response
+  jq: .info.cronet |= (fromjson | .quic=false | tojson)
+- match: ^https:\/\/app\.missevan\.com\/site\/tabs\?
+  phase: response
+  jq: .info.tabs |= map(select(.title as $t | ["直播", "发现", "广播剧", "听书", "分类"] | index($t) != null))
+- match: ^https:\/\/app\.missevan\.com\/site\/icons\?
+  phase: response
+  jq: .info.icons |= map(select(.title as $t | $t == "直播" or $t == "必听剧" or $t == "免费榜" or $t == "夜猫子" or $t == "启动音"))
+- match: ^https:\/\/app\.missevan\.com\/discovery\/list$
+  phase: response
+  jq: .info |= map(map(select(.title != "免流服务")))
+- match: ^https:\/\/app\.missevan\.com\/site\/get-top$
+  phase: response
+  jq: del(.info.search_words)

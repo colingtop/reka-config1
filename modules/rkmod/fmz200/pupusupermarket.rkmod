@@ -1,0 +1,124 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partP/PuPuSupermarket.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partP/PuPuSupermarket.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-pupusupermarket
+  name:
+    zh-Hans: 朴朴超市
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  pupuicui-enable-true:
+    type: string
+    default: ''
+    label: pupuicui_enable:true
+mitm:
+  hostnames:
+  - j1.pupuapi.com
+http-rewrites:
+- match: ^http:\/\/139\.196\.12\.179:8053\/httpdns\/
+  action: reject
+  response: error
+- match: ^http:\/\/106\.55\.220\.18:8053\/httpdns\/
+  action: reject
+  response: error
+- match: ^http:\/\/54\.222\.159\.138:8053\/httpdns\/
+  action: reject
+  response: error
+- match: ^http:\/\/101\.42\.130\.147\/httpdns\/resolve\/
+  action: reject
+  response: error
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/notification\/message_center\/unread_number
+  phase: response
+  jq: .data = []
+map-local:
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/search_input_ranking
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/assets\/discount\/order
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/channel\/global_redeem\/top_tip\/v2
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/hub\/interests\/products\/v2
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-d5f0d13184:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 朴朴超市
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3
+  requires-body: true
+  timeout: 60
+  source: src-d5f0d13184
+- id: mod-2
+  name: 朴朴超市
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/j1\.pupuapi\.com\/client\/app_resource\/resource_preload\/list_h5_resource
+  requires-body: true
+  timeout: 60
+  source: src-d5f0d13184
+- id: mod-3
+  name: 朴朴超市
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1
+  requires-body: true
+  timeout: 60
+  source: src-d5f0d13184
+- id: mod-4
+  name: 朴朴超市
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6
+  requires-body: true
+  timeout: 60
+  source: src-d5f0d13184
+- id: mod-5
+  name: 朴朴超市
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail
+  requires-body: true
+  timeout: 60
+  source: src-d5f0d13184
+- id: mod-6
+  name: 朴朴超市
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4
+  requires-body: true
+  timeout: 60
+  source: src-d5f0d13184

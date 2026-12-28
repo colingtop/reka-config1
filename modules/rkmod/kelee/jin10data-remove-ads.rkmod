@@ -1,0 +1,47 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Jin10Data_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Jin10Data_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-jin10data-remove-ads
+  name:
+    zh-Hans: 金十数据去广告
+  description: 移除开屏广告、侧滑页面广告、消息广告、浮窗广告、横幅广告、信息流广告、弹窗广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.z3c.jin10.com'
+  - cdn.jin10.com
+  - common-open-api.jin10.com
+  - jad-api.jin10.com
+  - search-open-api.jin10.com
+http-rewrites:
+- match: ^https:\/\/jad-api\.jin10\.com\/ad\d\/
+  action: reject
+  response: dict
+- match: ^https:\/\/common-open-api\.jin10\.com\/configuration\/getById\?id=1493$
+  action: reject
+  response: dict
+- match: ^https:\/\/search-open-api\.jin10\.com\/search\/getHotWords$
+  action: reject
+  response: dict
+- match: ^https:\/\/cdn\.jin10\.com\/json\/index\/hits_rank\.json\?
+  action: reject
+  response: dict
+- match: ^https:\/\/[0-9a-z]+\.z3c\.jin10\.com\/api\/home\/search\/hot$
+  action: reject
+  response: dict
+- match: ^https:\/\/jad-api\.jin10\.com\/mult\/list_unread\?
+  action: reject
+  response: dict

@@ -1,0 +1,113 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Cece_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Cece_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-cece-remove-ads
+  name:
+    zh-Hans: 测测去广告
+  description: 移除开屏广告、活动皮肤、各类弹窗及横幅、金刚位红点文字，精简首页标签及搜索页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.cece.com
+http-rewrites:
+- match: ^https:\/\/api\.cece\.com\/user\/index\/banners\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/ask\/ai_chat\/popup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/user\/popup\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/chart\/easter_egg\/popup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/user\/register_task\/notice_task\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/ask\/ask\/alert_minus\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/msgAsk\/question\/new_coupon_status\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/user\/user\/myPageBanner\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/live\/recommend\/new_user\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/chart\/tools\/get_search_recommend\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/user\/rank\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.cece\.com\/chart\/config\/chart_activity\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.cece\.com\/user\/init\?
+  phase: response
+  jq: del(.data.launch_img_url, .data.launch_goto_url)
+- match: ^https:\/\/api\.cece\.com\/common\/app\/app_config\?
+  phase: response
+  replace:
+  - pattern:
+    - data.is_new_year
+    - data.spring_festival
+    - data.show_feedback_entry
+    - data.show_course_entry
+    - data.show_store_entry
+    - data.show_luna
+    - data.show_ead
+    - data.show_ad
+    - data.show_live_filter_tarot
+    - data.community_feed_adswitch
+    - data.open_screen_ad_times
+    - data.open_screen_ad_duration
+    - data.isShowThumbsGif
+    - data.teenager_mode_open
+    - data.flu_log
+    value: ' [false, false, false, false, false, false, false, false, false, false, 0, 0, false, false, false]'
+- match: ^https:\/\/api\.cece\.com\/common\/app\/app_config\?
+  phase: response
+  jq: del(.data.activity_list, .data.fortune_ab_config)
+- match: ^https:\/\/api\.cece\.com\/chart\/tools\/home_10_tools\?
+  phase: response
+  jq: .data.tools |= map(del(.icon_tip_image))
+- match: ^https:\/\/api\.cece\.com\/user\/index\/tab_list\?
+  phase: response
+  jq: .data.tabs |= map(select(.type != "shop"))
+- match: ^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\?
+  phase: response
+  replace:
+  - pattern:
+    - data.ai_fortune_show_ask_tool
+    - data.ai_sign_show_ask_tool
+    - data.single_tool_show_dice_card
+    - data.single_tool_show_tarot_card
+    - data.single_tool_show_bazi_card
+    - data.single_tool_show_hepan_card
+    - data.single_tool_show_ziwei_card
+    - data.single_tool_show_xingpan_card
+    - data.multi_tool_show_card
+    - data.ai_ccai_show_multi_tool
+    value: ' [false, false, false, false, false, false, false, false, false, false]'
+map-local:
+- match: ^https:\/\/api\.cece\.com\/live\/user\/coupon_tab\?
+  data-type: json
+  data: '{"code":0,"msg":""}'

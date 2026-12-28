@@ -1,0 +1,69 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Douyu_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Douyu_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-douyu-remove-ads
+  name:
+    zh-Hans: 斗鱼去广告
+  description: 移除开屏、首页视频流、首页轮播图广告，移除直播间悬浮窗。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apiv2.douyucdn.cn
+  - rtbapi.douyucdn.cn
+  - venus.douyucdn.cn
+rules:
+- URL-REGEX, "^http:\/\/linkmicschedule\.douyucdn\.cn\/im_schedule\/im_gate_list", REJECT
+- AND, ((DEST-PORT, 18000), (PROTOCOL, STUN)), REJECT
+- DOMAIN, stun1.douyucdn.cn, REJECT
+- DOMAIN, stun1.qvb.qcloud.com, REJECT
+- ^(http:\/\/)((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(hlsh5p1\.douyucdn2\.cn)(.*) 307 $1$5$6
+http-rewrites:
+- match: ^https:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list
+  phase: response
+  jq: del(.data.pendant_a, .data.entrance_d)
+- match: ^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config
+  phase: response
+  replace:
+  - pattern:
+    - greatGodGameSitterSwitch
+    - followMoreAnchorEntrance
+    - sdklivebanner
+    - homeActFloatSwitch
+    - bringGoodsSwitch
+    - qqGameSwitch
+    value:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+script-sources:
+  src-744a17a9a9:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Douyu/Douyu_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除首页轮播图和视频流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-744a17a9a9

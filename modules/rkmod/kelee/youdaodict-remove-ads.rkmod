@@ -1,0 +1,43 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YoudaoDict_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YoudaoDict_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-youdaodict-remove-ads
+  name:
+    zh-Hans: 网易有道词典去广告
+  description: 移除开屏广告、弹窗广告、右上角推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - dict.youdao.com
+rules:
+- DOMAIN, ad-sdk-config.youdao.com, REJECT
+http-rewrites:
+- match: ^https:\/\/dict\.youdao\.com\/vip\/activity\/startup\/
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/vip\/activity\/retention\/configs\?
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/vip\/activity\/retention\/match\?
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/vip\/user\/paid\/guide\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/
+  phase: response
+  jq: del(.data.vipTag)

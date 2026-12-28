@@ -1,0 +1,89 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/CaixinMedia_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/CaixinMedia_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-caixinmedia-remove-ads
+  name:
+    zh-Hans: 财新去广告
+  description: 过滤财新广告
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - e*.caixin.com
+  - g*.caixin.com
+  - m*.caixin.com
+http-rewrites:
+- match: ^https:\/\/entities\.caixin\.com\/api\/(dataplus\/promotionHints|public\/push\/appIndex|public\/recommendNews)
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.caixin\.com\/api\/app-api\/cxAdInfo\/selectIndexAdInfo
+  action: reject
+  response: dict
+- match: ^https:\/\/mappsv5\.caixin\.com\/channelv5\/article_ad_ios_info\.json
+  action: reject
+  response: dict
+- match: ^https:\/\/gg\.caixin\.com\/s\?z=caixin&slot=\d+
+  action: reject
+  response: dict
+- match: ^https:\/\/msgapi\.caixin\.com\/msg_api\/annmsg\/annlist
+  action: reject
+  response: dict
+script-sources:
+  src-0544f33b46:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/CaixinMedia/CaixinMedia_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除财新数据通广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0544f33b46
+- id: mod-2
+  name: 移除文末广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0544f33b46
+- id: fm
+  name: 移除财新FM广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0544f33b46
+- id: mod-3
+  name: 移除开屏广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0544f33b46
+- id: mod-4
+  name: 移除正文广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0544f33b46
+- id: mod-5
+  name: 移除正文广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0544f33b46

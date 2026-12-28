@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/block-ad.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/block-ad.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-block-ad
+  name:
+    zh-Hans: AD Block
+  description: 去广告规则合集
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: adblock
+  tags:
+  - 去广告
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - client.app.coc.10086.cn
+  - pan.baidu.com
+  - portal.zjzwfw.gov.cn
+  - res.kfc.com.cn
+http-rewrites:
+- match: ^https?:\/\/pan\.baidu\.com\/(act\/(api\/activityentry|v2\/(bchannel|welfare)\/list)|rest\/2\.0\/pcs\/ad)
+  action: reject
+  response: error
+- match: ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(init\/startInit|emotionMarket)
+  action: reject
+  response: error
+- match: ^https?:\/\/portal\.zjzwfw\.gov\.cn\/app_api\/appHome\/selectStartPic
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome6\/apphome.*\.json
+  phase: response
+  jq: del(.data.app6_bootStrapAd)

@@ -1,0 +1,137 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partX/XianYu.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partX/XianYu.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-xianyu
+  name:
+    zh-Hans: 闲鱼
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - acs.m.goofish.com
+  - g-acs.m.goofish.com
+rules:
+- AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+- DOMAIN-KEYWORD,iyes.youku.com,REJECT
+http-rewrites:
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/
+  phase: response
+  jq: del(.data)
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/
+  phase: response
+  jq: del(.data)
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\/
+  phase: response
+  jq: .data.bannerList = []
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0
+  phase: response
+  jq: .data.recommends = [] | .data.items = [] | .data.next = false
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/
+  phase: response
+  jq: .data.cardList = []
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit
+  phase: response
+  jq: .data.sections = []
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0
+  phase: response
+  jq: .data.bannerList = []
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0
+  phase: response
+  jq: .data.visitedCircleList = []
+map-local:
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-31a3990b81:
+    url: https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 商品信息流广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/
+  requires-body: true
+  source: src-31a3990b81
+- id: mod-2
+  name: 定位地区页面的信息流广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/
+  requires-body: true
+  source: src-31a3990b81
+- id: mod-3
+  name: 个人主页
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/
+  requires-body: true
+  source: src-31a3990b81
+- id: mod-4
+  name: 首页顶部频道菜单
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0
+  requires-body: true
+  source: src-31a3990b81
+- id: mod-5
+  name: 商品详情页周边推荐
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0
+  requires-body: true
+  source: src-31a3990b81
+- id: mod-6
+  name: 搜索结果信息流广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/
+  requires-body: true
+  source: src-31a3990b81
+- id: mod-7
+  name: 同城页横幅广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section
+  requires-body: true
+  source: src-31a3990b81

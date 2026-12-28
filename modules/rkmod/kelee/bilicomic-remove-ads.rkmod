@@ -1,0 +1,77 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/BiliComic_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/BiliComic_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-bilicomic-remove-ads
+  name:
+    zh-Hans: 哔哩哔哩漫画去广告
+  description: 移除开屏广告、应用内悬浮窗、各类横幅广告、你可能喜欢、小说推荐、首页弹窗，精简首页标签、底栏活动按钮和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - manga.bilibili.com
+http-rewrites:
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetActivityTab
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetBubbles
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetCommonBanner
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/SearchBanner
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/bookshelf\.v\d\.Bookshelf\/ListEmptyRecommend
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/bookshelf\.v\d\.Bookshelf\/NovelRecommend
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetBubbles
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/AppInit
+  action: reject
+  response: dict
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/ListFlash
+  action: reject
+  response: dict
+script-sources:
+  src-a4305bad62:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/BiliComic/BiliComic_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除顶部标签
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-a4305bad62
+- id: mod-2
+  name: 精简我的页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-a4305bad62

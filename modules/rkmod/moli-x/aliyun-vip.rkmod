@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/AliYun/AliYun_VIP.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/AliYun/AliYun_VIP.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-aliyun-vip
+  name:
+    zh-Hans: 阿里云解锁VIP 净化
+  description: 阿里云解锁VIP 净化
+  version: 1.0.0
+  author: gjwj666
+  homepage: https://github.com/Moli-X/Resources
+  category: adblock
+  tags:
+  - 去广告
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.aliyundrive.com'
+script-sources:
+  src-67dca5adf6:
+    url: https://raw.githubusercontent.com/gjwj666/qx/main/aliy.js
+    interval: 86400
+scripts:
+- id: vip
+  name: 阿里云解锁VIP
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/(api|member)\.aliyundrive\.com
+  requires-body: true
+  timeout: 60
+  source: src-67dca5adf6

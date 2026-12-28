@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YYVoiceTool_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YYVoiceTool_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-yyvoicetool-remove-ads
+  name:
+    zh-Hans: YY语音去广告
+  description: 移除开屏广告、应用内弹窗、任务推广、频道横幅推广，精简广场顶部标签。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - web.yy.com
+  - yuyin-api.baizhanlive.com
+http-rewrites:
+- match: ^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/flashscreen\/get\?
+  action: reject
+  response: dict
+- match: ^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/homepage\/banner\?
+  action: reject
+  response: dict
+- match: ^https:\/\/web\.yy\.com\/yyvoice_task_sys\/bar\.html\?
+  action: reject
+  response: error
+- match: ^https:\/\/yuyin-api\.baizhanlive\.com\/search\/search\/hotword\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/yuyin-api\.baizhanlive\.com\/postsquare\/college\/page\/tabsV3\?
+  phase: response
+  jq: .data.tabList |= map(select(.code == "post" or .code == "teamup" or .code == "college" or .code == "aiSecretRoom"))

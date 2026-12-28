@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/PiPiXia_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/PiPiXia_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-pipixia-remove-ads
+  name:
+    zh-Hans: 皮皮虾去广告
+  description: 移除开屏广告、评论区广告、视频流广告，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.pipix.com
+  - api5-lq.pipix.com
+http-rewrites:
+- match: ^https:\/\/api(5-lq)?\.pipix\.com\/api\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api(5-lq)?\.pipix\.com\/bds\/banner\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/follow_feed\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/stream\/v2\/
+  phase: response
+  jq: .data.data |= map(select(has("ad_info") | not))
+- match: ^https:\/\/api(5-lq)?\.pipix\.com\/bds\/user\/check_in\/
+  phase: response
+  jq: .data.profile_entrances |= map(select(.title != "放心借" and .title != "洋钱罐借款")) | del(.data.pet_interface_message)

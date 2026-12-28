@@ -1,0 +1,54 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/JD_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/JD_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-jd-remove-ads
+  name:
+    zh-Hans: 京东去广告
+  description: 移除京东开屏广告，精简我的页面产品推广。
+  version: 1.0.0
+  author: RuCu6, Maasea
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.m.jd.com
+rules:
+- URL-REGEX, "^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
+http-rewrites:
+- match: ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06])
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig
+  phase: response
+  replace:
+  - pattern:
+    - data.JDMessage.socketmonitor.isSocketEstablishedAhead
+    - data.JDMessage.socketmonitor.isSocketReport
+    - data.JDHttpToolKit.httpdns.httpdns
+    value:
+    - 0
+    - 0
+    - 0
+script-sources:
+  src-0313ad8094:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/JD/JD_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除京东广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0313ad8094

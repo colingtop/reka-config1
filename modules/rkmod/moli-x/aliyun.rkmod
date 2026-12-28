@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from Moli-X/Resources Surge/Module/AliYun.sgmodule
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Surge/Module/AliYun.sgmodule
+# Category: 功能增强 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-aliyun
+  name:
+    zh-Hans: AliYun
+  description: ''
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - auth.aliyundrive.com
+script-sources:
+  src-0f1200fa02:
+    url: https://raw.githubusercontent.com/lowking/Scripts/master/ali/aliYunPanCheckIn.js
+    interval: 86400
+scripts:
+- id: cookie
+  name: 阿里云盘签到cookie
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: https:\/\/auth.aliyundrive.com\/v2\/account\/token
+  requires-body: true
+  source: src-0f1200fa02
+- id: mod
+  name: 阿里云盘签到
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: 0 10 0 * * ?
+  source: src-0f1200fa02

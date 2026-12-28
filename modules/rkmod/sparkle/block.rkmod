@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/block.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/block.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-block
+  name:
+    zh-Hans: Block
+  description: 屏蔽特定协议 & 端口 & 域名
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  stun-protocol:
+    type: string
+    default: ''
+    label: STUN:PROTOCOL
+  domain:
+    type: string
+    default: ''
+    label: 通用域名:DOMAIN
+  mod:
+    type: string
+    default: ''
+    label: 系统更新:#
+rules:
+- '{{arg.STUN}},STUN,REJECT'
+- '{{arg.通用域名}},www.googleadservices.com,REJECT,pre-matching'
+- '{{arg.通用域名}},googleads.g.doubleclick.net,REJECT,pre-matching'
+- '{{arg.系统更新}},mesu.apple.com,REJECT-DROP'
+- '{{arg.系统更新}},gdmf.apple.com,REJECT-DROP'
+- '{{arg.系统更新}},updates-http.cdn-apple.com,REJECT-DROP'
+- '{{arg.系统更新}},xp.apple.com,REJECT-DROP'

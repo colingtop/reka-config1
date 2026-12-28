@@ -1,0 +1,43 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partI/ITHome.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partI/ITHome.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-ithome
+  name:
+    zh-Hans: IT之家
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  itzj-enable-true:
+    type: string
+    default: ''
+    label: itzj_enable:true
+mitm:
+  hostnames:
+  - napi.ithome.com
+script-sources:
+  src-f60a9f9a69:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/ithome/ithome.js
+    interval: 86400
+scripts:
+- id: ithome
+  name: ithome
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/napi\.ithome\.com\/api\/(news\/index|topmenu\/getfeeds)
+  requires-body: true
+  timeout: 60
+  source: src-f60a9f9a69

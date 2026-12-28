@@ -1,0 +1,47 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/part3/360.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/part3/360.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-360
+  name:
+    zh-Hans: '360'
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,pjogndc8ixoidna.360doc.cn,REJECT
+- DOMAIN-SUFFIX,w5sac788c1.360doc.cn,REJECT
+- DOMAIN-SUFFIX,360shopping.com.cn,REJECT
+- DOMAIN-SUFFIX,cps.360buy.com,REJECT
+- DOMAIN-SUFFIX,eclick.360doc.com,REJECT
+- DOMAIN-SUFFIX,ad.360in.com,REJECT
+- DOMAIN-SUFFIX,dl.360safe.com,REJECT
+- DOMAIN-SUFFIX,kuaikan.netmon.360safe.com,REJECT
+- DOMAIN-SUFFIX,ini.update.360safe.com,REJECT
+- DOMAIN-SUFFIX,display.360totalsecurity.com,REJECT
+- DOMAIN-SUFFIX,hot.m.shouji.360tpcdn.com,REJECT
+- DOMAIN-SUFFIX,ad.360yield.com,REJECT
+- DOMAIN-SUFFIX,guess.h.qhimg.com,REJECT
+- DOMAIN-SUFFIX,top.h.qhimg.com,REJECT
+- DOMAIN-SUFFIX,jspassport.ssl.qhimg.com,REJECT
+- DOMAIN-SUFFIX,top.h.qhmsg.com,REJECT
+- DOMAIN-SUFFIX,hs.qhupdate.com,REJECT
+- DOMAIN-SUFFIX,res.qhupdate.com,REJECT
+- DOMAIN-SUFFIX,s.qhupdate.com,REJECT
+- DOMAIN-SUFFIX,haostat.qihoo.com,REJECT
+- DOMAIN-SUFFIX,sh.qihoo.com,REJECT
+- DOMAIN-SUFFIX,s.sh.qihoo.com,REJECT
+- DOMAIN-SUFFIX,spro.so.com,REJECT
+- DOMAIN-SUFFIX,mbrowser.news.so.com,REJECT
+- DOMAIN-SUFFIX,tran.news.so.com,REJECT

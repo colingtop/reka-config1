@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partL/LINGClub.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partL/LINGClub.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-lingclub
+  name:
+    zh-Hans: LING Club-原菱菱邦
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.00bang.cn
+  - cdn-oss.00bang.cn
+map-local:
+- match: ^https?:\/\/cdn-oss\.00bang\.cn\/image\/LLB_OSS50140C35669841B7A4218215C8C5338A\.jpg
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/cdn-oss\.00bang\.cn\/image\/LLB_OSS32D553B6981546909417BEF3B7A3BC4D\.jpg
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/cdn-oss\.00bang\.cn\/image\/LLB_OSSC8A54C9913CA475DABECA1054A219CA2\.jpg
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/cdn-oss\.00bang\.cn\/image\/LLB_OSS2FC543D52E7447678660A4D9EC4F6C60\.jpg
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/api\.00bang\.cn\/llb\/baseinfo\/advertise\/getAdvertiseByPageCode
+  data-type: text data=" " status-code=200
+  data: ''

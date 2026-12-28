@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/AlcidaeVideo_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/AlcidaeVideo_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-alcidaevideo-remove-ads
+  name:
+    zh-Hans: 海雀去广告
+  description: 移除开屏广告、横幅广告、弹窗广告，拦截商城和资讯页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app-api-32.ihaique.net
+  - g.ihaique.net
+  - shop151522958.youzan.com
+http-rewrites:
+- match: ^https:\/\/app-api-32\.ihaique\.net\/api\/app\/v\d\/appad\/cmd\/AppadGetSplashAds\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app-api-32\.ihaique\.net\/api\/app\/v\d\/appad\/cmd\/AppGetAttentionInfos\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app-api-32\.ihaique\.net\/api\/app\/v\d\/appad\/cmd\/AppadGetBannerAds\?
+  action: reject
+  response: dict
+- match: ^https:\/\/g\.ihaique\.net\/alcidae\/info\/index\.html$
+  action: reject
+  response: error
+- match: ^https:\/\/shop151522958\.youzan\.com\/v\d\/showcase\/homepage\?
+  action: reject
+  response: error

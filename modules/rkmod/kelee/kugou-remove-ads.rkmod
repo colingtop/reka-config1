@@ -1,0 +1,90 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KuGou_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KuGou_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kugou-remove-ads
+  name:
+    zh-Hans: 酷狗音乐去广告
+  description: 移除开屏广告、应用各类弹窗、各类横幅广告、评论区广告和播放器界面广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - ep.kugou.com
+  - fx.service.kugou.com
+  - gateway.kugou.com
+  - gatewayretry.kugou.com
+  - gzacshow.kugou.com
+  - hwstore.kugou.com
+  - m1fxgroup.kugou.com
+rules:
+- DOMAIN, ads.service.kugou.com, REJECT
+- DOMAIN, adstats.tencentmusic.com, REJECT
+- DOMAIN, adsmind.gdtimg.com, REJECT
+- DOMAIN, adserviceretry.kugou.com, REJECT
+- DOMAIN, adserviceretry.kglink.cn, REJECT
+- DOMAIN, ad.tencentmusic.com, REJECT
+- DOMAIN, adservice.kugou.com, REJECT
+- DOMAIN, splashimgretrybssdl.cloud.kugou.com, REJECT
+- URL-REGEX, "^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html", REJECT
+http-rewrites:
+- match: ^https:\/\/fx\.service\.kugou\.com\/mfx-kugoulive\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/adp\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/ads\.gateway\/
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/v\d\/feeds\/follow_feed_fallback
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/mstc\/musicsymbol\/v\d\/system\/profile
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/searchnofocus\/v\d\/search_no_focus_word
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/adp\/bubble\/v\d\/song_play
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/singerdiscuss\/v\d\/entrance\/comment
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/r\/v\d\/general\/putin\/midad
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/sound\/banner
+  action: reject
+  response: dict
+- match: ^https:\/\/gzacshow\.kugou\.com\/mfanxing-home\/cdn\/room\/index\/list_v2
+  action: reject
+  response: dict
+- match: ^https:\/\/gzacshow\.kugou\.com\/mfx-rt-show\/cdn\/mo\/show\/headline
+  action: reject
+  response: dict
+- match: ^https:\/\/m1fxgroup\.kugou\.com\/fxsing\/yqc\/alongInfo\/getUserAlongInfo
+  action: reject
+  response: dict
+- match: ^https:\/\/hwstore\.kugou\.com\/v\d\/get_store_data
+  action: reject
+  response: dict
+- match: ^https:\/\/ep\.kugou\.com\/v\d\/album_shop\/get_entrance_info
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/tab\/list_v\d
+  phase: response
+  jq: def namesToRemove:["AI帮唱","长相思2","K歌","小说","游戏"];def removeParentIfNameMatches:if type=="object"then with_entries(select(.value|(type=="object"and .name as $name|$name|IN(namesToRemove[])|not)))|map_values(removeParentIfNameMatches)else .end;removeParentIfNameMatches

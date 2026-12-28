@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partY/Gamersky.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partY/Gamersky.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-gamersky
+  name:
+    zh-Hans: 游民星空
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.gamersky.com'
+rules:
+- DOMAIN-SUFFIX,ja.gamersky.com,REJECT
+- DOMAIN-SUFFIX,ja1.gamersky.com,REJECT
+body-rewrites:
+- match: http:\/\/.+\.gamersky.com/.+/lists/getListElements
+  phase: response
+  jq: .listElements |= map(select(has("adCategory") | not))
+map-local:
+- match: ^http:\/\/.+\.gamersky\.com\/.+\/adSystem\/ad\/.+
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: https://.+\.gamersky.com/v1/statisticAd
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/RedditTranslation.module
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/RedditTranslation.module
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-reddittranslation
+  name:
+    zh-Hans: Reddit 自动翻译
+  description: 自动注入 x-reddit-translations 开启 Reddit App 翻译功能
+  version: 1.0.0
+  author: RavelloH
+  homepage: https://github.com/fmz200/wool_scripts
+  category: enhance
+  tags:
+  - 功能增强
+  - fmz200/wool_scripts
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - gql-fed.reddit.com
+  - gql.reddit.com
+script-sources:
+  src-04ac5cca67:
+    url: https://gist.github.com/RavelloH/68ed0626dae69a1ce7c8ad6887087ea1/raw/c008127260bc4dcd550fcd98285048cf6176f602/main.js
+    interval: 86400
+scripts:
+- id: reddit
+  name: Reddit自动翻译
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/gql(-fed)?\.reddit\.com
+  source: src-04ac5cca67

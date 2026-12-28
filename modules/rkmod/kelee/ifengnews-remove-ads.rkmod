@@ -1,0 +1,95 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ifengNews_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ifengNews_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-ifengnews-remove-ads
+  name:
+    zh-Hans: 凤凰新闻去广告
+  description: 移除皮肤、开屏广告、信息流广告、文末广告、视频流广告、评论区广告，移除信息流订阅号文章、文末推荐阅读，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - comment.ifeng.com
+  - config.nine.ifeng.com
+  - nine.ifeng.com
+  - user.iclient.ifeng.com
+http-rewrites:
+- match: ^https:\/\/nine\.ifeng\.com\/adPreload\?
+  action: reject
+  response: dict
+- match: ^https:\/\/nine\.ifeng\.com\/startUpAdPrestrainList\?
+  action: reject
+  response: dict
+- match: ^https:\/\/nine\.ifeng\.com\/startUpAddAd\?
+  action: reject
+  response: dict
+- match: ^https:\/\/config\.nine\.ifeng\.com\/news\/h5prepublish\?
+  action: reject
+  response: error
+- match: ^https:\/\/nine\.ifeng\.com\/searchhotwordsrollv\d\?
+  action: reject
+  response: dict
+- match: ^https:\/\/nine\.ifeng\.com\/searchvideohotwordsroll\?
+  action: reject
+  response: dict
+- match: ^https:\/\/nine\.ifeng\.com\/searchHotwordsReact\?
+  action: reject
+  response: dict
+- match: ^https:\/\/user\.iclient\.ifeng\.com\/active_task\/channel\?
+  action: reject
+  response: dict
+- match: ^https:\/\/nine\.ifeng\.com\/newRelatedDocs\?
+  action: reject
+  response: dict
+- match: ^https:\/\/nine\.ifeng\.com\/getdocbackinfo\?
+  action: reject
+  response: dict
+- match: ^https:\/\/user\.iclient\.ifeng\.com\/event_protal\/list_lite\?
+  action: reject
+  response: dict
+- match: ^https:\/\/nine\.ifeng\.com\/adVideoImmersionWindow\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/config\.nine\.ifeng\.com\/news\/cow\?
+  phase: response
+  jq: .bottomNav|=map(select(.NavId=="bottomNavNews" or .NavId=="bottomNavMine"))
+- match: ^https:\/\/config\.nine\.ifeng\.com\/news\/cow\?
+  phase: response
+  jq: del(.zip_url)
+- match: ^https:\/\/config\.nine\.ifeng\.com\/news\/channel\?
+  phase: response
+  jq: .defaultChannel |= map(select(.id == "commenterch" or .id == "sy" or .id == "vipchannel" or .id == "rank_hot_merge" or .id == "rtnews" or .id == "sp" or .id == "mil" or .id == "finance" or .id == "history" or .id == "momentsnew" or .id == "taihai" or .id == "focusnews" or .id == "rcmd" or .id == "tw" or .id == "HK" or .id == "dawanqu1"))
+- match: ^https:\/\/config\.nine\.ifeng\.com\/news\/channel\?
+  phase: response
+  jq: del(.more, .youngChannel)
+- match: ^https:\/\/nine\.ifeng\.com\/headline\?
+  phase: response
+  jq: walk(if type == "object" and has("item") and (.item | type == "array") then .item |= map(select(.type == "phvideo" or .type == "doc" or .type == "phreclist")) else . end)
+- match: ^https:\/\/nine\.ifeng\.com\/getNewsDocs\?
+  phase: response
+  jq: del(.body.showAdvert, .body.adData)
+- match: ^https:\/\/nine\.ifeng\.com\/phoenixTvChannel\?
+  phase: response
+  jq: map(if has("item") then .item|=map(select(.type=="columnfastmessagescroll" or .type=="phvideo" or .type=="videoseriesrecommendmarquee" or .type=="short")) else . end)
+- match: ^https:\/\/nine\.ifeng\.com\/videoimmersionlistv\d\?
+  phase: response
+  jq: map(if has("item") then .item|=map(select(.type=="miniVideo" or .type=="phvideo")) else . end)
+- match: ^https:\/\/nine\.ifeng\.com\/shortList\?
+  phase: response
+  jq: map(.item|=map(select(.type=="short")))
+- match: ^https:\/\/comment\.ifeng\.com\/v\d\/get\/commentlist\?
+  phase: response
+  jq: del(.comments[] | select(.type == "advert"))

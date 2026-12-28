@@ -1,0 +1,35 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/CSG_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/CSG_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-csg-remove-ads
+  name:
+    zh-Hans: 南网在线去广告
+  description: 移除首页推广，精简搜索页和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - 95598.csg.cn
+http-rewrites:
+- match: ^https:\/\/95598\.csg\.cn\/mp\/ucs\/ma\/zt\/content\/queryHotInformations$
+  action: reject
+  response: dict
+- match: ^https:\/\/95598\.csg\.cn\/mp\/mpaas\/rubik\/openapi\/rubik\/mobile\/getRubikScene$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/95598\.csg\.cn\/mp\/mpaas\/mgw\.htm$
+  phase: response
+  jq: if .info | contains("RUBIK-TRACEID:") then .scene.page.areas |= map(select(.areaId | test("kingkong_|9grid_|message_|nearmap_|recommend_"))) else . end

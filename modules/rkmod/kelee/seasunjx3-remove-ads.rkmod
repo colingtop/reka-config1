@@ -1,0 +1,30 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/SeasunJX3_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/SeasunJX3_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-seasunjx3-remove-ads
+  name:
+    zh-Hans: 剑网三无界去广告
+  description: 移除热门推送活动，并解决无法在Loon运行时更新和登录的问题。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - jx3comm.xoyocdn.com
+http-rewrites:
+- match: ^https:\/\/jx3comm\.xoyocdn\.com\/jx3gc\/zhcn\/login_ad\/WebCareer\/WebCareerTab\.txt
+  action: reject
+  response: error

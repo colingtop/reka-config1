@@ -1,0 +1,61 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/VVebo_repair.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/VVebo_repair.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-vvebo-repair
+  name:
+    zh-Hans: VVebo时间线修复
+  description: 修复失效的用户时间线和我的页面。使用此插件前需要禁用微博去广告插件，避免插件冲突导致失效。
+  version: 1.0.0
+  author: suiyuran, androidcn
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.weibo.cn
+script-sources:
+  src-bdd52b725c:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/VVebo/VVebo_repair.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 修复时间线
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-bdd52b725c
+- id: mod-2
+  name: 修复时间线
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-bdd52b725c
+- id: mod-3
+  name: 修复时间线
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-bdd52b725c
+- id: mod-4
+  name: 修复时间线
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-bdd52b725c
+- id: mod-5
+  name: 修复我的页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-bdd52b725c

@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Story.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Story.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-story
+  name:
+    zh-Hans: 短视频
+  description: 哔哩哔哩去除短视频信息流
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.bilibili.com
+script-sources:
+  src-fc6735f241:
+    url: https://github.com/Moli-X/Resources/raw/main/Script/Bilibili/Story.js
+    interval: 86400
+scripts:
+- id: story-1
+  name: Story_1
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\?
+  timeout: 60
+  source: src-fc6735f241

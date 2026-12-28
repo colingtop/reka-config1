@@ -1,0 +1,57 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/QiXinBao_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/QiXinBao_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-qixinbao-remove-ads
+  name:
+    zh-Hans: 启信宝去广告
+  description: 移除开屏广告、应用内弹窗、首页轮播图、悬浮部件和个性化推荐信息流。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - appc-v6.qixin.com
+  - appc.qixin.com
+  - qxb-minicode-pic-osscache.qixin.com
+http-rewrites:
+- match: ^https:\/\/appc\.qixin\.com\/v4\/general\/getSearchPlaceholderRedirect$
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/general\/getAppFloatAd$
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/general\/getAppBanners$
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/user\/getUserActivitys$
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/enterprise\/homePageRecommend\/recommendCard\d+
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/user\/getRecommendPersons$
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/enterprise\/getRecommendEnts$
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/enterprise\/getRecommendation$
+  action: reject
+  response: dict
+- match: ^https:\/\/appc-v6\.qixin\.com\/v4\/general\/getAppBottomBanners$
+  action: reject
+  response: dict
+- match: ^https:\/\/qxb-minicode-pic-osscache\.qixin\.com\/web\/
+  action: reject
+  response: error

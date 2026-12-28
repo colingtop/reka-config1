@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partN/NTPlay.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partN/NTPlay.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-ntplay
+  name:
+    zh-Hans: NTPlay
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: enhance
+  tags:
+  - 功能增强
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - blog.nilbt.com
+map-local:
+- match: ^https?:\/\/blog\.nilbt\.com\/static\/api\/update
+  data-type: text data=" " status-code=200
+  data: ''

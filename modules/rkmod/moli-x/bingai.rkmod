@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/BingAI.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/BingAI.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - line outside section: /************************************
+# - line outside section: ************************************/
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-bingai
+  name:
+    zh-Hans: New Bing
+  description: 将Safari浏览器伪装为Edge浏览器
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.bing.com
+script-sources:
+  src-3cad15253d:
+    url: https://raw.githubusercontent.com/Moli-X/Resources/main/Script/BingAI.js
+    interval: 86400
+scripts:
+- id: bing-ai
+  name: Bing AI
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/www\.bing\.com\/(search|new)
+  source: src-3cad15253d

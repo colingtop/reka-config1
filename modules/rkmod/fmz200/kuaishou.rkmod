@@ -1,0 +1,65 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partK/Kuaishou.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partK/Kuaishou.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-kuaishou
+  name:
+    zh-Hans: 快手
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apissl.gifshow.com
+  - apissl.ksapisrv.com
+  - az2-api-idc.ksapisrv.com
+  - az2-api-js.gifshow.com
+  - az2-api.ksapisrv.com
+  - az2-live.ksapisrv.com
+  - az4-api-idc.ksapisrv.com
+  - az4-api.ksapisrv.com
+rules:
+- DOMAIN-SUFFIX,e.kuaishou.com,REJECT
+- DOMAIN-SUFFIX,cm.downloader.commercial.kuaishou.com,REJECT
+- DOMAIN-SUFFIX,cm.ad.gifshow.com,REJECT
+- DOMAIN-SUFFIX,cm.kwad.com,REJECT
+body-rewrites:
+- match: ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?
+  phase: response
+  jq: delpaths([["reskinConfig"]])
+- match: ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?
+  phase: response
+  jq: delpaths([["sidebarExSquareStyle","moreList"]])
+- match: ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?
+  phase: response
+  jq: delpaths([["sidebarExSquareStyle","topList"]])
+- match: ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?
+  phase: response
+  jq: .sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件"))
+- match: ^https:\/\/az2-live\.ksapisrv\.com\/rest\/n\/live\/feed\/square\/refresh\?
+  phase: response
+  jq: delpaths([["data","banners"]])
+- match: ^https:\/\/az4-api(-idc)?\.ksapisrv\.com\/rest\/n\/feed\/selectionFast\?
+  phase: response
+  jq: if (.feeds | type) == "array" then .feeds |= map(select(.ad | not)) else . end
+- match: ^https:\/\/az2-api-js\.gifshow\.com\/rest\/n\/user\/profile\/v2\?
+  phase: response
+  jq: delpaths([["postRecommends"]])
+map-local:
+- match: ^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/taskCenter\/task\/report\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/ad\/
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

@@ -1,0 +1,77 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Qbb_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Qbb_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-qbb-remove-ads
+  name:
+    zh-Hans: 亲宝宝去广告
+  description: 移除开屏广告、弹窗广告、广告下发、用户行为上报，精简搜索页、育儿页和我的页面，拦截商城页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.qbb6.com
+  - apicommunity.qbb6.com
+  - apimall.qbb6.com
+  - apipt.qbb6.com
+  - apiuser.qbb6.com
+rules:
+- DOMAIN, apimall.qbb6.com, REJECT
+http-rewrites:
+- match: ^https:\/\/api\.qbb6\.com\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.qbb6\.com\/commons\/main\/tab\/info\/get\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apicommunity\.qbb6\.com\/community\/recommend\/user\/get\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/home\/post\/card\/get\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apipt\.qbb6\.com\/lib\/search\/hot\/keys\/v\d\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apiuser\.qbb6\.com\/user\/member\/info\/get\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apimall\.qbb6\.com\/mall\/v\d\/goods\/count\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apimall\.qbb6\.com\/mall\/homepage\/data\/get\/v\d$
+  action: reject
+  response: dict
+script-sources:
+  src-fb641f8c4e:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Qbb/my.js
+    interval: 86400
+  src-a99a9dcffe:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Qbb/homepage.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 精简我的页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-fb641f8c4e
+- id: mod-2
+  name: 精简育儿页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-a99a9dcffe

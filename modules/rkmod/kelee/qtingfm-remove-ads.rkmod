@@ -1,0 +1,87 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/QtingFM_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/QtingFM_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-qtingfm-remove-ads
+  name:
+    zh-Hans: 蜻蜓FM去广告
+  description: 移除开屏广告、信息流广告、各类相关内容推荐，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.qtfm.cn
+  - entry.qtfm.cn
+  - recpage-c.qtfm.cn
+  - search.qtfm.cn
+  - user.qtfm.cn
+  - woqt2.qtfm.cn
+rules:
+- DOMAIN, ad.qtfm.cn, REJECT
+- DOMAIN, adlaunch.qtfm.cn, REJECT
+http-rewrites:
+- match: ^https:\/\/app\.qtfm\.cn\/recommendapi\/v8\/ai_assistant_point$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/signin\/show_homepage_icon$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.qtfm\.cn\/recommendapi\/v\d\/emotion$
+  action: reject
+  response: error
+- match: ^https:\/\/search\.qtfm\.cn\/v\d\/keyword\/default$
+  action: reject
+  response: error
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/user\/task\/play$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/i_listen\/guess_you_like\?
+  action: reject
+  response: dict
+- match: ^https:\/\/recpage-c\.qtfm\.cn\/v\d\/favorites$
+  action: reject
+  response: dict
+- match: ^https:\/\/user\.qtfm\.cn\/u\d\/api\/v\d\/user\/following_podcaster\?
+  action: reject
+  response: dict
+- match: ^https:\/\/entry\.qtfm\.cn\/api\/v\d\/personal\/\?carrier
+  action: reject
+  response: dict
+- match: ^https:\/\/search\.qtfm\.cn\/v3\/entry$
+  action: reject
+  response: dict
+- match: ^https:\/\/woqt2\.qtfm\.cn\/v2\/userConfig\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/signin\/show_homepage_icon$
+  phase: response
+  replace:
+  - pattern: data.display_icon
+    value: ' false'
+- match: ^https:\/\/app\.qtfm\.cn\/recommendapi\/v\d\/hotpage\?
+  phase: response
+  jq: .data.head |= map(select(.type == "IconGrid")) | .data.feeds |= map(select(.type == "Channel" or .type == "Radio" or .type == "ListenListChannel"))
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/channel\/\d{6}\/playpage\/\d{8}
+  phase: response
+  jq: del(.data.related_recommend, .data.recommend_bar)
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/mylistenpage
+  phase: response
+  jq: del(.data.banner)
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/subscribed_channels\?
+  phase: response
+  jq: del(.data.recommends)
+- match: ^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/channelpage\/\d+$
+  phase: response
+  jq: del(.data.vip_recommend, .data.recommend_delivery)

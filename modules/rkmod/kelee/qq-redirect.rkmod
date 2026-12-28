@@ -1,0 +1,35 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/QQ_Redirect.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/QQ_Redirect.lpx
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlem\.html\?pfurl=)(http.*)(&pfuin=.*)/i as url
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlect\.html\?pfuin=.*&pfurl=)(http.*)(&gjsublev
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlect\.html\?iscontinue=.*pfurl=)(http.*)(&pfui
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/cgi\.connect\.qq\.com\/qqconnectopen\/get_urlinfoForQQV2\?url=)(ht
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/index\.html\?pfurl=)(http.*)(&pfuin=.*)/i as urlMa
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/ios\.html\?url=)(http.*)(&level=.*)/i as urlMatch 
+# - unparsed rewrite (rewrite): request if ${url} ~= /(^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d
+schema-version: 1
+kind: module
+meta:
+  id: kelee-qq-redirect
+  name:
+    zh-Hans: QQ链接解锁
+  description: 解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数，使用前需要清除QQ的缓存数据。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: unlock
+  tags:
+  - 解锁
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - c.pc.qq.com
+  - cgi.connect.qq.com
+  - pingtas.qq.com

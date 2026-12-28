@@ -1,0 +1,51 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MojiWeather_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MojiWeather_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-mojiweather-remove-ads
+  name:
+    zh-Hans: 墨迹天气去广告
+  description: 移除天气页面横幅、工具栏，移除时景关注页面推荐，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - fcard.api.moji.com
+  - mme.api.moji.com
+  - psnlz.api.moji.com
+  - sns.api.moji.com
+  - vdo.api.moji.com
+http-rewrites:
+- match: ^https:\/\/fcard\.api\.moji\.com\/flycard\/flyCard\?
+  action: reject
+  response: error
+- match: ^https:\/\/vdo\.api\.moji\.com\/shortvideo\/card\/subscribe$
+  action: reject
+  response: dict
+- match: ^https:\/\/vdo\.api\.moji\.com\/shortvideo\/video\/index_flow\?
+  action: reject
+  response: dict
+- match: ^https:\/\/vdo\.api\.moji\.com\/shortvideo\/video_user\/hotGuyRcm\?
+  action: reject
+  response: dict
+- match: ^https:\/\/vdo\.api\.moji\.com\/shortvideo\/zone\/follow_src_zone\?
+  action: reject
+  response: dict
+- match: ^https:\/\/sns\.api\.moji\.com\/user\/dynamic_v9\/json\/someone_interest\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$
+  phase: response
+  jq: del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end

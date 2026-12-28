@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/BoxJs.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/BoxJs.lpx
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-boxjs
+  name:
+    zh-Hans: BoxJs
+  description: JavaScript数据管理器，用于管理脚本储存的数据。使用前请在本插件的详情页面为[PROXY]项分配代理策略。
+  version: 1.0.0
+  author: chavyleung
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 工具
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.boxjs.com'
+  - '*.boxjs.net'
+  - boxjs.com
+  - boxjs.net
+rules:
+- DOMAIN-SUFFIX, jsdelivr.net, PROXY
+script-sources:
+  src-e39dcf8fb7:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js
+    interval: 86400
+scripts:
+- id: boxjs
+  name: BoxJS
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  timeout: 120
+  source: src-e39dcf8fb7

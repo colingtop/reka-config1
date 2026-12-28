@@ -1,0 +1,60 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/51Job_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/51Job_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-51job-remove-ads
+  name:
+    zh-Hans: 前程无忧去广告
+  description: 移除开屏广告、弹窗、信息流推广、职位页面推广和各类横幅推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - appapi.51jobapp.com
+  - cupid.51jobapp.com
+http-rewrites:
+- match: ^https:\/\/appapi\.51jobapp\.com\/api\/market\/get_launch\.php\?
+  action: reject
+  response: dict
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/operation\/get\/latest\/banner-list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/51job-activities\/secJob\/queryHomeSecondConfigV2\?
+  action: reject
+  response: dict
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/jobs\/detail\/sesame-competitive\/
+  action: reject
+  response: dict
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/jobs\/job-detail\/user-rights\?
+  action: reject
+  response: dict
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/resume\/strategy\/resume-build\?
+  action: reject
+  response: dict
+- match: ^https:\/\/cupid\.51jobapp\.com\/launch-hub\/open\/noauth\/popUp\/
+  action: reject
+  response: dict
+- match: ^https:\/\/cupid\.51jobapp\.com\/launch-hub\/open\/noauth\/popUp\/getHomePagePopUp\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\?
+  phase: response
+  jq: del(.resultbody.adsTabFeeds)
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/user-task\/user\/task\/
+  phase: response
+  jq: del(.resultbody.availableTaskList)
+- match: ^https:\/\/cupid\.51jobapp\.com\/open\/tab\/good-job\/modules\?
+  phase: response
+  jq: del(.resultbody.bannerList)

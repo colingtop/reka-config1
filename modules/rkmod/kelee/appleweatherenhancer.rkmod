@@ -1,0 +1,85 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/AppleWeatherEnhancer.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/AppleWeatherEnhancer.lpx
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [argument] (9 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-appleweatherenhancer
+  name:
+    zh-Hans: Apple天气增强
+  description: 解锁Apple天气的全部功能、替换空气质量数据源、添加下一小时降水数据、添加天气数据。
+  version: 1.0.0
+  author: VirgilClyne, WordlessEcho, 001
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: unlock
+  tags:
+  - 解锁
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  weather-provider:
+    type: string
+    default: select, "ColorfulClouds", "WeatherKit", "QWeather", tag=[天气]数据源, desc=使用选定的数据源替换天气数据。
+    label: Weather.Provider
+  nexthour-provider:
+    type: string
+    default: select, "ColorfulClouds", "WeatherKit", "QWeather", tag=[未来一小时降水强度]数据源, desc=使用选定的数据源填充未来一小时降水强度的数据。
+    label: NextHour.Provider
+  airquality-calculate-algorithm:
+    type: string
+    default: select, "EU_EAQI", "None", "UBA", "WAQI_InstantCast_US", "WAQI_InstantCast_CN", "WAQI_InstantCast_CN_25_DRAFT", tag=AQI算法, desc=使用内置算法，通过污染物数据本地计算空气指数。InstantCast源自于WAQI，美标版本使用了WAQI的臭氧标准。
+    label: AirQuality.Calculate.Algorithm
+  api-colorfulclouds-token:
+    type: string
+    default: input, "", tag=[API]彩云天气令牌, desc=彩云天气API令牌
+    label: API.ColorfulClouds.Token
+  api-qweather-host:
+    type: string
+    default: input, "devapi.qweather.com", tag=[API]和风天气主机, desc=和风天气API使用的主机名
+    label: API.QWeather.Host
+  api-qweather-token:
+    type: string
+    default: input, "", tag=[API]和风天气令牌, desc=和风天气API令牌
+    label: API.QWeather.Token
+  api-waqi-token:
+    type: string
+    default: input, "", tag=[API]WAQI令牌, desc=WAQI API令牌，填写此字段将自动使用WAQI高级API
+    label: API.WAQI.Token
+  storage:
+    type: string
+    default: select, "Argument", "PersistentStore", "database", tag=[储存]配置类型, desc=选择要使用的配置类型。未设置此选项或不通过此选项的旧版本的配置顺序依旧是$persistentStore (BoxJs) > $argument > database。
+    label: Storage
+  loglevel:
+    type: string
+    default: select, "WARN", "OFF", "ERROR", "INFO", "DEBUG", "ALL", tag=[调试]日志等级, desc=选择脚本日志的输出等级，低于所选等级的日志将全部输出。
+    label: LogLevel
+mitm:
+  hostnames:
+  - weatherkit.apple.com
+rules:
+- DOMAIN, weather-analytics-events.apple.com, REJECT-DROP
+- DOMAIN, tether.edge.apple, REJECT-DROP
+- DOMAIN-SUFFIX, tthr.apple.com, REJECT-DROP
+- AND, ((OR, ((IP-ASN, 714, no-resolve), (IP-ASN, 6185, no-resolve))), (PROTOCOL, QUIC)), REJECT-DROP
+script-sources:
+  src-c0d9f894a6:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js
+    interval: 86400
+scripts:
+- id: apple
+  name: Apple天气增强
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-c0d9f894a6
+- id: apple-2
+  name: Apple天气增强
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-c0d9f894a6

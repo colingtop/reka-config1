@@ -1,0 +1,30 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MeiTu_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MeiTu_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-meitu-remove-ads
+  name:
+    zh-Hans: 美图秀秀去广告
+  description: 移除开屏广告、横幅推广，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.posters.meitu.com
+rules:
+- DOMAIN, adui.tg.meitu.com, REJECT
+body-rewrites:
+- match: ^https:\/\/api\.posters\.meitu\.com\/common\/init\.json
+  phase: response
+  jq: del(.data.vip)

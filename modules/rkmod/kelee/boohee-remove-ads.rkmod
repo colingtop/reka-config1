@@ -1,0 +1,68 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/BooHee_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/BooHee_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-boohee-remove-ads
+  name:
+    zh-Hans: 薄荷健康去广告
+  description: 移除记录页大家都在看、移除各类弹窗，移除广场横幅推广，精简代谢中心页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.boohee.com
+  - bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn
+  - lego.boohee.com
+  - status.boohee.com
+http-rewrites:
+- match: ^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/page_float_bubbles\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/tool_buttons\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.boohee\.com\/app-interface\/v1\/search\/search\?
+  action: reject
+  response: dict
+- match: ^https:\/\/status\.boohee\.com\/api\/v1\/merged_messages$
+  action: reject
+  response: dict
+- match: ^https:\/\/bohe\.sfo-tx-shanghai-01\.saas\.sensorsdata\.cn\/api\/v2\/sfo\/user_popup_configs\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/sensor-banners\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.boohee\.com\/meta-interface\/v2\/index\?
+  phase: response
+  jq: del(.data.recom_cards, .data.recom_btns)
+- match: ^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza\?
+  phase: response
+  jq: del(.data.tabs[1].badge, .data.recommend_ads)
+- match: ^https:\/\/api\.boohee\.com\/open-interface\/v1\/string\/market_page\?title=metabolism_config$
+  phase: response
+  jq: del(.top_banner, .diagnos_config, .partner_hospital, .question_answer, .product, .brand_story)
+script-sources:
+  src-4aded0631f:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/BooHee/BooHee_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除广场推荐页面横幅
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-4aded0631f

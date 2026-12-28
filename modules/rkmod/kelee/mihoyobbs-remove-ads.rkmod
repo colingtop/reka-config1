@@ -1,0 +1,56 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/miHoYoBBS_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/miHoYoBBS_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-mihoyobbs-remove-ads
+  name:
+    zh-Hans: 米游社去广告
+  description: 移除开屏广告、搜索栏热搜及资讯、青少年模式弹窗。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - bbs-api-ab.miyoushe.com
+  - bbs-api.miyoushe.com
+http-rewrites:
+- match: ^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppSplash$
+  action: reject
+  response: dict
+- match: ^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getHotKeywordAndEvent$
+  action: reject
+  response: dict
+- match: ^https:\/\/bbs-api-static\.miyoushe\.com\/search\/api\/search\/pre_keyword\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$
+  phase: response
+  jq: del(.data.resp_map./teenager/api/info, .data.resp_map["/apihub/api/getAppConfig"].data.get_app_config_response.config.is_show_teenager_mode_btn, .data.resp_map["/apihub/api/getAppConfig"].data.get_app_config_response.config.teenager_popup_freq_type)
+- match: ^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppConfig$
+  phase: response
+  replace:
+  - pattern:
+    - data.config.teenager_popup_freq_type
+    - data.config.is_show_teenager_mode_btn
+    value:
+    - 0
+    - 0
+- match: ^https:\/\/bbs-api-ab\.miyoushe\.com\/teenager\/api\/info$
+  phase: response
+  replace:
+  - pattern:
+    - data.is_enabled
+    - data.is_teenager
+    - data.is_force
+    value: ' [false, false, false]'

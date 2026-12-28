@@ -1,0 +1,50 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Beike_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Beike_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-beike-remove-ads
+  name:
+    zh-Hans: 贝壳找房去广告
+  description: 移除开屏广告、弹窗广告、悬浮广告、信息流推广、我家页面的装修推荐。移除我的页面的专属推荐、游戏入口、钱包入口。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apps.api.ke.com
+http-rewrites:
+- match: ^https:\/\/apps\.api\.ke\.com\/config\/config\/bootpage\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/feed\?
+  action: reject
+  response: dict
+- match: ^https:\/\/apps\.api\.ke\.com\/config\/config\/getactivityconfig\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/initData\/mini\?
+  phase: response
+  jq: del(.data.bootpage, .data.bottom_bar_activity)
+- match: ^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\?
+  phase: response
+  jq: del(.data.islandModule)
+- match: ^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\?
+  phase: response
+  jq: del(.data.mainIcons.list[] | select(.indexKey == "coupon"))
+- match: ^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/myhome\/pagedetail\?
+  phase: response
+  jq: .data.moduleList |= map(select(.tab != "myHomeDecorV4"))
+- match: ^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/feed\?
+  phase: response
+  jq: .data.list |= map(select(.cardType == "houseContainer" or .cardType == "houseV2" or .cardType == "houseV3" or .cardType == "rentHouseDiscount" or .cardType == "decorationCase"))

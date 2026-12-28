@@ -1,0 +1,112 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/iQiYi_Video_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/iQiYi_Video_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-iqiyi-video-remove-ads
+  name:
+    zh-Hans: 爱奇艺去广告
+  description: 移除开屏广告、焦点图广告、瀑布流广告、搜索页面广告、移除青少年弹窗，精简底栏和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.iqiyi.com'
+  - -i.vip.iqiyi.com
+rules:
+- IP-CIDR, 103.44.59.54/32, REJECT, no-resolve
+- IP-CIDR, 111.63.147.158/32, REJECT, no-resolve
+- IP-CIDR, 116.211.198.237/32, REJECT, no-resolve
+- DOMAIN-SUFFIX, cupid.iqiyi.com, DIRECT
+- DOMAIN, api.iqiyi.com, REJECT
+- DOMAIN, access.if.iqiyi.com, REJECT
+http-rewrites:
+- match: ^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\?
+  action: reject
+  response: dict
+- match: ^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\?
+  action: reject
+  response: dict
+- match: ^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\?
+  action: reject
+  response: dict
+- match: ^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\?
+  action: reject
+  response: dict
+- match: ^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/cards\.iqiyi\.com\/views_home\/3\.0\/qy_home\?
+  phase: response
+  jq: del(.base.statistics)
+- match: ^https:\/\/cards\.iqiyi\.com\/views_home\/3\.0\/qy_home\?
+  phase: response
+  jq: del(.cards[] | select(.alias_name == "focus" or .alias_name == "ad_mobile_flow" or .alias_name == "ad_trueview"))
+- match: ^https:\/\/cards\.iqiyi\.com\/views_category\/3\.0\/category_home\?
+  phase: response
+  jq: del(.base.statistics | select(.ad_str)) | del(.cards[] | select(.alias_name == "entrence_focus" or .alias_name == "ad_trueview"))
+- match: ^https:\/\/cards\.iqiyi\.com\/waterfall(-plt)?\/3\.0\/feed\?
+  phase: response
+  jq: del(.base.statistics | select(.ad_str)) | del(.. | select(.block_class?))
+- match: ^https:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\?
+  phase: response
+  jq: del(.kv_pair.activity_tab)
+- match: ^https:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\?
+  phase: response
+  jq: del(.cards[] | select(.alias_name == "play_vip_promotion" or .alias_name == "play_detail_tag" or .alias_name == "play_chat_entrance" or .alias_name == "play_ad_no_vip" or .alias_name == "play_vertical_short_video" or .alias_name == "play_rap_custom" or .alias_name == "play_topical_tab" or .alias_name == "play_vertical" or .alias_name == "play_water_fall_like")) | del(.. | select(.block_class?))
+- match: ^https:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/long_video_comments\?
+  phase: response
+  jq: ''
+- match: ^https:\/\/cards\.iqiyi\.com\/views_search\/3\.0\/hot_query_search\?
+  phase: response
+  jq: .cards |= map(select(.alias_name as $name | $name != "ad_trueview" and $name != "ad_mobile_flow" and $name != "search_mid_text_ad")) | if .base.statistics.ad_str? then del(.base.statistics) else . end
+- match: ^https?:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/long_video_comments\?
+  phase: response
+  jq: .cards |= map(select(has("alias_name")))
+- match: ^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/bottom_theme\?
+  phase: response
+  jq: del(.theme_list)
+- match: ^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/bottom_theme\?
+  phase: response
+  jq: .cards |= map(.items |= map(select(.other.bottom_tab_type == "rec" or .other.bottom_tab_type == "my")))
+- match: ^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/home_top_menu\?
+  phase: response
+  jq: .nav_group_data[].nav_list |= map(select(. == "0" or . == "2" or . == "1007" or . == "1" or . == "6" or . == "3"))
+- match: ^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?
+  phase: response
+  jq: del(.content.resource.cast_device_ad)
+- match: ^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?
+  phase: response
+  replace:
+  - pattern:
+    - content.switchs.app_ad.app_ad_enable
+    - content.switchs.app_ad.app_ad_duration
+    - content.switchs.ios_tech.kPreadAdHintSwitch
+    - content.switchs.ios_tech.ad_download
+    - content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G
+    value:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+- match: ^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?
+  phase: response
+  jq: del(.adSlots)
+- match: ^https?:\/\/search\.video\.iqiyi\.com\/q\?
+  phase: response
+  jq: del(.data)
+- match: ^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\?
+  phase: response
+  jq: .data |= map(select(.statistic.block != "wd_liebiao_2") | select(all(.menuList[]?.statistic2.block; . != "wd_liebiao_3")))

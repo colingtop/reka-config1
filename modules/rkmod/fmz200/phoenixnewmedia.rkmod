@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partF/PhoenixNewMedia.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partF/PhoenixNewMedia.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-phoenixnewmedia
+  name:
+    zh-Hans: 凤凰新媒体
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,stadig.ifeng.com,REJECT
+- DOMAIN-SUFFIX,stadig0.ifeng.com,REJECT
+- DOMAIN-SUFFIX,exp.3g.ifeng.com,REJECT
+- DOMAIN-SUFFIX,ifengad.3g.ifeng.com,REJECT
+- DOMAIN-SUFFIX,dmpclick.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,dol.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,dolphin.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,ids.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,ids1.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,iis1.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,iis3g.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,mfp.deliver.ifeng.com,REJECT
+- DOMAIN-SUFFIX,api.iapps.ifeng.com,REJECT
+- DOMAIN-SUFFIX,api.newad.ifeng.com,REJECT
+- DOMAIN-SUFFIX,cz.ifeng0.com,REJECT
+- DOMAIN-SUFFIX,c0.ifengimg.com,REJECT
+- DOMAIN-SUFFIX,c1.ifengimg.com,REJECT

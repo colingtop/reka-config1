@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YueDanBa_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YueDanBa_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-yuedanba-remove-ads
+  name:
+    zh-Hans: 省钱快报去广告
+  description: 移除开屏广告、横幅广告、商品推荐，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.17gwx.com
+http-rewrites:
+- match: ^https:\/\/api\.17gwx\.com\/v2\/base\/app\/ad\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.17gwx\.com\/v2\/growth\/popup\/remind$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.17gwx\.com\/v2\/recommend\/feed\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.17gwx\.com\/v2\/homepage\/feed\/similarList\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.17gwx\.com\/operate\/elements\?
+  phase: response
+  jq: .data |= with_entries(select(.key | test("home_mid_many|home_mid_banner_multi|user_center_slide_show_pic|newfeed_detail_oper_middle|main_rebate_banner|zhekou_coupon_detail_oper|zhekou_jdcoupon_detail_oper|zhekou_vipcoupon_detail_oper|zhekou_pddcoupon_detail_oper") | not))

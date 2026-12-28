@@ -1,0 +1,69 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/FenBi_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/FenBi_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-fenbi-remove-ads
+  name:
+    zh-Hans: 粉笔去广告
+  description: 移除开屏广告、弹窗广告、悬浮广告、热门搜索，移除底栏皮肤，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - hera-webapp.fenbi.com
+  - ke.fenbi.com
+  - keapi.fenbi.com
+  - market-api.fenbi.com
+http-rewrites:
+- match: ^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_banners\?
+  action: reject
+  response: dict
+- match: ^https:\/\/market-api\.fenbi\.com\/(iphone|ipad)\/v1\/assistant\/info\?
+  action: reject
+  response: dict
+- match: ^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=2
+  action: reject
+  response: dict
+- match: ^https:\/\/keapi\.fenbi\.com\/app\/iphone\/\w+\/reddot\?
+  action: reject
+  response: dict
+- match: ^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/timetable\/today_with_public_episodes\?
+  action: reject
+  response: dict
+- match: ^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/topic\/hotquery\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/explore\/consts\?
+  action: reject
+  response: dict
+- match: ^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/announcement\/hotquery\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/user_member\/entry\?
+  action: reject
+  response: dict
+- match: ^https:\/\/market-api\.fenbi\.com\/(iphone|ipad)\/v1\/assistant\/my\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/recommend\/info\?
+  phase: response
+  jq: del(.data.rollingBanner)
+- match: ^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\?
+  phase: response
+  jq: del(.data.bottomIconInfos.position.iconDefaultUrl, .data.bottomIconInfos.position.iconSelectedUrl, .data.bottomIconInfos.position.nightModeIconDefaultUrl, .data.bottomIconInfos.position.nightModeIconSelectedUrl)
+map-local:
+- match: ^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=1
+  data-type: json
+  data: '{"code":1,"msg":"","data":{"positionResourceType":1,"payload":{"items":[{"id":17868,"courseSetId":2,"content":"妹子图","imageUrl":"https://i.im.ge/2025/11/24/4DrVp0.mm.png","url":"null","redirectType":1,"ordinal":8,"createdTime":1746799144383,"startTime":1759850171000,"endTime":4070880000000,"type":0,"bizType":4}],"count":1}}}'

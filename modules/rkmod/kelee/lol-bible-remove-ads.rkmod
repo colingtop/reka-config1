@@ -1,0 +1,43 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/LOL_Bible_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/LOL_Bible_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-lol-bible-remove-ads
+  name:
+    zh-Hans: 掌上英雄联盟去广告
+  description: 移除开屏广告、弹窗推广、搜索热搜、搜索热榜、底栏推广图标。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - mlol.qt.qq.com
+http-rewrites:
+- match: ^https:\/\/mlol\.qt\.qq\.com\/go\/recommend\/platstrongshell\?
+  action: reject
+  response: dict
+- match: ^https:\/\/mlol\.qt\.qq\.com\/go\/club\/match\/get_ai_search_words$
+  action: reject
+  response: dict
+- match: ^https:\/\/mlol\.qt\.qq\.com\/go\/mlol_news\/search\/varcache_hotV\d\?
+  action: reject
+  response: dict
+- match: ^https:\/\/mlol\.qt\.qq\.com\/go\/customize_search\/article_rank_tab\?
+  action: reject
+  response: dict
+- match: ^https:\/\/mlol\.qt\.qq\.com\/go\/customize_search\/article_rank\?
+  action: reject
+  response: dict
+- match: ^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/bottomtab_tip\?
+  action: reject
+  response: dict

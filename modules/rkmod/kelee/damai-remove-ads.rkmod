@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Damai_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Damai_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-damai-remove-ads
+  name:
+    zh-Hans: 大麦去广告
+  description: 移除开屏广告、轮播图广告和弹窗广告，移除搜索填充词和专属推荐。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - acs.m.taobao.com
+http-rewrites:
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome\/
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.user\.my\.content\.get\/
+  phase: response
+  jq: del(.data.banner, .data.performFilmVip.userProfitList)
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.mypage\.feed\/
+  phase: response
+  jq: del(.data.feedCard)
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.aristotle\.get\/
+  phase: response
+  jq: del(.data.data.top.keywords)

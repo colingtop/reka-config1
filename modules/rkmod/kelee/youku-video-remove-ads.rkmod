@@ -1,0 +1,57 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YouKu_Video_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YouKu_Video_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-youku-video-remove-ads
+  name:
+    zh-Hans: 优酷视频去广告
+  description: 移除开屏广告、视频广告、信息流广告。其余广告由于请求已加密，故无法移除。
+  version: 1.0.0
+  author: 可莉🅥, RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - push.m.youku.com
+  - un-acs.youku.com
+rules:
+- DOMAIN, push.m.youku.com, DIRECT
+- DOMAIN, un-acs.youku.com, DIRECT
+- DOMAIN, dorangesource.alicdn.com, DIRECT
+- DOMAIN, h-adashx.ut.taobao.com, REJECT
+- DOMAIN, adx-core.youku.com, REJECT
+- DOMAIN, adx-open-service.youku.com, REJECT
+- DOMAIN, yk-ssp.ad.youku.com, REJECT
+- DOMAIN, cad.youku.com, REJECT
+- DOMAIN, ykad-data.youku.com, REJECT
+- DOMAIN, yk-ssp.ad.youku.com, REJECT
+- DOMAIN, amdc.m.youku.com, REJECT
+- DOMAIN, cad.youku.com, REJECT
+- DOMAIN, nbsdk-baichuan.alicdn.com, REJECT
+- DOMAIN, youku-crm-product.youku.com, REJECT
+- DOMAIN, dr-danmu.youku.com, REJECT
+- DOMAIN, group-ssl-danmu-ori.youku.com, REJECT
+- DOMAIN, m.atm.youku.com, REJECT
+- DOMAIN, mc.atm.youku.com, REJECT
+- DOMAIN, vali-g1.cp31.ott.cibntv.net, REJECT
+- DOMAIN, vali-ugc.cp31.ott.cibntv.net, REJECT
+- DOMAIN-SUFFIX, iyes.youku.com, REJECT
+- DOMAIN, adsmind.ugdtimg.com, REJECT
+- DOMAIN, pre-acs.youku.com, REJECT
+- DOMAIN, youku-acs.m.taobao.com, REJECT
+body-rewrites:
+- match: ^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get
+  phase: response
+  jq: del(.data.data.ad, .data.data.watermark, .data.data.ykad)
+- match: ^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\?
+  phase: response
+  jq: del(.data.tipContent, .data.tipContentNew)

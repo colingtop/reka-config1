@@ -1,0 +1,75 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Keep.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Keep.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-keep
+  name:
+    zh-Hans: Keep
+  description: 课程预览&直播课&会员&去广告
+  version: 1.0.0
+  author: WeiGiegie,Kelee
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*keep*'
+  - 101.42.124.*
+  - 162.14.5.*
+  - 42.187.199.*
+  - api.gotokeep.com
+  - kad.gotokeep.com
+rules:
+- DOMAIN, httpdns.n.netease.com, REJECT
+- DOMAIN, httpdns.calorietech.com, REJECT
+- DOMAIN, hc-ssp.sm.cn, REJECT
+http-rewrites:
+- match: ^https:\/\/api\.gotokeep\.com\/search\/v6\/default\/keyword\/list
+  action: reject
+  response: dict
+- match: ^https:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v1\/ad
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/guide-webapp\/v1\/popup\/getPopUp
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/followPage
+  phase: response
+  jq: .data = {}
+- match: ^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/entryDetail
+  phase: response
+  jq: .data = {}
+script-sources:
+  src-0c4d18f881:
+    url: https://raw.githubusercontent.com/WeiGiegie/666/main/keep.js
+    interval: 86400
+  src-f7ff89676d:
+    url: https://gitlab.com/lodepuly/vpn_tool/-/raw/master/Resource/Script/Keep/Keep_remove_ads.js
+    interval: 86400
+scripts:
+- id: keep-14
+  name: keep_14
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/(api|kit).gotokeep\.com\/(nuocha|gerudo|athena|nuocha\/plans|suit\/v5\/smart|kprime\/v4\/suit\/sales)\/
+  requires-body: true
+  timeout: 60
+  source: src-0c4d18f881
+- id: mod
+  name: 移除首页活动标签
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/api\.gotokeep\.com\/config\/v3\/basic
+  requires-body: true
+  source: src-f7ff89676d

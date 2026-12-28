@@ -1,0 +1,79 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/youtube.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/youtube.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-youtube
+  name:
+    zh-Hans: YouTube增强
+  description: https://github.com/Maasea/sgmodule/blob/master/YouTube.Enhance.sgmodule
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  'true':
+    type: string
+    default: ''
+    label: 屏蔽选段按钮:true
+  shorts-true:
+    type: string
+    default: ''
+    label: 屏蔽Shorts按钮:true
+  'off':
+    type: string
+    default: ''
+    label: 字幕翻译语言:off
+  'false':
+    type: string
+    default: ''
+    label: 启用调试模式:false
+mitm:
+  hostnames:
+  - '*.googlevideo.com'
+  - youtubei.googleapis.com
+script-sources:
+  src-04dccae45a:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js
+    interval: 86400
+  src-fc4dae9da2:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+    interval: 86400
+scripts:
+- id: youtube-response
+  name: youtube.response
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$
+  requires-body: true
+  binary-body-mode: true
+  argument: '{"captionLang":"{{arg.字幕翻译语言}}","blockUpload":{{arg.屏蔽上传按钮}},"blockImmersive":{{arg.屏蔽选段按钮}},"blockShorts":{{arg.屏蔽Shorts按钮}},"debug":{{arg.启用调试模式}}}'
+  source: src-04dccae45a
+- id: youtube-request-init
+  name: youtube.request.init
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*
+  requires-body: true
+  binary-body-mode: true
+  argument: '{"captionLang":"{{arg.字幕翻译语言}}"}'
+  source: src-fc4dae9da2
+- id: youtube-request-log-event
+  name: youtube.request.log_event
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event
+  requires-body: true
+  binary-body-mode: true
+  source: src-fc4dae9da2

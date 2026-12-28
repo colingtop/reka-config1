@@ -1,0 +1,46 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/JD_Price.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/JD_Price.lpx
+# Category: 凭据获取 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-jd-price
+  name:
+    zh-Hans: 京东比价
+  description: 首次使用需安装慢慢买应用，之后点击进入[我的]页面以捕获Cookie，捕获成功后方可在商品详情页面查看比价内容。
+  version: 1.0.0
+  author: wf021325, githubdulong, mw418
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 凭据获取
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apapia-sqk-weblogic.manmanbuy.com
+  - in.m.jd.com
+script-sources:
+  src-729ee9f7b6:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/JD/JD_Price.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 捕获令牌
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  timeout: 10
+  source: src-729ee9f7b6
+- id: mod-2
+  name: 京东比价
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  timeout: 10
+  source: src-729ee9f7b6

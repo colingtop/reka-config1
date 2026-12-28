@@ -1,0 +1,23 @@
+# Converted to reka .rkmod from Moli-X/Resources Surge/Module/Skip_Proxy.sgmodule
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Surge/Module/Skip_Proxy.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-skip-proxy
+  name:
+    zh-Hans: Skip Proxy Lists
+  description: 跳过部分应用的代理检测
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: tool
+  tags:
+  - 工具
+  - Moli-X/Resources
+  - sgmodule
+  platforms:
+  - ios
+  - macos

@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/SuZhouCitizenCard_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/SuZhouCitizenCard_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-suzhoucitizencard-remove-ads
+  name:
+    zh-Hans: 智慧苏州去广告
+  description: 移除开屏广告、横幅，移除信息流推广。
+  version: 1.0.0
+  author: xream
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - newapp2.szsmk.com
+map-local:
+- match: ^https?:\/\/newapp2\.szsmk\.com\/app\/config\/queryMainAd
+  data-type: json
+  data: '{"message":"操作成功","main_ad_list":[],"code":"000000"}'
+- match: ^https?:\/\/newapp2\.szsmk\.com\/app\/config\/(queryCarousel|queryRecommendation)\/
+  data-type: json
+  data: '{"code":"000000","message":"操作成功","list":[]}'

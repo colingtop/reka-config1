@@ -1,0 +1,141 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/PinDuoDuo_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/PinDuoDuo_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-pinduoduo-remove-ads
+  name:
+    zh-Hans: 拼多多去广告
+  description: 移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。
+  version: 1.0.0
+  author: ZenmoFeiShi, 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.pinduoduo.com
+  - m.pinduoduo.net
+rules:
+- AND, ((URL-REGEX, "^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?"), (USER-AGENT, "*com.xunmeng.pinduoduo*")), REJECT
+- AND, ((URL-REGEX, "^http:\/\/\[[0-9a-fA-F:]+\]\/d(\d)?\?"), (USER-AGENT, "*com.xunmeng.pinduoduo*")), REJECT
+- AND, ((DOMAIN, api.pinduoduo.com), (PROTOCOL, QUIC)), REJECT
+- DOMAIN, titan.pinduoduo.com, REJECT
+- DOMAIN, xg.pinduoduo.com, REJECT
+- DOMAIN, cdl-1.pddpic.com, REJECT
+- DOMAIN, titan.pinduoduo.com, REJECT
+- DOMAIN, cdl-p2.pddpic.com, REJECT
+- DOMAIN, cd-1.pddpic.com, REJECT
+- DOMAIN, apm.pinduoduo.com, REJECT
+- DOMAIN, th-b.pinduoduo.com, REJECT
+- DOMAIN, ta.pinduoduo.com, REJECT
+- DOMAIN, th.pinduoduo.com, REJECT
+- DOMAIN, th-a.pinduoduo.com, REJECT
+- DOMAIN, ta-a.pinduoduo.com, REJECT
+- DOMAIN, meta.pinduoduo.com, REJECT
+- DOMAIN, apm-a.pinduoduo.com, REJECT
+http-rewrites:
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/unrated_order_for_unreceived_tab\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/query_order_list_tabs_element\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_express_group\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/search_hotquery\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/new_chat_group\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/goods\/back_up\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/personal\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/brand-olay\/goods_detail\/bybt_guide\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/engels\/reviews\/require\/append\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/my_order_group\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/likes\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/phantom\/gbdbpdv\/extra\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/manufacturer\/cross\/shortcut\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/dunkirk\/liveactivity\/push\/create\/url\/report\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/engels\/wait\/receive\/review\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/buffon\/nasus\/recommend\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v2\/query\/goods_detail_with_tags\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
+  phase: response
+  jq: del(.result.dy_module.irregular_banner_dy, .result.icon_set, .result.search_bar_hot_query, .result.dy_module.irregular_banner_dy)
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
+  phase: response
+  jq: .result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))
+- match: ^https:\/\/api\.pinduoduo\.com\/search\?
+  phase: response
+  jq: del(.expansion)
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?
+  phase: response
+  jq: del(.monthly_card_entrance, .personal_center_style_v2_vo, .icon_set.icons, .icon_set.top_personal_icons, .personal_banner)
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?
+  phase: response
+  jq: del(.bottom_section_list, .ui.bottom_section, .ui.live_section.float_info)
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\?
+  phase: response
+  jq: del(.data.goods_list)
+- match: ^https:\/\/api\.pinduoduo\.com\/order\/
+  phase: response
+  jq: del(.marketing_banner_vo, .shipping.banner_above_recommend)
+- match: ^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\?
+  phase: response
+  jq: .orders |= map(.order_buttons |= map(del(.order_growth_tip)))
+script-sources:
+  src-b94a785b83:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/PinDuoDuo/PinDuoDuo_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除扫码取件页面商品推荐及弹窗
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b94a785b83

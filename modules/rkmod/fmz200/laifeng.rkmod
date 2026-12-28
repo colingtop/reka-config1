@@ -1,0 +1,29 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partL/LaiFeng.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partL/LaiFeng.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-laifeng
+  name:
+    zh-Hans: LaiFeng
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: enhance
+  tags:
+  - 功能增强
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.jxedt.com
+  - api.laifeng.com
+http-rewrites:
+- match: ^https?:\/\/api\.laifeng\.com\/v\d\/start\/ads
+  action: reject
+  response: error

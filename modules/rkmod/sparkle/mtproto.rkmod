@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/mtproto.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/mtproto.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [mtproto] (5 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-mtproto
+  name:
+    zh-Hans: MTProto
+  description: 优化 Telegram 转圈问题
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  interface-127-0-0-1:
+    type: string
+    default: ''
+    label: interface:127.0.0.1
+  port-5753:
+    type: string
+    default: ''
+    label: port:5753
+  secret-dd0123456789abcdef0123456789abcdef:
+    type: string
+    default: ''
+    label: secret:dd0123456789abcdef0123456789abcdef
+  ipv6-false:
+    type: string
+    default: ''
+    label: ipv6:false
+  dc-config-url-https-ruleset-skk-moe-internal-mtproto-dc-config-json:
+    type: string
+    default: ''
+    label: dc-config-url:https://ruleset.skk.moe/Internal/mtproto-dc-config.json

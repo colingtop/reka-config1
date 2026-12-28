@@ -1,0 +1,59 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/FinanceNews_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/FinanceNews_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-financenews-remove-ads
+  name:
+    zh-Hans: 华尔街见闻去广告
+  description: 移除开屏广告、文末广告、信息流广告，精简底栏。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-one-wscn.awtmt.com
+http-rewrites:
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/kvconfig\/items\/search_keywords_wscnvip$
+  action: reject
+  response: dict
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/search\/hotsearch\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/hot\?
+  action: reject
+  response: dict
+- match: ^https:\/\/wallstreetcn\.com\/app-faas\/coupon\/user\/search\/popup$
+  action: reject
+  response: dict
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/lives\/relateddata\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/relateddata\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/carousel\/information-flow\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/kvconfig\/items\/tabbarconfig1$
+  phase: response
+  jq: .data.items |= [.[] | select(.key == "news" or .key == "live")]
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/
+  phase: response
+  jq: del(.data.recommend_vip_img_uri)
+- match: ^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$
+  phase: response
+  jq: del(.data.vip_article)

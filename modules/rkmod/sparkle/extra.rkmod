@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/extra.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/extra.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (6 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-extra
+  name:
+    zh-Hans: Extra
+  description: Optional configuration
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  allow-wifi-access-allow-wifi-access:
+    type: string
+    default: ''
+    label: allow-wifi-access:allow-wifi-access
+  allow-hotspot-access-allow-hotspot-access:
+    type: string
+    default: ''
+    label: allow-hotspot-access:allow-hotspot-access
+  external-controller-access-external-controller-access:
+    type: string
+    default: ''
+    label: external-controller-access:external-controller-access
+  http-api-http-api:
+    type: string
+    default: ''
+    label: http-api:http-api

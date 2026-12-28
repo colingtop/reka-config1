@@ -1,0 +1,50 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/CCLive_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/CCLive_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-cclive-remove-ads
+  name:
+    zh-Hans: CC直播去广告
+  description: 移除信息流推广和横幅，精简顶部标签。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.cc.163.com
+  - appapi.cc.163.com
+  - cc.163.com
+  - mshare.cc.163.com
+http-rewrites:
+- match: ^https:\/\/cc\.163\.com\/act\/m\/daily\/ad_
+  action: reject
+  response: error
+- match: ^http:\/\/mshare\.cc\.163\.com\/mshare\/startadv_mobile_v\d\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appapi\.cc\.163\.com\/v\d\/mixfloatingwindow\/floating_windows\?
+  action: reject
+  response: dict
+- match: ^http:\/\/api\.cc\.163\.com\/v1\/mpopuprecommend\/exit_room_conf$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.cc\.163\.com\/v\d\/mgamenavigation\/navigation_list\?
+  phase: response
+  jq: .data.info_list |= map(select(.name == "关注" or .name == "推荐" or .name == "视频" or .name == "全部"))
+- match: ^https:\/\/api\.cc\.163\.com\/v\d\/mgamerecpage\/recommend_page\?
+  phase: response
+  jq: .data.plugins|=map(select(.module_type!="banner"))|.data.plugins|=map(select(.module_type!="show_list"))|.data.plugins|=map(select(.title!="推荐品类"))
+- match: ^https:\/\/api\.cc\.163\.com\/v\d\/entpage\/live_navbar_mobile\/ios\?
+  phase: response
+  jq: .data.top_nav |= map(select(.cn_name == "推荐" or .cn_name == "星秀" or .cn_name == "心动交友"))

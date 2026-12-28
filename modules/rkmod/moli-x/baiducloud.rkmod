@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Baiducloud.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Baiducloud.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-baiducloud
+  name:
+    zh-Hans: 百度云加速
+  description: 百度网盘解锁在线视频倍率/清晰度
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - pan.baidu.com
+script-sources:
+  src-e8f72c2110:
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/BaiduCloud.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 百度云加速
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: https:\/\/pan\.baidu\.com\/rest\/2\.0\/membership\/user
+  requires-body: true
+  source: src-e8f72c2110

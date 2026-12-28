@@ -1,0 +1,47 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KingdeeMyMoney_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KingdeeMyMoney_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kingdeemymoney-remove-ads
+  name:
+    zh-Hans: 随手记去广告
+  description: 移除开屏广告、神象云账本内部广告、我的页面广告，移除社区入口。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.feidee.net
+  - community.feidee.com
+  - tg.feidee.com
+  - yun.feidee.net
+  - yunmk.feidee.net
+http-rewrites:
+- match: ^https:\/\/tg\.feidee\.com\/online_ad\/api\/search\.do$
+  action: reject
+  response: dict
+- match: ^https:\/\/yunmk\.feidee\.net\/cab-market-ws\/market\/v2\/contents$
+  action: reject
+  response: dict
+- match: ^https:\/\/tg\.feidee\.com\/vis-ad-engine-ws\/api\/v2\/ads\/.+esultNum
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.feidee\.net\/v1\/configs\/client\/configs
+  action: reject
+  response: error
+- match: ^https:\/\/tg\.feidee\.com\/vis-ad-engine-ws\/api\/show
+  action: reject
+  response: dict
+- match: ^https:\/\/yun\.feidee\.net\/cab-periodic-activity-ws\/terminal\/v1\/members\/status
+  action: reject
+  response: dict

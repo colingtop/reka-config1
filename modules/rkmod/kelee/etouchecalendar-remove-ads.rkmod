@@ -1,0 +1,50 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/EtouchEcalendar_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/EtouchEcalendar_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-etouchecalendar-remove-ads
+  name:
+    zh-Hans: 中华万年历去广告
+  description: 移除开屏广告、弹窗、信息流推广，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - client-lz.rili.cn
+  - v0-client-lz.rili.cn
+rules:
+- DOMAIN, sdk.ad.sfys365.com, REJECT
+http-rewrites:
+- match: ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_entrance\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\/question_spots\/panel\?
+  action: reject
+  response: dict
+- match: ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/jujia\/flow\?
+  action: reject
+  response: dict
+- match: ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/album\/hl_card\?
+  action: reject
+  response: dict
+- match: ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\/overview\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/cal_module\/(datas|config)\?
+  phase: response
+  jq: .data |= map(select(.module_name as $name | ["实用工具","会员下icon","天气页面_右上角图标","天气页面_24小时","天气页面_15日","每日插屏","下拉屏保","星座Tab（黄历页）"] | index($name) != null))
+- match: ^http:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool\?
+  phase: response
+  jq: .data |= map((.layout |= map(select(.key_name == "实用工具" or .key_name == "会员下icon" or .key_name == "天气页面_右上角图标" or .key_name == "天气页面_24小时" or .key_name == "天气页面_15日" or .key_name == "每日插屏" or .key_name == "下拉屏保" or .key_name == "星座Tab（黄历页）"))) | select(.layout | length > 0))

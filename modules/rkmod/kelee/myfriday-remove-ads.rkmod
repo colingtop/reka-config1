@@ -1,0 +1,24 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MyFriday_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MyFriday_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-myfriday-remove-ads
+  name:
+    zh-Hans: 超级课程表去广告
+  description: 移除开屏广告、首页头图、悬浮挂件。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN, ad.myfriday.cn, REJECT
+- IP-CIDR, 182.92.244.70/32, REJECT, no-resolve

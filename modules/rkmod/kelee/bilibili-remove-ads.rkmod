@@ -1,0 +1,160 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Bilibili_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Bilibili_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [argument] (5 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-bilibili-remove-ads
+  name:
+    zh-Hans: 哔哩哔哩去广告
+  description: 过滤哔哩哔哩广告、移除青少年模式弹窗和交互式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议iOS 15以上设备使用，且必须启用MitM-over-HTTP/2功能。\n\n空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。
+  version: 1.0.0
+  author: kokoryh
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  displayuplist:
+    type: string
+    default: select, "show", "hide", "auto", tag=[动态]中[最常访问]的显示方式, desc=auto：仅当列表中存在直播状态时显示；show：始终显示；hide：始终隐藏。
+    label: displayUpList
+  purifycomment:
+    type: string
+    default: switch, true, false, tag=移除评论区置顶广告, desc=移除评论区置顶广告
+    label: purifyComment
+  optimizerequest:
+    type: string
+    default: switch, true, false, tag=优化评论区加载异常, desc=尝试解决评论区加载异常的问题
+    label: optimizeRequest
+  sponsorblock:
+    type: string
+    default: switch, false, true, tag=空降助手, desc=用于跳过视频中的广告
+    label: sponsorBlock
+  loglevel:
+    type: string
+    default: select, "off", "error", "warn", "info", "debug", tag=日志等级, desc=脚本的日志输出等级
+    label: logLevel
+mitm:
+  hostnames:
+  - api.bilibili.com
+  - api.live.bilibili.com
+  - app.bilibili.com
+  - grpc.biliapi.net
+  - line3-h5-mobile-api.biligame.com
+rules:
+- DOMAIN, bsbsb.top, PROXY
+- DOMAIN, api.biliapi.com, REJECT
+- DOMAIN, app.biliapi.com, REJECT
+- DOMAIN, api.biliapi.net, REJECT
+- DOMAIN, app.biliapi.net, REJECT
+- AND, ((DOMAIN-SUFFIX, chat.bilibili.com), (OR, ((DOMAIN-KEYWORD, stun), (DOMAIN-KEYWORD, tracker), (DOMAIN-KEYWORD, p2p)))), REJECT
+http-rewrites:
+- match: ^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\?
+  action: reject
+  response: dict
+header-rewrites:
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Teenagers\/ModeStatus|Search\/DefaultWords)|view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(PlayPause|ViewEndPage))$
+  phase: response
+  op: add
+  name: grpc-status
+  value: '0'
+body-rewrites:
+- match: ^https:\/\/api\.bilibili\.com\/x\/pd-proxy\/tracker\?
+  phase: response
+  jq: .data[][]?="stun.chat.bilibili.com:3478"
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(show|event\/list2)\?
+  phase: response
+  jq: .data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end)
+- match: ^https:\/\/app\.bilibili\.com\/x\/resource\/show\/tab\/v2\?
+  phase: response
+  jq-url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/jq/Bilibili/tab_Bilibili_remove_ads.jq
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\?
+  phase: response
+  jq: if .data.items then .data.items |= map(select((.banner_item == null) and (.ad_info == null) and (.card_goto == "av") and (.card_type | IN("small_cover_v2", "large_cover_single_v9", "large_cover_v1")))) end
+- match: ^https:\/\/api\.bilibili\.com\/pgc\/view\/v2\/app\/season\?
+  phase: response
+  jq: del(.data.payment)
+- match: ^https:\/\/api\.bilibili\.com\/pgc\/page\/channel\?
+  phase: response
+  jq: .data.modules |= map(select(.type != "TIP") | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\?
+  phase: response
+  jq: if .data.items then .data.items |= map(select((.ad_info == null) and (.card_goto | IN("vertical_ad_av", "vertical_ad_live", "vertical_ad_picture") | not)) | del(.story_cart_icon, .free_flow_toast, .image_infos, .course_info, .game_info)) end
+- match: ^https:\/\/api\.live\.bilibili\.com\/xlive\/open-interface\/v2\/tracker\/conf\?
+  phase: response
+  jq: .data.domains=["wss://tracker.chat.bilibili.com"]
+- match: ^https:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?
+  phase: response
+  jq: del(.data.common_equip)
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/account\/mine(\/ipad)?\?
+  phase: response
+  jq-url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/jq/Bilibili/mine_Bilibili_remove_ads.jq
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?
+  phase: response
+  jq: '.data.vip |= if . != null and .status == 0 then . + { status: 1, type: 2, due_date: 9005270400000, role: 15 } else . end'
+map-local:
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\?
+  data-type: text
+  data: '{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}'
+- match: ^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\?
+  data-type: text
+  data: '{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}'
+- match: ^https:\/\/ap[ip]\.bilibili\.com\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|v2\/search\/square|vip\/ads\/materials)\?
+  data-type: text
+  data: '{"code":-404,"message":"-404","ttl":1,"data":null}'
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$
+  data-type: text
+  data: AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$
+  data-type: text
+  data: AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE=
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(PlayPause|ViewEndPage))$
+  data-type: text
+  data: AAAAAAA=
+script-sources:
+  src-4dcdca2822:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bilibili/Bilibili_proto_request_kokoryh.js
+    interval: 86400
+  src-e963ea6b7f:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bilibili/Bilibili_proto_response_kokoryh.js
+    interval: 86400
+  src-0ba8d11d99:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bilibili/Bilibili_json_kokoryh.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 哔哩哔哩去广告
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-4dcdca2822
+- id: mod-2
+  name: 哔哩哔哩去广告
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-4dcdca2822
+- id: mod-3
+  name: 哔哩哔哩去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-e963ea6b7f
+- id: mod-4
+  name: 移除直播间广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-0ba8d11d99

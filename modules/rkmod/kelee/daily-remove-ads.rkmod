@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Daily_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Daily_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-daily-remove-ads
+  name:
+    zh-Hans: 推栏去广告
+  description: 过滤推栏广告
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - m.pvp.xoyo.com
+body-rewrites:
+- match: ^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping$
+  phase: response
+  jq: del(.data.splashConf, .data.splashConfNew)

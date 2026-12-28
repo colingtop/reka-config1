@@ -1,0 +1,99 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partD/DingDongMaiCai.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partD/DingDongMaiCai.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-dingdongmaicai
+  name:
+    zh-Hans: 叮咚买菜
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  ddmc-enable-true:
+    type: string
+    default: ''
+    label: ddmc_enable:true
+mitm:
+  hostnames:
+  - gw.api.ddxq.mobi
+  - maicai.api.ddxq.mobi
+  - user.api.ddxq.mobi
+rules:
+- DOMAIN,trackercollect.ddxq.mobi,REJECT
+- DOMAIN,ddfs-public.ddimg.mobi,REJECT
+- DOMAIN,rttrack.ddxq.mobi,REJECT
+http-rewrites:
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/
+  action: reject
+  response: error
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/getHomeAdPop
+  action: reject
+  response: error
+- match: ^https?:\/\/gw\.api\.ddxq\.mobi\/vip-app-service\/vip\/my\/page\/advertising
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails
+  phase: response
+  replace:
+  - pattern: suspension
+    value: fmz200
+map-local:
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/vip\/getVipAd
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/queryMyPagePopup
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/userLike
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/cart\/vipGuide
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/order\/getRecommend
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-709a543ce2:
+    url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 叮咚买菜
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/(?>bottomNavi|homeFlowDetail)
+  requires-body: true
+  timeout: 60
+  source: src-709a543ce2
+- id: mod-2
+  name: 叮咚买菜
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig
+  requires-body: true
+  timeout: 60
+  source: src-709a543ce2
+- id: mod-3
+  name: 叮咚买菜
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/user\.api\.ddxq\.mobi\/userportal-service\/api\/v\d\/user\/queryMyPage
+  requires-body: true
+  timeout: 60
+  source: src-709a543ce2

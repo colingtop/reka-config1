@@ -1,0 +1,179 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partX/Xiaohongshu.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partX/Xiaohongshu.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-xiaohongshu
+  name:
+    zh-Hans: 小红书
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  xhs-enable-true:
+    type: string
+    default: ''
+    label: xhs_enable:true
+mitm:
+  hostnames:
+  - ci.rnote.com
+  - ci.xiaohongshu.com
+  - edith.rnote.com
+  - edith.xiaohongshu.com
+  - rec.rnote.com
+  - rec.xiaohongshu.com
+  - so.rnote.com
+  - so.xiaohongshu.com
+  - www.rnote.com
+  - www.xiaohongshu.com
+rules:
+- DOMAIN,ads-img-qc.xhscdn.com,REJECT
+- DOMAIN,ads-video-al.xhscdn.com,REJECT
+- DOMAIN,ads-video-qc.xhscdn.com,REJECT
+- DOMAIN,t-ads.xiaohongshu.com,REJECT
+- AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT
+map-local:
+- match: ^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action)
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/guide\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/detailfeed\/preload\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/guide\/user_banner
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery)
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/ci\.(xiaohongshu|rnote)\.com\/system_config\/watermark
+  data-type: tiny-gif status-code=200
+  data: ''
+script-sources:
+  src-844b5ae36c:
+    url: https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 小红书搜索页
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner|hot)_list
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-2
+  name: 小红书搜索页
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(hint|trending)\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-3
+  name: 小红书搜索页
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/notes\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-4
+  name: 小红书开屏广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/config\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-5
+  name: 小红书开屏广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash_config
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-6
+  name: 小红书详情页
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/widgets
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-7
+  name: 小红书图片视频水印
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/(imagefeed|live_photo\/save)
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-8
+  name: 小红书图片视频水印
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(followfeed|homefeed)\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-9
+  name: 小红书图片视频水印
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/(v2\/note\/feed|v3\/note\/videofeed)\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-10
+  name: 小红书图片视频水印
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/(v4\/note\/videofeed|v10\/note\/video\/save)\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-11
+  name: 小红书评论区去水印存储
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/(v5\/note\/comment\/list|v3\/note\/comment\/sub_comments)\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c
+- id: mod-12
+  name: 小红书评论区去水印下载
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/interaction\/comment\/video\/download\?
+  requires-body: true
+  timeout: 60
+  source: src-844b5ae36c

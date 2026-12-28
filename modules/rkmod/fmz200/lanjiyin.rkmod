@@ -1,0 +1,30 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partL/LanJiYin.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partL/LanJiYin.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-lanjiyin
+  name:
+    zh-Hans: 蓝基因
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - tk.lanjiyin.com.cn
+rules:
+- DOMAIN-KEYWORD,medicine.lanjiyin.com.cn,REJECT
+http-rewrites:
+- match: ^https?:\/\/tk\.lanjiyin\.com\.cn\/ad\/getAdList
+  action: reject
+  response: error

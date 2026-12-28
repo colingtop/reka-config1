@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/WutaCamera_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/WutaCamera_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-wutacamera-remove-ads
+  name:
+    zh-Hans: 无他相机去广告
+  description: 移除开屏广告、拍摄页面广告、右小角广告，精简底栏。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-release.wuta-cam.com
+body-rewrites:
+- match: ^https:\/\/api-release\.wuta-cam\.com\/ad_tree$
+  phase: response
+  jq: del(.regular.splash, .big_day, .big_day_overrides, .regular.home_bottom_right_entry_v2, .regular.pic_upload_alert, .regular.retouching_before_icon)
+- match: ^https:\/\/api-release\.wuta-cam\.com\/ad_tree$
+  phase: response
+  jq: .regular.homepage_25_bottom_nav_bar|=map(.button_list|=map(select(.name|IN("home","me"))))

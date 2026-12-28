@@ -1,0 +1,36 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partP/PPTV.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partP/PPTV.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-pptv
+  name:
+    zh-Hans: PPTV
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN,ads.aplus.pptv.com,REJECT
+- DOMAIN,ads.aplusapi.pptv.com,REJECT
+- DOMAIN,asimgs.pplive.cn,REJECT
+- DOMAIN,de.as.pptv.com,REJECT
+- DOMAIN-SUFFIX,afp.pplive.com,REJECT
+- DOMAIN-SUFFIX,gas.data.pplive.com,REJECT
+- DOMAIN-SUFFIX,plt.data.pplive.com,REJECT
+- DOMAIN-SUFFIX,web.data.pplive.com,REJECT
+- DOMAIN-SUFFIX,pp2.pptv.com,REJECT
+- DOMAIN-SUFFIX,stat.pptv.com,REJECT
+- DOMAIN-SUFFIX,app.aplus.pptv.com,REJECT
+- DOMAIN-SUFFIX,as.aplus.pptv.com,REJECT
+- DOMAIN-SUFFIX,jp.as.pptv.com,REJECT
+- DOMAIN-SUFFIX,static.g.pptv.com,REJECT

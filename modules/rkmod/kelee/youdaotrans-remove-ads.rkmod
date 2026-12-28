@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YoudaoTrans_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YoudaoTrans_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-youdaotrans-remove-ads
+  name:
+    zh-Hans: 有道翻译官去广告
+  description: 移除开屏广告、横幅推广，精简首页。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-overmind.youdao.com
+  - dict.youdao.com
+  - fanyiguan-server.youdao.com
+  - gorgon.youdao.com
+http-rewrites:
+- match: ^https:\/\/gorgon\.youdao\.com\/gorgon\/v2\/request\.s
+  action: reject
+  response: dict
+- match: ^https:\/\/gorgon\.youdao\.com\/gorgon\/brand\/prefetch\.s
+  action: reject
+  response: dict
+- match: ^https:\/\/gorgon\.youdao\.com\/gorgon\/request\.s
+  action: reject
+  response: dict
+- match: ^https:\/\/fanyiguan-server\.youdao\.com\/server\/banner\?
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/vip\/activity\/fanyiguan\/sevendayfree\/imei\?
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/wordbook\/recommend\?all=false
+  action: reject
+  response: dict
+- match: ^https:\/\/api-overmind\.youdao\.com\/openapi\/get\/luna\/dict\/trans_abtest\/online\/iOS\?
+  action: reject
+  response: dict

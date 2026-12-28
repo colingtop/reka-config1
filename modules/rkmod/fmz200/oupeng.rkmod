@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partO/Oupeng.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partO/Oupeng.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-oupeng
+  name:
+    zh-Hans: Oupeng (欧朋)
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,ezine.oupeng.com,REJECT
+- DOMAIN-SUFFIX,img-ad.oupeng.com,REJECT
+- DOMAIN-SUFFIX,notify.oupeng.com,REJECT
+- DOMAIN-SUFFIX,startup.oupeng.com,REJECT
+- DOMAIN-SUFFIX,c.bxb.oupeng.com,REJECT
+- DOMAIN-SUFFIX,r.bxb.oupeng.com,REJECT

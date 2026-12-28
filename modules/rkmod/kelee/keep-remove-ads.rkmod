@@ -1,0 +1,70 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Keep_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Keep_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-keep-remove-ads
+  name:
+    zh-Hans: Keep去广告
+  description: 移除开屏广告、搜索推荐和弹窗广告，精简底栏和首页标签。移除关注推荐、文章相关推荐和信息流中的课程推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.gotokeep.com
+rules:
+- DOMAIN, kad.gotokeep.com, REJECT
+http-rewrites:
+- match: ^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/search\/v6\/default\/keyword\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/followPage\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/function\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/guide-webapp\/v1\/popup\/getPopUp\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/search\/v5\/hotCourse\/list$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/search\/v4\/hotHashtag\/list$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.gotokeep\.com\/search\/v4\/hotword\/list\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$
+  phase: response
+  jq: del(.data.adTimeoutReport, .data.spotShowReport, .data.adSupplementIntervalMinutes, .data.adSupplementSwitch, .data.hotFeedSpotAdRequestMoment, .data.activityBrandFeedSpotAdRequestMoment, .data.searchFeedSpotAdRequestMoment, .data.feedDetailSpotAdRequestMoment, .data.homePageFeedSpotAdRequestMoment, .data.followFeedSpotAdRequestMoment, .data.hotFeedRecommendSpotAdRequestMoment, .data.activityFeedSpotAdRequestMoment, .data.hotFeedFindSpotAdRequestMoment, .data.hotFeedSpotFixedPositionSecond, .data.searchFeedSpotFixedPositionSecond, .data.followFeedSpotFixedPositionSecond, .data.activityFeedSpotFixedPositionSecond, .data.searchFeedSpotFixedPositionThird, .data.hotFeedFindSpotFixedPositionSecond, .data.hotFeedFindSpotFixedPositionThird, .data.activityFeedSpotFixedPositionInitial, .data.activityFeedSpotFixedPositionThird, .data.hotFeedDynamicSpotPosition, .data.feedDetailDynamicSpotPosition, .data.hotFeedRecommendDynamicSpotPosition, .data.hotFeedFindDynamicSpotPosition, .data.homePageFeedDynamicSpotPosition,
+    .data.followFeedDynamicSpotPosition, .data.searchFeedSpotPositionDynamic, .data.activityFeedSpotPositionDynamic, .data.activityBrandFeedSpotPositionDynamic, .data.splashAdLoadTimeLimit, .data.courseAdLoadTimeLimit, .data.feedAdLoadTimeLimit, .data.aliHCSpotConfig, .data.gdtSpotConfig, .data.pugcThresholdPercent, .data.pugcStepMinSeconds, .data.pugcStepMaxSeconds, .data.pugcPreLoadEarlySeconds, .data.pugcLoadPostPreRolls, .data.closeConfirmButtonText)
+- match: ^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/union_feed_all$
+  phase: response
+  jq: .data.modules |= map(select(.code == "unionFeedEntry"))
+- match: ^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/entryDetail\?
+  phase: response
+  replace:
+  - pattern: data
+    value: '{}'
+- match: ^https:\/\/api\.gotokeep\.com\/config\/v3\/basic\?
+  phase: response
+  jq: .data.bottomBarControl.tabs |= map(select(.tabType | . == "home" or . == "schedule" or . == "dynamic_sports" or . == "personal")) | .data.homeTabs |= map(select(.type | . == "socialTab" or . == "union_feed_all" or . == "homeRecommend" or . == "suitTab" or . == "union_feed_route"))
+- match: ^https:\/\/api\.gotokeep\.com\/pencil-webapp\/play\/v1\/games\?
+  phase: response
+  jq: .data.games[].microGames[] |= if .leftIcon? and .leftIcon.type == "aiMode" then del(.leftIcon) else . end

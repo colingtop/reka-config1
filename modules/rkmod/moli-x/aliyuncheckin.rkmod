@@ -1,0 +1,45 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/AliYun/AliYunCheckIn.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/AliYun/AliYunCheckIn.plugin
+# Category: 签到任务 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-aliyuncheckin
+  name:
+    zh-Hans: 阿里云盘签到
+  description: 适用于Loon阿里云签到脚本
+  version: 1.0.0
+  author: zqzess
+  homepage: https://github.com/Moli-X/Resources
+  category: tool
+  tags:
+  - 签到任务
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - auth.aliyundrive.com
+script-sources:
+  src-e555e91e18:
+    url: https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/aDriveCheckIn/aDriveCheckIn.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 阿里网盘签到
+  api: legacy
+  format: loon
+  'on': cron
+  cronexp: 12 0 * * *
+  source: src-e555e91e18
+- id: token
+  name: 阿里网盘token获取
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/auth\.aliyundrive\.com\/v2\/account\/token
+  requires-body: true
+  timeout: 10
+  source: src-e555e91e18

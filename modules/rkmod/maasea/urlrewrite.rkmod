@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from Maasea/sgmodule URLRewrite.sgmodule
+# Source: https://raw.githubusercontent.com/Maasea/sgmodule/master/URLRewrite.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: maasea-urlrewrite
+  name:
+    zh-Hans: URL Rewrite
+  description: Google 地址重定向
+  version: 1.0.0
+  author: Maasea/sgmodule
+  homepage: https://github.com/Maasea/sgmodule
+  category: enhance
+  tags:
+  - 功能增强
+  - Maasea/sgmodule
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.google.cn
+http-rewrites:
+- match: ^https?:\/\/(www.)?(g|google)\.cn
+  action: '302'
+  target: https://www.google.com
+- match: ^https?:\/\/(ditu|maps).google\.cn
+  action: '302'
+  target: https://maps.google.com

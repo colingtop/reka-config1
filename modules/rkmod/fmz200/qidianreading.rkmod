@@ -1,0 +1,64 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partQ/QiDianReading.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partQ/QiDianReading.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-qidianreading
+  name:
+    zh-Hans: 起点读书
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - mage.if.qidian.com
+  - magev6.if.qidian.com
+  - qidian.qpic.cn
+http-rewrites:
+- match: ^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen
+  action: reject
+  response: error
+- match: ^https?://magev6.if.qidian.com/argus/api/v1/client/iosad
+  action: reject
+  response: error
+- match: ^https?://magev6.if.qidian.com/argus/api/v1/bookshelf/getad
+  action: reject
+  response: error
+- match: ^https?://magev6.if.qidian.com/argus/api/v4/client/getsplashscreen?
+  action: reject
+  response: error
+- match: ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv\/getadvlistbatch
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/qidian\.qpic\.cn\/qidian_common
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https?:\/\/mage\.if\.qidian\.com\/Atom\.axd\/Api\/Client\/GetConfIOS
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^http[s]?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/refresh
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/adv\/getadvlistbatch
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

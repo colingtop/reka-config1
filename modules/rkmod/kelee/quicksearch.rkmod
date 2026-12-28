@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/QuickSearch.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/QuickSearch.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=bd\+([^&]+).+/i as urlMatch then redirect(307,
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=bdimg\+([^&]+).+/i as urlMatch then redirect(3
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=gimg\+([^&]+).+/i as urlMatch then redirect(30
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=b\+([^&]+).+/i as urlMatch then redirect(307, 
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=wk\+([^&]+).+/i as urlMatch then redirect(307,
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=qm\+([^&]+).+/i as urlMatch then redirect(307,
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=gh\+([^&]+).+/i as urlMatch then redirect(307,
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=(?!(?:bd|bdimg|gimg|b|wk|qm|gh)\+)([^&]+).+/i 
+schema-version: 1
+kind: module
+meta:
+  id: kelee-quicksearch
+  name:
+    zh-Hans: 快捷搜索
+  description: 为Safari提供快速切换搜索引擎的能力，在插件列表中点击此插件上的链接查看使用方法。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - duckduckgo.com

@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Pinterest_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Pinterest_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-pinterest-remove-ads
+  name:
+    zh-Hans: Pinterest去广告
+  description: 移除瀑布流、更多探索内容中的广告
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.pinterest.com
+body-rewrites:
+- match: ^https:\/\/api\.pinterest\.com\/v\d\/feeds\/home\/\?
+  phase: response
+  jq: .data |= map(select(.is_promoted == false or .is_promoted == "false"))
+- match: ^https:\/\/api\.pinterest\.com\/v\d\/pins\/\d+\/related\/modules\/\?
+  phase: response
+  jq: .data |= map(select(.is_promoted == false or .is_promoted == "false"))

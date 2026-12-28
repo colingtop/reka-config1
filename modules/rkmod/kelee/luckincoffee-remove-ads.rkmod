@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/LuckinCoffee_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/LuckinCoffee_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-luckincoffee-remove-ads
+  name:
+    zh-Hans: 瑞幸咖啡去广告
+  description: 移除开屏广告、弹窗和各类横幅推广。
+  version: 1.0.0
+  author: Sliverkiss
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - capi.lkcoffee.com
+http-rewrites:
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/m\/growUp\/calendarList
+  action: reject
+  response: error
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/m\/promotion\/giftCard\/topPage
+  action: reject
+  response: error
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/base\/myLittleLuck
+  action: reject
+  response: error
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/core\/v2\/menu\/ordinaryUserLayeredArea
+  action: reject
+  response: error
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/common\/modules
+  action: reject
+  response: error
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/core\/v2\/homepage\/homePageCoffeeList
+  action: reject
+  response: error
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/m\/eorder\/product\/popAppTagProductList
+  action: reject
+  response: error
+- match: ^https:\/\/capi\.lkcoffee\.com\/resource\/m\/sys\/app\/adposNew
+  action: reject
+  response: error

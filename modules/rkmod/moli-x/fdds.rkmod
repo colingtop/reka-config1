@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Fdds.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Fdds.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-fdds
+  name:
+    zh-Hans: 帆书
+  description: 帆书-原樊登读书 解锁樊登讲书+课程
+  version: 1.0.0
+  author: WeiGiegie
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.dushu365.com'
+  - gw1.dushu365.com
+  - gw2.dushu365.com
+script-sources:
+  src-3cc97b5e24:
+    url: https://raw.githubusercontent.com/WeiGiegie/666/main/fdds.js
+    interval: 86400
+  src-5721de3bfa:
+    url: https://raw.githubusercontent.com/WeiGiegie/666/main/fdtk.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 樊登读书
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/.+dushu365.com\/(sns-orchestration-system\/homePage\/api\/v100\/myPage|smart-orch\/program|smart-orch\/course\/v100\/info|innovation-orchestration\/api\/ebook\/v100\/ebookInfo)
+  requires-body: true
+  timeout: 60
+  source: src-3cc97b5e24
+- id: mod-2
+  name: 樊登读书
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/.+dushu365.com\/resource-orchestration-system\/book\/v101\/content
+  requires-body: true
+  timeout: 60
+  source: src-5721de3bfa

@@ -1,0 +1,50 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ColorfulClouds_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ColorfulClouds_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-colorfulclouds-remove-ads
+  name:
+    zh-Hans: 彩云天气去广告
+  description: 移除首页推广、弹窗、悬浮窗、底栏天气助手和工具箱入口，移除我的页面广告横幅。
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.caiyunapp.com
+  - biz.cyapi.cn
+  - cdn-w.caiyunapp.com
+  - starplucker.cyapi.cn
+rules:
+- DOMAIN, abyss.cyapi.cn, REJECT
+- DOMAIN, ad.cyapi.cn, REJECT
+- DOMAIN, gather.colorfulclouds.net, REJECT
+http-rewrites:
+- match: ^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product)
+  action: reject
+  response: dict
+- match: ^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures)
+  action: reject
+  response: dict
+script-sources:
+  src-9e2f7e4f8d:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/ColorfulClouds/ColorfulClouds_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 彩云天气去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-9e2f7e4f8d

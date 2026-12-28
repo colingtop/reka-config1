@@ -1,0 +1,59 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partS/SuDaXiaoYuanAPP.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partS/SuDaXiaoYuanAPP.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-sudaxiaoyuanapp
+  name:
+    zh-Hans: 苏打校园APP
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  sudaxnyr-enable-true:
+    type: string
+    default: ''
+    label: sudaxnyr_enable:true
+mitm:
+  hostnames:
+  - api.sodalife.xyz
+map-local:
+- match: ^https?:\/\/api\.sodalife\.xyz\/v1\/posters\?location=SODA_APP%3AHOME%3ABOTTOM
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.sodalife\.xyz\/v1\/posters\?location=SODA_APP%3AHOME%3ACENTER
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.sodalife\.xyz\/v1\/posters\?location=SODA_APP%3AMINE%3ABOTTOM
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.sodalife\.xyz\/v1\/posters\?location=SODA_APP%3AREWARDS%3ACENTER
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.sodalife\.xyz\/v1\/goods
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-a18c586c4c:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soda.js
+    interval: 86400
+scripts:
+- id: app
+  name: 苏打校园APP
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.sodalife\.xyz\/v1\/posters\?location=SODA_APP%3AHOME%3ATOP
+  requires-body: true
+  timeout: 60
+  source: src-a18c586c4c

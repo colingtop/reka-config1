@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Weimai_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Weimai_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-weimai-remove-ads
+  name:
+    zh-Hans: 微脉圈去广告
+  description: 移除开屏广告、聊天页横幅提示及发现页面的横幅广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - confssl*.iweimai.cn
+body-rewrites:
+- match: ^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\?
+  phase: response
+  replace:
+  - pattern: isShowCJAd
+    value: 0
+- match: ^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\?
+  phase: response
+  jq: del(.launchAd, .adBanners, .ad)

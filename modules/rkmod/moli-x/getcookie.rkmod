@@ -1,0 +1,71 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/GetCookie.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/GetCookie.plugin
+# Category: 凭据获取 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-getcookie
+  name:
+    zh-Hans: 获取Cookie
+  description: 适用于Loon脚本获取Cookie
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: tool
+  tags:
+  - 凭据获取
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.m.jd.com
+  - appgw.huazhu.com
+  - auth.aliyundrive.com
+  - mcs-mimp-web.sf-express.com
+  - me-api.jd.com
+  - ms.jr.jd.com
+script-sources:
+  src-b3025cff52:
+    url: https://github.com/Moli-X/Resources/raw/main/Script/Hzh.js
+    interval: 86400
+  src-67cb337e48:
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js
+    interval: 86400
+  src-e555e91e18:
+    url: https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/aDriveCheckIn/aDriveCheckIn.js
+    interval: 86400
+scripts:
+- id: cookie
+  name: 华住会获取签到Cookie
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: https:\/\/appgw\.huazhu\.com\/game\/sign_header
+  source: src-b3025cff52
+- id: cookie-2
+  name: 京东获取cookie
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/(api\.m|me-api)\.jd\.com\/(client\.action\?functionId=signBean|user_new\/info\/GetJDUserInfoUnion\?)
+  source: src-67cb337e48
+- id: cookie-3
+  name: 京东获取cookie
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/ms\.jr\.jd\.com\/gw\/generic\/hy\/h5\/m\/appSign\?
+  source: src-67cb337e48
+- id: token
+  name: 阿里网盘token获取
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/auth\.aliyundrive\.com\/v2\/account\/token
+  requires-body: true
+  timeout: 10
+  enabled: false
+  source: src-e555e91e18

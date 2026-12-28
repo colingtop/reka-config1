@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/2bulu_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/2bulu_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-2bulu-remove-ads
+  name:
+    zh-Hans: 两步路户外助手去广告
+  description: 移除开屏广告、弹窗广告，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - helper.2bulu.com
+http-rewrites:
+- match: ^https:\/\/helper\.2bulu\.com\/search\/searchHotKeyList\?
+  action: reject
+  response: dict
+- match: ^https:\/\/helper\.2bulu\.com\/promote\/getAppUserModule\?
+  action: reject
+  response: dict
+- match: ^https:\/\/helper\.2bulu\.com\/proSpecial\/allData\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/helper\.2bulu\.com\/getAppEntranceConfig\?
+  phase: response
+  jq: .configData=(.configData|fromjson|del(.adPlatform,.adIntertitialShowType,.adsConfig,.adIntertitialDisplayedLimit,.adSplashShowTypeWhenHotStart,.adIntertitialDayDisplayedMaxCount,.od_adsType,.showMeBaiHeAdView)|tojson)

@@ -1,0 +1,57 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/BabyTree_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/BabyTree_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-babytree-remove-ads
+  name:
+    zh-Hans: 宝宝树孕育去广告
+  description: 过滤宝宝树孕育广告
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.babytree.com
+  - go.babytree.com
+rules:
+- URL-REGEX, "^http:\/\/go\.babytree\.com\/go_pregnancy\/api\/(index_activity\/get_app_index_activity|sign\/sign_h_5)\?", REJECT-DICT
+- URL-REGEX, "^http:\/\/go\.babytree\.com\/go_search\/api\/mobile_search_new\/get_multi_search_default_keywords\?", REJECT-DICT
+- URL-REGEX, "^http:\/\/m\.meitun\.com\/newapi\/router\/topic\/hometptf\/feedRecommend", REJECT-DICT
+- URL-REGEX, "^http:\/\/pic08\.babytreeimg\.com\/knowledge\/2022\/0923\/\w+", REJECT
+- URL-REGEX, "^http:\/\/plough\.babytree\.com\/plough\.do", REJECT-DICT
+script-sources:
+  src-86cd47555a:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/BabyTree/BabyTree_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 调整整体配置
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-86cd47555a
+- id: mod-2
+  name: 移除各页面推广
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-86cd47555a
+- id: mod-3
+  name: 移除搜索列表推广
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-86cd47555a

@@ -1,0 +1,57 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Baidu_input_method_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Baidu_input_method_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-baidu-input-method-remove-ads
+  name:
+    zh-Hans: 百度输入法去广告
+  description: 过滤百度输入法广告，替换个人主页随机图。
+  version: 1.0.0
+  author: Keywos
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - imeres.baidu.com
+  - mbd.baidu.com
+  - mime.baidu.com
+http-rewrites:
+- match: ^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads\/list
+  action: reject
+  response: dict
+- match: ^https?:\/\/mime\.baidu\.com\/sapi\/v1\/lccorpus\/(applist|pannellist)
+  action: reject
+  response: dict
+- match: ^https?:\/\/mime\.baidu\.com\/sapi\/v1\/(circle\/joinedlist|lccorpus\/usercorpussync|aihelpactivity\/aihelpresource)
+  action: reject
+  response: dict
+- match: ^https?:\/\/mime\.baidu\.com\/commer\/pocket_api\/enterprise_list
+  action: reject
+  response: dict
+- match: ^https?:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\?appname=baidu_input
+  action: reject
+  response: dict
+- match: ^https:\/\/mime\.baidu\.com\/v5\/(fb\/st\?logtype|(notiv3|cellloc_noti|noti_cloudswitch_noti)\/info)
+  action: reject
+  response: dict
+script-sources:
+  src-87221f1a45:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Baidu_input_method/Baidu_input_method_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 百度输入法去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-87221f1a45

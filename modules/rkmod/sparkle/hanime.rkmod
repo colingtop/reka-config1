@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/hanime.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/hanime.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-hanime
+  name:
+    zh-Hans: Hanime去广告
+  description: https://hanime1.me
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: adblock
+  tags:
+  - 去广告
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - hanime1.me
+rules:
+- DOMAIN-SUFFIX,jads.co,REJECT,pre-matching
+- DOMAIN-SUFFIX,juicyads.com,REJECT,pre-matching
+- DOMAIN-SUFFIX,mnaspm.com,REJECT,pre-matching
+script-sources:
+  src-dd3f3788f6:
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/webpage.hanime.js
+    interval: 86400
+scripts:
+- id: hanime
+  name: hanime
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/hanime1\.me\/(?!(favicon|css|js|cdn-cgi|load))
+  requires-body: true
+  source: src-dd3f3788f6

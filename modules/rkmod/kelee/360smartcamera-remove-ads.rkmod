@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/360SmartCamera_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/360SmartCamera_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-360smartcamera-remove-ads
+  name:
+    zh-Hans: 360摄像机去广告
+  description: 移除开屏广告、首页推广、底栏商城入口及我的页面推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - jia.360.cn
+rules:
+- DOMAIN, ad.jia.360.cn, REJECT
+- DOMAIN, ad.iot.360.cn, REJECT
+body-rewrites:
+- match: ^https:\/\/jia\.360\.cn\/conf\/v1\.json
+  phase: response
+  jq: del(.tab_conf, .ad_conf, .activity)

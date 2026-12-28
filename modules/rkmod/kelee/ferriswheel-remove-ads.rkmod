@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/FerrisWheel_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/FerrisWheel_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-ferriswheel-remove-ads
+  name:
+    zh-Hans: 摩天轮去广告
+  description: 移除开屏广告、弹窗，精简底栏。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - appapi.motianlun.cn
+http-rewrites:
+- match: ^https:\/\/appapi\.motianlun\.cn\/showapi\/pub\/site\/\d+\/app\/loading\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appapi\.motianlun\.cn\/showapi\/pub\/site\/\d+\/banner\/app\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appapi\.motianlun\.cn\/userdataapi\/pub\/v\d\/top\/keywords\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appapi\.motianlun\.cn\/buyerapi\/buyer\/v\d\/search\/index\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appapi\.motianlun\.cn\/showapi\/site\/\d+\/transfer\/recentShows\?
+  action: reject
+  response: dict

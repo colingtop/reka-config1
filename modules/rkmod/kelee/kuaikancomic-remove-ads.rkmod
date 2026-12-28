@@ -1,0 +1,130 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KuaiKanComic_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KuaiKanComic_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kuaikancomic-remove-ads
+  name:
+    zh-Hans: 快看漫画去广告
+  description: 移除开屏广告、悬浮窗、漫画广告、社区广告、各类弹窗，精简顶部标签、我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.kkmh.com
+  - cdn-api.kkmh.com
+  - cdn-h5.kuaikanmanhua.com
+  - cdn-pay.kkmh.com
+  - cdn-shop.kkmh.com
+  - cdn-social.kkmh.com
+  - cdn-topic.kkmh.com
+  - h5.kuaikanmanhua.com
+  - pay.kkmh.com
+  - shop.kkmh.com
+  - social.kkmh.com
+  - topic.kkmh.com
+rules:
+- DOMAIN, ad.v3mh.com, REJECT
+- DOMAIN, ipv6.kkmh.com, REJECT
+- DOMAIN, ipv4.kkmh.com, REJECT
+http-rewrites:
+- match: ^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?h5\.kuaikanmanhua\.com\/user\/scene\/api\/new_user\/sign_in\/list
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/business\/activities\/get
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/business\/mine\/business_config
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?topic\.kkmh\.com\/gamecard\/v\d\/activityModule\/userSignInInfo\?activitySignInConfigId
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?topic\.kkmh\.com\/gamecard\/v\d\/activityModule\/fetchButtonInfo\?buttonConfigId
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?topic\.kkmh\.com\/gamecard\/v\d\/activityText\/getUserActivityTextInfo\?activityTextConfigId
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/kb\/comic_page_banner\/detail
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/business\/fake_push\/info
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?shop\.kkmh\.com\/mbff\/popup_administration\/page_management_popup_administration$
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/business\/mine\/business_config
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/vip\/banner_tip_list
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/vip\/charge_tip_list
+  action: reject
+  response: dict
+- match: ^https:\/\/h5\.kuaikanmanhua\.com\/v\d\/kb\/recharge_good\/list_h5
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/kb\/wallet
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/checkin\/api\/new_user\/tab_info$
+  action: reject
+  response: dict
+- match: ^https:\/\/h5\.kuaikanmanhua\.com\/game-h5\/new-user-welfare\/index\.html
+  action: reject
+  response: '200'
+- match: ^https:\/\/(cdn-)?pay\.kkmh\.com\/v\d\/vip\/platform_base\/popups_display$
+  action: reject
+  response: dict
+- match: ^https:\/\/(cdn-)?api\.kkmh\.com\/v\d\/checkin\/task_center\/get_by_task_type
+  action: reject
+  response: dict
+script-sources:
+  src-f7d1ed14b2:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/KuaiKanComic/KuaiKanComic_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 修改广告参数
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f7d1ed14b2
+- id: mod-2
+  name: 精简首页热门标签
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f7d1ed14b2
+- id: mod-3
+  name: 精简社区标签
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f7d1ed14b2
+- id: mod-4
+  name: 精简社区信息流
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f7d1ed14b2

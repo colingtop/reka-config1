@@ -1,0 +1,43 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partD/DiDaChuxing.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partD/DiDaChuxing.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-didachuxing
+  name:
+    zh-Hans: 嘀嗒出行
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - adx-cn.anythinktech.com
+  - capis*.didapinche.com
+  - www.didapinche.com
+http-rewrites:
+- match: ^https?:\/\/capis(-\d)?\.didapinche\.com\/adbase
+  action: reject
+  response: error
+- match: ^https?:\/\/capis(-\d)?\.didapinche\.com\/ad\/
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/adx-cn\.anythinktech\.com\/bid
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/capis(-?\w*)?\.didapinche\.com\/publish\/api\/upgrade
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/www\.didapinche\.com\/app\/adstat\/
+  data-type: text data=" " status-code=200
+  data: ''

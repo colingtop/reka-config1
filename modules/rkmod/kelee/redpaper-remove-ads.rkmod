@@ -1,0 +1,160 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/RedPaper_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/RedPaper_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-redpaper-remove-ads
+  name:
+    zh-Hans: 小红书去广告
+  description: 过滤信息流推广，移除图片及视频水印，如有异常，请先清除缓存再尝试。
+  version: 1.0.0
+  author: RuCu6, fmz200
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - ci.xiaohongshu.com
+  - edith.xiaohongshu.com
+  - rec.xiaohongshu.com
+  - so.xiaohongshu.com
+  - www.xiaohongshu.com
+rules:
+- AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)), REJECT
+http-rewrites:
+- match: ^https:\/\/ci\.xiaohongshu\.com\/system_config\/watermark
+  action: reject
+  response: gif
+- match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action)
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\?
+  action: reject
+  response: dict
+- match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide)
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery)
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$
+  phase: response
+  replace:
+  - pattern: data
+    value: '{}'
+- match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$
+  phase: response
+  replace:
+  - pattern: data.items
+    value: '[]'
+- match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint
+  phase: response
+  replace:
+  - pattern: data.hint_words
+    value: '[]'
+- match: ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\?
+  phase: response
+  replace:
+  - pattern:
+    - data.queries
+    - data.hint_word
+    value:
+    - '[]'
+    - '{}'
+script-sources:
+  src-d65588a2dc:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/RedPaper/RedPaper_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除图片和实况照片水印
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: ui
+  name: 移除整体配置 ui
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: config
+  name: 移除开屏广告 config
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: splash-config
+  name: 移除开屏广告 splash_config
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-2
+  name: 移除详情页小部件、关注页感兴趣的人
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-3
+  name: 移除信息流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-4
+  name: 移除详情页感兴趣的人
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-5
+  name: 移除评论区实况照片水印
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-6
+  name: 移除图片和视频水印
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-7
+  name: 移除信息流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-8
+  name: 移除搜索页广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc
+- id: mod-9
+  name: 移除视频水印
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-d65588a2dc

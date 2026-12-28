@@ -1,0 +1,106 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Himalaya_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Himalaya_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-himalaya-remove-ads
+  name:
+    zh-Hans: 喜马拉雅去广告
+  description: 移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - gslbali.ximalaya.com
+  - m.ximalaya.com
+  - mobile.ximalaya.com
+  - mobilehera.ximalaya.com
+  - mobwsa.ximalaya.com
+  - mwsa.ximalaya.com
+  - search.ximalaya.com
+  - searchwsa.ximalaya.com
+rules:
+- DOMAIN, adse.ximalaya.com, REJECT
+- DOMAIN, adsehera.ximalaya.com, REJECT
+- DOMAIN, adse.wsa.ximalaya.com, REJECT
+- DOMAIN, adbehavior.ximalaya.com, REJECT
+- DOMAIN, adbehavior.wsa.ximalaya.com, REJECT
+http-rewrites:
+- match: ^https:\/\/(search|searchwsa)\.ximalaya\.com\/hub\/(guideWord|hotWord)V\d\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/scene\/listen\/refresh\?
+  action: reject
+  response: dict
+- match: ^https:\/\/(m|mwsa)\.ximalaya\.com\/x-web-activity\/signIn\/getHomePageSignInInfo\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/tagAlbumList$
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/track-feed\/v\d\/chase\/recommend\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/social-web\/follow-stream\/category\/\d+$
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommendContentV\d\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommend\/resource\/allocation\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/firework-portal\/v\d+\/sync\?
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/business-sale-promotion-guide-mobile-web\/popup\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/app-skin-service\/skin\/setting\/info\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(live|livewsa)\.ximalaya\.com\/lamia\/v1\/subscribe\/status$
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/recommend\?
+  action: reject
+  response: dict
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/purchased\/recommend\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/mix\/
+  phase: response
+  jq: .heData |= map(select(.item.list[].bizType != "SceneListenCard"))
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-category\/customCategories\/
+  phase: response
+  jq: .categoryList |= map(.itemList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))) | .customCategoryList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\?
+  phase: response
+  jq: del(.json.ad, .json.toc)
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/nexus-web\/v\d\/tabs\/customTabs\?
+  phase: response
+  jq: .data.feedTabs |= map(select(.name != "大赛"))
+- match: ^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/
+  phase: response
+  jq: del(.data.playpage.resourceMap.defaultResource, .data.playpage.resourceMap.playPageTip)
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/
+  phase: response
+  jq: del(.data.freeListenV2)
+- match: ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/
+  phase: response
+  jq: .data.serviceModule.entrances |= map(select(.name == "全部服务"))
+map-local:
+- match: ^https:\/\/(m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\?
+  data-type: json
+  data: '{"data":{"cards":[{"content":{},"type":"RECOMMENDS"}]},"ret":0}'

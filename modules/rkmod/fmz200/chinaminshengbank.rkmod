@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partM/ChinaMinshengBank.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partM/ChinaMinshengBank.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-chinaminshengbank
+  name:
+    zh-Hans: 民生银行
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - rs.creditcard.cmbc.com.cn
+  - www.cmbc.com.cn
+rules:
+- DOMAIN-KEYWORD,cm-10-134.getui.com,REJECT
+- DOMAIN-KEYWORD,sdk.open.talk.getui.com,REJECT
+- DOMAIN-KEYWORD,cm-10-35.getui.com,REJECT
+- DOMAIN-KEYWORD,c-hzgt2.getui.com,REJECT
+- DOMAIN-SUFFIX,sdk.open.talk.igexin.com,REJECT
+map-local:
+- match: ^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/loadingpage\/
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/banner\/.*.png
+  data-type: text data=" " status-code=200
+  data: ''

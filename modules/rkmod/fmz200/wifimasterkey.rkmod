@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partW/WiFiMasterKey.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partW/WiFiMasterKey.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-wifimasterkey
+  name:
+    zh-Hans: WiFi万能钥匙
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - cds.wifi188.com
+rules:
+- DOMAIN-KEYWORD,app.51y5.net,REJECT
+- DOMAIN-KEYWORD,apiinit.amap.com,REJECT
+- DOMAIN-KEYWORD,c.51y5.net,REJECT
+- DOMAIN-KEYWORD,msg.push.51y5.net,REJECT
+- DOMAIN-KEYWORD,a.wkanx.com,REJECT
+- DOMAIN-KEYWORD,c.wkanx.com,REJECT
+- DOMAIN-KEYWORD,c1.wkanx.com,REJECT
+- DOMAIN-KEYWORD,ap.51y5.net,REJECT
+- DOMAIN-KEYWORD,dc.51y5.net,REJECT
+- DOMAIN-KEYWORD,push-dc.51y5.net,REJECT
+- DOMAIN-KEYWORD,news-log.51y5.net,REJECT
+- DOMAIN-KEYWORD,login.push.51y5.net,REJECT
+- DOMAIN-KEYWORD,news.51y5.net,REJECT
+- DOMAIN-KEYWORD,cds.51y5.net,REJECT
+- DOMAIN-KEYWORD,insurance.lianwifi.com,REJECT
+- DOMAIN-KEYWORD,config.51y5.net,REJECT
+- DOMAIN-KEYWORD,static.wkanx.com,REJECT
+- DOMAIN-KEYWORD,config.y5en.com,REJECT
+- DOMAIN-SUFFIX,mi.gdt.qq.com,REJECT
+- DOMAIN,taichi.51y5.net,REJECT
+map-local:
+- match: ^https?:\/\/cds\.wifi188\.com\/feeds\.sec
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

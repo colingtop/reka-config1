@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partY/YuanjuNetwork.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partY/YuanjuNetwork.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-yuanjunetwork
+  name:
+    zh-Hans: 元聚网络（漫画岛，追书神器，甜瓜小说）
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: tool
+  tags:
+  - 工具
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,d.1391.com,REJECT
+- DOMAIN-SUFFIX,lyapi.1391.com,REJECT
+- DOMAIN-SUFFIX,lyjk.1391.com,REJECT
+- DOMAIN-SUFFIX,mhd.1391.com,REJECT
+- DOMAIN-SUFFIX,mhdpay.1391.com,REJECT
+- DOMAIN-SUFFIX,mhdtestks3.1391.com,REJECT
+- DOMAIN-SUFFIX,mhdufile.1391.com,REJECT
+- DOMAIN-SUFFIX,mhjk.1391.com,REJECT
+- DOMAIN-SUFFIX,sqtpks3.1391.com,REJECT

@@ -1,0 +1,51 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ChaoXingStudy_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ChaoXingStudy_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-chaoxingstudy-remove-ads
+  name:
+    zh-Hans: 学习通去广告
+  description: 移除开屏广告、横幅推广，精简校园补给站频道。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apps.chaoxing.com
+  - appswh.chaoxing.com
+  - groupyd2.chaoxing.com
+  - home-yd.chaoxing.com
+  - learn.chaoxing.com
+http-rewrites:
+- match: ^https:\/\/home-yd\.chaoxing\.com\/apis\/data\/getAdsRecommend\?
+  action: reject
+  response: dict
+- match: ^https:\/\/home-yd\.chaoxing\.com\/apis\/banner\/getConfigInfoForXsqy\?
+  action: reject
+  response: dict
+- match: ^https:\/\/groupyd2\.chaoxing\.com\/apis\/activity\/getActivitys_attention\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appswh\.chaoxing\.com\/apis\/activity\/getNoteTopicList\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\?
+  phase: response
+  jq: del(.data.ad)
+- match: ^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\?
+  phase: response
+  jq: .data.list |= map(select(.pid == 4 or .pid == 44)) | .data.list_xsqy |= map(select(.pid == 4 or .pid == 44)) | .data.list_xysqbj |= map(select(.pid == 4 or .pid == 44)) | .data.lanmu |= map(select(.id == 4 or .id == 44))
+- match: ^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\?
+  phase: response
+  jq: del(.data.list_timeapp)

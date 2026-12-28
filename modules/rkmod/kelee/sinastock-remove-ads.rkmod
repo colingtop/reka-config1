@@ -1,0 +1,64 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/SinaStock_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/SinaStock_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-sinastock-remove-ads
+  name:
+    zh-Hans: 新浪财经去广告
+  description: 移除开屏广告、弹窗广告、横幅广告、信息流广告，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.cj.sina.com.cn
+  - news.cj.sina.cn
+  - newscj.xincai.com
+  - quotes.sina.com.cn
+  - recommend.cj.sina.cn
+  - search.cj.sina.cn
+http-rewrites:
+- match: ^https:\/\/news\.cj\.sina\.cn\/search\/tips\?
+  action: reject
+  response: dict
+- match: ^https:\/\/search\.cj\.sina\.cn\/stock\/get_index_new\?
+  action: reject
+  response: dict
+- match: ^https:\/\/news\.cj\.sina\.cn\/search\/tips\?
+  action: reject
+  response: dict
+- match: ^https:\/\/recommend\.cj\.sina\.cn\/app\/v2\/search\/discovery$
+  action: reject
+  response: dict
+- match: ^https:\/\/quotes\.sina\.com\.cn\/cn\/api\/openapi\.php\/PriceChangeService\.getSearchList\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/news\.cj\.sina\.cn\/app\/v1\/news724\/list\?
+  phase: response
+  jq: del(.result.data.ad)
+- match: ^https:\/\/app\.cj\.sina\.com\.cn\/apps\/api\/user\/center\?
+  phase: response
+  jq: .result.data |= with_entries(select(.key == "button" or .key == "account" or .key == "balance"))
+- match: ^https:\/\/news\.cj\.sina\.cn\/toutiao\/content\?
+  phase: response
+  jq: del(.result.data[]?.ad, .result.data[]?.report)
+- match: ^https:\/\/app\.cj\.sina\.com\.cn\/api\/deal\/index\?
+  phase: response
+  jq: del(.data.banner)
+- match: ^https:\/\/app\.cj\.sina\.com\.cn\/clientSetting\/api\/start\/init\?
+  phase: response
+  jq: del(.result.data.search_ad, .result.data.center_ads, .result.data.banner_new_tagid, .result.data.ad_hasAddScreenParam, .result.data.us_trade, .result.data.open_account, .result.data.us_hq_trade)
+- match: ^https:\/\/(newscj\.xincai\.com|news\.cj\.sina\.cn)\/app\/v1\/feed\?
+  phase: response
+  jq: .data.feed.data |= map(select((.author // "") != ""))

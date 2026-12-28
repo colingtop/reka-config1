@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/DoubanRead_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/DoubanRead_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-doubanread-remove-ads
+  name:
+    zh-Hans: 豆瓣阅读去广告
+  description: 移除开屏广告、弹窗广告、热门搜索、热搜榜。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - read.douban.com
+http-rewrites:
+- match: ^https:\/\/read\.douban\.com\/api\/v2\/ads\/
+  action: reject
+  response: dict
+- match: ^https:\/\/read\.douban\.com\/api\/v2\/popup$
+  action: reject
+  response: dict
+- match: ^https:\/\/read\.douban\.com\/api\/v2\/search\/hot_words$
+  action: reject
+  response: dict
+- match: ^https:\/\/read\.douban\.com\/api\/v2\/search\/hot_charts$
+  action: reject
+  response: dict
+- match: ^https:\/\/read\.douban\.com\/api\/v2\/search\/rec_urls$
+  action: reject
+  response: dict

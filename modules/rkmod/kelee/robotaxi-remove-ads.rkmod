@@ -1,0 +1,34 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/RoboTaxi_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/RoboTaxi_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-robotaxi-remove-ads
+  name:
+    zh-Hans: 萝卜快跑去广告
+  description: 移除开屏广告、弹窗广告、横幅广告、新用户活动皮肤，保留优惠活动。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - idgdata.baidu.com
+http-rewrites:
+- match: ^https:\/\/idgdata\.baidu\.com\/mc\/app\/api\/listterminal\?
+  action: reject
+  response: dict
+- match: ^https:\/\/idgdata\.baidu\.com\/operation\/api\/announce\/screen\/image_manage\?
+  action: reject
+  response: dict
+- match: ^https:\/\/idgdata\.baidu\.com\/idgactivity\/api\/newuser\/info\?
+  action: reject
+  response: dict

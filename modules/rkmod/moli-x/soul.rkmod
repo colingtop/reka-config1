@@ -1,0 +1,53 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Soul.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Soul.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-soul
+  name:
+    zh-Hans: Soul破解
+  description: Soul破解
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - 114.215.255.94
+  - 118.31.112.221
+  - 118.31.7.235
+  - 120.55.55.115
+  - 120.55.62.124
+  - 121.196.197.147
+  - 121.196.203.183
+  - 47.96.11.46
+  - 47.96.20.45
+  - 47.96.7.91
+  - 47.98.137.249
+  - 47.98.54.106
+  - 8.210.3.170
+  - api-chat.soulapp.cn
+  - api-pay.soulapp.cn
+  - api-user.soulapp.cn
+script-sources:
+  src-a8d8051c67:
+    url: https://raw.githubusercontent.com/Moli-X/Resources/main/Script/Soul.js
+    interval: 86400
+scripts:
+- id: soulsupervipcrack-2
+  name: SoulSuperVipCrack_2
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/.+(\/privilege\/supervip\/status|\/show\/superVIP\/detail|\/meet\/invisible\/saveByUserId|\/special\/concern\/setting|\/chat\/history\/setting|\/privilege\/bubble\/buy|\/soul-coin\/total|\/user\/queryInvisibleSetting|\/chat\/limitInfo)
+  requires-body: true
+  timeout: 60
+  source: src-a8d8051c67

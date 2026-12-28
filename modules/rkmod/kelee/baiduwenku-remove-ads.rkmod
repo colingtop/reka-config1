@@ -1,0 +1,63 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/BaiduWenku_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/BaiduWenku_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-baiduwenku-remove-ads
+  name:
+    zh-Hans: 百度文库去广告
+  description: 移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - appwk.baidu.com
+  - tanbi.baidu.com
+http-rewrites:
+- match: ^https:\/\/appwk\.baidu\.com\/xpage\/interface\/wknaad\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appwk\.baidu\.com\/appapi\/search\/hot\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appwk\.baidu\.com\/naapi\/search\/wkhotwords\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appwk\.baidu\.com\/appapi\/task\/viptasklist\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appwk\.baidu\.com\/activity\/interface\/wkapppopup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appwk\.baidu\.com\/appapi\/abg\/index\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appwk\.baidu\.com\/naapi\/recommend\/recommenddoc\?
+  action: reject
+  response: dict
+- match: ^https:\/\/appwk\.baidu\.com\/naapi\/recommend\/vipdoccard\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/appwk\.baidu\.com\/appapi\/index\/home\?
+  phase: response
+  jq: del(.data.bannerInfo, .data.bannerList, .data.bannerListV2)
+- match: ^https:\/\/(appwk|tanbi)\.baidu\.com\/gsula\/sula\/syncmrecall$
+  phase: response
+  jq: del(.data.items)
+- match: ^https:\/\/appwk\.baidu\.com\/appapi\/index\/tab\?
+  phase: response
+  jq: del(.data)
+- match: ^https:\/\/appwk\.baidu\.com\/appapi\/forum\/feed\?reqMode=wenkuapp_main_feed
+  phase: response
+  jq: del(.data)

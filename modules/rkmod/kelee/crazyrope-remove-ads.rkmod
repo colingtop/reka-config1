@@ -1,0 +1,56 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/CrazyRope_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/CrazyRope_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-crazyrope-remove-ads
+  name:
+    zh-Hans: 天天跳绳去广告
+  description: 移除开屏广告、横幅广告、弹窗广告、活动推广，精简首页标签和搜索页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.tiantiantiaosheng.com
+  - cdn.tiantiantiaosheng.com
+http-rewrites:
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/abtest\/ads_v\d\?
+  action: reject
+  response: dict
+- match: ^https:\/\/cdn\.tiantiantiaosheng\.com\/props_config_prod\/ad_position_config\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/adolescent_mode\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/ad_sys\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api\/user\/home_page\/activities$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/search\/base_info$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api2\/medal_challenge_activity\/page_switch\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api2\/training_plan\/recommended_list$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api2\/user\/new_register_info$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.tiantiantiaosheng\.com\/api2\/popup\/list\?
+  action: reject
+  response: dict

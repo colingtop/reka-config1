@@ -1,0 +1,126 @@
+# Converted to reka .rkmod from Moli-X/Resources Surge/Module/Panel.sgmodule
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Surge/Module/Panel.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: CNPing
+# - panel script-name link needs manual check: USPing
+# - panel script-name link needs manual check: Surge_Panel
+# - panel script-name link needs manual check: 配置重载
+# - panel script-name link needs manual check: NetInfoPanel
+# - panel script-name link needs manual check: Timecard
+# - unsupported section [host] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-panel
+  name:
+    zh-Hans: 面板合集
+  description: 最后更新时间 2023-05-18 13:08
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: tool
+  tags:
+  - 工具
+  - Moli-X/Resources
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-9cc7071d2a:
+    url: https://github.com/Keywos/rule/raw/main/JS/CNPingMini.js
+    interval: 86400
+  src-9b5f63c827:
+    url: https://github.com/Keywos/rule/raw/main/JS/USPingMini.js
+    interval: 86400
+  src-d45e644484:
+    url: https://raw.githubusercontent.com/Moli-X/Resources/main/Script/Surge_Panel.js
+    interval: 86400
+  src-6453884afd:
+    url: https://raw.githubusercontent.com/TributePaulWalker/Profiles/main/JavaScript/Surge/Profile-Reload.js
+    interval: 86400
+  src-aaf04b6d72:
+    url: https://raw.githubusercontent.com/Nebulosa-Cat/Surge/main/Panel/Network-Info/net-info-panel.js
+    interval: 86400
+  src-fa22d2f570:
+    url: https://raw.githubusercontent.com/smartmimi/conf/master/surge/timecard.js
+    interval: 86400
+  src-cf252fa9df:
+    url: https://raw.githubusercontent.com/mieqq/mieqq/master/sub_info.js
+    interval: 86400
+scripts:
+- id: cnping
+  name: CNPing
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 5
+  source: src-9cc7071d2a
+- id: usping
+  name: USPing
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 5
+  source: src-9b5f63c827
+- id: surge-panel
+  name: Surge_Panel
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=crown.fill&color=#f6c970
+  source: src-d45e644484
+- id: mod
+  name: 配置重载
+  api: legacy
+  format: surge
+  'on': manual
+  source: src-6453884afd
+- id: net-info-panel-js
+  name: net-info-panel.js
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 30
+  source: src-aaf04b6d72
+- id: timecard
+  name: Timecard
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  source: src-fa22d2f570
+- id: sub-info
+  name: Sub_info
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: http://sub\.info
+  timeout: 10
+  source: src-cf252fa9df
+panels:
+- id: cnping
+  title: CNPing
+  content: ''
+  interval: 1
+- id: usping
+  title: USPing
+  content: ''
+  interval: 1
+- id: surge-panel
+  title: Surge_Panel
+  content: ''
+  interval: 1
+- id: mod
+  title: 配置重载
+  content: 配置重载
+  interval: 600
+- id: netinfopanel
+  title: ''
+  content: ''
+  interval: 1
+- id: timecard
+  title: Timecard
+  content: ''
+  interval: 3600

@@ -1,0 +1,86 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/QiDian_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/QiDian_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-qidian-remove-ads
+  name:
+    zh-Hans: 起点读书去广告
+  description: 移除起点读书开屏广告、每日导读、各类弹窗、文末广告、搜索填充词，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - magev6.if.qidian.com
+  - ywab.reader.qq.com
+http-rewrites:
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v4\/client\/getsplashscreen\?
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv\/
+  action: reject
+  response: dict
+- match: ^https:\/\/ywab\.reader\.qq\.com\/user\/experiments\/v2\?
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/checkin\/simpleinfo\?
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/push\/getdialog\?
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/message\/getpushedmessagelist$
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/maintain\/playstrip$
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/dailyrecommend\/recommendBook\?
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/freshman\/bookshelfbtn$
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation$
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/booksearch\/hotWords\?
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe\/showChapterEndModule\?
+  action: reject
+  response: dict
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/young\/getconf$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$
+  phase: response
+  replace:
+  - pattern:
+    - Data.WolfEye
+    - Data.CloudSetting.TeenShowFreq
+    value:
+    - 0
+    - 0
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$
+  phase: response
+  jq: del(.Data.ActivityPageBackPushNoticeFrequency, .Data.ActivityIcon, .Data.ActivityPopup, .Data.LuckBag)
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/dailyrecommend\/getdailyrecommend\?
+  phase: response
+  replace:
+  - pattern: Data.Items
+    value: '[]'
+- match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v3\/user\/getaccountpage\?
+  phase: response
+  jq: del(.Data.BenefitButtonList)

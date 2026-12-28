@@ -1,0 +1,53 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Node_detection_tool.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Node_detection_tool.lpx
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-node-detection-tool
+  name:
+    zh-Hans: Node_detection_tool
+  description: 适用于Loon的节点检测工具，可进行地理位置、节点解锁、入口落地等查询。请在所有节点页面选择一个节点长按，出现菜单后进行测试。
+  version: 1.0.0
+  author: xream[https://github.com/xream], Keywos[https://github.com/Keywos], KOP-XIAO[https://github.com/KOP-XIAO], dcpengx[https://github.com/dcpengx]
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 工具
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-21980ae3bc:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Node_detection_tool/NetworkEntryAndExitQueries.js
+    interval: 86400
+  src-6104839ee7:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Node_detection_tool/LocationDetection.js
+    interval: 86400
+  src-a0fbe2137a:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Node_detection_tool/NodeUnlockDetection.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 入口落地查询
+  api: legacy
+  format: loon
+  'on': manual
+  timeout: 10
+  source: src-21980ae3bc
+- id: mod-2
+  name: 地理位置查询
+  api: legacy
+  format: loon
+  'on': manual
+  timeout: 10
+  source: src-6104839ee7
+- id: mod-3
+  name: 节点解锁查询
+  api: legacy
+  format: loon
+  'on': manual
+  timeout: 20
+  source: src-a0fbe2137a

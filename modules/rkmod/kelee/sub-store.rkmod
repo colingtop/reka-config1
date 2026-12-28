@@ -1,0 +1,68 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Sub-Store.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Sub-Store.lpx
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [argument] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-sub-store
+  name:
+    zh-Hans: Sub-Store
+  description: 高级订阅管理工具，定时任务默认为每天23点55分，可在插件设置中自定义。使用前请在本插件的详情页面为[PROXY]项分配代理策略。
+  version: 1.0.0
+  author: Peng-YM
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 工具
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  cron:
+    type: string
+    default: input, "55 23 * * *", tag=定时参数, desc=这里需要输入符合CRON表达式的参数
+    label: cron
+mitm:
+  hostnames:
+  - sub.store
+rules:
+- DOMAIN, sub-store.vercel.app, PROXY
+script-sources:
+  src-144303c691:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js
+    interval: 86400
+  src-e25b7b32f6:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js
+    interval: 86400
+  src-41504444bf:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js
+    interval: 86400
+scripts:
+- id: sub-store-core
+  name: Sub-Store Core
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  timeout: 120
+  source: src-144303c691
+- id: sub-store-simple
+  name: Sub-Store Simple
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  timeout: 120
+  source: src-e25b7b32f6
+- id: sub-store-sync
+  name: Sub-Store Sync
+  api: legacy
+  format: loon
+  'on': cron
+  cronexp: 0 8 * * *
+  timeout: 120
+  source: src-41504444bf

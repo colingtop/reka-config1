@@ -1,0 +1,75 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ZhuanZhuan_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ZhuanZhuan_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-zhuanzhuan-remove-ads
+  name:
+    zh-Hans: 转转去广告
+  description: 移除开屏广告、应用内悬浮窗、信息流推广、商品推荐、首页弹窗，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.zhuanzhuan.com
+http-rewrites:
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\?
+  phase: response
+  jq: del(.respData.topOpera.leftOpera, .respData.topOpera.rightOpera2, .respData.topActBanner, .respData.bmArea)
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\?
+  phase: response
+  jq: del(.respData.freeMarketTabLeadPop, .respData.topOperations)
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\?
+  phase: response
+  jq: if .respData.userRed.campName == "OCD挂件" then del(.respData.userRed) else . end | .respData.infoData |= map(del(.rotateResource,.appRecommendResource,."cargoGroupCardV2"))
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$
+  phase: response
+  jq: walk(if type == "object" and .name == "免流量特权" then empty else . end) | del(.respData.groupList[] | select(.groupName == "活动参与" or .groupName == "金融工具"))
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$
+  phase: response
+  jq: del(.respData.bmNewInfo)
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$
+  phase: response
+  jq: del(.respData.itemGroupList[].itemList[] | select(.name == "天天赚钱" or .name == "借钱")) | del(.respData.itemGroupList[] | select(.groupType == 15))
+map-local:
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptsimpleshow\/recommendbymyloveinfo\?
+  data-type: json
+  data: '{"respCode":0,"errorMsg":"null","errMsg":""}'
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/footprintsamerecommend\?
+  data-type: json
+  data: '{"respCode":0,"errorMsg":"","errMsg":""}'
+- match: ^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\?
+  data-type: json
+  data: '{"respCode":0,"respData":{},"errorMsg":"","errMsg":""}'

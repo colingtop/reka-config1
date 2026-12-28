@@ -1,0 +1,51 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Huxiu_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Huxiu_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-huxiu-remove-ads
+  name:
+    zh-Hans: 虎嗅去广告
+  description: 移除广告配置、信息流直播预约横幅、相关文章推荐、48小时热文推荐，精简搜索页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-article.huxiu.com
+  - api-ms-config.huxiu.com
+  - api-ms-feed.huxiu.com
+  - api-search.huxiu.com
+  - api-web-feed.huxiu.com
+  - api-web-moment.huxiu.com
+rules:
+- DOMAIN, api-ad-product.huxiu.com, REJECT
+http-rewrites:
+- match: ^https:\/\/api-ms-config\.huxiu\.com\/v1\/adConfig$
+  action: reject
+  response: dict
+- match: ^https:\/\/api-web-feed\.huxiu\.com\/v1\/index\/recommendContentsNew$
+  action: reject
+  response: dict
+- match: ^https:\/\/api-search\.huxiu\.com\/api\/searchIndex$
+  action: reject
+  response: dict
+- match: ^https:\/\/api-article\.huxiu\.com\/v2\/article\/getTextArticleRelated$
+  action: reject
+  response: dict
+- match: ^https:\/\/api-web-moment\.huxiu\.com\/v3\/moment\/getDetailRecdArticle$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$
+  phase: response
+  jq: del(.data.live)

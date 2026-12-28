@@ -1,0 +1,71 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ShandongSchool_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ShandongSchool_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-shandongschool-remove-ads
+  name:
+    zh-Hans: 闪动校园去广告
+  description: 精简首页和底部导航
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.huachenjie.com
+http-rewrites:
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/union\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/home\/getAdPopup$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/street\/listRecommendBanner$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/street\/listThemeBanner$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/home\/activityEntry$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/home\/promoSlots\/config$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/channel\/subject\/hotspot\/rank$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/jackpot\/award\/home$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/jackpot\/award\/lotteryPage$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/jackpot\/award\/list$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/mall\/goods\/recommend\/pagePointsGoodsList$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/home\/homePage\/config$
+  phase: response
+  jq: .data.functionEntries |= map(select(.name == "运动" or .name == "空间")) | del(.data.seaview)
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/api\/user\/cs\/index$
+  phase: response
+  jq: del(.data.bannerList)
+- match: ^https:\/\/api\.huachenjie\.com\/run-front\/common\/bottom-bar\/redDot$
+  phase: response
+  jq: del(.data.inspiration)

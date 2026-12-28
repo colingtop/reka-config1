@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Jump_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Jump_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-jump-remove-ads
+  name:
+    zh-Hans: Jump去广告
+  description: 移除Jump开屏广告
+  version: 1.0.0
+  author: MoonYuki
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - switch.jumpvg.com
+rules:
+- DOMAIN, zlsdk.1rtb.net, REJECT
+- DOMAIN, jp.ad.gameley.com, REJECT
+- DOMAIN, toblog.ctobsnssdk.com, REJECT
+- DOMAIN, s3plus.meituan.net, REJECT
+- DOMAIN, images.pinduoduo.com, REJECT
+- DOMAIN, qh-material.taobao.com, REJECT
+- DOMAIN-SUFFIX, admobile.top, REJECT
+body-rewrites:
+- match: ^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$
+  phase: response
+  jq: del(.data.adList)|.data.launchAd.showType=0
+- match: ^https:?\/\/switch.jumpvg.com\/jump\/recommend\/ad_conf$
+  phase: response
+  jq: .data=[]

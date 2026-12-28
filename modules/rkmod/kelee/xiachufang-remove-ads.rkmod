@@ -1,0 +1,47 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/XiaChuFang_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/XiaChuFang_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-xiachufang-remove-ads
+  name:
+    zh-Hans: 下厨房去广告
+  description: 移除开屏广告、页面推广及横幅，精简首页标签。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.xiachufang.com
+http-rewrites:
+- match: ^https:\/\/api\.xiachufang\.com\/v2\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.xiachufang\.com\/v2\/account\/feeds_v7\.json
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.xiachufang\.com\/v2\/homepage1810\/init_page\.json
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.xiachufang\.com\/v2\/mark_mission\/get_sticker_info\.json
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json$
+  phase: response
+  jq: del(.multiplex_cells[] | select(.recommendation_cell.impression_sensor_events[]?.properties.target_type? == "ad"))
+- match: ^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$
+  phase: response
+  jq: del(.content.recipe_ad, .content.splash_ad_req_time, .content.splash_sdk_ad_req_time, .content.splash_ad_lifecycle_interval, .content.waterfall_ad_feedback, .content.homepage_waterfall_test_ad_pos, .content.ad_app_look_around, .content.ad_sdk_text_removal_keywords)
+- match: ^https:\/\/api\.xiachufang\.com\/v2\/homepage\/ranking_list\/paged_homepage_ranking_list_section_v2\.json$
+  phase: response
+  jq: .cells |= map(del(.side_slip_activity_cell, .dish_square_cell))

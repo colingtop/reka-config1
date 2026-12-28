@@ -1,0 +1,57 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/FlyerTea_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/FlyerTea_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-flyertea-remove-ads
+  name:
+    zh-Hans: 飞客去广告
+  description: 移除开屏广告、首页广告、板块广告、帖内广告和我的页面广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - ptf.flyertrip.com
+  - www.flyert.com.cn
+http-rewrites:
+- match: ^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=advis
+  action: reject
+  response: error
+- match: ^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=vip_coupon
+  action: reject
+  response: dict
+- match: ^https:\/\/ptf\.flyertrip\.com\/static\/img\/common\/ic_plate_mine_button\.png
+  action: reject
+  response: gif
+- match: ^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=getdata
+  action: reject
+  response: dict
+script-sources:
+  src-3162367f0e:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/FlyerTea/FlyerTea_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除板块广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-3162367f0e
+- id: mod-2
+  name: 移除签到弹窗广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-3162367f0e

@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partG/Go.com.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partG/Go.com.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-go-com
+  name:
+    zh-Hans: Go.com
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,ad.go.com,REJECT
+- DOMAIN-SUFFIX,adimages.go.com,REJECT
+- DOMAIN-SUFFIX,ngads.go.com,REJECT
+- DOMAIN-SUFFIX,w88.go.com,REJECT
+- DOMAIN-SUFFIX,verdict.abc.go.com,REJECT
+- DOMAIN-SUFFIX,oascentral.abclocal.go.com,REJECT
+- DOMAIN-SUFFIX,dcapps.disney.go.com,REJECT
+- DOMAIN-SUFFIX,adsatt.espn.go.com,REJECT
+- DOMAIN-SUFFIX,seavideo-ak.espn.go.com,REJECT

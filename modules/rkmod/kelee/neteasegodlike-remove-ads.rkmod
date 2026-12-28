@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/NetEaseGodlike_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/NetEaseGodlike_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-neteasegodlike-remove-ads
+  name:
+    zh-Hans: 网易大神去广告
+  description: 移除开屏广告，精简大量冗余的配置文件，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app-conf.ds.163.com
+  - god.gameyw.netease.com
+http-rewrites:
+- match: ^https:\/\/god\.gameyw\.netease\.com\/v\d\/ad
+  action: reject
+  response: error
+script-sources:
+  src-f110cff2fb:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/NetEaseGodlike/NetEaseGodlike_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 网易大神去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  timeout: 10
+  source: src-f110cff2fb

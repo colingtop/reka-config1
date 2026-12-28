@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partX/Ctrip.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partX/Ctrip.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-ctrip
+  name:
+    zh-Hans: 携程
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: tool
+  tags:
+  - 工具
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - m.ctrip.com
+  - ma-adx.ctrip.com
+  - mbd.baidu.com
+http-rewrites:
+- match: ^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif
+  action: reject
+  response: error
+- match: ^https?:\/\/mbd\.baidu\.com\/newspage\/api\/getmobads\?page\=landingshare
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/[0-9]{5}\/json\/getTimeZoneServerIpList\?__gw_os=IOS
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds
+  data-type: text data=" " status-code=200
+  data: ''

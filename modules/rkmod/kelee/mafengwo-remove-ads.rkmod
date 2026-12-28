@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MaFengWo_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MaFengWo_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-mafengwo-remove-ads
+  name:
+    zh-Hans: 马蜂窝去广告
+  description: 移除首页信息流广告、商城横幅推广、我的页面弹窗。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - mapi.mafengwo.cn
+rules:
+- DOMAIN, advert.mafengwo.cn, REJECT
+http-rewrites:
+- match: ^https:\/\/mapi\.mafengwo\.cn\/user\/growth\/get_growth_tip\/v1\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/mapi\.mafengwo\.cn\/discovery\/get_index\/v7\?
+  phase: response
+  jq: .data.list |= map(select(.data.business_type != "gdcpm"))
+- match: ^https:\/\/mapi\.mafengwo\.cn\/sales\/home\/get_header\/v3\?
+  phase: response
+  jq: .data.list[] |= ( .data |= del(.banners) )

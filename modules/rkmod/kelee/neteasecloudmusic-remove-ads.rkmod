@@ -1,0 +1,154 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/NeteaseCloudMusic_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/NeteaseCloudMusic_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [argument] (12 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-neteasecloudmusic-remove-ads
+  name:
+    zh-Hans: 网易云音乐去广告
+  description: 过滤网易云音乐广告，并允许自定义界面。
+  version: 1.0.0
+  author: RuCu6, Keywos
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  my:
+    type: string
+    default: switch, false, true, tag=[隐藏底栏]漫游标签, desc=
+    label: MY
+  dt:
+    type: string
+    default: switch, false, true, tag=[隐藏底部]笔记标签, desc=
+    label: DT
+  fx:
+    type: string
+    default: switch, false, true, tag=[隐藏底部]发现标签, desc=
+    label: FX
+  prgg:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]问候语, desc=
+    label: PRGG
+  prrk:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]排行榜, desc=
+    label: PRRK
+  prdrd:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]每日推荐, desc=
+    label: PRDRD
+  prscvpt:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]推荐歌单, desc=
+    label: PRSCVPT
+  prst:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]最近常听, desc=
+    label: PRST
+  prrr:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]雷达歌单, desc=
+    label: PRRR
+  hmpr:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]音乐合伙人, desc=
+    label: HMPR
+  prmst:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]推荐专属歌单, desc=
+    label: PRMST
+  prcn:
+    type: string
+    default: switch, false, true, tag=[隐藏首页]你的专属歌单, desc=
+    label: PRCN
+mitm:
+  hostnames:
+  - interface*.music.163.com
+rules:
+- DOMAIN, iadmat.nosdn.127.net, REJECT
+- DOMAIN, iadmatapk.nosdn.127.net, REJECT
+- DOMAIN, iadmusicmat.music.126.net, REJECT
+- DOMAIN, iadmusicmatvideo.music.126.net, REJECT
+- DOMAIN, ipv4.music.163.com, REJECT
+- DOMAIN, ipv6.music.163.com, REJECT
+http-rewrites:
+- match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:delivery\/(batch-)?deliver|moment\/tab\/info\/|side-bar\/mini-program\/music-service\/account|yunbei\/account\/entrance\/)
+  action: reject
+  response: dict
+- match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:community\/friends\/fans-group\/artist\/group\/|mine\/applet\/redpoint|music\/songshare\/text\/recommend\/|resniche\/position\/play\/new\/|resniche\/tspopup\/show|resource\/comments?\/musiciansaid\/|user\/sub\/artist)
+  action: reject
+  response: dict
+- match: ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:ios\/version|mlivestream\/entrance\/playpage\/|link\/position\/show\/strategy|link\/scene\/show\/resource|v1\/content\/exposure\/comment\/banner\/)
+  action: reject
+  response: dict
+- match: ^https?:\/\/interface\d?\.music\.163\.com\/w?eapi\/(?:activity\/bonus\/playpage\/time\/query|resource-exposure\/|search\/(?:chart\/|rcmd\/keyword\/|specialkeyword\/))
+  action: reject
+  response: dict
+- match: ^https:\/\/interface\d\.music\.163\.com\/eapi\/my\/podcast\/tab\/recommend
+  action: reject
+  response: dict
+map-local:
+- match: ^https?:\/\/interface\d?\.music\.163\.com\/e?api\/(ocpc\/)?ad\/
+  data-type: text
+  data: ''
+- match: ^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/search\/default
+  data-type: text
+  data: ''
+script-sources:
+  src-703ef8b1cd:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 评论区、热推、有话想说、分享一下、歌曲下的祝福等小提示
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  timeout: 20
+  source: src-703ef8b1cd
+- id: mod-2
+  name: 网易云音乐去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-703ef8b1cd
+- id: mod-3
+  name: 网易云音乐去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-703ef8b1cd
+- id: mod-4
+  name: 发现页
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  timeout: 20
+  source: src-703ef8b1cd
+- id: mod-5
+  name: 我的页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  timeout: 20
+  source: src-703ef8b1cd
+- id: mod-6
+  name: 显示未关注你的人
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  timeout: 20
+  source: src-703ef8b1cd

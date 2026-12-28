@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/ehentai.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/ehentai.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-ehentai
+  name:
+    zh-Hans: E-Hentai增强
+  description: https://e-hentai.org
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - e-hentai.org
+  - exhentai.org
+http-rewrites:
+- match: ^https:\/\/exhentai\.org
+  action: '307'
+  target: https://e-hentai.org
+script-sources:
+  src-fee20011b1:
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/webpage.ehentai.js
+    interval: 86400
+scripts:
+- id: ehentai
+  name: ehentai
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/e-hentai\.org\/g\/
+  requires-body: true
+  source: src-fee20011b1

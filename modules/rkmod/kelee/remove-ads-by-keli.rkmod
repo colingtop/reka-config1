@@ -1,0 +1,362 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Remove_ads_by_keli.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Remove_ads_by_keli.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-remove-ads-by-keli
+  name:
+    zh-Hans: 可莉广告过滤器
+  description: 可莉自用的广告过滤器
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - acs.m.goofish.com
+  - acs.m.taobao.com
+  - api-access.pangolin-sdk-toutiao*.com
+  - api-access.pangolin-sdk-toutiao.com
+  - api-mifit*.huami.com
+  - api-mifit-cn2.huami.com
+  - api-mifit.huami.com
+  - api-overmind.youdao.com
+  - api.ahmobile.cn
+  - api.angkeduo.com
+  - api.fenxianglife.com
+  - api.jr.mi.com
+  - api.m.mi.com
+  - api.pinduoduo.com
+  - api.wfdata.club
+  - api.xiachufang.com
+  - api.xiangji.qq.com
+  - api.zcool.com.cn
+  - apiwz.midukanshu.com
+  - app.zhoudamozi.com
+  - cdke.youdao.com
+  - cdn.cmgadx.com
+  - cdn.web.chelaile.net.cn
+  - client.app.coc.10086.cn
+  - cmds.omesoft.com
+  - conf-darwin.xycdn.com
+  - d.socdm.com
+  - dict.youdao.com
+  - ecard.shenzhentong.com
+  - ether-pack.pangolin-sdk-toutiao.com
+  - gromore.pangolin-sdk-toutiao.com
+  - gw.alicdn.com
+  - gw.chuangkit.com
+  - hfapp-service.qweather.net
+  - home.mi.com
+  - home.umetrip.com
+  - images.pinduoduo.com
+  - img.allahall.com
+  - img.dailmo.com
+  - iyes.youku.com
+  - lanfanapp.com
+  - lfd?-analytics.bytescm.com
+  - lfd?-cdn-tos.bytescm.com
+  - m.client.10010.com
+  - m.qianbao.qq.com
+  - mercury-gateway.ixiaochuan.cn
+  - mob.mddcloud.com.cn
+  - mobads-pre-config.cdn.bcebos.com
+  - p0.pipi.cn
+  - qadx.qinlinad.com
+  - qiye.gaoding.com
+  - sdk1xyajs.data.kuiniuca.com
+  - sfd?-fe-tos.pglstatp-toutiao.com
+  - sfo.mddcloud.com.cn
+  - shealthyapi.senssun.com
+  - shopapi.io.mi.com
+  - t-dsp.pinduoduo.com
+  - toblog.ctobsnssdk.com
+  - tower.ubixioe.com
+  - umerp.umetrip.com
+  - us.l.qq.com
+  - video-dsp.pddpic.com
+  - watch.iot.mi.com
+rules:
+- DOMAIN, acdn.adnxs.com, REJECT
+- DOMAIN, mediation.adnxs.com, REJECT
+- DOMAIN, sin3-ib.adnxs.com, REJECT
+- DOMAIN, sdkconfig.ad.xiaomi.com, REJECT
+- DOMAIN, data.mistat.xiaomi.com, REJECT
+- DOMAIN, tracking.intl.miui.com, REJECT
+- DOMAIN, sdkconfig.ad.xiaomi.com, REJECT
+- DOMAIN-SUFFIX, doubleclick-cn.net, REJECT
+- DOMAIN-SUFFIX, doubleclick.net, REJECT
+- DOMAIN, business.msstatic.com, REJECT
+- DOMAIN-SUFFIX, v1d.szbdyd.com, REJECT
+- URL-REGEX, "^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns$", REJECT
+- DOMAIN-SUFFIX, m1.ad.10010.com, REJECT
+- DOMAIN, ad.21cn.com, REJECT
+- DOMAIN, ad.k.21cn.com, REJECT
+- DOMAIN, admarket.21cn.com, REJECT
+- DOMAIN, adshows.21cn.com, REJECT
+- IP-CIDR, 122.229.8.47/32, REJECT, no-resolve
+- IP-CIDR, 122.229.29.89/32, REJECT, no-resolve
+- URL-REGEX, "^http:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do", REJECT-DICT
+- URL-REGEX, "^http:\/\/p\.kuaidi100\.com\/advertisement\/", REJECT-DICT
+- DOMAIN, mall-dsp2.qinlinkeji.com, REJECT // 首页商品信息流
+- DOMAIN, mallapi2.qinlinkeji.com, REJECT // 商城页面
+- DOMAIN, open-pixon.ads-pixiv.net, REJECT
+http-rewrites:
+- match: ^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk
+  action: reject
+  response: error
+- match: ^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html
+  action: reject
+  response: error
+- match: ^http:\/\/mercury-gateway\.ixiaochuan\.cn\/mercury\/v1\/ad\/
+  action: reject
+  response: error
+- match: ^https?:\/\/api\.m\.mi\.com\/v\d\/app\/start
+  action: reject
+  response: '200'
+- match: ^https?:\/\/api\.jr\.mi\.com\/v\d\/adv\/
+  action: reject
+  response: '200'
+- match: ^https?:\/\/api\.jr\.mi\.com\/jr\/api\/playScreen
+  action: reject
+  response: '200'
+- match: ^https?:\/\/api-mifit.+?\.huami\.com\/discovery\/mi\/discovery\/.+?_ad\?
+  action: reject
+  response: '200'
+- match: ^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation\/banner
+  action: reject
+  response: error
+- match: ^https?:\/\/(api-mifit|api-mifit-\w+)\.huami\.com\/discovery\/mi\/discovery\/\w+_ad\?
+  action: reject
+  response: error
+- match: ^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/homepage_ad\?
+  action: reject
+  response: gif
+- match: ^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/sleep_ad\?
+  action: reject
+  response: gif
+- match: ^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/sport_summary_ad\?
+  action: reject
+  response: gif
+- match: ^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/sport_training_ad\?
+  action: reject
+  response: gif
+- match: ^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/step_detail_ad\?
+  action: reject
+  response: gif
+- match: ^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/training_video_ad\?
+  action: reject
+  response: gif
+- match: ^https:\/\/shopapi\.io\.mi\.com\/mtop\/mf\/resource\/homePage\/pageConfig
+  action: reject
+  response: '200'
+- match: ^https:\/\/api-mifit-cn2\.huami\.com\/discovery\/mi\/cards\/startpage_ad
+  action: reject
+  response: error
+- match: ^https:\/\/apiwz\.midukanshu\.com\/advert\/getPopup$
+  action: reject
+  response: error
+- match: ^https:\/\/apiwz\.midukanshu\.com\/advert\/treasureInfo$
+  action: reject
+  response: error
+- match: ^https:\/\/apiwz\.midukanshu\.com\/config\/getAds$
+  action: reject
+  response: error
+- match: ^http:\/\/img\.dailmo\.com\/img\/61\/23c7125bfe6166d69f3bff5b0ca4d31e\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.dailmo\.com\/img\/50\/edb40c6392f848df37f9c31d8a6f90f6\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.dailmo\.com\/img\/6\/90585d9e96c73dd49644af57d8501624\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.dailmo\.com\/img\/5\/6cb2aa237ce1f65944aa1ecb29fbdeef\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.allahall\.com\/img\/61\/23c7125bfe6166d69f3bff5b0ca4d31e\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.allahall\.com\/img\/50\/edb40c6392f848df37f9c31d8a6f90f6\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.allahall\.com\/img\/6\/90585d9e96c73dd49644af57d8501624\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.allahall\.com\/img\/5\/6cb2aa237ce1f65944aa1ecb29fbdeef\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/img\.allahall\.com\/img\/59\/6a13a75dfe46ebfdac96bd27ef098885\.jpg
+  action: reject
+  response: error
+- match: ^http:\/\/app\.zhoudamozi\.com\/ad\/.+
+  action: reject
+  response: '200'
+- match: ^https:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash
+  action: reject
+  response: error
+- match: ^https:\/\/gw\.alicdn\.com\/mt\/
+  action: reject
+  response: error
+- match: ^https:\/\/gw\.alicdn\.com\/tfs\/.+\d{3,4}-\d{4}
+  action: reject
+  response: error
+- match: ^https:\/\/gw\.alicdn\.com\/tps\/.+\d{3,4}-\d{4}
+  action: reject
+  response: error
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome
+  action: reject
+  response: error
+- match: ^https:\/\/m\.qianbao\.qq\.com\/services\/walletHome\/getQQshopData\?
+  action: reject
+  response: dict
+- match: ^https:\/\/m\.qianbao\.qq\.com\/services\/walletHome\/getGameData\?
+  action: reject
+  response: dict
+- match: ^https:\/\/m\.qianbao\.qq\.com\/services\/walletHome\/getFootData\?
+  action: reject
+  response: dict
+- match: ^https:\/\/hfapp-service\.qweather\.net\/v2\.0\/app\/ad\/list\?
+  action: reject
+  response: dict
+- match: ^http:\/\/home\.umetrip\.com\/gateway\/api\/umetrip\/native
+  action: reject
+  response: error
+- match: ^http:\/\/umerp\.umetrip\.com\/gateway\/api\/umetrip\/native
+  action: reject
+  response: error
+- match: ^https?:\/\/us\.l\.qq\.com\/exapp
+  action: reject
+  response: '200'
+- match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$
+  action: reject
+  response: error
+- match: ^https:\/\/dict\.youdao\.com\/course\/tab\/translateTab
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/homepage\/tile
+  action: reject
+  response: dict
+- match: ^https:\/\/api-overmind\.youdao\.com\/openapi\/get\/luna\/dict\/dict-mobile\/prod\/dictCommonConfig
+  action: reject
+  response: dict
+- match: ^https:\/\/cdke\.youdao\.com\/course3\/recommend\/dict\/startup
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/commonsearch
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/vip\/activity\/couponinfo
+  action: reject
+  response: dict
+- match: ^https:\/\/dict\.youdao\.com\/dictusertask\/system
+  action: reject
+  response: dict
+- match: ^https?:\/\/ecard\.shenzhentong\.com\/wxweb\/bwxppub2\/QryAdvertList\.do
+  action: reject
+  response: '200'
+- match: ^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert\/(first|third)part\/advertList
+  action: reject
+  response: dict
+- match: ^https?:\/\/t-dsp\.pinduoduo\.com
+  action: reject
+  response: '200'
+- match: ^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/preload\.php
+  action: reject
+  response: '200'
+- match: ^http?:\/\/sfo\.mddcloud\.com\.cn\/api\/v2\/sfo\/popup_displays?
+  action: reject
+  response: dict
+- match: ^https?:\/\/tower\.ubixioe\.com\/mob\/mediation
+  action: reject
+  response: error
+- match: ^https?:\/\/toblog\.ctobsnssdk\.com
+  action: reject
+  response: '200'
+- match: ^https?:\/\/conf-darwin\.xycdn\.com
+  action: reject
+  response: dict
+- match: ^https?:\/\/sdk1xyajs\.data\.kuiniuca\.com
+  action: reject
+  response: error
+- match: ^https:\/\/gw\.chuangkit\.com\/team\/app\/common\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/qiye\.gaoding\.com\/api\/v3\/oc\/v2\/delivery-pits\/ios-splash\/
+  action: reject
+  response: dict
+- match: ^https:\/\/p0\.pipi\.cn\/(adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpg\?imageMogr2\/quality\/
+  action: reject
+  response: dict
+- match: ^https:\/\/p0\.pipi\.cn\/(adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(jpg|png)\?imageMogr2\/thumbnail\/(860x0|!165x165|!1049x1169)
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.zcool\.com\.cn\/v\d\.\d\.\d\/common\/open-screen
+  action: reject
+  response: dict
+- match: ^https:\/\/shealthyapi\.senssun\.com\/v1\/app\/banner\/findByType\?type=bottom$
+  action: reject
+  response: dict
+- match: ^https:\/\/lanfanapp\.com\/api\/v1\/ads\/
+  action: reject
+  response: dict
+- match: ^https:\/\/client-api-v2\.oray\.com\/materials\/SLCC_IOS_STARTUP
+  action: reject
+  response: dict
+- match: ^https:\/\/client-api-v2\.oray\.com\/materials\/SLCC_IOS_DEVICE
+  action: reject
+  response: dict
+- match: ^https:\/\/client-api-v2\.oray\.com\/materials\/SUNLOGIN_CLIENT_IOS_PROMOTION
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.10099\.com\.cn\/contact-web\/api\/version\/getFlashScreenPage
+  action: reject
+  response: error
+- match: ^https:\/\/api\.flydigi\.com\/android\/v2\/ad
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.xiangji\.qq\.com\/splash$
+  action: reject
+  response: dict
+- match: ^https:\/\/cdn\.cmgadx\.com\/sdk\/pool\/
+  action: reject
+  response: dict
+- match: ^https:\/\/qadx\.qinlinad\.com\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/watch\.iot\.mi\.com\/cgi-op\/api\/v1\/watch\/health\/resource\?business=MI_WATCH_SPORT
+  action: reject
+  response: dict
+- match: ^https:\/\/watch\.iot\.mi\.com\/cgi-op\/api\/v1\/watch\/health\/resource\?business=MI_HEALTH_DEVICE_TAB_PAGE
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryloadingbanner\/
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/
+  action: reject
+  response: dict
+- match: ^https:\/\/d\.socdm\.com\/adsv\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https?:\/\/cmds\.omesoft\.com\/HypnotistWS\.asmx
+  phase: response
+  replace:
+  - pattern: /<GetADResult>\.\*\?<\/GetADResult>/
+    value: <GetADResult>{"ret":0,"msg":"正常","err_code":0,"data":{"ad":[]}}</GetADResult>
+- match: ^https?:\/\/api\.fenxianglife\.com\/njia\/index\/popup\/v2
+  phase: response
+  jq: .data.list=[]
+map-local:
+- match: ^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/accountListData\.htm
+  data-type: json
+  data: '{"imgIndex":"0","adv":{"startup_adv":{"advCntList":[],"buttonList":[]}},"respCode":"0000"}'

@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Spotify/Old/Spotify_Lyrics.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Spotify/Old/Spotify_Lyrics.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-spotify-lyrics
+  name:
+    zh-Hans: Spotify歌词翻译
+  description: 将Spotify的外语歌词翻译为简体中文
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - spclient.wg.spotify.com
+script-sources:
+  src-33e696729e:
+    url: https://github.com/Moli-X/Resources/raw/main/Loon/Spotify/Spotify_Lyrics.js
+    interval: 86400
+scripts:
+- id: spotify
+  name: Spotify歌词翻译
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/
+  requires-body: true
+  binary-body-mode: true
+  source: src-33e696729e

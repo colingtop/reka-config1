@@ -1,0 +1,27 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partJ/JRJ.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partJ/JRJ.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-jrj
+  name:
+    zh-Hans: JRJ
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: enhance
+  tags:
+  - 功能增强
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,same.jrj.com.cn,REJECT
+- DOMAIN-SUFFIX,same01.jrj.com.cn,REJECT
+- DOMAIN-SUFFIX,same02.jrj.com.cn,REJECT
+- DOMAIN-SUFFIX,same03.jrj.com.cn,REJECT
+- DOMAIN-SUFFIX,8.jrj.com,REJECT

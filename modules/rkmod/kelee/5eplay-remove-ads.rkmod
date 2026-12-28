@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/5EPlay_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/5EPlay_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-5eplay-remove-ads
+  name:
+    zh-Hans: 5EPlay去广告
+  description: 移除开屏广告、弹窗广告、活动角标、商城。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.5eplay.com
+  - ya-api-app.5eplay.com
+http-rewrites:
+- match: ^https:\/\/ya-api-app\.5eplay\.com\/v\d\/search\/kwd_top$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\?
+  phase: response
+  jq: del(.data.function_configs.startup_ad_switch, .data.function_configs.startup_ad_timeout, .data.function_configs.startup_ad_day_max, .data.function_configs.app_bar_guide_width, .data.function_configs.app_bar_guide_height, .data.function_configs.app_bar_guide_url, .data.function_configs.app_bar_guide_time, .data.function_configs.home_tab_event_tag, .data.function_configs.home_tab_event_tag_ext, .data.function_configs.home_tab_player_tag, .data.function_configs.home_tab_player_tag_ext, .data.function_configs.task_center_entrance, .data.function_configs.store_go, .data.function_configs.wall_closed)
+- match: ^https:\/\/app\.5eplay\.com\/api\/index\/tab_v\d\?category_id=tab_1&page=\d$
+  phase: response
+  jq: del(.data.float_advertise)
+- match: ^https:\/\/ya-api-app\.5eplay\.com\/v\d\/search\/config$
+  phase: response
+  jq: del(.data.placeholder)

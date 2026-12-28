@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Weixin_Official_Accounts_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Weixin_Official_Accounts_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-weixin-official-accounts-remove-ads
+  name:
+    zh-Hans: 微信公众号去广告
+  description: 过滤微信公众号广告
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - mp.weixin.qq.com
+rules:
+- DOMAIN-SUFFIX, wxs.qq.com, REJECT
+http-rewrites:
+- match: ^https:\/\/mp\.weixin\.qq\.com\/mp\/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\?
+  action: reject
+  response: dict
+- match: ^https:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword
+  action: reject
+  response: dict

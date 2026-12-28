@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KuaiDi100_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KuaiDi100_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kuaidi100-remove-ads
+  name:
+    zh-Hans: 快递100去广告
+  description: 移除横幅广告、弹窗广告，精简首页。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - p.kuaidi100.com
+http-rewrites:
+- match: ^https?:\/\/p\.kuaidi100\.com\/advertisement\/
+  action: reject
+  response: dict
+- match: ^https?:\/\/p\.kuaidi100\.com\/e-commerce\/act\/actInfo\?
+  action: reject
+  response: dict
+- match: ^https?:\/\/p\.kuaidi100\.com\/apicenter\/card\.dox
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$
+  phase: response
+  jq: del(.adsplash, .adIsConsumable, .adProductId, .nologin_tips, .index_banner, .me_banner, .index_banner_shadow, .adshongbao, .adsapp_homepage_ticket_pop, .adsoptimizationsend, .adsapp_activity_ad_array, .adbanner, .adposition, .adShowAgainTime)
+- match: ^https?:\/\/p\.kuaidi100\.com\/apicenter\/xcx\.dox
+  phase: response
+  jq: del(.data.secondMenuList)

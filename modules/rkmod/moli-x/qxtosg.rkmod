@@ -1,0 +1,67 @@
+# Converted to reka .rkmod from Moli-X/Resources Surge/Module/QxToSg.sgmodule
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Surge/Module/QxToSg.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-qxtosg
+  name:
+    zh-Hans: QxToSg
+  description: 最后更新时间 2023-05-18 13:08
+  version: 1.0.0
+  author: 重写后加qx，规则集r_parser.list,脚本_script-converter-surge.js
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - gist.githubusercontent.com
+  - github.com:443
+  - gitlab.com
+  - raw.githubusercontent.com:443
+script-sources:
+  src-349e91745e:
+    url: https://github.com/chengkongyiban/stash/raw/main/js/QX_Rewrite_Parser.js
+    interval: 86400
+  src-59e6e979aa:
+    url: https://raw.githubusercontent.com/chengkongyiban/stash/main/js/rule_parser.js
+    interval: 86400
+  src-32a7be87f6:
+    url: https://raw.githubusercontent.com/xream/scripts/main/surge/modules/script-converter/script-converter.js
+    interval: 86400
+scripts:
+- id: qx
+  name: QX转换
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: \/[^/]+\.[^/]+qx$|qx\?(jsc|hnadd|hndel|n|y|x|del|i)=
+  requires-body: true
+  timeout: 60
+  max-size: 0
+  source: src-349e91745e
+- id: mod
+  name: 规则集转换
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: r_parser.list$|r_parser.list\?.*
+  requires-body: true
+  timeout: 60
+  max-size: 0
+  source: src-59e6e979aa
+- id: mod-2
+  name: 脚本转换
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: _script-converter-(stash|surge|loon|shadowrocket)\.js$
+  requires-body: true
+  max-size: 0
+  source: src-32a7be87f6

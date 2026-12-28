@@ -1,0 +1,78 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partK/KuGouMusic.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partK/KuGouMusic.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-kugoumusic
+  name:
+    zh-Hans: 酷狗音乐
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN,adserviceretry.kugou.com,REJECT
+- DOMAIN,ads.service.kugou.com,REJECT
+- DOMAIN,adsfile.bssdlbig.kugou.com,REJECT
+- DOMAIN,g.koowo.com,REJECT
+- DOMAIN,kgmobilestat.kugou.com,REJECT
+- DOMAIN,kgmobilestatbak.kugou.com,REJECT
+- DOMAIN,mobilelog.kugou.com,REJECT
+- DOMAIN,adsfile.bssdlbig.kugou.com,REJECT
+- DOMAIN,pgdt.gtimg.com,REJECT
+- DOMAIN,adsmind.gdtimg.com,REJECT
+- DOMAIN-KEYWORD,searchrecommend.kugou.com,REJECT
+- DOMAIN-KEYWORD,nbcollectretry.kugou.com,REJECT
+- DOMAIN-KEYWORD,rtmretry.kugou.com,REJECT
+- DOMAIN-KEYWORD,rt-m.kugou.com,REJECT
+- DOMAIN-KEYWORD,nbcollect.kugou.com,REJECT
+- DOMAIN-KEYWORD,c1img.ali.kugou.com,REJECT
+- DOMAIN-KEYWORD,kgstaticdlbssdlbig.tx.kugou.com,REJECT
+- DOMAIN-KEYWORD,adsfilebssdlbig.ali.kugou.com,REJECT
+- DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT
+- DOMAIN-KEYWORD,adservice.kugou.com,REJECT
+- DOMAIN-KEYWORD,kgipadstat.kugou.com,REJECT
+- DOMAIN-KEYWORD,kgipadstatbak.kugou.com,REJECT
+- DOMAIN-KEYWORD,logwebs.kugou.com,REJECT
+- DOMAIN-KEYWORD,tracker.kugou.com,REJECT
+- DOMAIN-KEYWORD,trackercdnbj.kugou.com,REJECT
+- DOMAIN-SUFFIX,oth.eve.mdt.qq.com,REJECT
+- DOMAIN-SUFFIX,channel.fanxing.kugou.com,REJECT
+- DOMAIN-SUFFIX,d.kugou.com,REJECT
+- DOMAIN-SUFFIX,downmobile.kugou.com,REJECT
+- DOMAIN-SUFFIX,gad.kugou.com,REJECT
+- DOMAIN-SUFFIX,game.kugou.com,REJECT
+- DOMAIN-SUFFIX,gamebox.kugou.com,REJECT
+- DOMAIN-SUFFIX,gcapi.sy.kugou.com,REJECT
+- DOMAIN-SUFFIX,gg.kugou.com,REJECT
+- DOMAIN-SUFFIX,install.kugou.com,REJECT
+- DOMAIN-SUFFIX,install2.kugou.com,REJECT
+- DOMAIN-SUFFIX,minidcsc.kugou.com,REJECT
+- DOMAIN-SUFFIX,mo.kugou.com,REJECT
+- DOMAIN-SUFFIX,msg.mobile.kugou.com,REJECT
+- DOMAIN-SUFFIX,mvads.kugou.com,REJECT
+- DOMAIN-SUFFIX,p.kugou.com,REJECT
+- DOMAIN-SUFFIX,push.mobile.kugou.com,REJECT
+- DOMAIN-SUFFIX,rtmonitor.kugou.com,REJECT
+- DOMAIN-SUFFIX,sdn.kugou.com,REJECT
+- DOMAIN-SUFFIX,song.fanxing.kugou.com,REJECT
+- DOMAIN-SUFFIX,update.mobile.kugou.com,REJECT
+- DOMAIN-SUFFIX,youxi.kugou.com,REJECT
+- DOMAIN-SUFFIX,adserviceretry.kugou.com,REJECT
+- DOMAIN-SUFFIX,ads.service.kugou.com,REJECT
+- DOMAIN-SUFFIX,adsfile.bssdlbig.kugou.com,REJECT
+- DOMAIN-SUFFIX,log.stat.kugou.com,REJECT
+- DOMAIN-SUFFIX,log.web.kugou.com,REJECT
+- DOMAIN-SUFFIX,kgmobilestat.kugou.com,REJECT
+- DOMAIN-SUFFIX,kgmobilestatbak.kugou.com,REJECT
+- DOMAIN-SUFFIX,mobilelog.kugou.com,REJECT
+- DOMAIN-SUFFIX,ad.kugou.com,REJECT

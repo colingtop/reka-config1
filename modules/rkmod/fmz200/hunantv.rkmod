@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partH/HunanTV.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partH/HunanTV.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-hunantv
+  name:
+    zh-Hans: 湖南卫视
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,da.hunantv.com,REJECT
+- DOMAIN-SUFFIX,log.hunantv.com,REJECT
+- DOMAIN-SUFFIX,v2.hunantv.com,REJECT
+- DOMAIN-SUFFIX,click.hunantv.com,REJECT
+- DOMAIN-SUFFIX,mp4.res.hunantv.com,REJECT
+- DOMAIN-SUFFIX,res.hunantv.com,REJECT
+- DOMAIN-SUFFIX,x.da.hunantv.com,REJECT
+- DOMAIN-SUFFIX,x1.da.hunantv.com,REJECT
+- DOMAIN-SUFFIX,y.da.hunantv.com,REJECT
+- DOMAIN-SUFFIX,log.v2.hunantv.com,REJECT
+- DOMAIN-SUFFIX,v2.log.hunantv.com,REJECT

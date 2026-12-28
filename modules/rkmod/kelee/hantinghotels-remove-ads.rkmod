@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/HantingHotels_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/HantingHotels_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-hantinghotels-remove-ads
+  name:
+    zh-Hans: 华住会去广告
+  description: 移除弹窗、横幅，精简首页。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - hweb-hotel.huazhu.com
+  - hweb-manager.huazhu.com
+  - res-pub.huazhu.com
+http-rewrites:
+- match: ^https:\/\/hweb-manager\.huazhu\.com\/notice\/getAppPopupNotifyAlert$
+  action: reject
+  response: dict
+- match: ^https:\/\/hweb-hotel\.huazhu\.com\/home\/getHomeLoinBanner$
+  action: reject
+  response: dict
+- match: ^https:\/\/hweb-hotel\.huazhu\.com\/\/home\/querySelectHotel$
+  action: reject
+  response: dict
+- match: ^https:\/\/hweb-hotel\.huazhu\.com\/home\/queryHotelBrand$
+  action: reject
+  response: dict
+- match: ^https:\/\/hweb-manager\.huazhu\.com\/hotels\/ad\/getHotelListNoticeMerge$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/res-pub\.huazhu\.com\/frontconf\/homeconfig_45\/\w+\.json$
+  phase: response
+  jq: if has("content") and (.content | type) == "object" then .content |= with_entries(select(.key == "topBanner" or .key == "topBannerImages")) else . end
+- match: ^https:\/\/res-pub\.huazhu\.com\/frontconf\/tabbarconfig_45\/\w+\.json$
+  phase: response
+  jq: .content.tabbar |= map(select(.attributes.tabName == "首页" or .attributes.tabName == "服务" or .attributes.tabName == "我的"))

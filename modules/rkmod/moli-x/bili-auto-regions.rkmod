@@ -1,0 +1,45 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Bilibili/Bili_Auto_Regions.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Bilibili/Bili_Auto_Regions.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-bili-auto-regions
+  name:
+    zh-Hans: 哔哩哔哩自动切换地区
+  description: 哔哩哔哩(白图标外区版), 港澳台番剧自动切换地区 & 显示豆瓣评分
+  version: 1.0.0
+  author: NobyDa
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - ap?.bili*i.com
+  - ap?.bili*i.net
+script-sources:
+  src-089f094692:
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Bili_Auto_Regions.js
+    interval: 86400
+scripts:
+- id: bili
+  name: bili自动地区
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/ap(p|i)\.bili(bili|api)\.(com|net)\/(pgc\/view\/v\d\/app\/season|x\/offline\/version)\?
+  requires-body: true
+  source: src-089f094692
+- id: bili-2
+  name: bili自动地区(搜索)
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/ap(p|i)\.bili(bili|api)\.(com|net)\/x\/v\d\/search(\/type)?\?.+?%20(%E6%B8%AF|%E5%8F%B0|%E4%B8%AD)&
+  source: src-089f094692

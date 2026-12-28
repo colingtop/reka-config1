@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from Moli-X/Resources Script/Elem/Sign.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Script/Elem/Sign.plugin
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-sign
+  name:
+    zh-Hans: Sign
+  description: ''
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: tool
+  tags:
+  - 工具
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - h5.ele.me
+script-sources:
+  src-9c94489513:
+    url: https://github.com/Moli-X/Resources/raw/main/Script/Elem/elemGetCookies.js
+    interval: 86400
+  src-29112865ce:
+    url: https://github.com/Moli-X/Resources/raw/main/Script/Elem/elemSign.js
+    interval: 86400
+scripts:
+- id: cookie
+  name: 饿了么获取cookie
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/h5\.ele\.me\/restapi\/eus\/v\d\/current_user$
+  requires-body: true
+  timeout: 10
+  source: src-9c94489513
+- id: mod
+  name: 饿了么签到
+  api: legacy
+  format: loon
+  'on': cron
+  cronexp: 5 0 * * *
+  timeout: 300
+  source: src-29112865ce

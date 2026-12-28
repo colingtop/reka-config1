@@ -1,0 +1,141 @@
+# Converted to reka .rkmod from Maasea/sgmodule Bilibili.Helper.sgmodule
+# Source: https://raw.githubusercontent.com/Maasea/sgmodule/master/Bilibili.Helper.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: maasea-bilibili-helper
+  name:
+    zh-Hans: Bilibili Helper
+  description: 去除扰人内容 & 禁用 P2P 连接
+  version: 1.0.0
+  author: Maasea/sgmodule
+  homepage: https://github.com/Maasea/sgmodule
+  category: enhance
+  tags:
+  - 功能增强
+  - Maasea/sgmodule
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  cm:
+    type: string
+    default: ''
+    label: 运营商:cm
+  caiqbbogbw9iawxl:
+    type: string
+    default: ''
+    label: 网络信息:CAIQBBoGbW9iaWxl
+mitm:
+  hostnames:
+  - app.bilibili.com
+  - grpc.biliapi.net
+rules:
+- DOMAIN-WILDCARD,*pcdn*.biliapi.net,REJECT
+header-rewrites:
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/(splash|search\?|feed\/index)
+  phase: request
+  op: del
+  name: x-tf-isp
+- match: ^https:\/\/app\.bilibili\.com\/x\/v2\/(splash|search\?|feed\/index)
+  phase: request
+  op: add
+  name: x-tf-isp
+  value: '{{arg.运营商}}'
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.show\.v1
+  phase: request
+  op: replace
+  name: x-bili-network-bin
+  value: '{{arg.网络信息}}'
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view|viewunite)\.v1\.View\/(View|ViewProgress)$
+  phase: request
+  op: replace
+  name: x-bili-network-bin
+  value: '{{arg.网络信息}}'
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.playurl\.v1\.PlayURL\/PlayView
+  phase: request
+  op: replace
+  name: x-bili-network-bin
+  value: '{{arg.网络信息}}'
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$
+  phase: request
+  op: replace
+  name: x-bili-network-bin
+  value: '{{arg.网络信息}}'
+- match: ^https:\/\/grpc\.biliapi\.net\/bilibili\.pgc\.gateway\.player\.v2\.PlayURL\/PlayView
+  phase: request
+  op: replace
+  name: x-bili-network-bin
+  value: '{{arg.网络信息}}'
+script-sources:
+  src-f5e2c7f348:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.v2.js
+    interval: 86400
+  src-ecd4b71e3f:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js
+    interval: 86400
+scripts:
+- id: bilibili-helper-v2
+  name: bilibili.helper.v2
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/app\.bilibili\.com\/x\/v2\/(splash|search\?|feed\/index)
+  requires-body: true
+  source: src-f5e2c7f348
+- id: bilibili-helper-dmview
+  name: bilibili.helper.dmView
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/grpc\.biliapi\.net\/bilibili\.community\.service\.dm\.v1\.DM\/DmView
+  requires-body: true
+  binary-body-mode: true
+  source: src-ecd4b71e3f
+- id: bilibili-helper-teenager
+  name: bilibili.helper.teenager
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus
+  requires-body: true
+  binary-body-mode: true
+  source: src-ecd4b71e3f
+- id: bilibili-helper-v1-view
+  name: bilibili.helper.v1.view
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view|viewunite)\.v1\.View\/(View|ViewProgress)$
+  requires-body: true
+  binary-body-mode: true
+  source: src-ecd4b71e3f
+- id: bilibili-helper-mainlist
+  name: bilibili.helper.mainList
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/grpc\.biliapi\.net\/bilibili\.main\.community\.reply\.v1\.Reply\/MainList
+  requires-body: true
+  binary-body-mode: true
+  source: src-ecd4b71e3f
+- id: bilibili-helper-searchall
+  name: bilibili.helper.searchAll
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/grpc\.biliapi\.net\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$
+  requires-body: true
+  binary-body-mode: true
+  source: src-ecd4b71e3f
+- id: bilibili-helper-dynall
+  name: bilibili.helper.dynAll
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$
+  requires-body: true
+  binary-body-mode: true
+  source: src-ecd4b71e3f

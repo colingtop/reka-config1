@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/SkyworthDigitalPicamera_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/SkyworthDigitalPicamera_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-skyworthdigitalpicamera-remove-ads
+  name:
+    zh-Hans: 创维智慧云去广告
+  description: 移除开屏广告、横幅广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.skyworthdigitaliot.com
+http-rewrites:
+- match: ^https:\/\/app\.skyworthdigitaliot\.com\/skyworthOperation\/v\d\/appOperation\/allBannerConfig\?
+  action: reject
+  response: dict

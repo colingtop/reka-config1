@@ -1,0 +1,109 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/smzdm_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/smzdm_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-smzdm-remove-ads
+  name:
+    zh-Hans: 什么值得买去广告
+  description: 移除开屏广告、信息流广告、各类横幅广告、搜索页广告、文章内广告，移除活动皮肤、精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app-api.smzdm.com
+  - article-api.smzdm.com
+  - h5.smzdm.com
+  - haojia-api.smzdm.com
+  - haojia-cdn.smzdm.com
+  - haojia.m.smzdm.com
+  - homepage-api.smzdm.com
+  - post.m.smzdm.com
+  - s-api.smzdm.com
+  - user-api.smzdm.com
+rules:
+- DOMAIN, adx-api.zdmimg.com, REJECT
+http-rewrites:
+- match: ^https:\/\/app-api\.smzdm\.com\/util\/loading\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app-api\.smzdm\.com\/mychannel\/list$
+  action: reject
+  response: dict
+- match: ^https:\/\/h5\.smzdm\.com\/user\/coupon\/coupon_list\?
+  action: reject
+  response: error
+- match: ^https:\/\/user-api\.smzdm\.com\/vip\/bottom_card_list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/article-api\.smzdm\.com\/publish\/get_bubble\?
+  action: reject
+  response: dict
+- match: ^https:\/\/s-api\.smzdm\.com\/sou\/search_default_keyword\?
+  action: reject
+  response: dict
+- match: ^https:\/\/s-api\.smzdm\.com\/sou\/popup_coupon\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app-api\.smzdm\.com\/util\/update$
+  phase: response
+  replace:
+  - pattern:
+    - data.silence_local_push
+    - data.baichuan_redirect_switch
+    value:
+    - 0
+    - 0
+- match: ^https:\/\/app-api\.smzdm\.com\/util\/update$
+  phase: response
+  jq: del(.data.silence_local_push_msg, .data.video_cache_num_configs, .data.haojia_widget, .data.widget, .data.operation_float)
+- match: ^https:\/\/app-api\.smzdm\.com\/util\/update$
+  phase: response
+  jq: 'def r: if type=="object" then if has("ad_campaign_name") and (.ad_campaign_name|type=="string") and (.ad_campaign_name|test("\\S")) then empty else . end elif type=="array" then map(r) else . end; .data.operation_float |= map(map(r))'
+- match: ^https:\/\/homepage-api\.smzdm\.com\/v3\/home\?
+  phase: response
+  jq-url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/jq/smzdm/home_smzdm_remove_ads.jq
+- match: ^https:\/\/haojia-api\.smzdm\.com\/home\/list\?
+  phase: response
+  jq: del(.data.header_operation.theme)
+- match: ^https:\/\/haojia-api\.smzdm\.com\/home\/list\?
+  phase: response
+  jq: .data.rows |= map(select(.cell_type == "39001")) | .data.banner_v2 |= map(select(.cell_type == "21028"))
+- match: ^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul\?
+  phase: response
+  jq: del(.data.super_coupon)
+- match: ^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\?
+  phase: response
+  jq: del(.data.banner)
+- match: ^https:\/\/user-api\.smzdm\.com\/vip$
+  phase: response
+  jq: del(.data.activity_entrance_info, .data.big_banner, .data.top_banner, .data.banner_switch, .data.yaoqingshaiwu, .data.right_info)
+- match: ^https:\/\/s-api\.smzdm\.com\/sou\/list_v10\?
+  phase: response
+  jq: .data.rows |= map(select(.model_type != "ads")) | .data.top_aladdin |= map(select(has("ad") | not))
+- match: ^https:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags\?
+  phase: response
+  jq: del(.data.search_faxian, .data.tonglan, .data.hongbao)
+- match: ^https:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags\?
+  phase: response
+  jq: .data.hot_tab |= (if type == "array" then map(select(.search_method != "热点主题榜")) else . end) | if .data.hot_tab then .data.hot_tab |= map(if .search_method == "热搜榜搜索热榜" and .rows then .rows |= map(select(.pos != null and ((.pos | tonumber) != null))) else . end) else . end
+- match: ^https:\/\/haojia-api\.smzdm\.com\/detail\/\d+\?
+  phase: response
+  jq: del(.data.quan_log)
+- match: ^https:\/\/haojia-cdn\.smzdm\.com\/preload\/\d+\/fiphone\/v\d+_\d+_\d+\/wx\d+\/im\d+\/[0-9a-z]+\/[0-9a-z]+\.json$
+  phase: response
+  jq: del(.data.quan_log)
+- match: ^https:\/\/post\.m\.smzdm\.com\/ajax_app\/ajax_get_footer_list\?
+  phase: response
+  jq: del(.data.tuiguang_ad, .data.activity_banner)

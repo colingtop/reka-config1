@@ -1,0 +1,48 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/JiaXiaoDrive_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/JiaXiaoDrive_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-jiaxiaodrive-remove-ads
+  name:
+    zh-Hans: 驾校一点通去广告
+  description: 移除开屏广告、各页面广告横幅、弹窗广告，移除社区广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.ksedt.com
+  - gouche.ksedt.com
+  - muses.ksedt.com
+  - op.ksedt.com
+  - richmanrules.ksedt.com
+http-rewrites:
+- match: ^https:\/\/richmanrules\.ksedt\.com\/serverConfig\/3\/adConfig\.json
+  action: reject
+  response: dict
+- match: ^https:\/\/gouche\.ksedt\.com\/config\/popup\/info$
+  action: reject
+  response: dict
+- match: ^https:\/\/richmanrules\.ksedt\.com\/intellectWaterfallBidding\/find$
+  action: reject
+  response: dict
+- match: ^https:\/\/op\.ksedt\.com\/jxedtLive\/liveIntroduceResource
+  action: reject
+  response: dict
+- match: ^https:\/\/richmanrules\.ksedt\.com\/intellectWaterfall\/find$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.ksedt\.com\/api\/config\/
+  phase: response
+  jq: del(.result.homead, .result.h5_promotion_page, .result.advert_interval, .result.abtest_h5url, .result.launchApp, .result.goucheConfig, .result.gouche, .result.mainLiveConfig, .result.discover, .result.adSdkSwitch4testPointVideo, .result.adSdkSwitch4simulationExam, .result.examPageLoadADSwitch)

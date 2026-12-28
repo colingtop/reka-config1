@@ -1,0 +1,56 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YY_Voice_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YY_Voice_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-yy-voice-remove-ads
+  name:
+    zh-Hans: YY去广告
+  description: 移除开屏广告、应用内弹窗，精简底栏和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - data.3g.yy.com
+  - personal-center.yy.com
+  - tab.yy.com
+  - yyapp-act-entrance.yy.com
+  - yyapp-fastnet.yy.com
+  - yyapp-idx.yy.com
+rules:
+- DOMAIN, splash.yy.com, REJECT
+- DOMAIN, dsp-ad.yy.com, REJECT
+- DOMAIN, ysad.yy.com, REJECT
+http-rewrites:
+- match: ^https:\/\/yyapp-fastnet\.yy\.com\/dispatch\?
+  action: reject
+  response: dict
+- match: ^https:\/\/data\.3g\.yy\.com\/popup\/topLiveCardPopup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/yyapp-act-entrance\.yy\.com\/entrance\/list\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/yyapp-idx\.yy\.com\/mobyy\/nav\/index\/idx\?
+  phase: response
+  jq: .data[].modules |= map(select(.name != "新版本滚动条" and .name != "通栏轮播" and .name != "新静默位"))
+- match: ^https:\/\/tab\.yy\.com\/tabs\?
+  phase: response
+  jq: del(.data.tabsForSelect)
+- match: ^https:\/\/tab\.yy\.com\/tabs\?
+  phase: response
+  jq: .data.tabs |= map(select(.alias == "follow" or .alias == "im" or .alias == "me"))
+- match: ^https:\/\/personal-center\.yy\.com\/personalCenter\/list\?
+  phase: response
+  jq: .data.modules |= map(select(.moduleName != "Banner轮播")) | .data.modules |= map(if has("entrances") then .entrances |= map(select(.bizCode|IN("jishijiedaikuan","duxiaoman2","chongzhi","freeData")|not)) else . end)

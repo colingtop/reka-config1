@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/BaiduSearchWebpage_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/BaiduSearchWebpage_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-baidusearchwebpage-remove-ads
+  name:
+    zh-Hans: 百度网页去广告
+  description: 移除百度搜索移动端网页的首页广告信息流
+  version: 1.0.0
+  author: Keywos
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - m.baidu.com
+  - www.baidu.com
+script-sources:
+  src-a47ae8af6f:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/BaiduSearch/BaiduSearchHomePage_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除百度搜索首页信息流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-a47ae8af6f

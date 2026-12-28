@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/QQMusic_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/QQMusic_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-qqmusic-remove-ads
+  name:
+    zh-Hans: QQ音乐去广告
+  description: 过滤QQ音乐广告
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN, adstats.tencentmusic.com, REJECT
+- DOMAIN, ad.tencentmusic.com, REJECT
+- DOMAIN, adcdn.tencentmusic.com, REJECT
+- DOMAIN, adcdn6.tencentmusic.com, REJECT
+- DOMAIN, adexpo.tencentmusic.com, REJECT
+- DOMAIN, adclick.tencentmusic.com, REJECT
+- DOMAIN, mc.tencentmusic.com, REJECT
+- DOMAIN, monitor.music.qq.com, REJECT
+- DOMAIN, tmead.y.qq.com, REJECT
+- DOMAIN, tmeadbak.y.qq.com, REJECT
+- DOMAIN, tmeadquic.y.qq.com, REJECT

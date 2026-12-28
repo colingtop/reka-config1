@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/TV_Assistant_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/TV_Assistant_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-tv-assistant-remove-ads
+  name:
+    zh-Hans: 乐播投屏去广告
+  description: 移除开屏广告、首页横幅推广、全网全网热投榜，移除我的页面横幅推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - saas.hpplay.cn
+http-rewrites:
+- match: ^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_home_pop_up
+  action: reject
+  response: dict
+- match: ^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_home_tips
+  action: reject
+  response: dict
+- match: ^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_index_operate2
+  action: reject
+  response: dict
+- match: ^https:\/\/saas\.hpplay\.cn\/api\/lebo-rabbit\/app-card\/list
+  action: reject
+  response: dict
+- match: ^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app-user-banner
+  action: reject
+  response: dict
+script-sources:
+  src-ae503542db:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/TV_Assistant/TV_Assistant_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除底栏视频标签
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-ae503542db

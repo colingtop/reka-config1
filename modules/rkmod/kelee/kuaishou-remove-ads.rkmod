@@ -1,0 +1,62 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KuaiShou_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KuaiShou_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kuaishou-remove-ads
+  name:
+    zh-Hans: 快手去广告
+  description: 移除开屏广告、视频流广告、底栏皮肤、右下角悬浮推广，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apissl.gifshow.com
+  - apissl.ksapisrv.com
+  - az*-api-idc.ksapisrv.com
+  - az*-api-js.gifshow.com
+  - az*-api.ksapisrv.com
+  - az*-live.ksapisrv.com
+  - az4-api-idc.ksapisrv.com
+http-rewrites:
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/nearby\/widget\/info\?
+  action: reject
+  response: dict
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/taskCenter\/task\/report\?
+  action: reject
+  response: dict
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/info\/simplelive\/card\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?
+  phase: response
+  jq: del(.reskinConfig, .sidebarExSquareStyle.moreList, .sidebarExSquareStyle.topList)
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?
+  phase: response
+  jq: .sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件"))
+- match: ^https:\/\/(apissl|az\d-live|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/square\/refresh\?
+  phase: response
+  jq: del(.data.banners)
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/feed\/(selection|selectionFast)\?
+  phase: response
+  jq: if (.feeds | type) == "array" then .feeds |= map(select(.ad | not)) else . end
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/user\/profile\/v2\?
+  phase: response
+  jq: del(.postRecommends)
+- match: ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/im\/wd\/top\/navigation\/getRecommendedSession\?
+  phase: response
+  jq: del(.data.operationRecommendationList)

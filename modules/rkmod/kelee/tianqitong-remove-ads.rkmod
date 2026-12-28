@@ -1,0 +1,45 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/TianQiTong_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/TianQiTong_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-tianqitong-remove-ads
+  name:
+    zh-Hans: 天气通去广告
+  description: 移除开屏广告、横幅广告、弹窗广告，精简底栏及我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - forecast.sina.cn
+  - tqt.weibo.cn
+http-rewrites:
+- match: ^https:\/\/forecast\.sina\.cn\/app\/overall\/switch\.php\?
+  action: reject
+  response: dict
+- match: ^https:\/\/tqt\.weibo\.cn\/business\/advert\/
+  action: reject
+  response: dict
+- match: ^https:\/\/tqt\.weibo\.cn\/user\/device\/ad_multi_star\?
+  action: reject
+  response: dict
+- match: ^https:\/\/tqt\.weibo\.cn\/operation\/activity\/
+  action: reject
+  response: dict
+- match: ^https:\/\/tqt\.weibo\.cn\/api\/user\/user\/\d\.\d\/\?method=personal_center$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/tqt\.weibo\.cn\/master\/nav\/tab\?
+  phase: response
+  jq: map(.tabs|=map(select(.type=="weather" or .type=="radar" or .type=="my")))

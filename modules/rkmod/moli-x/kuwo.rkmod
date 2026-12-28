@@ -1,0 +1,117 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/KuWo.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/KuWo.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-kuwo
+  name:
+    zh-Hans: 酷我音乐/酷我畅听
+  description: 全功能破解酷我音乐&酷我畅听&去广告
+  version: 1.0.0
+  author: ddgksf2013
+  homepage: https://github.com/Moli-X/Resources
+  category: adblock
+  tags:
+  - 去广告
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.kuwo.cn'
+rules:
+- USER-AGENT,KWPlayer*,PROXY
+- DOMAIN-SUFFIX,kuwo.cn,PROXY
+http-rewrites:
+- match: https?:\/\/vip1\.kuwo\.cn\/vip\/activity\/kwMemberDay
+  action: reject
+  response: '200'
+- match: https?:\/\/hotword\.kuwo\.cn\/hotword\.s
+  action: reject
+  response: dict
+- match: https?:\/\/vip1\.kuwo\.cn\/vip_adv\/
+  action: reject
+  response: dict
+- match: https?:\/\/wapi\.kuwo\.cn\/openapi\/v1\/app\/pasterAdvert
+  action: reject
+  response: '200'
+- match: ^https?:\/\/mobilead\.kuwo\.cn\/
+  action: reject
+  response: '200'
+- match: https?:\/\/rich\.kuwo\.cn\/AdService
+  action: reject
+  response: '200'
+script-sources:
+  src-500a42e363:
+    url: https://github.com/Moli-X/Resources/raw/main/Script/Kuwo.js
+    interval: 86400
+  src-e3afc1ea86:
+    url: https://github.com/ddgksf2013/dev/raw/main/kuwomusic.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 酷我音乐
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^(?!.*img).*?kuwo\.cn(/vip|/openapi)?(/enc|/audi.tion|/v[\d]/(user/vip\?(vers|apiVersion|platform|op\=ui|_t)|theme\?op=gd|sysinfo\?op=getRePayAndDoPayBoxNew|api(/pay)?/((user/personal/)?user/info|payInfo/kwplayer/payMiniBar|advert/(myPage|iListen|album))|album/(adBar|myRec/vipMusic))|/kuwopay/vip-tab/setting|/(audioApi/)?a\.p($|\?op\=getvip|.*?ptype\=vip)|/mobi\.s\?f\=kwxs|/music\.pay\?newver\=3$|/(EcomResource|(Mobile)?Ad)Serv(er|ice))
+  requires-body: true
+  timeout: 60
+  source: src-500a42e363
+- id: kuwomusic-30
+  name: kuwomusic_30
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: https?:\/\/searchrecterm\.kuwo\.cn\/recterm\.s
+  requires-body: true
+  timeout: 60
+  source: src-e3afc1ea86
+- id: kuwomusic-32
+  name: kuwomusic_32
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: https?:\/\/mgxhtj\.kuwo\.cn\/mgxh\.s
+  requires-body: true
+  timeout: 60
+  source: src-e3afc1ea86
+- id: kuwomusic-34
+  name: kuwomusic_34
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: https?:\/\/appi\.kuwo\.cn\/kuwopay\/vip-tab\/page\/cells
+  requires-body: true
+  timeout: 60
+  source: src-e3afc1ea86
+- id: kuwomusic-36
+  name: kuwomusic_36
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: https?:\/\/appi\.kuwo\.cn\/kuwopay\/vip-tab\/setting
+  requires-body: true
+  timeout: 60
+  source: src-e3afc1ea86
+- id: kuwomusic-40
+  name: kuwomusic_40
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/musicpay\.kuwo\.cn\/music\.pay\?newver
+  requires-body: true
+  timeout: 60
+  source: src-e3afc1ea86
+- id: kuwomusic-52
+  name: kuwomusic_52
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/vip1\.kuwo\.cn\/vip\/v2\/theme
+  requires-body: true
+  timeout: 60
+  source: src-e3afc1ea86

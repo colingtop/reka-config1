@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/IThome_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/IThome_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [argument] (2 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-ithome-remove-ads
+  name:
+    zh-Hans: IT之家去广告
+  description: 过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  removepinnedarticles:
+    type: string
+    default: switch, false, true, tag=移除置顶文章, desc=启用后将移除置顶文章
+    label: removePinnedArticles
+  removeallbanners:
+    type: string
+    default: switch, false, true, tag=移除全部横幅, desc=启用后将移除全部横幅
+    label: removeAllBanners
+mitm:
+  hostnames:
+  - api.zuihuimai.com
+  - dat.ruanmei.com
+  - napi.ithome.com
+http-rewrites:
+- match: ^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$
+  action: reject
+  response: error
+script-sources:
+  src-b303bcece7:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/IThome/IThome_remove_ads.js
+    interval: 86400
+scripts:
+- id: it
+  name: IT之家去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-b303bcece7

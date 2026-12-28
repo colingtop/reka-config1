@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partT/TujiaHomestay.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partT/TujiaHomestay.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-tujiahomestay
+  name:
+    zh-Hans: 途家民宿
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - client.tujia.com
+http-rewrites:
+- match: ^https?:\/\/client\.tujia\.com\/bnbapp-node\/app\/(promotion\/popup\/getpopupups\/bnb|portal\/getStartPictureAdvertising)
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https?:\/\/client\.tujia\.com\/bnbapp-node\/app\/portal\/getportalconfig\/bnb\/v2
+  phase: response
+  replace:
+  - pattern: '"banners":\[.+\],'
+    value: '"banners":[],'
+map-local:
+- match: ^https?:\/\/client\.tujia\.com\/bnbapp-node
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

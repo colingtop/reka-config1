@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from Moli-X/Resources Surge/Module/JD_Cookie.sgmodule
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Surge/Module/JD_Cookie.sgmodule
+# Category: 凭据获取 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-jd-cookie
+  name:
+    zh-Hans: 京东获取Cookie
+  description: 最后更新时间 2023-05-18 00:08
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: tool
+  tags:
+  - 凭据获取
+  - Moli-X/Resources
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.m.jd.com
+  - me-api.jd.com
+  - ms.jr.jd.com
+script-sources:
+  src-67cb337e48:
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js
+    interval: 86400
+scripts:
+- id: cookie
+  name: 获取京东Cookie
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/(api\.m|me-api|ms\.jr)\.jd\.com\/(client\.action\?functionId=signBean|user_new\/info\/GetJDUserInfoUnion\?|gw\/generic\/hy\/h5\/m\/appSign\?)
+  requires-body: true
+  source: src-67cb337e48

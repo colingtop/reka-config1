@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partX/XWebAds.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partX/XWebAds.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-xwebads
+  name:
+    zh-Hans: X(Twitter)网页版去广告
+  description: 移除网页版 X (Twitter) 广告。
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - x.com
+script-sources:
+  src-d23b69c839:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js
+    interval: 86400
+scripts:
+- id: x
+  name: X网页版去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail)
+  requires-body: true
+  source: src-d23b69c839

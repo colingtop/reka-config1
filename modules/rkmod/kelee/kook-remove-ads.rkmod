@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KOOK_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KOOK_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kook-remove-ads
+  name:
+    zh-Hans: KOOK去广告
+  description: 移除开屏广告、房间横幅推广、促销活动、精简发现页面频道及我的页面，移除底栏商城入口。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - m.kookapp.cn
+  - www.kookapp.cn
+http-rewrites:
+- match: ^https:\/\/www\.kookapp\.cn\/api\/v3\/ad\/config$
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.kookapp\.cn\/api\/v3\/promotion\/ongoing$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$
+  phase: response
+  jq: del(.ad_banner, .advertise_on_off)
+- match: ^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$
+  phase: response
+  replace:
+  - pattern: ios_mall_switch
+    value: ' false'
+- match: ^https:\/\/www\.kookapp\.cn\/api\/v3\/discover\/tab-list\?
+  phase: response
+  jq: .data.items |= map(select(.id == 472 or .id == 473 or .id == 475))

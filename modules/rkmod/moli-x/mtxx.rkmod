@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Mtxx.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Mtxx.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-mtxx
+  name:
+    zh-Hans: 美图秀秀
+  description: 解锁SVIP&美图秀秀粉钻
+  version: 1.0.0
+  author: chxm1023
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.xiuxiu.meitu.com'
+  - api-sub.meitu.com
+  - api.posters.meitu.com
+script-sources:
+  src-e02e6f09fb:
+    url: https://raw.githubusercontent.com/chxm1023/Rewrite/main/mtxx.js
+    interval: 86400
+scripts:
+- id: mtxx-8
+  name: mtxx_8
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/((h5|api)\.xiuxiu|api-sub|api\.posters)\.meitu\.com\/.+\/(vip|user|h\d|center|home)
+  requires-body: true
+  timeout: 60
+  source: src-e02e6f09fb

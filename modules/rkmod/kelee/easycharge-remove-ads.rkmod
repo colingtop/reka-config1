@@ -1,0 +1,46 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/EasyCharge_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/EasyCharge_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-easycharge-remove-ads
+  name:
+    zh-Hans: e充电去广告
+  description: 移除开屏广告、活动及发现页面，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-evone.echargenet.com
+  - aserver-evone.echargenet.com
+rules:
+- DOMAIN, adash-evone.echargenet.com, REJECT
+http-rewrites:
+- match: ^https:\/\/aserver-evone\.echargenet\.com\/orange\/datacenter\/snapshot-meta\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.echargeapi\.open\.ad\.getadmaterials\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.efriend\.topic\.listrecommenttopic\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.efriend\.post\.listapppost\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.merchant\.merchant\.list\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.merchant\.news\.pagelistapp\/
+  action: reject
+  response: dict

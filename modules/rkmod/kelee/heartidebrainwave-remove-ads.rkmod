@@ -1,0 +1,61 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/HeartideBrainWave_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/HeartideBrainWave_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-heartidebrainwave-remove-ads
+  name:
+    zh-Hans: 小睡眠去广告
+  description: 移除开屏广告、信息流广告、弹窗广告、轮播图广告、侧边栏横幅广告，精简搜索页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.psy-1.com
+http-rewrites:
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/startup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/user\/identity\/ad\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/discover\/ad$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/home\/activity\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/newborn\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/my\/ad\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/search\/config\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/newborn\/search\/ranks\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/search\/inputs\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/newborn\/sleeps\/guides\/banner\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.psy-1\.com\/cosleep\/newborn\/search\/ranks\/items\?
+  action: reject
+  response: dict

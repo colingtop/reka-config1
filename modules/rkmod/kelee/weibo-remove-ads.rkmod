@@ -1,0 +1,230 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Weibo_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Weibo_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-weibo-remove-ads
+  name:
+    zh-Hans: 微博去广告
+  description: 过滤微博广告及去除各部分推广模块
+  version: 1.0.0
+  author: RuCu6, zmqcherish
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.weibo.cn'
+  - '*.weibo.com'
+  - weibo.com
+rules:
+- DOMAIN-SUFFIX, uve.weibo.com, DIRECT
+- DOMAIN, huodong.weibo.cn, REJECT
+- DOMAIN-SUFFIX, biz.weibo.com, REJECT
+http-rewrites:
+- match: ^https:\/\/api\.weibo\.cn\/2\/(?:ug\/checkin\/list|push\/daily|push\/info)
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/!\/live\/media_homelist\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/comments\/bullet_screens\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/photo\/info\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/statuses\/(?:container_positive|push_info)
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/vote\/get_vote_detail\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/!\/chaohua\/discovery\/home_bottom\/switch\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/!\/huati\/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/!\/wbox\/\w+\/(?:home_bottom_modal|interest_category)
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/search\/(?:container_discover|finder_nav_polling)\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/hot\/hours_spotlight\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/video\/redpacket\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/!\/(?:search\/finder_nav_polling|sug\/list\/finderchange|was\/finder\/searchbarchange)\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.weibo\.cn\/2\/video\/tiny_video_info_show\?
+  action: reject
+  response: dict
+- match: ^https:\/\/bootrealtime\.uve\.weibo\.com\/v[23]\/ad\/realtime
+  action: reject
+  response: dict
+- match: ^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(?:get-lbs-cell-info\.php|sdkconfig\.php)
+  action: reject
+  response: dict
+- match: ^https:\/\/card\.weibo\.com\/article\/m\/aj\/(?:reward|uvead)
+  action: reject
+  response: dict
+- match: ^https:\/\/weibo\.com\/ttarticle\/x\/m\/aj\/(?:reward|uvead)
+  action: reject
+  response: dict
+script-sources:
+  src-b47f17d038:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Weibo/Weibo_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除首页推广
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-2
+  name: 移除首页顶部标签
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-3
+  name: 移除信息流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-4
+  name: 移除评论区广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-5
+  name: 移除个人微博详情页广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-6
+  name: 移除关注、取消关注弹窗
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-7
+  name: 移除个人主页广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-8
+  name: 移除超话搜索页广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-9
+  name: 移除评论区广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-10
+  name: 移除信息流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-11
+  name: 移除微博详情页广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-12
+  name: 移除视频流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-13
+  name: 移除超话顶部标签
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-14
+  name: 移除消息页列表广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-15
+  name: 移除消息页提醒
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-16
+  name: 移除热门微博信息流广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: mod-17
+  name: 移除发现页搜索结果广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: preload
+  name: 移除开屏广告 preload
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: sdkad
+  name: 移除开屏广告 sdkad
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038
+- id: wbapplua
+  name: 移除开屏广告 wbapplua
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b47f17d038

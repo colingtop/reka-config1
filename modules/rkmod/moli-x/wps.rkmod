@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/WPS.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/WPS.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-wps
+  name:
+    zh-Hans: WPS破解
+  description: WPS解锁VIP
+  version: 1.0.0
+  author: NobyDa
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.wps.cn'
+script-sources:
+  src-021237417a:
+    url: https://raw.githubusercontent.com/yqc007/QuantumultX/master/WPSuperVIPuserCrack.js
+    interval: 86400
+  src-c3c3a5841e:
+    url: https://raw.githubusercontent.com/yqc007/QuantumultX/master/WPSuperVIPowerCrack.js
+    interval: 86400
+scripts:
+- id: wpsupervipusercrack-12
+  name: WPSuperVIPuserCrack_12
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/(account|drive|vas|userinfo.docer)\.wps\.cn\/(.*api\/(v3\/(mine\/vips|spaces)|users\/\d+\/overview|v1\/list_purchase_info)|user\/v1\/vip_dl_times)
+  requires-body: true
+  timeout: 60
+  source: src-021237417a
+- id: wpsupervipowercrack-13
+  name: WPSuperVIPowerCrack_13
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/(mobile|client|vas|download)(\.docer)?\.wps.cn\/(android\/mb\/buy_info|api\/v1\/mobile\/mb\/detail|query\/api\/v1\/list_privilege_info|download\/adapter\/v1\/mb)
+  timeout: 60
+  source: src-c3c3a5841e

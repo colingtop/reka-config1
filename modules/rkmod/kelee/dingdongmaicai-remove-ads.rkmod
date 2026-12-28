@@ -1,0 +1,89 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/DingdongMaicai_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/DingdongMaicai_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-dingdongmaicai-remove-ads
+  name:
+    zh-Hans: 叮咚买菜去广告
+  description: 移除开屏广告、弹窗推广、搜索推荐、信息流广告、悬浮广告、各页面购物推荐、精简我的页面，移除底栏和各页面AI入口。
+  version: 1.0.0
+  author: zirawell, 可莉🅥, wish
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - 119.29.29.*
+  - maicai.api.ddxq.mobi
+  - user.api.ddxq.mobi
+rules:
+- DOMAIN, trackercollect.ddxq.mobi, REJECT
+- DOMAIN, ddfs-public.ddimg.mobi, REJECT
+- DOMAIN, rttrack.ddxq.mobi, REJECT
+http-rewrites:
+- match: ^https?:\/\/119\.29\.29\.\d+\/d
+  action: reject
+  response: '200'
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/
+  action: reject
+  response: error
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/getHomeAdPop
+  action: reject
+  response: error
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/vip\/getVipAd\/\?
+  action: reject
+  response: dict
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/marketingNotice\?
+  action: reject
+  response: dict
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/search\/rollHotKeyword\?
+  action: reject
+  response: dict
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/search\/rankingList\?
+  action: reject
+  response: dict
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/search\/hotKeyword\?
+  action: reject
+  response: dict
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/order\/getRecommend$
+  action: reject
+  response: dict
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/userLike\?
+  action: reject
+  response: dict
+- match: ^https:\/\/user\.api\.ddxq\.mobi\/userportal-service\/api\/v1\/user\/queryMyPage\/\?
+  action: reject
+  response: dict
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/guide-service\/userLike\/flowData$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/categoriesNewDetail\?
+  phase: response
+  jq: del(.data.ad_info)
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig\?
+  phase: response
+  jq: del(.data.ai_enter_config)
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails\?
+  phase: response
+  jq: del(.data.top_advert_data, .data.suspension)
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails\?
+  phase: response
+  jq: .data.list |= map(select(has("capsule_freedom_zone") | not))
+- match: ^https:\/\/maicai\.api\.ddxq\.mobi\/guide-service\/productApi\/productDetail\/info\?
+  phase: response
+  jq: del(.data.detail.chatEntry)
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/bottomNavi
+  phase: response
+  jq: del(.data.adId?) | if (.data.bottom_list? | length > 0) then .data.bottom_list |= map(select(.type != "eatwhat")) else . end
+- match: ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/homeFlowDetail
+  phase: response
+  jq: walk(if type == "object" and has("list") then .list |= map(if type == "object" and has("multi_advertise_data_list") then del(.multi_advertise_data_list) else . end) else . end)

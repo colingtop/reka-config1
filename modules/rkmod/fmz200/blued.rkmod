@@ -1,0 +1,50 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partB/Blued.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partB/Blued.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-blued
+  name:
+    zh-Hans: Blued
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  blued-enable-true:
+    type: string
+    default: ''
+    label: blued_enable:true
+mitm:
+  hostnames:
+  - social.blued.cn
+map-local:
+- match: ^https?:\/\/social\.blued\.cn\/users\/recommend
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/social\.blued\.cn\/users\/no_auth\/benefit
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-6136bd5838:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/blued.js
+    interval: 86400
+scripts:
+- id: blued
+  name: blued登录后个人界面广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/social\.blued\.cn\/users\/.+\/more\/ios\?v=2
+  requires-body: true
+  timeout: 60
+  source: src-6136bd5838

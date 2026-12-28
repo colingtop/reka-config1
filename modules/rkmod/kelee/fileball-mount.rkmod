@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Fileball_mount.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Fileball_mount.lpx
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-fileball-mount
+  name:
+    zh-Hans: Fileball网盘挂载
+  description: 支持挂载阿里云盘、夸克网盘和PikPak网盘，点击下方署名查看使用方法。
+  version: 1.0.0
+  author: 小白脸
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: enhance
+  tags:
+  - 功能增强
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - aliyun.example.com
+  - pikpak.example.com
+  - quark.example.com
+script-sources:
+  src-986077a468:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Fileball/Fileball_mount.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 三合一网盘挂载
+  api: legacy
+  format: loon
+  'on': http-request
+  requires-body: true
+  source: src-986077a468

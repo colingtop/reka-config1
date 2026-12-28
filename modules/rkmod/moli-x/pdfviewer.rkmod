@@ -1,0 +1,46 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/PdfViewer/Pdfviewer.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/PdfViewer/Pdfviewer.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-pdfviewer
+  name:
+    zh-Hans: Pdfviewer
+  description: ''
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.revenuecat.com
+script-sources:
+  src-2843245f5a:
+    url: https://raw.githubusercontent.com/Yu9191/Rewrite/main/Revenuecat.js
+    interval: 86400
+scripts:
+- id: revenuecat-2
+  name: Revenuecat_2
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/api\.revenuecat\.com\/v1\/(subscribers\/[^\/]+$|receipts$)
+  requires-body: true
+  timeout: 60
+  source: src-2843245f5a
+- id: revenuecat-4
+  name: Revenuecat_4
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/api\.revenuecat\.com\/v1\/(subscribers\/[^\/]+$|receipts$)
+  timeout: 60
+  source: src-2843245f5a

@@ -1,0 +1,35 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YiSchool_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YiSchool_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-yischool-remove-ads
+  name:
+    zh-Hans: 易校园去广告
+  description: 移除开屏广告、横幅广告、弹窗广告、悬浮广告、文末广告、消息广告、校园头条，精简首页金刚位和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - compus.xiaofubao.com
+http-rewrites:
+- match: ^https:\/\/compus\.xiaofubao\.com\/compus\/advertising\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$
+  phase: response
+  jq: del(.data.adPopSwitch, .data.adSplashSwitch)
+- match: ^https:\/\/compus\.xiaofubao\.com\/compus\/application\/getHomeAppList$
+  phase: response
+  jq: .rows|=map(select(.appCode=="kechengbiao_app1" or .appCode=="siliuji" or .appCode=="NEWJIAOFEIDATING"))

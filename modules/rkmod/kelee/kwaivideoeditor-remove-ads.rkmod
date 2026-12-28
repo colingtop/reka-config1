@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KwaiVideoeditor_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KwaiVideoeditor_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kwaivideoeditor-remove-ads
+  name:
+    zh-Hans: 快影去广告
+  description: 移除开屏广告、信息流推广、横幅推广，移除悬浮部件。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.kmovie.gifshow.com
+http-rewrites:
+- match: ^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/resource\/get\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/banner\/common\/getBannerByType\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/merchant\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/resource\/activity\/pendant\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/banner\/common\/getBannerByTypeV2\?
+  phase: response
+  jq: del(.list[] | select(.bannerChannelName == "活动"))
+- match: ^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/banner\/common\/getAllBannerPage\?
+  phase: response
+  jq: del(.data[] | select(.bannerChannelName == "活动"))

@@ -1,0 +1,56 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/KuGouYouth_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/KuGouYouth_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-kugouyouth-remove-ads
+  name:
+    zh-Hans: 酷狗概念版去广告
+  description: 移除广告服务模块、播放器广告，精简乐库及搜索页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - gateway.kugou.com
+http-rewrites:
+- match: ^https:\/\/gateway\.kugou\.com\/ads\.service\/
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.kugou\.com\/youth\/v1\/start_img\/last\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.kugou\.com\/ads\.gateway\/
+  action: reject
+  response: dict
+- match: ^http:\/\/mobilelog\.kugou\.com\/adtrackconfig\.json$
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.kugou\.com\/youth\/v1\/experiment\/get_params\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.kugou\.com\/youth\/api\/user\/v1\/init\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.kugou\.com\/youth\/v2\/activity\/task_list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.kugou\.com\/youth\/v1\/channel\/tab_list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.kugou\.com\/goddess\/v1\/content\/biz_list\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/gateway\.kugou\.com\/youth\/v1\/yueku\/tab\?
+  phase: response
+  jq: .data.responses |= map(select(.module == "new_song_publish" or .module == "song_rank"))

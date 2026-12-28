@@ -1,0 +1,100 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/safari-search.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/safari-search.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-safari-search
+  name:
+    zh-Hans: Safari搜索拓展
+  description: 搜索引擎设置为DuckDuckGo
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - duckduckgo.com
+http-rewrites:
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+trc.+
+  action: '302'
+  target: https://translate.google.com/?op=translate&sl=auto&tl=zh-CN&text=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+tre.+
+  action: '302'
+  target: https://translate.google.com/?op=translate&sl=auto&tl=en&text=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+trj.+
+  action: '302'
+  target: https://translate.google.com/?op=translate&sl=auto&tl=ja&text=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+gh.+
+  action: '302'
+  target: https://github.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+gu.+
+  action: '302'
+  target: https://github.com/search?type=users&q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+so.+
+  action: '302'
+  target: https://stackoverflow.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+se.+
+  action: '302'
+  target: https://stackexchange.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+tw.+
+  action: '302'
+  target: https://twitter.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+zh.+
+  action: '302'
+  target: http://www.zhihu.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+wb.+
+  action: '302'
+  target: https://s.weibo.com/weibo/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+tb.+
+  action: '302'
+  target: taobao://s.taobao.com?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+jd.+
+  action: '302'
+  target: openapp.jdmobile://virtual?params={"des":"productList","keyWord":"$1","from":"search","category":"jump"}
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+zdm.+
+  action: '302'
+  target: https://search.m.smzdm.com/?v=b&s=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+yt.+
+  action: '302'
+  target: https://www.youtube.com/results?search_query=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+bli.+
+  action: '302'
+  target: https://m.bilibili.com/search?keyword=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=cn&.+
+  action: '302'
+  target: https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedirect?dsf=143465&mt=8&url=/WebObjects/MZStore.woa/wa/viewSoftware?mt=8&id=1108187390&cc=cn&urlDesc=
+- match: ^https:\/\/duckduckgo.com\/\?q=hk&.+
+  action: '302'
+  target: https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedirect?dsf=143463&mt=8&url=/WebObjects/MZStore.woa/wa/viewSoftware?mt=8&id=1108187390&cc=hk&urlDesc=
+- match: ^https:\/\/duckduckgo.com\/\?q=tw&.+
+  action: '302'
+  target: https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedirect?dsf=143470&mt=8&url=/WebObjects/MZStore.woa/wa/viewSoftware?mt=8&id=1108187390&cc=tw&urlDesc=
+- match: ^https:\/\/duckduckgo.com\/\?q=us&.+
+  action: '302'
+  target: https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedirect?dsf=143441&mt=8&url=/WebObjects/MZStore.woa/wa/viewSoftware?mt=8&id=1108187390&cc=us&urlDesc=
+- match: ^https:\/\/duckduckgo.com\/\?q=jp&.+
+  action: '302'
+  target: https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedirect?dsf=143462&mt=8&url=/WebObjects/MZStore.woa/wa/viewSoftware?mt=8&id=1108187390&cc=jp&urlDesc=
+- match: ^https:\/\/duckduckgo.com\/\?q=tr&.+
+  action: '302'
+  target: https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedirect?dsf=143480&mt=8&url=/WebObjects/MZStore.woa/wa/viewSoftware?mt=8&id=1108187390&cc=tr&urlDesc=
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+bd.+
+  action: '302'
+  target: https://www.baidu.com/s?wd=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+wk.+
+  action: '302'
+  target: https://zh.wikipedia.org/wiki/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+bi.+
+  action: '302'
+  target: https://cn.bing.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^&]+).+
+  action: '302'
+  target: https://www.google.com/search?q=$1

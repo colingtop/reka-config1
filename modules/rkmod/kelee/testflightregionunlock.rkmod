@@ -1,0 +1,32 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/TestFlightRegionUnlock.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/TestFlightRegionUnlock.lpx
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-testflightregionunlock
+  name:
+    zh-Hans: TestFlight地区解锁
+  description: 解除TestFlight的区域限制，支持tvOS。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: unlock
+  tags:
+  - 解锁
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - testflight.apple.com
+rules:
+- DOMAIN, testflight.apple.com, PROXY
+body-rewrites:
+- match: ^https?:\/\/testflight\.apple\.com\/v\d\/accounts\/.+?\/install$
+  phase: request
+  replace:
+  - pattern: /"storefrontId"\x20:\x20"\d{6}-\d{2},\d{2}
+    value: /

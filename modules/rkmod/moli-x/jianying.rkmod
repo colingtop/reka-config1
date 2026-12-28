@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/JianYing.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/JianYing.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-jianying
+  name:
+    zh-Hans: 剪映
+  description: 剪映解锁会员
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api*.faceu.mobi
+  - api3-lq.faceu.mobi
+  - commerce-api-lf.faceu.mobi
+  - commerce-api-lq.faceu.mobi
+  - lv-api-hl.ulikecam.com
+  - lv-api-lq.ulikecam.com
+script-sources:
+  src-528e066b4c:
+    url: https://github.com/Moli-X/Resources/raw/main/Script/JianYing.js
+    interval: 86400
+scripts:
+- id: videofusionvipcrack-11
+  name: VideoFusionVipCrack_11
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/commerce-api-.*\.faceu\.mobi\/commerce\/v1\/(subscription\/user_info|purchase\/draft_unlock|effect\/check_effects)
+  timeout: 60
+  source: src-528e066b4c

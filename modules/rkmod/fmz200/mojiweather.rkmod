@@ -1,0 +1,36 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partM/MojiWeather.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partM/MojiWeather.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-mojiweather
+  name:
+    zh-Hans: 墨迹天气
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: tool
+  tags:
+  - 工具
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-KEYWORD,me.api.moji.com,REJECT
+- DOMAIN-KEYWORD,android.bugly.qq.com,REJECT
+- DOMAIN-KEYWORD,av1.xdrig.com,REJECT
+- DOMAIN-KEYWORD,adash.man.aliyuncs.com,REJECT
+- DOMAIN,ad.api.moji.com,REJECT
+- DOMAIN,adlaunch.moji.com,REJECT
+- DOMAIN,ads.mojicdn.com,REJECT
+- DOMAIN,v1.log.moji.com,REJECT
+- DOMAIN-SUFFIX,cdn.moji.com,REJECT
+- DOMAIN-SUFFIX,fds.api.moji.com,REJECT
+- DOMAIN-SUFFIX,app.moji001.com,REJECT
+- DOMAIN-SUFFIX,ugc.moji001.com,REJECT
+- DOMAIN-SUFFIX,cdn.moji002.com,REJECT
+- DOMAIN-SUFFIX,cdn2.moji002.com,REJECT

@@ -1,0 +1,50 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Meizhixiuxing_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Meizhixiuxing_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-meizhixiuxing-remove-ads
+  name:
+    zh-Hans: 美丽修行去广告
+  description: 移除开屏广告、首页广告、发现页广告、美修盒页面广告、下拉广告、弹窗广告、搜索推广、版本更新弹窗及我的页面广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.bevol.com
+http-rewrites:
+- match: ^https:\/\/api\.bevol\.com\/appmain\/app\/home\/launch$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.bevol\.com\/appmain\/app\/home\/popup$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.bevol\.com\/personal\/page$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.bevol\.com\/seach\/foundAndTopSearch$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.bevol\.com\/appmain\/app\/home\/page$
+  phase: response
+  jq: del(.result.versionPopUp, .result.isShowSearchLabel, .result.isShowSearchFeedBack, .result.centerBannerAdvert, .result.programmaticAdvertising, .result.mattsData, .result.questionnaireMap, .result.appPullDownAdvert)
+- match: ^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$
+  phase: response
+  jq: del(.result.banners)
+- match: ^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$
+  phase: response
+  jq: . | .result.returnList |= (map(select(.tname == "userPart"))) | .result.returnList |= map(select(. | has("adId") | not))
+- match: ^https:\/\/api\.bevol\.com\/trialbox\/shop\/app\/homePage$
+  phase: response
+  jq: del(.result.firstPersonActivity, .result.mainActivity, .result.brandZone, .result.imageAD2, .result.couponPopupInfo)

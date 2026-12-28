@@ -1,0 +1,69 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Script-Hub.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Script-Hub.lpx
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-script-hub
+  name:
+    zh-Hans: Script-Hub
+  description: 将其他工具的Rewrite、Rule和JavaScript资源转换为Loon能识别的格式，使用前请在本插件的详情页面为[PROXY]项分配代理策略。在插件列表中点击此插件上的链接查看使用方法。
+  version: 1.0.0
+  author: xream, Keywos, CKYB, 小白脸
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 工具
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.script.hub'
+  - script.hub
+rules:
+- DOMAIN, scripthub.vercel.app, PROXY
+script-sources:
+  src-c8e13cdb88:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js
+    interval: 86400
+  src-6e661c65ca:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js
+    interval: 86400
+  src-0f2759f8cc:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js
+    interval: 86400
+  src-3ff9ab4c55:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 前端界面
+  api: legacy
+  format: loon
+  'on': http-request
+  timeout: 300
+  source: src-c8e13cdb88
+- id: rewrite
+  name: Rewrite转换
+  api: legacy
+  format: loon
+  'on': http-request
+  timeout: 300
+  source: src-6e661c65ca
+- id: rule
+  name: Rule转换
+  api: legacy
+  format: loon
+  'on': http-request
+  timeout: 300
+  source: src-0f2759f8cc
+- id: javascript
+  name: JavaScript转换
+  api: legacy
+  format: loon
+  'on': http-request
+  timeout: 300
+  source: src-3ff9ab4c55

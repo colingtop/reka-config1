@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/WARP_Node_Query.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/WARP_Node_Query.lpx
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-warp-node-query
+  name:
+    zh-Hans: WARP节点查询
+  description: 显示WARP节点的详细信息，请在所有节点页面选择一个节点长按，出现菜单后进行测试。
+  version: 1.0.0
+  author: VirgilClyne, I-am-R-E
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 工具
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.cloudflareclient.com
+  - zero-trust-client.cloudflareclient.com
+script-sources:
+  src-552acd4e7f:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/raw.githubusercontent.com/VirgilClyne/Cloudflare/main/js/1.1.1.1.panel.js
+    interval: 86400
+scripts:
+- id: warp-info
+  name: WARP · INFO
+  api: legacy
+  format: loon
+  'on': manual
+  timeout: 10
+  source: src-552acd4e7f

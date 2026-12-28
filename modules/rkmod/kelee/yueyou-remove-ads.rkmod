@@ -1,0 +1,35 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Yueyou_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Yueyou_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-yueyou-remove-ads
+  name:
+    zh-Hans: 阅友去广告
+  description: 移除开屏广告、弹窗广告和阅读页面广告，移除底栏福利按钮。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - goway.reader.yueyouxs.com
+rules:
+- DOMAIN, ads.reader.yueyouxs.com, REJECT
+body-rewrites:
+- match: ^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\?
+  phase: response
+  jq: del(.data.isShowDLPopup, .data.isShowGame, .data.touTiaoShowDlPopup, .data.offLineDownload.WatchVideoBtnDesc, .data.readVipFirstCfg, .data.readVipNormalCfg, .data.notifyAd, .data.hotStartSplashTime, .data.hotStartReqSwitch, .data.isShowBFTab, .data.popReqDelayTime, .data.benefitCfg, .data.chestTask, .data.hotStartAd, .data.activeTagList, .data.secondOrderCfg, .data.secondOrderList, .data.blockedWordsCfg, .data.aaReportListCfg, .data.pddAdSwitch, .data.isShowShelfAuthPopup, .data.firstPopUpAmount)
+- match: ^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\?
+  phase: response
+  replace:
+  - pattern: data.isAdClosed
+    value: ' true'

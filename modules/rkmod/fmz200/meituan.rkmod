@@ -1,0 +1,32 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partM/Meituan.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partM/Meituan.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-meituan
+  name:
+    zh-Hans: 美团
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,meituan.xn,REJECT
+- DOMAIN-SUFFIX,meituan.yoga,REJECT
+- DOMAIN-SUFFIX,meituangov.cn,REJECT
+- DOMAIN-SUFFIX,report.meituan.com,REJECT
+- DOMAIN-SUFFIX,analytics.meituan.net,REJECT
+- DOMAIN-SUFFIX,wmlog.meituan.com,REJECT
+- DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,REJECT
+- DOMAIN-SUFFIX,mads.meituan.com,REJECT
+- DOMAIN-SUFFIX,dreport.meituan.net,REJECT
+- DOMAIN-SUFFIX,d.meituan.net,REJECT

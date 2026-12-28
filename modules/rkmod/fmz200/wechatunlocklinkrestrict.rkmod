@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partW/WeChatUnlockLinkRestrict.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partW/WeChatUnlockLinkRestrict.sgmodule
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-wechatunlocklinkrestrict
+  name:
+    zh-Hans: 微信解除链接限制
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: unlock
+  tags:
+  - 解锁
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  lmjpxmvi-enable-true:
+    type: string
+    default: ''
+    label: lmjpxmvi_enable:true
+mitm:
+  hostnames:
+  - security.wechat.com
+  - weixin110.qq.com
+script-sources:
+  src-cb58e945aa:
+    url: https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js
+    interval: 86400
+scripts:
+- id: unblockurlinwechat
+  name: UnblockURLinWeChat-解除微信链接限制
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?
+  requires-body: true
+  timeout: 60
+  source: src-cb58e945aa

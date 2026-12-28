@@ -1,0 +1,62 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/TikTok.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/TikTok.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-tiktok
+  name:
+    zh-Hans: TikTok解锁
+  description: 若解锁地区没有可手动输入
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.byteoversea.com'
+  - '*.tik-tokapi.com'
+  - '*.tiktokv.com'
+rules:
+- DOMAIN-KEYWORD,tiktokcdn,PROXY
+- DOMAIN-SUFFIX,byteoversea.com,PROXY
+- DOMAIN-SUFFIX,ibytedtos.com,PROXY
+- DOMAIN-SUFFIX,ipstatp.com,PROXY
+- DOMAIN-SUFFIX,muscdn.com,PROXY
+- DOMAIN-SUFFIX,musical.ly
+- DOMAIN-SUFFIX,tik-tokapi.com,PROXY
+- DOMAIN-SUFFIX,tiktok.com,PROXY
+- DOMAIN-SUFFIX,tiktokcdn.com,PROXY
+- USER-AGENT,TikTok*,PROXY
+script-sources:
+  src-23d9e727e5:
+    url: https://raw.githubusercontent.com/Keywos/rule/main/loon/tk.js
+    interval: 86400
+  src-7df0ed804c:
+    url: https://gitlab.com/lodepuly/vpn_tool/-/raw/master/Resource/Script/TikTok/TikTok_remove_watermark.js
+    interval: 86400
+scripts:
+- id: tiktok
+  name: TikTok
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/((tnc|dm).+\.[^\/]+\.com\/\w+\/v\d\/\?|.+\.(byteoversea|tiktokv).com\/.+(_region=CN&|&mcc_mnc=4))
+  timeout: 20
+  source: src-23d9e727e5
+- id: tiktok-2
+  name: TikTok去水印
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: https?:\/\/.*\.tiktokv\.com\/aweme\/v\d\/(feed|mix\/aweme|aweme\/post|(multi\/)?aweme\/detail|follow\/feed|nearby\/feed|search\/item|general\/search\/single|hot\/search\/video\/list|aweme\/favorite)
+  requires-body: true
+  timeout: 10
+  source: src-7df0ed804c

@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/FollowRSS_checkin.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/FollowRSS_checkin.lpx
+# Category: 签到任务 Risk: R3 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unparsed script: cron ${cron} then script("https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/FollowRS
+# - unsupported section [argument] (3 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-followrss-checkin
+  name:
+    zh-Hans: Follow每日签到
+  description: Follow每日签到，需要进入此插件的主页链接，阅读使用说明操作。
+  version: 1.0.0
+  author: gideonsenku, 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: tool
+  tags:
+  - 签到任务
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  token:
+    type: string
+    default: input, "", tag=csrfToken, desc=这里需要输入csrfToken的值
+    label: token
+  cookie:
+    type: string
+    default: input, "", tag=Cookie, desc=这里需要输入Cookie的值
+    label: cookie
+  cron:
+    type: string
+    default: input, "0 1 * * *", tag=定时参数, desc=这里需要输入符合CRON表达式的参数
+    label: cron
+mitm:
+  hostnames:
+  - api.follow.is

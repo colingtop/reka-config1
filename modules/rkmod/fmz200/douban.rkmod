@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partD/Douban.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partD/Douban.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-douban
+  name:
+    zh-Hans: 豆瓣
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.douban.com
+rules:
+- DOMAIN-SUFFIX,erebor.douban.com,REJECT
+- DOMAIN-SUFFIX,ad.doubanio.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\/
+  action: reject
+  response: error
+- match: ^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/banner
+  action: reject
+  response: error
+- match: ^https?:\/\/erebor\.douban\.com\/count\/\?ad=
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/api\.douban\.com\/v\d\/app_ads\/
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.*
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

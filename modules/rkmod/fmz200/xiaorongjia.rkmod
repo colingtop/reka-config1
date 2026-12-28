@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partX/XiaoRongJia.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partX/XiaoRongJia.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-xiaorongjia
+  name:
+    zh-Hans: 笑容加
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - myusmile.online
+  - wemallh5.usmile.com
+  - www.myusmile.online
+http-rewrites:
+- match: ^https?:\/\/myusmile\.online\/user\/version\/requestFirmwareUpdate\/
+  action: reject
+  response: error
+- match: ^https?:\/\/www\.myusmile\.online\/user\/userTagRecord\/popup
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/myusmile\.online\/user\/version\/requestAppUpdate
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/wemallh5\.usmile\.com\/api\/sp-portal\/store\/usmile\/activity\/dayCheck\?pop
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-b8434c0486:
+    url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/usmile.js
+    interval: 86400
+scripts:
+- id: usmile
+  name: usmile
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/www\.myusmile\.online\/user\/plaqueTopic\/selectByType
+  source: src-b8434c0486

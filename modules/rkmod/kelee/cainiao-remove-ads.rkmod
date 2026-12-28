@@ -1,0 +1,54 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Cainiao_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Cainiao_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-cainiao-remove-ads
+  name:
+    zh-Hans: 菜鸟去广告
+  description: 过滤菜鸟广告
+  version: 1.0.0
+  author: 小白脸
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - cn-acs.m.cainiao.com
+  - e2e-mtop.cainiao.com
+  - longquan-mtop.cainiao.com
+  - nbcps-mtop.cainiao.com
+  - netflow-mtop.cainiao.com
+http-rewrites:
+- match: ^https:\/\/nbcps-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn
+  action: reject
+  response: error
+- match: ^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index
+  action: reject
+  response: error
+- match: ^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn
+  action: reject
+  response: error
+- match: ^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/(cn-acs\.m|e2e-mtop)\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch
+  phase: response
+  jq: del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)
+- match: ^https:\/\/e2e-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn
+  phase: response
+  jq: del(.data.data.banner, .data.data.activity, .data.data.vip)
+- match: ^https:\/\/longquan-mtop\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn
+  phase: response
+  jq: del(.data.result.placeContentMap["780001"].contentList)
+- match: ^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads
+  phase: response
+  jq: if .data.result[0].materialId == "39017" then . else .data = {} end

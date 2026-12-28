@@ -1,0 +1,79 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partS/ShuQiNovel.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partS/ShuQiNovel.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-shuqinovel
+  name:
+    zh-Hans: 书旗小说
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.shuqireader.com'
+  - 101.91.69.26
+  - api-access.pangolin-sdk-toutiao.com
+  - dsp.toutiao.com
+  - feedback.uc.cn
+  - img-tailor.11222.cn
+  - message.shuqireader.com
+  - ocean.shuqireader.com
+  - sf3-be-pack.pglstatp-toutiao.com
+  - sq.sljkj.com
+  - ut2.shuqistat.com
+rules:
+- DOMAIN-SUFFIX,ut2.shuqistat.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/ut2\.shuqistat\.com\/.+\.gif
+  action: reject
+  response: error
+- match: ^https?:\/\/dsp\.toutiao\.com\/api\/xunfei\/ads\/
+  action: reject
+  response: error
+- match: ^https?:\/\/sf3-be-pack\.pglstatp-toutiao\.com\/img\/ad\.union\.api
+  action: reject
+  response: error
+- match: ^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/sq\.sljkj\.com\/api\/sdk\/ads2
+  action: reject
+  response: error
+- match: ^https?:\/\/ocean\.shuqireader\.com\/api\/ad\/adserver\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/ocean\.shuqireader\.com\/api\/route\/iosReadPage\/ad.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.pglstatp-toutiao\.com
+  action: reject
+  response: error
+- match: ^https?:\/\/img-tailor\.11222\.cn\/pm\/app\/.+\.gif
+  action: reject
+  response: error
+- match: ^https?:\/\/img-tailor\.11222\.cn\/cms\/upload\/img\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/message\.shuqireader\.com\/message\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/101\.91\.69\.26:8080\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/feedback\.uc\.cn\/feedback\/api\/get_unread_status
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.shuqireader\.com\/sapi\/.+
+  action: reject
+  response: error

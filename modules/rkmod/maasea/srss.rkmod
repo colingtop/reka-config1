@@ -1,0 +1,43 @@
+# Converted to reka .rkmod from Maasea/sgmodule SRSS.sgmodule
+# Source: https://raw.githubusercontent.com/Maasea/sgmodule/master/SRSS.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: maasea-srss
+  name:
+    zh-Hans: SRSS
+  description: 将X用户/列表转换成RSS订阅
+  version: 1.0.0
+  author: Maasea/sgmodule
+  homepage: https://github.com/Maasea/sgmodule
+  category: enhance
+  tags:
+  - 功能增强
+  - Maasea/sgmodule
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.x.com
+script-sources:
+  src-4ed019d766:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/SRSS/dist/srss.js
+    interval: 86400
+scripts:
+- id: srss-account
+  name: SRSS.account
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/api\.x\.com\/1\.1\/account\/settings\.json
+  source: src-4ed019d766
+- id: srss-handler
+  name: SRSS.handler
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^http:\/\/s.rss\/x\/.*
+  source: src-4ed019d766

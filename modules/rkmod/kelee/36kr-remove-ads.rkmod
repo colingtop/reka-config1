@@ -1,0 +1,68 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/36Kr_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/36Kr_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-36kr-remove-ads
+  name:
+    zh-Hans: 36氪去广告
+  description: 移除开屏广告、首页右上角运营位、信息流广告、文末广告，移除相关文章推荐、大家都在看及皮肤配置，精简搜索页面、我的页面及底栏。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - 36kr.com
+  - gateway.36kr.com
+rules:
+- DOMAIN, adx.36kr.com, REJECT
+- DOMAIN, ad.jiemian.com, REJECT
+http-rewrites:
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/me\/recom\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/search\/hotword\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/search\/topicListV2\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.36kr\.com\/api\/adx\/
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/page\/article\/recom\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/page\/newsflash\/recom\?
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/skin\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?
+  phase: response
+  jq: del(.data.contentConfig, .data.positionConfigList, .data.switchConfig.ios.sunrise_sign, .data.switchConfig.ios.sunrise_sunit_task, .data.switchConfig.ios.sunrise_sunit_mall, .data.switchConfig.ios.sunrise_distribution_icon, .data.secondFloorConfig)
+- match: ^https:\/\/36kr\.com\/global\/sensors\/config\/iOS\.conf\?
+  phase: response
+  replace:
+  - pattern: configs.disableSDK
+    value: ' true'
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\?
+  phase: response
+  jq: .data.navList |= [ .[] | select(.navNick == "home" or .navNick == "newsflash" or .navNick == "me") ]
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/recom\?
+  phase: response
+  jq: .data.bannerList |= map(select(.itemType != 0))
+- match: ^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/flow\/
+  phase: response
+  jq: del(.data.adItemList)

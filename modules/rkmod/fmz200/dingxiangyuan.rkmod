@@ -1,0 +1,28 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partD/DingXiangYuan.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partD/DingXiangYuan.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-dingxiangyuan
+  name:
+    zh-Hans: 丁香园
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - dq.dxy.cn
+http-rewrites:
+- match: ^https?:\/\/dq\.dxy\.cn\/api\.php\?action=getpostbanners
+  action: reject
+  response: error

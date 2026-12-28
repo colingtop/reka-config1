@@ -1,0 +1,162 @@
+# Converted to reka .rkmod from Moli-X/Resources Surge/Module/Search.sgmodule
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Surge/Module/Search.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=ssp\+([^&]+).+ https://www.google.com/search?as_q=$1 302&as_sitesearc
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=cn&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=hk&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=tw&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=us&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=jp&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=kr&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=tr&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=sg&.+ https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedi
+# - unparsed rewrite (url rewrite): ^https:\/\/duckduckgo.com\/\?q=tf(\+|%20)([^&]+).+ https://www.google.com/search?as_q=$2&as_sitesear
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-search
+  name:
+    zh-Hans: 超级搜索
+  description: 最后更新时间 2023-05-18 13:08
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - duckduckgo.com
+http-rewrites:
+- match: ^https:\/\/duckduckgo.com\/\?q=bd\+([^&]+).+
+  action: '302'
+  target: https://www.baidu.com/s?wd=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=db\+([^&]+).+
+  action: '302'
+  target: https://m.douban.com/search/?query=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=gh\+([^&]+).+
+  action: '302'
+  target: https://github.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=gm\+([^&]+).+
+  action: '302'
+  target: https://www.google.com/search?&tbm=isch&q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=yd\+([^&]+).+
+  action: '302'
+  target: http://dict.youdao.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=ddg\+([^&]+).+
+  action: '302'
+  target: https://duckduckgo.com/?ia=about&q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=trc\+([^&]+).+
+  action: '302'
+  target: https://translate.google.com/#view=home&op=translate&sl=auto&tl=zh-CN&text=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=tre\+([^&]+).+
+  action: '302'
+  target: https://translate.google.com/#view=home&op=translate&sl=auto&tl=en&text=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=trj\+([^&]+).+
+  action: '302'
+  target: https://translate.google.com/#view=home&op=translate&sl=auto&tl=ja&text=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=tt\+([^&]+).+
+  action: '302'
+  target: https://so.toutiao.com/search?keyword=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=db\+([^&]+).+
+  action: '302'
+  target: https://m.douban.com/search?query=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=zh\+([^&]+).+
+  action: '302'
+  target: http://www.zhihu.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=wb\+([^&]+).+
+  action: '302'
+  target: https://s.weibo.com/weibo/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=wx\+([^&]+).+
+  action: '302'
+  target: https://weixin.sogou.com/weixinwap?query=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=up\+([^&]+).+
+  action: '302'
+  target: https://unsplash.com/s/photos/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=sspai\+([^&]+).+
+  action: '302'
+  target: https://sspai.com/search/post/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=tw\+([^&]+).+
+  action: '302'
+  target: https://twitter.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=gh\+([^&]+).+
+  action: '302'
+  target: https://github.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=so\+([^&]+).+
+  action: '302'
+  target: https://stackoverflow.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=se\+([^&]+).+
+  action: '302'
+  target: https://stackexchange.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=wa\+([^&]+).+
+  action: '302'
+  target: https://www.wolframalpha.com/input/?i=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=rd\+([^&]+).+
+  action: '302'
+  target: https://www.reddit.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=zdm\+([^&]+).+
+  action: '302'
+  target: https://search.m.smzdm.com/?v=b&s=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=jd\+([^&]+).+
+  action: '302'
+  target: https://so.m.jd.com/ware/search.action?keyword=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=tb\+([^&]+).+
+  action: '302'
+  target: https://s.m.taobao.com/h5?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=yt\+([^&]+).+
+  action: '302'
+  target: https://www.youtube.com/results?search_query=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=bli\+([^&]+).+
+  action: '302'
+  target: https://m.bilibili.com/search?keyword=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=gd\+([^&]+).+
+  action: '302'
+  target: https://www.google.com/search?q=%22Google+Drive%22+$1
+- match: ^https:\/\/duckduckgo.com\/\?q=tgd\+([^&]+).+
+  action: '302'
+  target: https://t.me/s/gdurl?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=ph\+([^&]+).+
+  action: '302'
+  target: https://cn.pornhub.com/video/search?search=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=af\+([^&]+).+
+  action: '302'
+  target: https://www.acfun.cn/search?keyword=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=ys\+([^&]+).+
+  action: '302'
+  target: https://cupfox.app/search?key=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=ml\+([^&]+).+
+  action: '302'
+  target: https://meow.tg/private/QuantX/search/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=tgm\+([^&]+).+
+  action: '302'
+  target: https://meow.tg/search/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=td\+([^&]+).+
+  action: '302'
+  target: https://downloadcenter.delta-china.com.cn/DownloadCenter?v=1&q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=wk\+([^&]+).+
+  action: '302'
+  target: https://zh.wikipedia.org/wiki/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=wz\+([^&]+).+
+  action: '302'
+  target: https://www.wuzhuiso.com/s?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=yh\+([^&]+).+
+  action: '302'
+  target: https://greasyfork.org/zh-CN/scripts?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=gi\+([^&]+).+
+  action: '302'
+  target: https://www.google.com/search?&tbm=isch&q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=bi\+([^&]+).+
+  action: '302'
+  target: https://cn.bing.com/search?q=$1
+- match: ^https:\/\/duckduckgo.com\/\?q=ios\+([^&]+).+
+  action: '302'
+  target: https://www.qimai.cn/search/index/search/$1
+- match: ^https:\/\/duckduckgo.com\/\?q=([^&]+).+
+  action: '302'
+  target: https://www.google.com/search?q=$1

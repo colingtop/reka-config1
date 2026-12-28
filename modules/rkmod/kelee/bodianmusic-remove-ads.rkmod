@@ -1,0 +1,94 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/BodianMusic_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/BodianMusic_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-bodianmusic-remove-ads
+  name:
+    zh-Hans: 波点音乐去广告
+  description: 精简应用配置，禁用P2P传输。移除开屏广告、横幅推广、悬浮广告、歌曲广告、商城入口、搜索推广、评论区推广、试听语音提醒。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - bd-api.kuwo.cn
+http-rewrites:
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/(play|service|advert)\/advert\/
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/banner\/
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/ucenter\/vip\/give\/config\?
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/module\?.*&moduleId=6
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/lowPriceText\?
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/vipEnter\?
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/popup\/
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/invitation\/swell\/popup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/version\/popup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/invitation\/assist\/popup\?
+  action: reject
+  response: dict
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/h5\/common\/popup\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\?
+  phase: response
+  jq: del(.data.groupSign.adStartAppDialog, .data.groupSign.adGuideTest, .data.groupSign.playTips, .data.groupSign.adExitChange, .data.conf.adGuidePopCount, .data.conf.adDownListOpen)
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\?
+  phase: response
+  replace:
+  - pattern:
+    - data.conf.flowControlConfig.uploadEnable
+    - data.conf.flowControlConfig.p2pEnable
+    value: ' [false, false]'
+- match: ^https:\/\/ab-bodian\.kuwo\.cn\/abtest\/ui\/info\?
+  phase: response
+  jq: del(.data.mapTestInfo.CommentADPosition, .data.mapTestInfo.DiscoverADPosition, .data.mapTestInfo.DownloadAd, .data.mapTestInfo.FreeModVoiceReminder, .data.mapTestInfo.GamesTrans, .data.mapTestInfo.bodianmvdialog, .data.mapTestInfo.MvTryShowAds, .data.mapTestInfo.insert)
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\?
+  phase: response
+  jq: del(.data.iosP2PCacheEnable, .data.warmStartDialog, .data.adsNotFinishVipPop4DayInterval)
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\?
+  phase: response
+  replace:
+  - pattern:
+    - data.showShopEntry
+    - data.iosP2pEnableSendDataLimit
+    value: ' [false, 1]'
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\?
+  phase: response
+  jq: del(.data.hotTopic, .data.searchFind, .data.globalJumpInfo, .data.hotWord)
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index\?
+  phase: response
+  jq: .data.moduleList |= map(select(.type | tostring | (. != "8" and . != "1")))
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\?
+  phase: response
+  jq: .data.musicList[] |= del(.showAd)
+- match: ^https:\/\/bd-api\.kuwo\.cn\/api\/comments\/v3\/topInfo\?
+  phase: response
+  jq: del(.data.putao, .data.bannerVos)

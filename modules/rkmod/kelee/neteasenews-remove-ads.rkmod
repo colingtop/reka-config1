@@ -1,0 +1,82 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/NeteaseNews_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/NeteaseNews_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-neteasenews-remove-ads
+  name:
+    zh-Hans: 网易新闻去广告
+  description: 移除开屏广告、置顶新闻、热搜列表和搜索栏填充词。
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - c.m.163.com
+  - client.mail.163.com
+  - g1.163.com
+  - gw.m.163.com
+  - interface.music.163.com
+  - interface3?.music.163.com
+  - nex.163.com
+  - support.you.163.com
+rules:
+- DOMAIN, nex.163.com, DIRECT
+- DOMAIN, gw.m.163.com, DIRECT
+http-rewrites:
+- match: ^https?:\/\/interface\.music\.163\.com\/eapi\/ad
+  action: reject
+  response: error
+- match: ^https?:\/\/c\.m\.163\.com\/nc\/gl\/
+  action: reject
+  response: error
+- match: ^https?:\/\/client\.mail\.163\.com\/apptrack\/confinfo\/searchMultiAds
+  action: reject
+  response: error
+- match: ^https?:\/\/g1\.163\.com\/madfeedback
+  action: reject
+  response: error
+- match: ^https?:\/\/interface\.music\.163\.com\/eapi\/ad\/
+  action: reject
+  response: error
+- match: ^https?:\/\/support\.you\.163\.com\/xhr\/boot\/getBootMedia\.json
+  action: reject
+  response: error
+- match: ^https?:\/\/interface3?\.music\.163\.com\/eapi\/(ad|abtest|sp|hot|store|search\/(specialkeyword|defaultkeyword|hot))
+  action: reject
+  response: error
+script-sources:
+  src-8fe2bc0039:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/NeteaseNews/NeteaseNews_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除网易新闻广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-8fe2bc0039
+- id: mod-2
+  name: 移除网易新闻广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-8fe2bc0039
+- id: mod-3
+  name: 移除网易新闻广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-8fe2bc0039

@@ -1,0 +1,97 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partF/FanQieNovel.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partF/FanQieNovel.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-fanqienovel
+  name:
+    zh-Hans: 番茄小说
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.pangolin-sdk-toutiao.*'
+  - '*.pangolin-sdk-toutiao.com'
+  - '*.pglstatp-toutiao.com'
+  - '*.pglstatp-toutiao.com.*'
+  - '*.pstatp.com'
+  - '*.pstatp.com.*'
+  - '*default.ixigua.com'
+  - gurd.snssdk.com
+  - gurd.snssdk.com.*
+  - i-lq.snssdk.com
+  - i-lq.snssdk.com.*
+rules:
+- DOMAIN,i-lq.snssdk.com,REJECT
+- DOMAIN,is-lq.snssdk.com,REJECT
+- DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+- DOMAIN,dig.bdurl.net,REJECT
+- DOMAIN,activity-ag.awemeughun.com,REJECT
+- DOMAIN,mcs.snssdk.com,REJECT
+- DOMAIN,tnc3-alisc1.snssdk.com,REJECT
+- DOMAIN,security-lq.snssdk.com,REJECT
+- DOMAIN,tnc3-aliec2.snssdk.com,REJECT
+- DOMAIN,v6-novelapp.ixigua.com,REJECT
+- DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
+- DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
+- DOMAIN,api.iegadp.qq.com,REJECT
+- DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
+- DOMAIN-SUFFIX,default.ixigua.com,REJECT
+- DOMAIN-SUFFIX,byteorge.com,REJECT
+- IP-CIDR,49.71.37.101/32,REJECT,no-resolve
+- IP-CIDR,117.71.105.23/32,REJECT,no-resolve
+- IP-CIDR,218.94.207.205/32,REJECT,no-resolve
+- IP-CIDR,117.92.229.188/32,REJECT,no-resolve
+- IP-CIDR,101.36.166.16/32,REJECT,no-resolve
+- IP-CIDR,180.96.2.114/32,REJECT,no-resolve
+http-rewrites:
+- match: ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer
+  action: reject
+  response: error
+- match: ^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.snssdk.com\/api\/ad\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.byteimg\.com\/ad-app-package
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.byteimg\.com\/web\.business\.image
+  action: reject
+  response: error

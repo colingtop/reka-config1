@@ -1,0 +1,59 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Dewu_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Dewu_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-dewu-remove-ads
+  name:
+    zh-Hans: 得物去广告
+  description: 移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.dewu.com
+http-rewrites:
+- match: ^https:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement\/
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.dewu\.com\/hacking-newbie\/v1\/app\/coupon\/module\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.dewu\.com\/api\/v1\/app\/search\/lexicon\/v3\/background_words\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.dewu\.com\/api\/v1\/app\/search\/lexicon\/v3\/background_words\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.dewu\.com\/api\/v1\/app\/search\/lexicon\/v1\/rank_words\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.dewu\.com\/sns-rec\/v1\/attention\/feed\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.dewu\.com\/sns-rec\/v1\/search\/word-skip\/new-list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.dewu\.com\/sns-rec\/v1\/search\/hotword-list\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app\.dewu\.com\/api\/v1\/app\/biz-aggregate\/me\/user-index\?
+  phase: response
+  jq: .data.modules |= map(if .key == "wallet" then .data.menus |= map(select(.key == "coupon" or .key == "allowance" or .key == "gift" or .key == "balance")) else . end) | .data.modules |= map(select(.key != "merchant" and .key != "discountCoupon"))
+- match: ^https:\/\/app\.dewu\.com\/api\/v1\/app\/account\/wallet\/page\/entrance\?
+  phase: response
+  jq: '.data.groupInfoDTOS |= map(.moduleInfoDTO = {assetModule: .moduleInfoDTO.assetModule}) | .data.moduleNames = [.data.moduleNames[] | select(. == "assetModule")] | . as $full | $full | .data.groupNames |= (map(select(. == "MAIN" or . == "ASYNC_COMMON" or . == "ASYNC_GOODS_FEEDS")))'
+- match: ^https:\/\/app\.dewu\.com\/identify-discovery\/v1\/discovery\/index\?
+  phase: response
+  jq: .data.groups |= map(.items |= map(select(.title == "消息中心")))

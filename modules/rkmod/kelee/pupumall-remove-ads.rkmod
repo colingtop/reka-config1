@@ -1,0 +1,78 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/PuPuMall_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/PuPuMall_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-pupumall-remove-ads
+  name:
+    zh-Hans: 朴朴超市去广告
+  description: 移除超市去开屏广告，移除首页顶部轮播图和图标广告、启动小弹图广告、首页右下角悬浮动画、搜索热搜榜、搜索建议词、搜索发现热词、订单页面商，精简我的页面。
+  version: 1.0.0
+  author: kelv1n1n, 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - j1.pupuapi.com
+http-rewrites:
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/account\/discount\/order
+  action: reject
+  response: error
+- match: ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/banner\/v7\?position_types=100
+  action: reject
+  response: error
+script-sources:
+  src-6d4efbc764:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/PuPuMall/PuPuMall_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除朴朴超市广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-6d4efbc764
+- id: mod-2
+  name: 移除朴朴超市广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-6d4efbc764
+- id: mod-3
+  name: 移除朴朴超市广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-6d4efbc764
+- id: mod-4
+  name: 移除朴朴超市广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-6d4efbc764
+- id: mod-5
+  name: 移除朴朴超市广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-6d4efbc764
+- id: mod-6
+  name: 移除朴朴超市广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-6d4efbc764

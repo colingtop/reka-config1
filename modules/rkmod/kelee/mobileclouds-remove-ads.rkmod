@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/mobileClouds_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/mobileClouds_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-mobileclouds-remove-ads
+  name:
+    zh-Hans: 中国移动云盘去广告
+  description: 移除中国移动云盘开屏广告及应用内广告，首页的多余卡片可滑到最底部自定义隐藏掉，插件对此不做处理。
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - ad.mcloud.139.com
+  - jzts.cmpassport.com
+script-sources:
+  src-3ce1d434aa:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/mobileClouds/mobileClouds_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除开屏广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-3ce1d434aa
+- id: mod-2
+  name: 移除应用内广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-3ce1d434aa

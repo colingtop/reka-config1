@@ -1,0 +1,56 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Tencent_Video_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Tencent_Video_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-tencent-video-remove-ads
+  name:
+    zh-Hans: 腾讯视频去广告
+  description: 过滤腾讯视频客户端广告，如遇失效，则需要重新安装腾讯视频客户端。由于此插件不再维护，客户端版本高于8.9.40可能会导致此插件失效，请勿升级客户端。
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - vv.video.qq.com
+rules:
+- DOMAIN, adsmind.gdtimg.com, REJECT
+- DOMAIN, info4.video.qq.com, REJECT
+- DOMAIN, info6.video.qq.com, REJECT
+- DOMAIN, ios.video.mpush.qq.com, REJECT
+- DOMAIN, otheve.beacon.qq.com, REJECT
+- DOMAIN, pgdt.gtimg.cn, REJECT
+- DOMAIN, tpns.qq.com, REJECT
+- DOMAIN, vv6.video.qq.com, REJECT
+- DOMAIN-SUFFIX, gdt.qq.com, REJECT
+- DOMAIN-SUFFIX, l.qq.com, REJECT
+- DOMAIN-KEYWORD, trace.qq.com, REJECT
+- DOMAIN-KEYWORD, trace.video.qq.com, REJECT
+- IP-CIDR, 47.110.187.87/32, REJECT, no-resolve
+- URL-REGEX, "^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+", REJECT
+- URL-REGEX, "^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+", REJECT
+- URL-REGEX, "^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+", REJECT
+http-rewrites:
+- match: ^https?:\/\/vv\.video\.qq\.com\/(diff|get)vmind
+  action: reject
+  response: dict
+script-sources:
+  src-b41d1b0bea:
+    url: https://hub.kelee.one/js/CommonScript/replace-body.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 腾讯视频去广告
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-b41d1b0bea

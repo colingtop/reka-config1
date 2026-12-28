@@ -1,0 +1,137 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/YouTubeSubtitlesTranslation.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/YouTubeSubtitlesTranslation.lpx
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [argument] (4 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-youtubesubtitlestranslation
+  name:
+    zh-Hans: YouTubeSubtitlesTranslation
+  description: 字幕增强及双语翻译，支持Youtube Music歌词翻译。此插件需要置于YouTube去广告插件之下，且和YouTube去广告插件的歌词翻译冲突，不支持tvOS设备。
+  version: 1.0.0
+  author: VirgilClyne[https://github.com/VirgilClyne]
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: enhance
+  tags:
+  - 功能增强
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  type:
+    type: string
+    default: select, "Official", "Translate", tag=字幕类型, desc=请选择要使用的字幕，双语字幕将使用您选择类型呈现。
+    label: Type
+  autocc:
+    type: string
+    default: switch, true, false, tag=自动显示翻译字幕, desc=开启后总是自动开启显示字幕
+    label: AutoCC
+  showonly:
+    type: string
+    default: switch, true, false, tag=仅显示“自动翻译”字幕, desc=开启后仅显示“自动翻译”后的字幕，不显原文字幕。
+    label: ShowOnly
+  position:
+    type: string
+    default: select, "Forward", "Reverse", tag=原文字幕位置, desc=原文字幕的显示位置
+    label: Position
+mitm:
+  hostnames:
+  - m.youtube.com
+  - music.youtube.com
+  - tv.youtube.com
+  - www.youtube.com
+  - youtubei.googleapis.com
+script-sources:
+  src-0977163ef0:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js
+    interval: 86400
+  src-53bff25d9a:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js
+    interval: 86400
+  src-29537a7d02:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Composite_Subtitles_response.js
+    interval: 86400
+  src-1a6c94a96e:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_Translate_response.js
+    interval: 86400
+scripts:
+- id: youtubesubtitlestranslation
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-0977163ef0
+- id: youtubesubtitlestranslation-2
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-53bff25d9a
+- id: youtubesubtitlestranslation-3
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-0977163ef0
+- id: youtubesubtitlestranslation-4
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-53bff25d9a
+- id: youtubesubtitlestranslation-5
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-53bff25d9a
+- id: youtubesubtitlestranslation-6
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-0977163ef0
+- id: youtube
+  name: YouTube合成定时文本响应
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-29537a7d02
+- id: youtube-2
+  name: YouTube翻译定时文本响应
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-1a6c94a96e
+- id: youtubesubtitlestranslation-7
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-0977163ef0
+- id: youtubesubtitlestranslation-8
+  name: YouTubeSubtitlesTranslation
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-0977163ef0
+- id: json-youtube-music
+  name: JSON·YouTube Music翻译歌词响应
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-1a6c94a96e
+- id: proto-youtube-music
+  name: Proto·YouTube Music翻译歌词响应
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-1a6c94a96e

@@ -1,0 +1,57 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MeituMYXJ_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MeituMYXJ_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-meitumyxj-remove-ads
+  name:
+    zh-Hans: 美颜相机去广告
+  description: 移除开屏广告、应用内弹窗，精简首页和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.meiyan.com
+rules:
+- DOMAIN, adui.tg.meitu.com, REJECT
+http-rewrites:
+- match: ^https:\/\/api\.meiyan\.com\/operation\/home_banner\.json\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\?
+  phase: response
+  jq: del(.response.time_limit, .response.bubble, .response.person_center)
+- match: ^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\?
+  phase: response
+  replace:
+  - pattern:
+    - response.function_pop.meiyan_style.is_pop
+    - response.onoff.vip_half_window_exit_remain_popup.open
+    - response.onoff.vip_home_exit_remain_popup
+    value: ' [false, 0, 0]'
+script-sources:
+  src-4931ab0c69:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/MeituMYXJ/MeituMYXJ_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 精简首页功能栏目并移除美颜推荐
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-4931ab0c69

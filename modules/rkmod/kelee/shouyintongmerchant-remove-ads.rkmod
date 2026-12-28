@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ShouYinTongMerchant_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ShouYinTongMerchant_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-shouyintongmerchant-remove-ads
+  name:
+    zh-Hans: 收银通商户端去广告
+  description: 移除开屏广告和首页推广
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - m.fqfin.cn
+  - syt.leshuazf.com
+http-rewrites:
+- match: ^https:\/\/syt\.leshuazf\.com\/merchant\/merchant\/showOpenScreenAd$
+  action: reject
+  response: dict
+- match: ^https:\/\/m\.fqfin\.cn\/cls\/leshuapay\/preCredit\.json$
+  action: reject
+  response: dict
+- match: ^https:\/\/syt\.leshuazf\.com\/merchant\/messageCenter\/stationLetterList$
+  action: reject
+  response: dict
+- match: ^https:\/\/syt\.leshuazf\.com\/merchant\/merchant\/getBannerConfig$
+  action: reject
+  response: dict
+- match: ^https:\/\/syt\.leshuazf\.com\/merchant\/popup\/getPopupInfo$
+  action: reject
+  response: dict

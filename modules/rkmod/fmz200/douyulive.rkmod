@@ -1,0 +1,64 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partD/DouyuLive.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partD/DouyuLive.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-douyulive
+  name:
+    zh-Hans: 斗鱼直播
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - capi.douyucdn.cn
+  - daoyu.sdo.com
+  - douyucdn.cn
+  - rtbapi.douyucdn.cn
+  - staticlive.douyucdn.cn
+rules:
+- DOMAIN-SUFFIX,wan.douyu.com,REJECT
+- DOMAIN-SUFFIX,g.wan.douyu.com,REJECT
+- DOMAIN-SUFFIX,dotcounter.douyutv.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd
+  action: reject
+  response: error
+- match: ^https?:\/\/staticlive\.douyucdn\.cn\/upload\/signs\/
+  action: reject
+  response: error
+- match: ^https?:\/\/staticlive\.douyucdn\.cn\/.+\/getStartSend
+  action: reject
+  response: error
+- match: ^https?:\/\/capi\.douyucdn\.cn\/lapi\/sign\/app(api)?\/getinfo\?client_sys=ios
+  action: reject
+  response: error
+- match: ^https?:\/\/douyucdn\.cn\/.+\/appapi\/getinfo
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/staticlive\.douyucdn\.cn\/.+?\/getStartSend
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https?:\/\/capi\.douyucdn\.cn\/api\/ios_app\/check_update
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https?:\/\/capi\.douyucdn\.cn\/api\/v1\/getStartSend?client_sys=ios
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https?:\/\/douyucdn\.cn\/.+?\/appapi\/getinfo
+  data-type: tiny-gif status-code=200
+  data: ''

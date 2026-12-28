@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MailMaster_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MailMaster_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-mailmaster-remove-ads
+  name:
+    zh-Hans: 网易邮箱大师去广告
+  description: 移除网易邮箱大师开屏广告、签到任务提醒，精简侧拉抽屉和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - appconf.mail.163.com
+  - dashi.163.com
+http-rewrites:
+- match: ^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/http\/urlConfig\.do$
+  action: reject
+  response: dict
+- match: ^https:\/\/dashi\.163\.com\/task-center-api\/fapi\/task\/list$
+  action: reject
+  response: dict
+- match: ^https:\/\/appconf\.mail\.163\.com\/mailoperating\/mailmaster\/api\/operator\/get$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/v2\/conf\.do$
+  phase: response
+  jq: del(.data.functionOperatorInfoList, .data.memberOperator, .data.activityTabInfoList)
+- match: ^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/config\/function\.do$
+  phase: response
+  jq: .data.config[] |= if .result.tools then .result.tools |= map(select(.name == "邮件追踪" or .name == "替身邮箱")) else . end | del(.data.config[] | select(.functionName == "Function-AD"))

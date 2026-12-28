@@ -1,0 +1,286 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partW/WeiBo.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partW/WeiBo.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-weibo
+  name:
+    zh-Hans: 微博去广告&净化
+  description: 去除常见的广告和部分多余的模块
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.weibo.cn'
+  - '*.weibo.com'
+  - weibo.com
+rules:
+- URL-REGEX,"^https?:\/\/api\.weibo\.cn\/2\/(push\/active|client\/addlog_batch|ad\/preload)",REJECT-DROP
+- URL-REGEX,"^https?:\/\/api-cloudim\.api\.weibo\.com\/v1\/log\/",REJECT-DROP
+- DOMAIN-SUFFIX,biz.weibo.com,REJECT
+- DOMAIN,bootpreload.uve.weibo.com,REJECT
+- DOMAIN-SUFFIX,fastimage.uve.weibo.com,REJECT
+- DOMAIN-SUFFIX,adimg.vue.weibo.com,REJECT
+- DOMAIN-SUFFIX,zymo.mps.weibo.com,REJECT
+- DOMAIN-SUFFIX,weibomingzi.com,REJECT
+- DOMAIN-SUFFIX,sdkapp.uve.weibo.com,REJECT
+- DOMAIN-SUFFIX,promote.biz.weibo.cn,REJECT
+- DOMAIN-SUFFIX,gw5.push.mcp.weibo.cn,REJECT
+- DOMAIN-SUFFIX,gw6.push.mcp.weibo.cn,REJECT
+- DOMAIN-SUFFIX,game.weibo.cn,REJECT
+- DOMAIN-SUFFIX,adimg.uve.weibo.com,REJECT
+- DOMAIN-SUFFIX,game.weibo.com,REJECT
+- DOMAIN-SUFFIX,ads.viber.com,REJECT
+- DOMAIN-SUFFIX,ads-d.viber.com,REJECT
+- DOMAIN-SUFFIX,ads.aws.viber.com,REJECT
+- DOMAIN-SUFFIX,alitui.weibo.com,REJECT
+- DOMAIN-SUFFIX,dp.im.weibo.cn,REJECT
+- DOMAIN-SUFFIX,biz.weibo.com.cn,REJECT
+- DOMAIN-SUFFIX,click.uve.weibo.com,REJECT
+- DOMAIN-SUFFIX,wax.weibo.com,REJECT
+- DOMAIN-SUFFIX,wbapp.uve.weibo.com,REJECT
+- DOMAIN-SUFFIX,widget.weibo.com,REJECT
+- DOMAIN-SUFFIX,dsp.edm.weibo.cn,REJECT
+- DOMAIN-SUFFIX,alitui.weibo.com.cn,REJECT
+- DOMAIN-SUFFIX,tui.weibo.com,REJECT
+- DOMAIN-SUFFIX,wax.weibo.com.cn,REJECT
+- DOMAIN-SUFFIX,ad.weibo.com,REJECT
+- DOMAIN,datacollection.uve.weibo.com,REJECT
+- DOMAIN,adpinpai.video.weibocdn.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(get-lbs-cell-info\.php|sdkconfig\.php)
+  action: reject
+  response: error
+- match: ^https:\/\/api\.weibo\.cn\/2\/logservice\/service\?
+  action: reject
+  response: error
+body-rewrites:
+- match: ^https:\/\/api\.weibo\.cn\/2\/cardlist\?
+  phase: response
+  jq: del(.items[] | select(.category == "group"))
+- match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends&
+  phase: response
+  jq: del(.data.banner)
+map-local:
+- match: ^https?:\/\/api\.weibo\.c(n|om)\/\d\/(cardlist\?v_f=\d|ad\/weibointl\?)
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php\?a=hot_search_users
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php\?a=get_searching_info
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php\?a=treehole&auth=
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d/push\/daily
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/huati\/(discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/bootpreload\.uve\.weibo\.com\/v\d\/ad\/preload
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/card\.weibo\.com\/article\/m\/aj\/(reward|uvead)\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/weibo\.com\/ttarticle\/x\/m\/aj\/(reward|uvead)\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/huati\/discovery_home_bottom_channels
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/chaohua\/discovery\/home_bottom\/switch
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/was\/finder\/searchbarchange\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https:\/\/m?api\.weibo\.c(n|om)\/2\/push\/info\?
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-c7e0e244b1:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js
+    interval: 86400
+  src-de5547eca4:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js
+    interval: 86400
+  src-4f55004b82:
+    url: https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js
+    interval: 86400
+  src-f77a475a88:
+    url: https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js
+    interval: 86400
+  src-3953a05ece:
+    url: https://github.com/fmz200/wool_scripts/raw/main/Scripts/weibo/weibo_vip.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 微博移除发现页广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/search\/(finder|container_timeline|container_discover)\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-2
+  name: 微博热搜页面广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/(page|flowpage)\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-3
+  name: 微博话题页面广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/searchall\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-4
+  name: 微博超话页面广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/container_timeline_topicpage\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: tab
+  name: 微博超话tab页净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/container_timeline_topic\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-5
+  name: 微博详情页面广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/extend\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-6
+  name: 微博详情页面广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/container_detail\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: tab-2
+  name: 微博最顶部的tab页分组
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/groups\/allgroups\/v2
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-7
+  name: 微博评论区广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/comments\/mix_comments\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-8
+  name: 微博评论区广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/(container_detail_comment|container_detail_mix)\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-9
+  name: 微博转发区广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/container_detail_forward\?
+  requires-body: true
+  timeout: 60
+  source: src-c7e0e244b1
+- id: mod-10
+  name: 微博转发区广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/repost_timeline\?
+  requires-body: true
+  timeout: 60
+  source: src-de5547eca4
+- id: mod-11
+  name: 微博去广告以及去除各部分推广模块
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)/2/(cardlist|searchall|page|messageflow|statuses/(unread_)?friends(/|_)timeline|groups/timeline|statuses/(container_timeline|container_timeline_hot|unread_hot_timeline|extend|video_mixtimeline)|profile/(me|container_timeline)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|(\!/)?live/media_homelist|comments/build_comments|container/get_item)
+  requires-body: true
+  timeout: 60
+  source: src-de5547eca4
+- id: mod-12
+  name: 微博去广告以及去除各部分推广模块
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)
+  requires-body: true
+  timeout: 60
+  source: src-4f55004b82
+- id: tab-3
+  name: 自定义tab皮肤
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/client\/light_skin
+  requires-body: true
+  timeout: 60
+  source: src-f77a475a88
+- id: tab-4
+  name: 非会员设置tab皮肤
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/new\.vip\.weibo\.c(n|om)\/littleskin\/preview
+  requires-body: true
+  timeout: 60
+  source: src-f77a475a88
+- id: app
+  name: 解锁微博会员APP图标
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/new\.vip\.weibo\.c(n|om)\/aj\/appicon\/list
+  requires-body: true
+  timeout: 60
+  source: src-3953a05ece

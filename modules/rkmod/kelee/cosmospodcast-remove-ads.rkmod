@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/CosmosPodcast_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/CosmosPodcast_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-cosmospodcast-remove-ads
+  name:
+    zh-Hans: 小宇宙去广告
+  description: 移除开屏广告、搜索框推荐词和AI总结。
+  version: 1.0.0
+  author: wish
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.xiaoyuzhoufm.com
+http-rewrites:
+- match: ^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get
+  action: reject
+  response: dict
+- match: ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/discovery-feed\/list
+  phase: response
+  jq: .data |= map(select(.type != "DISCOVERY_HEADER" and .type != "DISCOVERY_BANNER"))

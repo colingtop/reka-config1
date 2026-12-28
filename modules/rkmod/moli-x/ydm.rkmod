@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Ydm.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Ydm.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-ydm
+  name:
+    zh-Hans: 淫荡猫
+  description: 3.10最新版
+  version: 1.0.0
+  author: Moli-X/Resources
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.cloudfront.net'
+http-rewrites:
+- match: ^https:\/\/(?:dd38dkt7dfvyr|d2x03a61ogs2x5|d3lijns9322mkl)\.cloudfront\.net\/api\/(?:sys\/partner\/list|activity\/indexActs|sys\/advertisement\/list|sys\/getImgAndVideoCdnList|aibox\/entranceConfig)
+  action: reject
+  response: error
+script-sources:
+  src-f86cd5f1be:
+    url: https://github.com/Moli-X/Resources/raw/main/Script/ydm.js
+    interval: 86400
+scripts:
+- id: ydm
+  name: ydm
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: https:\/\/(dd38dkt7dfvyr|d2x03a61ogs2x5|d3lijns9322mkl)\.cloudfront\.net\/api\/(video\/getVideoById|user\/base\/info|community\/dynamic\/dynamicInfo)
+  requires-body: true
+  timeout: 60
+  source: src-f86cd5f1be

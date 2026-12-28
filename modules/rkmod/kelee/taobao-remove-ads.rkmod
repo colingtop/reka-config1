@@ -1,0 +1,87 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Taobao_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Taobao_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-taobao-remove-ads
+  name:
+    zh-Hans: 淘宝去广告
+  description: 过滤淘宝开屏广告
+  version: 1.0.0
+  author: RuCu6
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - acs.m.taobao.com
+  - guide-acs.m.taobao.com
+  - heic.alicdn.com
+  - poplayer.template.alibaba.com
+rules:
+- DOMAIN, adashx.m.taobao.com, REJECT
+- DOMAIN, ossgw.alicdn.com, REJECT
+- DOMAIN, ems.youku.com, REJECT
+- DOMAIN, hudong.alicdn.com, REJECT
+- DOMAIN, h-adashx.ut.taobao.com, REJECT
+- DOMAIN, ut.taobao.com, REJECT
+http-rewrites:
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict)
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome
+  action: reject
+  response: dict
+- match: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources
+  action: reject
+  response: dict
+- match: ^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0
+  action: reject
+  response: dict
+- match: ^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get)
+  action: reject
+  response: dict
+script-sources:
+  src-3cd655bc22:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Taobao/Taobao_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除淘宝开屏广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-3cd655bc22
+- id: mod-2
+  name: 移除淘宝开屏广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-3cd655bc22

@@ -1,0 +1,36 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/general.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/general.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (3 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-general
+  name:
+    zh-Hans: General
+  description: Basic configuration
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: enhance
+  tags:
+  - 功能增强
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  skip-proxy-skip-proxy:
+    type: string
+    default: ''
+    label: skip-proxy:skip-proxy
+  always-real-ip-always-real-ip:
+    type: string
+    default: ''
+    label: always-real-ip:always-real-ip
+  hide-vpn-icon-hide-vpn-icon:
+    type: string
+    default: ''
+    label: hide-vpn-icon:hide-vpn-icon

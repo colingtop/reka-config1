@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/VideoGo_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/VideoGo_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-videogo-remove-ads
+  name:
+    zh-Hans: 萤石云视频去广告
+  description: 移除开屏广告、首页推广、我的页面推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.ys7.com
+  - i.ys7.com
+http-rewrites:
+- match: ^https:\/\/api\.ys7\.com\/api\/ads
+  action: reject
+  response: error
+- match: ^https:\/\/i\.ys7\.com\/api\/user\/tabList
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.ys7\.com\/v3\/config\/service\/entrance\/bannerInfo
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.ys7\.com\/v3\/intelligent-app\/apps\/linkage
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.ys7\.com\/v3\/configurations\/gray\/info\?grayTypes=185
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.ys7\.com\/v3\/videoclips\/square\/video\/query
+  action: reject
+  response: dict

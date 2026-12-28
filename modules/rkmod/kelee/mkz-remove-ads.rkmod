@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MKZ_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MKZ_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-mkz-remove-ads
+  name:
+    zh-Hans: 漫客栈去广告
+  description: 移除开屏广告、漫画广告、小说章末广告，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - base.mkzcdn.com
+http-rewrites:
+- match: ^https:\/\/base\.mkzcdn\.com\/advert\/app\/read\/v\d
+  action: reject
+  response: dict
+- match: ^https:\/\/base\.mkzcdn\.com\/advert\/app\/story\/read\/v\d
+  action: reject
+  response: dict
+- match: ^https:\/\/base\.mkzcdn\.com\/advert\/app\/task\/motivate\/v\d
+  action: reject
+  response: dict
+- match: ^https:\/\/base\.mkzcdn\.com\/advert\/app\/task\/motivate\/v\d
+  action: reject
+  response: dict
+- match: ^https:\/\/base\.mkzcdn\.com\/advert\/app\/user\/slide\d\/v\d\/
+  action: reject
+  response: dict
+script-sources:
+  src-f5086c8bcb:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/MKZ/MKZ_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 配置修改
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f5086c8bcb

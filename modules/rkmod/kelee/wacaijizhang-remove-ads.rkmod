@@ -1,0 +1,34 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/WaCaiJiZhang_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/WaCaiJiZhang_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-wacaijizhang-remove-ads
+  name:
+    zh-Hans: 挖财记账去广告
+  description: 移除弹窗广告、推广语横幅和右下角悬浮广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - jz.wacaijizhang.com
+http-rewrites:
+- match: ^https:\/\/jz\.wacaijizhang\.com\/api\/banners\/ribbon\?
+  action: reject
+  response: dict
+- match: ^https:\/\/jz\.wacaijizhang\.com\/api\/banners\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/jz\.wacaijizhang\.com\/api\/resource\/universal\/fetch$
+  action: reject
+  response: dict

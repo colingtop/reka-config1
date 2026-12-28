@@ -1,0 +1,79 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Auto_Join_TF.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Auto_Join_TF.lpx
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [argument] (5 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-auto-join-tf
+  name:
+    zh-Hans: 自动加入TestFlight
+  description: 自动监控TestFlight名额，一旦有新的名额即刻加入。
+  version: 1.0.0
+  author: 奶思, DecoAri, xream
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: enhance
+  tags:
+  - 功能增强
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  captureaccounttoken:
+    type: string
+    default: switch, false, true, tag=捕获账号令牌, desc=此开关控制插件是否捕获账户令牌
+    label: CaptureAccountToken
+  runtask:
+    type: string
+    default: switch, "false", "true", tag=自动加入TF, desc=此开关控制是否启动定时任务
+    label: RunTask
+  runmonitor:
+    type: string
+    default: switch, "true", "false", tag=监控TF位置, desc=此开关控制是否启动定时任务
+    label: RunMonitor
+  taskcron:
+    type: string
+    default: input, "0 0/2 * * * ?", tag=加入TF定时参数, desc=这里需要输入符合CRON表达式的参数
+    label: TaskCron
+  taskmonitor:
+    type: string
+    default: input, "0 * * * * ?", tag=监控TF定时参数, desc=这里需要输入符合CRON表达式的参数
+    label: TaskMonitor
+rules:
+- DOMAIN, testflight.apple.com, PROXY
+script-sources:
+  src-db40486979:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/TestFlight/CaptureAccountToken.js
+    interval: 86400
+  src-92d9b91cf0:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/TestFlight/AutoJoinTF.js
+    interval: 86400
+  src-a77682b76c:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/TestFlight/AutoMonitorTF.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 获取账号令牌
+  api: legacy
+  format: loon
+  'on': http-request
+  source: src-db40486979
+- id: tf
+  name: 自动加入TF
+  api: legacy
+  format: loon
+  'on': cron
+  cronexp: 0 8 * * *
+  timeout: 600
+  source: src-92d9b91cf0
+- id: tf-2
+  name: 监控TF位置
+  api: legacy
+  format: loon
+  'on': cron
+  cronexp: 0 8 * * *
+  timeout: 30
+  source: src-a77682b76c

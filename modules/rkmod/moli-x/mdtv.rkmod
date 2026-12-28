@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Mdtv.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Mdtv.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-mdtv
+  name:
+    zh-Hans: 美队tv
+  description: 美队tv（永久会员+去广告）18+
+  version: 1.0.0
+  author: WeiGiegie
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.736136.com
+script-sources:
+  src-9de4a3f7a0:
+    url: https://raw.githubusercontent.com/WeiGiegie/666/main/mdtv.js
+    interval: 86400
+scripts:
+- id: tv
+  name: 美队tv
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/api.+.com\/api\/video\/(user/info|banner\?type|config\?field)
+  requires-body: true
+  timeout: 60
+  source: src-9de4a3f7a0

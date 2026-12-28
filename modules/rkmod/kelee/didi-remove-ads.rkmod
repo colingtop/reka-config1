@@ -1,0 +1,124 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/DiDi_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/DiDi_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-didi-remove-ads
+  name:
+    zh-Hans: 滴滴去广告
+  description: 移除开屏广告、弹窗广告、横幅推广，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.udache.com
+  - as.xiaojukeji.com
+  - common.diditaxi.com.cn
+  - conf.diditaxi.com.cn
+  - daijia.kuaidadi.com
+  - freight.xiaojukeji.com
+  - htwkop-st.xiaojukeji.com
+  - htwkop.xiaojukeji.com
+  - poi.map.xiaojukeji.com
+  - res.xiaojukeji.com
+rules:
+- DOMAIN, gwp.xiaojukeji.com, REJECT
+- DOMAIN, gwpgz.diditaxi.com.cn, REJECT
+- DOMAIN, adtrack.xiaojukeji.com, REJECT
+http-rewrites:
+- match: ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget\?
+  action: reject
+  response: dict
+- match: ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget$
+  action: reject
+  response: dict
+- match: ^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.delivery\.batch
+  action: reject
+  response: dict
+- match: ^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.AggregateDeliveryRemoteService\.aggregateDelivery
+  action: reject
+  response: dict
+- match: ^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.c\.p\.queryLevelAndRightsStatus
+  action: reject
+  response: dict
+- match: ^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.p\.popup
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/pSFCHomePage\?
+  action: reject
+  response: dict
+- match: ^https:\/\/htwkop-st\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery\.batch
+  action: reject
+  response: dict
+- match: ^https:\/\/freight\.xiaojukeji\.com\/gateway\?api=freight\.d\.core\.multiDisplayV\d
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/as\.xiaojukeji\.com\/ep\/as\/toggles\?
+  phase: response
+  jq: .data |= map(select(.name != "isUseNetConnectivity") | .assign.args.rootca_pin = 0 | .assign.args.sni_list = {})
+- match: ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow\?
+  phase: response
+  jq: del(.data.order_cards.new_loss_banner_card, .data.order_cards.call_car_card_80)
+- match: ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core\?
+  phase: response
+  jq: .data.order_cards.nav_list_card.data |= map(select(.nav_id == "dache_anycar" or .nav_id == "carmate" or .nav_id == "driverservice" or .nav_id == "zhandianbashi" or .nav_id == "pincheche" or .nav_id == "bike" or .nav_id == "nav_more_v3")) | .data.disorder_cards.top_nav_list.data.top_nav_info |= map(select(.nav_id == "chu_xing" or .nav_id == "freight_cargo"))
+- match: ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\?
+  phase: response
+  jq: del(.data.disorder_cards.communicate_card, .data.disorder_cards.not_login_bottom_bar, .data.disorder_cards.riding_code_card, .data.order_cards, .data.disorder_cards.car_icon.data.icon_info_new_agreement)
+- match: ^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout
+  phase: response
+  jq: .data |= (.instances |= (to_entries | map(select(.key as $k | ["center_base_info_card", "center_tool_card", "center_wallet_finance_card", "center_order_related_card"] | index($k))) | from_entries)) | .data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == "优惠卡券"))
+- match: ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\?
+  phase: response
+  jq: del(.data.disorder_cards.guess_card, .data.disorder_cards.scene_list_card)
+- match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\?
+  phase: response
+  jq: del(.data.instances.dache_main_core_icon)
+- match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\?
+  phase: response
+  jq: .data |= (.instances |= (to_entries | map(select(.key | test("feed_back_|dache_main_member|order_container_|dache_main_core_icon|dache_main_card_"))) | from_entries))
+- match: ^https:\/\/api\.udache\.com\/intercity\/ticket\/api\/v\d\/core\/getFullPageInfoLayout\?
+  phase: response
+  jq: .data.disorder_components |= (map(select(.name == "history_order_card" or .name == "inprogress_order_card" or .name == "station_calendar" or .name == "main_card_v2" or .name == "user_history_order")))
+- match: ^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloConfig
+  phase: response
+  jq: .data |= map(select(.name != "daijia-memberInfo-config" and .name != "daijia-transfer-share-config"))
+- match: ^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloToggle
+  phase: response
+  jq: .data |= map(select(.name as $n | {daijia_app_estimate_pre_req_switch:true,daijia_agent_car_picture_check:true,daijia_bluetooth_wifi_degrade_switch:true,daijia_weixin_publish_login:true,daijia_estimate_recommend_degrade_switch:true,daijia_yugu_policy_switch:true,daijia_home_location_guide_switch:true,daijia_estimate_switch:true} | has($n)))
+- match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/bronze\/pinchengle_homepage_layout$
+  phase: response
+  jq: .data.instances |= with_entries(select(.key | IN("dacheanycar-certificates-1", "main-card-1", "map-1", "nav-1", "tool-container-1")))
+- match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/SFCHomeTab\?
+  phase: response
+  jq: .data.tab_list |= map(select(.tab_id == "passenger" or .tab_id == "driver"))
+- match: ^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.querySellCardSummary
+  phase: response
+  replace:
+  - pattern: data
+    value: '{}'
+- match: ^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.queryWelfareCenter
+  phase: response
+  replace:
+  - pattern: data
+    value: '{}'
+- match: ^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/startinfo\?api_version
+  phase: response
+  jq: del(.rec_destination)
+- match: ^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/poiinfo\?product_id
+  phase: response
+  jq: del(.rec_destination)
+- match: ^https:\/\/common\.diditaxi\.com\.cn\/user_common\/itineraryList\?
+  phase: response
+  jq: del(.data.tab_nav[]?.tab_param)

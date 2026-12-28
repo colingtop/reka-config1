@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/ShuQiCenterReader_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/ShuQiCenterReader_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-shuqicenterreader-remove-ads
+  name:
+    zh-Hans: 书旗小说去广告
+  description: 移除书城横幅广告、听书广告、阅读广告、章末推荐、福利入口、悬浮窗、推荐搜索词，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - huichuan.sm.cn
+  - ocean.shuqireader.com
+rules:
+- DOMAIN, render-web.11222.cn, REJECT
+http-rewrites:
+- match: ^https:\/\/huichuan\.sm\.cn\/nativead
+  action: reject
+  response: dict
+- match: ^https:\/\/ocean\.shuqireader\.com\/api\/route\/iosReadPage\/adV2
+  action: reject
+  response: dict
+- match: ^https:\/\/ocean\.shuqireader\.com\/api\/route\/ios\/readPage$
+  action: reject
+  response: dict
+- match: ^https:\/\/ocean\.shuqireader\.com\/api\/render\/load\/resource
+  action: reject
+  response: error
+script-sources:
+  src-f56031c0ba:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/ShuQiCenterReader/ShuQiCenterReader_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除书城横幅和阅读广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-f56031c0ba

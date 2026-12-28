@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Google.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Google.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-google
+  name:
+    zh-Hans: Google搜索重定向
+  description: 将Google搜索重定向至.com域名，如遇频繁跳转请禁用本插件。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.google.cn
+http-rewrites:
+- match: ^https?:\/\/(www.)?(g|google)\.cn
+  action: '307'
+  target: https://www.google.com
+- match: ^https?:\/\/(ditu|maps).google\.cn
+  action: '307'
+  target: https://maps.google.com

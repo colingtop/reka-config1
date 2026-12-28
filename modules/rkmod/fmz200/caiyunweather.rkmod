@@ -1,0 +1,30 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partC/CaiYunWeather.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partC/CaiYunWeather.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-caiyunweather
+  name:
+    zh-Hans: 彩云天气
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: tool
+  tags:
+  - 工具
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.caiyunapp.com
+  - starplucker.cyapi.cn
+  - wrapper.cyapi.cn
+map-local:
+- match: ^https?:\/\/api\.caiyunapp\.com\/v1\/activity
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''

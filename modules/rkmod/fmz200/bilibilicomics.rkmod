@@ -1,0 +1,96 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partB/BilibiliComics.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partB/BilibiliComics.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-bilibilicomics
+  name:
+    zh-Hans: 哔哩哔哩漫画
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  bilimanhua-enable-true:
+    type: string
+    default: ''
+    label: bilimanhua_enable:true
+mitm:
+  hostnames:
+  - i*.hdslb.com
+  - manga.bilibili.com
+map-local:
+- match: ^https?:\/\/i\d\.hdslb\.com\/bfs\/fawkes
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)$
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)@1200w_1500h_1e_1c
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit)
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Shop\/GetShopItems
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+- match: ^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo
+  data-type: text data=" " status-code=200
+  data: ''
+- match: ^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend
+  data-type: text data="{}" status-code=200 header="Content-Type:application/json
+  data: ''
+script-sources:
+  src-0070c2314c:
+    url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliManga.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 哔哩哔哩漫画
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/UCenterConf
+  requires-body: true
+  timeout: 60
+  source: src-0070c2314c
+- id: mod-2
+  name: 哔哩哔哩漫画
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/GetInitInfo
+  requires-body: true
+  timeout: 60
+  source: src-0070c2314c
+- id: mod-3
+  name: 哔哩哔哩漫画
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Home\/HomeFeed
+  requires-body: true
+  timeout: 60
+  source: src-0070c2314c
+- id: mod-4
+  name: 哔哩哔哩漫画
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comment\/Main
+  requires-body: true
+  timeout: 60
+  source: src-0070c2314c

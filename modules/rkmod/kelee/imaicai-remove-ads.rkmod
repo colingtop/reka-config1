@@ -1,0 +1,60 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/iMaiCai_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/iMaiCai_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-imaicai-remove-ads
+  name:
+    zh-Hans: 小象超市去广告
+  description: 移除开屏广告、应用内弹窗、猜你想买、横幅推广和悬浮窗。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - businessapi.ksedt.com
+  - mall.meituan.com
+  - portal-portm.meituan.com
+http-rewrites:
+- match: ^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash
+  action: reject
+  response: dict
+- match: ^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info
+  action: reject
+  response: dict
+- match: ^https:\/\/mall\.meituan\.com\/api\/c\/jigsaw\/code\/category-banner-\d+\/
+  action: reject
+  response: dict
+- match: ^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/order\/recommend\/v\d
+  action: reject
+  response: dict
+- match: ^https:\/\/mall\.meituan\.com\/api\/c\/banner\/
+  action: reject
+  response: dict
+- match: ^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/personal\/recommend
+  action: reject
+  response: dict
+- match: ^https:\/\/businessapi\.ksedt\.com\/signupindex\/jxlist
+  action: reject
+  response: dict
+script-sources:
+  src-979709947d:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/iMaiCai/iMaiCai_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 移除下发广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-979709947d

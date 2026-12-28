@@ -1,0 +1,31 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Dlabel_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Dlabel_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-dlabel-remove-ads
+  name:
+    zh-Hans: Dlabel云标签去广告
+  description: 移除开屏广告及首页横幅。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - dlabel.ctaiot.com
+http-rewrites:
+- match: ^https:\/\/dlabel\.ctaiot\.com\/api\/spreadstart\/list\.json\?
+  action: reject
+  response: dict
+- match: ^https:\/\/dlabel\.ctaiot\.com\/api\/spread\/journey\/select\.json\?
+  action: reject
+  response: dict

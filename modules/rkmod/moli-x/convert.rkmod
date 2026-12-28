@@ -1,0 +1,164 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Convert/Convert.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Convert/Convert.plugin
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-convert
+  name:
+    zh-Hans: 远程资源转换器
+  description: 适用于Loon的远程资源转换器
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: enhance
+  tags:
+  - 功能增强
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.script.hub'
+  - gist.githubusercontent.com
+  - github.com
+  - gitlab.com
+  - raw.githubusercontent.com
+  - script.hub
+  - yfamily.ml
+script-sources:
+  src-349e91745e:
+    url: https://github.com/chengkongyiban/stash/raw/main/js/QX_Rewrite_Parser.js
+    interval: 86400
+  src-d25bf4d754:
+    url: https://github.com/chengkongyiban/stash/raw/main/js/Surge_Rewrite_Parser.js
+    interval: 86400
+  src-5a2bdc7053:
+    url: https://github.com/chengkongyiban/stash/raw/main/js/Loon_Rewrite_Parser.js
+    interval: 86400
+  src-59e6e979aa:
+    url: https://raw.githubusercontent.com/chengkongyiban/stash/main/js/rule_parser.js
+    interval: 86400
+  src-32a7be87f6:
+    url: https://raw.githubusercontent.com/xream/scripts/main/surge/modules/script-converter/script-converter.js
+    interval: 86400
+  src-b39c0dd717:
+    url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js
+    interval: 86400
+  src-3a881fb78b:
+    url: https://github.com/Script-Hub-Org/Script-Hub/raw/main/QX-Rewrite-Parser.js
+    interval: 86400
+  src-b12d1d75e3:
+    url: https://github.com/Script-Hub-Org/Script-Hub/raw/main/Loon-Rewrite-Parser.js
+    interval: 86400
+  src-53075c46de:
+    url: https://github.com/Script-Hub-Org/Script-Hub/raw/main/Surge-Rewrite-Parser.js
+    interval: 86400
+  src-3878417b3c:
+    url: https://github.com/Script-Hub-Org/Script-Hub/raw/main/rule-parser.js
+    interval: 86400
+  src-f681d6c121:
+    url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js
+    interval: 86400
+scripts:
+- id: qx-loon
+  name: QX转化Loon
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/.+\/[^/]+\.[^/]+(qx$|qx\?.+=)
+  requires-body: true
+  timeout: 10
+  source: src-349e91745e
+- id: surge-loon
+  name: Surge转化Loon
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/.+\/[^/]+\.[^/]+(sg$|sg\?.+=)
+  requires-body: true
+  timeout: 10
+  source: src-d25bf4d754
+- id: loon
+  name: Loon插件控制器
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/.+\/[^/]+\.[^/]+(loon$|loon\?.+=)
+  requires-body: true
+  timeout: 10
+  source: src-5a2bdc7053
+- id: mod
+  name: 规则集转换
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: r_parser.list$|r_parser.list\?.*
+  requires-body: true
+  timeout: 10
+  source: src-59e6e979aa
+- id: mod-2
+  name: 脚本转换
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: _script-converter-(stash|surge|loon|shadowrocket)\.js$
+  requires-body: true
+  timeout: 10
+  source: src-32a7be87f6
+- id: '2'
+  name: 脚本转换2
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: _script-converter-(STASH|SURGE|LOON|SHADOWROCKET)\.js$
+  requires-body: true
+  timeout: 10
+  argument: wrap_response=true
+  source: src-32a7be87f6
+- id: script-hub
+  name: 'Script Hub: 前端'
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/script\.hub\/$
+  source: src-b39c0dd717
+- id: script-hub-qx-loon
+  name: 'Script Hub: QX 转换 Loon'
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/script\.hub\/file\/_start_\/.+type=qx-rewrite
+  source: src-3a881fb78b
+- id: script-hub-loon
+  name: 'Script Hub: Loon 插件控制器'
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/script\.hub\/file\/_start_\/.+type=loon-plugin
+  source: src-b12d1d75e3
+- id: script-hub-surge-loon
+  name: 'Script Hub: Surge 转换 Loon'
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/script\.hub\/file\/_start_\/.+type=surge-module
+  source: src-53075c46de
+- id: script-hub-2
+  name: 'Script Hub: 规则集转换'
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set
+  source: src-3878417b3c
+- id: script-hub-3
+  name: 'Script Hub: 脚本转换'
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/script\.hub\/convert\/
+  source: src-f681d6c121

@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partG/GongShiJiLu.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partG/GongShiJiLu.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-gongshijilu
+  name:
+    zh-Hans: 工时记录
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - mi.gdt.qq.com
+  - open.e.kuaishou.com
+  - yun.tuitiger.com
+http-rewrites:
+- match: ^https?:\/\/mi\.gdt\.qq\.com\/gdt_mview\.fcg
+  action: reject
+  response: error
+- match: ^https?:\/\/open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/yun\.tuitiger\.com\/mami-media
+  data-type: text data=" " status-code=200
+  data: ''

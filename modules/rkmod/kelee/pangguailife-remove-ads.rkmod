@@ -1,0 +1,54 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/PangguaiLife_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/PangguaiLife_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-pangguailife-remove-ads
+  name:
+    zh-Hans: 胖乖生活去广告
+  description: 移除开屏广告、横幅轮播图、网格广告、信息流广告、浮窗广告，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - userapi.qiekj.com
+http-rewrites:
+- match: ^https:\/\/userapi\.qiekj\.com\/slot\/get$
+  action: reject
+  response: dict
+- match: ^https:\/\/userapi\.qiekj\.com\/appTitle\/get$
+  action: reject
+  response: dict
+- match: ^https:\/\/userapi\.qiekj\.com\/integralRecord\/integralDailStatistics$
+  action: reject
+  response: dict
+- match: ^https:\/\/userapi\.qiekj\.com\/local-life\/category$
+  action: reject
+  response: dict
+- match: ^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsPage$
+  action: reject
+  response: dict
+- match: ^https:\/\/userapi\.qiekj\.com\/task\/list$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/userapi\.qiekj\.com\/local-life\/tab-order$
+  phase: response
+  replace:
+  - pattern: data
+    value: '[]'
+- match: ^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsCategoryList$
+  phase: response
+  replace:
+  - pattern: data
+    value: '[]'

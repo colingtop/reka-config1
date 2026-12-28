@@ -1,0 +1,56 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/part5/51CreditCardManager.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/part5/51CreditCardManager.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-51creditcardmanager
+  name:
+    zh-Hans: 51信用卡管家
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  51xyk-enable-true:
+    type: string
+    default: ''
+    label: 51xyk_enable:true
+mitm:
+  hostnames:
+  - api.u51.com
+map-local:
+- match: ^https?:\/\/api\.u51\.com\/(generic-config-gateway|rs-resys)\/api\/v\d\/(creditpage-config|recommend)
+  data-type: text data=" " status-code=200
+  data: ''
+script-sources:
+  src-1220a1312d:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/51card.js
+    interval: 86400
+scripts:
+- id: '51'
+  name: 51信用卡管家
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.u51\.com\/liabilitygateway\/api\/v\d\/homepage\/liabilityline
+  requires-body: true
+  timeout: 60
+  source: src-1220a1312d
+- id: 51-2
+  name: 51信用卡管家
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.u51\.com\/generic-config-gateway\/api\/v\d\/guanjia\/me-tab2\/config
+  requires-body: true
+  timeout: 60
+  source: src-1220a1312d

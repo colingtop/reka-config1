@@ -1,0 +1,83 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Weidian_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Weidian_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-weidian-remove-ads
+  name:
+    zh-Hans: 微店去广告
+  description: 移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - thor.weidian.com
+http-rewrites:
+- match: ^https:\/\/thor\.weidian\.com\/ares\/home\.splash\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/poseidon\/exhibit\.spaceJson\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/ares\/app\.dialog\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/feedserver\/feed\.similarRecFeeds\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/faith\/search\.hotRecShadowWord\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/faith\/search\.getProcessTopics\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/feedserver\/feed\.listGoodUsers\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/feedserver\/feed\.myFollow\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/ares\/recommend\.getSpecialFocusList\/
+  action: reject
+  response: dict
+- match: ^https:\/\/thor\.weidian\.com\/ares\/collect\.recommendShop\/
+  action: reject
+  response: dict
+script-sources:
+  src-71d623723d:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Weidian/getAppConfig.js
+    interval: 86400
+  src-3f30404d01:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Weidian/wallet.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 配置修改
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-71d623723d
+- id: mod-2
+  name: 精简钱包区
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-3f30404d01

@@ -1,0 +1,36 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/EasyBike_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/EasyBike_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-easybike-remove-ads
+  name:
+    zh-Hans: 哈罗去广告
+  description: 移除开屏广告及歌单广告
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - mobileconfig-gateway.hellobike.com
+script-sources:
+  src-e09e7544c7:
+    url: https://hub.kelee.one/js/EasyBike/mobileconfig-gateway.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-e09e7544c7

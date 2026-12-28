@@ -1,0 +1,103 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Bixin_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Bixin_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-bixin-remove-ads
+  name:
+    zh-Hans: 比心去广告
+  description: 移除弹窗广告、悬浮广告、横幅广告、轮播图广告，精简搜索页及我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.hibixin.com
+  - api.xxqapp.cn
+  - gateway.bxyuer.com
+  - gateway.hibixin.com
+  - gateway.xxqapp.cn
+  - web-bxyuer.bixin.cn
+  - web.hibixin.com
+http-rewrites:
+- match: ^https:\/\/web\.hibixin\.com\/user-recall\/signModal$
+  action: reject
+  response: error
+- match: ^https:\/\/api\.hibixin\.com\/config\/v\d\/common\/popup$
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/rec\/card\/query$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.hibixin\.com\/msg\/user\/friends\/trends\/top$
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.xxqapp\.cn\/live\/pendant\/index\/items$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.xxqapp\.cn\/banner\/list\/\d$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.hibixin\.com\/resource\/v\d\/discovery\/entrance\/activity$
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.hibixin\.com\/config\/search\/qryConfigPart$
+  action: reject
+  response: dict
+- match: ^https:\/\/gateway\.xxqapp\.cn\/live\/flow\/pendant\/meta$
+  action: reject
+  response: dict
+- match: ^https:\/\/web-bxyuer\.bixin\.cn\/yuer-ads\?
+  action: reject
+  response: error
+- match: ^https:\/\/gateway\.bxyuer\.com\/official\/room\/tab\/pop$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.hibixin\.com\/biggie\/query\/skill\/detail\/relateRecommendBiggieV\d$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.hibixin\.com\/biggie\/home\/v\d\/query\/biggie$
+  phase: response
+  jq: .result.list |= map(select(has("bannerList") and .bannerList == null))
+- match: ^https:\/\/api\.hibixin\.com\/resource\/v\d\/common\/tab$
+  phase: response
+  jq: .result |= map(select(.type != "activityCenter"))
+map-local:
+- match: ^https:\/\/api\.hibixin\.com\/content\/v\d\/home\/page\/list$
+  data-type: json
+  data: '{"code":"8000","msg":"SUCCESS","success":true}'
+- match: ^https:\/\/gateway\.xxqapp\.cn\/living\/room\/fetch\/recommend-follow-list$
+  data-type: json
+  data: '{"code":"8000","msg":"SUCCESS","success":true}'
+script-sources:
+  src-14cb409207:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bixin/common_tab.js
+    interval: 86400
+  src-aad7618ba1:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bixin/my_page.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 精简首页标签
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-14cb409207
+- id: mod-2
+  name: 精简我的页面
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-aad7618ba1

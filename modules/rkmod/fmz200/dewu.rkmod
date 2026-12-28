@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partD/DeWu.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partD/DeWu.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-dewu
+  name:
+    zh-Hans: 得物
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.dewu.com
+  - cdn.poizon.com
+http-rewrites:
+- match: ^https?:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/cdn\.poizon\.com\/node-common\/.*.jpg
+  data-type: text data=" " status-code=200
+  data: ''

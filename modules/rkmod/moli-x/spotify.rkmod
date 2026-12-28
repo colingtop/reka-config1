@@ -1,0 +1,62 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Spotify/Old/Spotify.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Spotify/Old/Spotify.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-spotify
+  name:
+    zh-Hans: Spotify解锁+歌词翻译
+  description: 将Spotify的外语歌词翻译为简体中文
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - spclient.wg.spotify.com
+script-sources:
+  src-0dd0a358ca:
+    url: https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js
+    interval: 86400
+  src-8d3f47d9a3:
+    url: https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js
+    interval: 86400
+  src-33e696729e:
+    url: https://github.com/Moli-X/Resources/raw/main/Loon/Spotify/Spotify_Lyrics.js
+    interval: 86400
+scripts:
+- id: spotifyjson
+  name: spotifyJson
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https:\/\/spclient\.wg\.spotify\.com\/(artistview\/v1\/artist|album-entity-view\/v2\/album)\/
+  timeout: 10
+  source: src-0dd0a358ca
+- id: spotifyproto
+  name: spotifyProto
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/spclient\.wg\.spotify\.com\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$
+  requires-body: true
+  binary-body-mode: true
+  timeout: 10
+  source: src-8d3f47d9a3
+- id: spotify
+  name: Spotify歌词翻译
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/
+  requires-body: true
+  binary-body-mode: true
+  source: src-33e696729e

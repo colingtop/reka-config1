@@ -1,0 +1,116 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partL/Line.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partL/Line.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-line
+  name:
+    zh-Hans: Line
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - a.line.me
+  - ad.line-scdn.net
+  - buy.line.me
+  - cix.line-apps.com
+  - crs-event.line.me
+  - d.line-scdn.net
+  - ec-bot-obs.line-scdn.net
+  - gw.line.naver.jp
+  - lan.line.me
+  - legy.line-apps.com
+  - nelo2-col.linecorp.com
+  - obs.line-scdn.net
+  - scdn.line-apps.com
+  - sch.line.me
+  - static.line-scdn.net
+  - uts-front.line-apps.com
+  - w.line.me
+rules:
+- URL-REGEX,"^https:\/\/a\.line\.me\/lass\/api\/v\d\/ads$",REJECT-DROP
+- URL-REGEX,"^https:\/\/a\.line\.me\/oa\/v\d\/e$",REJECT-DROP
+- URL-REGEX,"^https:\/\/a\.line\.me\/cs\/v\d\/oa$",REJECT-DROP
+- URL-REGEX,"^https:\/\/w\.line\.me\/adp\/api\/ad\/v\d\/",REJECT-DROP
+- URL-REGEX,"^https:\/\/crs-event\.line\.me\/v\d\/imp",REJECT-DROP
+- URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/(o|m)\d+x\d+$",REJECT-DROP
+- URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0hGH\d",REJECT-DROP
+- URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/\d+p\.mp4$",REJECT-DROP
+- URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/image\/line\/bannerImageEvent\/",REJECT-DROP
+- URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\/",REJECT-DROP
+- URL-REGEX,"^https:\/\/sch\.line\.me\/api\/v\d\/ads$",REJECT-DROP
+- URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/event$",REJECT-DROP
+- URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/settings$",REJECT-DROP
+http-rewrites:
+- match: ^https:\/\/ad\.line-scdn\.net\/0h
+  action: reject
+  response: error
+- match: ^https:\/\/gw\.line\.naver\.jp\/ext\/lgfp\/lad\/v1$
+  action: reject
+  response: error
+- match: ^https:\/\/gw\.line\.naver\.jp\/lass\/api\/v1\/ads$
+  action: reject
+  response: error
+- match: ^https:\/\/gw\.line\.naver\.jp\/tr\/event$
+  action: reject
+  response: error
+- match: ^https:\/\/lan\.line\.me\/v1\/line\/ios
+  action: reject
+  response: error
+- match: ^https:\/\/legy\.line-apps\.com:443\/ext\/lgfp\/lad\/v1$
+  action: reject
+  response: error
+- match: ^https:\/\/legy\.line-apps\.com:443\/ext\/smartch\/banner\/sch\/v1$
+  action: reject
+  response: error
+- match: ^https:\/\/legy\.line-apps\.com\/line\.gcs\.GcsModuleService\/GetModulesByModuleIds$
+  action: reject
+  response: error
+- match: ^https:\/\/legy\.line-apps\.com:443\/tr\/event$
+  action: reject
+  response: error
+- match: ^https:\/\/buy\.line\.me\/api\/graphql\?variables
+  action: reject
+  response: error
+- match: ^https:\/\/cix\.line-apps\.com\/R4\?
+  action: reject
+  response: error
+- match: ^https:\/\/scdn\.line-apps\.com\/appresources\/moretab\/list\.json
+  action: reject
+  response: error
+- match: ^https:\/\/static\.line-scdn\.net\/ad-sdk\/
+  action: reject
+  response: error
+- match: ^https:\/\/nelo2-col\.linecorp\.com\/_store$
+  action: reject
+  response: error
+map-local:
+- match: ^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\?
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https:\/\/ec-bot-obs\.line-scdn\.net\/0h[-0-9a-zA-Z_]{50,}
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v1\/aggregate\/ad\/banner\/
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https:\/\/obs\.line-scdn\.net\/r\/linecrs\/.+\/m180x180$
+  data-type: tiny-gif status-code=200
+  data: ''
+- match: ^https:\/\/d\.line-scdn\.net\/lcp-prod-photo\/20.+\.(jpg|jpeg|png)
+  data-type: tiny-gif status-code=200
+  data: ''

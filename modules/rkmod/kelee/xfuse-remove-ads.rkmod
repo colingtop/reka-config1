@@ -1,0 +1,30 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/XFuse_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/XFuse_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-xfuse-remove-ads
+  name:
+    zh-Hans: 磁力宅播放器去广告
+  description: 移除开屏广告、弹窗和文件列表广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - cili.xfuse.fun
+  - i.micecube.com
+  - img.mofyi.com
+http-rewrites:
+- match: ^https:\/\/cili\.xfuse\.fun\/s\/
+  action: reject
+  response: error

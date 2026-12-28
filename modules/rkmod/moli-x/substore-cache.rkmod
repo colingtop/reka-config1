@@ -1,0 +1,53 @@
+# Converted to reka .rkmod from Moli-X/Resources Sub-Store/SubStore.Cache.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Sub-Store/SubStore.Cache.plugin
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-substore-cache
+  name:
+    zh-Hans: Sub-Store缓存版
+  description: 缓存版高级订阅管理工具
+  version: 1.0.0
+  author: 莫离
+  homepage: https://github.com/Moli-X/Resources
+  category: tool
+  tags:
+  - 工具
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - sub.store
+rules:
+- DOMAIN, sub-store.vercel.app,Proxy
+- DOMAIN, ip-api.com,Proxy
+script-sources:
+  src-d53d988ddb:
+    url: https://gitlab.com/lodepuly/vpn_tool/-/raw/main/Resource/Script/Sub-Store/sub-store-1.min.js
+    interval: 86400
+  src-d5df567024:
+    url: https://gitlab.com/lodepuly/vpn_tool/-/raw/main/Resource/Script/Sub-Store/sub-store-0.min.js
+    interval: 86400
+scripts:
+- id: sub-store-cache-core
+  name: Sub-Store Cache Core
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: ^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info)))
+  requires-body: true
+  timeout: 120
+  source: src-d53d988ddb
+- id: sub-store-cache-simple
+  name: Sub-Store Cache Simple
+  api: legacy
+  format: loon
+  'on': http-request
+  pattern: https?:\/\/sub\.store
+  requires-body: true
+  timeout: 120
+  source: src-d5df567024

@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/LiveLab_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/LiveLab_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-livelab-remove-ads
+  name:
+    zh-Hans: 纷玩岛去广告
+  description: 移除开屏广告、弹窗广告、信息横幅推广、票夹页面横幅广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.livelab.com.cn
+http-rewrites:
+- match: ^https:\/\/api\.livelab\.com\.cn\/pgc\/advert\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.livelab\.com\.cn\/search\/appHotWords\/app\/queryHotWords$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.livelab\.com\.cn\/appShow\/hotSearch\/app\/rankList$
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.livelab\.com\.cn\/appShow\/app\/homepage\/banners\?bannerModuleId=(82|84|53)
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.livelab\.com\.cn\/appShow\/app\/homepage\/modules\?tabId=5$
+  phase: response
+  jq: .data |= map(select(.id | IN(51, 52, 81, 82, 83, 84)))

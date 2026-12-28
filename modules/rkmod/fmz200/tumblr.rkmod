@@ -1,0 +1,25 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partT/Tumblr.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partT/Tumblr.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-tumblr
+  name:
+    zh-Hans: Tumblr
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: enhance
+  tags:
+  - 功能增强
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN-SUFFIX,92x.tumblr.com,REJECT
+- DOMAIN-SUFFIX,its-dori.tumblr.com,REJECT
+- DOMAIN-SUFFIX,31.media.tumblr.com,REJECT

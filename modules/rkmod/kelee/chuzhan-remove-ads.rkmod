@@ -1,0 +1,54 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Chuzhan_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Chuzhan_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-chuzhan-remove-ads
+  name:
+    zh-Hans: 触站去广告
+  description: 移除开屏广告、弹窗广告、各页面横幅推广，移除首页悬浮挂件。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.huashi6.com
+http-rewrites:
+- match: ^https:\/\/app\.huashi6\.com\/app\/index\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.huashi6\.com\/app\/works\/relative$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.huashi6\.com\/app\/index\/follow\/all_random\/list$
+  action: reject
+  response: dict
+- match: ^https:\/\/app\.huashi6\.com\/app\/index\/csyxh\/icon$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/app\.huashi6\.com\/app\/common\/config$
+  phase: response
+  replace:
+  - pattern:
+    - data.disableAd
+    - data.showTopFloatAdvanceTips
+    value: ' [true, false]'
+- match: ^https:\/\/app\.huashi6\.com\/app\/common\/config$
+  phase: response
+  jq: del(.data.adsConfigIOS, .data.adsConfigAndroid, .data.url.tabMarket)
+- match: ^https:\/\/app\.huashi6\.com\/app\/common\/layouts$
+  phase: response
+  jq: '.data |= {CZ_MINE_MENUS: .CZ_MINE_MENUS}'
+- match: ^https:\/\/app\.huashi6\.com\/app\/common\/themeConfig$
+  phase: response
+  jq: .data.tabbars |= map(select(.title != "商城"))

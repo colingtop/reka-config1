@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partK/KuaiLeGuangBo.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partK/KuaiLeGuangBo.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-kuaileguangbo
+  name:
+    zh-Hans: 快乐广播
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+rules:
+- DOMAIN,ad.hpplay.cn,REJECT
+- DOMAIN,adc.hpplay.cn,REJECT
+- DOMAIN,adcdn.hpplay.cn,REJECT
+- DOMAIN,adeng.hpplay.cn,REJECT
+- DOMAIN,pin.hpplay.cn,REJECT
+- DOMAIN,rp.hpplay.cn,REJECT
+- DOMAIN,rpt.hpplay.cn,REJECT
+- DOMAIN-SUFFIX,e.kuaishou.com,REJECT
+- DOMAIN-SUFFIX,cm.downloader.commercial.kuaishou.com,REJECT
+- DOMAIN-SUFFIX,cm.ad.gifshow.com,REJECT
+- DOMAIN-SUFFIX,cm.kwad.com,REJECT

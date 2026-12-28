@@ -1,0 +1,54 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Spotify_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Spotify_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unparsed rewrite (rewrite): request if ${url} ~= /^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v
+# - unsupported section [argument] (2 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: kelee-spotify-remove-ads
+  name:
+    zh-Hans: Spotify去广告
+  description: 移除播放广告，恢复歌手和专辑列表的正常展示。修改插件自定义配置项需要重新登陆方可生效。
+  version: 1.0.0
+  author: 001ProMax
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+arguments:
+  tab:
+    type: string
+    default: switch, false, true, tag=移除底栏创建按钮, desc=此开关控制是否移除底栏创建按钮
+    label: tab
+  useractivity:
+    type: string
+    default: switch, true, false, tag=启用Apple设备接力, desc=此开关控制是否使用Apple设备接力
+    label: useractivity
+mitm:
+  hostnames:
+  - '*-spclient.spotify.com'
+  - spclient.wg.spotify.com
+rules:
+- AND, ((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)), REJECT
+http-rewrites:
+- match: ^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/
+  action: reject
+  response: dict
+script-sources:
+  src-5958f47eab:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Spotify/Spotify_remove_ads.js
+    interval: 86400
+scripts:
+- id: spotify
+  name: Spotify去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  source: src-5958f47eab

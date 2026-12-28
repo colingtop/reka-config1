@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from Moli-X/Resources Loon/Grow.plugin
+# Source: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/Grow.plugin
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: moli-x-grow
+  name:
+    zh-Hans: Grow破解
+  description: GrowForeverVipCrack
+  version: 1.0.0
+  author: yqc007
+  homepage: https://github.com/Moli-X/Resources
+  category: unlock
+  tags:
+  - 解锁
+  - Moli-X/Resources
+  - plugin
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.revenuecat.com
+script-sources:
+  src-23d26f80d9:
+    url: https://raw.githubusercontent.com/yqc007/QuantumultX/master/GrowForeverVipCrack.js
+    interval: 86400
+scripts:
+- id: growforevervipcrack-12
+  name: GrowForeverVipCrack_12
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/api\.revenuecat\.com\/v1\/(receipts|subscribers\/\$RCAnonymousID%3A\w{32})$
+  requires-body: true
+  timeout: 60
+  source: src-23d26f80d9

@@ -1,0 +1,36 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/Yitian_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/Yitian_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-yitian-remove-ads
+  name:
+    zh-Hans: 一甜相机去广告
+  description: 移除开屏广告、悬浮广告及图片选择器横幅广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-m2u.kuaishou.com
+  - m2u-api.getkwai.com
+http-rewrites:
+- match: ^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v4\/op\/actPositions\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\?
+  phase: response
+  jq: del(.data.shouldUseLMAdFirst, .data.incentiveCfgList)

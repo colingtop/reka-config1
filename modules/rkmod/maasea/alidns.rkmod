@@ -1,0 +1,65 @@
+# Converted to reka .rkmod from Maasea/sgmodule Alidns.sgmodule
+# Source: https://raw.githubusercontent.com/Maasea/sgmodule/master/Alidns.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - script type dns mapped manual: Alidns
+# - unsupported section [host] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: maasea-alidns
+  name:
+    zh-Hans: 阿里 DNS
+  description: 适配阿里 DoH JSON API
+  version: 1.0.0
+  author: Maasea/sgmodule
+  homepage: https://github.com/Maasea/sgmodule
+  category: tool
+  tags:
+  - 工具
+  - Maasea/sgmodule
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  dns-223-5-5-5:
+    type: string
+    default: ''
+    label: 阿里DNS:223.5.5.5
+  mod:
+    type: string
+    default: ''
+    label: 请求域名:*
+  '1':
+    type: string
+    default: ''
+    label: 请求类型:1
+  device-id-ios:
+    type: string
+    default: ''
+    label: Device ID:IOS
+  account-id:
+    type: string
+    default: ''
+    label: Account ID
+  accesskey-id:
+    type: string
+    default: ''
+    label: AccessKey ID
+  accesskey-secret:
+    type: string
+    default: ''
+    label: AccessKey Secret
+script-sources:
+  src-8237a4afc8:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Tools/alidns.js
+    interval: 86400
+scripts:
+- id: alidns
+  name: Alidns
+  api: legacy
+  format: surge
+  'on': manual
+  argument: '{"HOST":"{{arg.阿里DNS}}","UID":"{{{Account ID}}}","ID":"{{{AccessKey ID}}}","SECRET":"{{{AccessKey Secret}}}","DID":"{{{Device ID}}}","TYPE":"{{arg.请求类型}}"}'
+  source: src-8237a4afc8

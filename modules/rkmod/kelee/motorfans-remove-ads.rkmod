@@ -1,0 +1,63 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/MotorFans_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/MotorFans_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-motorfans-remove-ads
+  name:
+    zh-Hans: 摩托范去广告
+  description: 移除开屏广告、弹窗广告、横幅广告、文末广告及相关文章推荐、广告下发，移除我的页面商品推荐，精简搜索页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.58moto.com
+http-rewrites:
+- match: ^https:\/\/api\.58moto\.com\/advert\/
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.58moto\.com\/mall\/goods\/self\/list\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.58moto\.com\/mall\/goods\/self\/homeList\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do$
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004
+  phase: response
+  jq: del(.data.link)
+map-local:
+- match: ^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22025
+  data-type: json
+  data: '{"code":0,"msg":"success"}'
+- match: ^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22038
+  data-type: json
+  data: '{"code":0,"msg":"success"}'
+- match: ^https:\/\/api\.58moto\.com\/forum\/public\/labelController\.do\?action=20112
+  data-type: json
+  data: '{"code":0,"msg":"success"}'
+script-sources:
+  src-b7d865827d:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/MotorFans/MotorFans_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 修改配置
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-b7d865827d

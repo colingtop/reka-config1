@@ -1,0 +1,46 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/DuiTang_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/DuiTang_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-duitang-remove-ads
+  name:
+    zh-Hans: 堆糖去广告
+  description: 移除开屏广告、信息流广告、热搜排行榜广告、我的页面横幅广告，移除关注推荐，精简底部导航栏。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-2.duitang.com
+  - meta.duitang.com
+  - www.duitang.com
+http-rewrites:
+- match: ^https:\/\/xapi\.duitang\.com\/napi\/ads\/\?
+  action: reject
+  response: dict
+- match: ^https:\/\/api-2\.duitang\.com\/napi\/vienna\/daren\/daren\/recommend\/
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.duitang\.com\/napi\/hot\/search\/list\/
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/meta\.duitang\.com\/napi\/infra\/settings\/
+  phase: response
+  jq: del(.data.AD_LINKS)
+- match: ^https:\/\/(www|api-2)\.duitang\.com\/napi\/home\/bottom_tab\/detail\/\?
+  phase: response
+  jq: .data.tabs |= map(select(.group == "home" or .group == "category" or .group == "me"))
+- match: ^https:\/\/api-2\.duitang\.com\/napi\/settings\/
+  phase: response
+  jq: del(.data.SPLASH_SWING_OPEN, .data.STICKER_SEARCH_HOT_KEYWORDS, .data.REWARD_AD_PAG_EDITOR, .data.REWARD_AD_PHOTO_EDITOR, .data.REWARD_AD_CUTOUT_NUM, .data.MAIN_EVENTS, .data.QA_TOOLTIP_BOTTOM, .data.OC_FOLLOW_OFFICIAL, .data.AD_MENU_SELECTIONS, .data.FEATURE_TEMPLATES, .data.FEEDBACK_URL, .data.AVATAR_MALL_UPDATE, .data.WATERMARK_MALL_UPDATE, .data.OC_MALL_UPDATE, .data["3D_AVATAR_UPDATE"], .data.BENEFIT_LIST, .data.SHARE_BANNER)

@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/TeraBox_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/TeraBox_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-terabox-remove-ads
+  name:
+    zh-Hans: TeraBox去广告
+  description: 移除开屏广告、应用内悬浮窗、弹窗广告及横幅广告。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.terabox.com
+rules:
+- DOMAIN, ymg-api.terabox.com, REJECT
+http-rewrites:
+- match: ^https:\/\/www\.terabox\.com\/adx\/
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.terabox\.com\/api\/ad\/
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.terabox\.com\/api\/page\/tips\?
+  action: reject
+  response: dict
+- match: ^https:\/\/www\.terabox\.com\/rest\/1\.0\/task\/common\/inttips\?
+  action: reject
+  response: dict

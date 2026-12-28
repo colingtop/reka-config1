@@ -1,0 +1,32 @@
+# Converted to reka .rkmod from fkingikelee/fkikelee lpx/WPForum_remove_ads.lpx
+# Source: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/lpx/WPForum_remove_ads.lpx
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: kelee-wpforum-remove-ads
+  name:
+    zh-Hans: 威锋去广告
+  description: 移除开屏广告、信息流广告、文末广告、首页轮播图推广。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.wfdata.club
+http-rewrites:
+- match: ^https:\/\/api\.wfdata\.club\/v2\/yesfeng\/yesList\?
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/api\.wfdata\.club\/v2\/yesfeng\/slideshow\?
+  phase: response
+  jq: .data |= map(select(.protocolId == 1))

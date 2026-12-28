@@ -1,0 +1,73 @@
+# Converted to reka .rkmod from fmz200/wool_scripts Surge/module/split/partK/Coolapk.sgmodule
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partK/Coolapk.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: fmz200-coolapk
+  name:
+    zh-Hans: 酷安
+  description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
+  version: 1.0.0
+  author: 奶思
+  homepage: https://github.com/fmz200/wool_scripts
+  category: adblock
+  tags:
+  - 去广告
+  - fmz200/wool_scripts
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  kuan-enable-true:
+    type: string
+    default: ''
+    label: kuan_enable:true
+mitm:
+  hostnames:
+  - api.coolapk.com
+  - www.coolapk.com
+script-sources:
+  src-f8b03e11da:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js
+    interval: 86400
+  src-7e1fdab481:
+    url: https://raw.githubusercontent.com/VenenoSix24/Ivy-Script/refs/heads/main/Loon/script/Coolapk_Redirect.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 酷安
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.coolapk\.com\/v6\/feed\/(detail|replyList)\?
+  requires-body: true
+  timeout: 60
+  source: src-f8b03e11da
+- id: mod-2
+  name: 酷安
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.coolapk\.com\/v6\/main\/(dataList|indexV8|init)
+  requires-body: true
+  timeout: 60
+  source: src-f8b03e11da
+- id: mod-3
+  name: 酷安
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\?
+  requires-body: true
+  timeout: 60
+  source: src-f8b03e11da
+- id: url
+  name: 酷安URL重定向
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/www\.coolapk\.com\/link.*
+  timeout: 10
+  source: src-7e1fdab481

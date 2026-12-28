@@ -1,0 +1,32 @@
+# Converted to reka .rkmod from kokoryh/Sparkle release/surge/module/bilibili-manga.sgmodule
+# Source: https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/surge/module/bilibili-manga.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: sparkle-bilibili-manga
+  name:
+    zh-Hans: 哔哩哔哩漫画HD去广告
+  description: 去广告 & 精简页面
+  version: 1.0.0
+  author: kokoryh/Sparkle
+  homepage: https://github.com/kokoryh/Sparkle
+  category: adblock
+  tags:
+  - 去广告
+  - kokoryh/Sparkle
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - manga.bilibili.com
+body-rewrites:
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v1\.(Comic\/AppInit|Home\/HomeFeed)\?
+  phase: response
+  jq: .data as $data | .data[("activity_tab", "flash", "operate") | select($data[.])] = null | if .data.feeds then .data.feeds |= map(select(.type | IN(15, 30) | not)) end
+map-local:
+- match: ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v1\.Comic\/(Flash|ListFlash|GetActivityTab|GetBubbles)\?
+  data-type: text
+  data: ''
