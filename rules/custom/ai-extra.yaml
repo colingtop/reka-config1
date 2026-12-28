@@ -1,0 +1,3 @@
+# AI 新服务补充：上游 geosite AI 分类未收录的 AI 域名加这里，reka 走 ai 组。
+# 格式: DOMAIN-SUFFIX,example.com（只加已验证域名，不编）
+payload: []

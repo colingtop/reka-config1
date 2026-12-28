@@ -1,0 +1,2 @@
+# 广告/追踪拦截补充：category-ads-all 未收录的广告域名加这里，reka 走 reject。
+payload: []
