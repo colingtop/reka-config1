@@ -1,6 +1,6 @@
 # ShuntRules 缺口清单（缺那补那，备选未引用）
 
-2026-12-28 对比：reka 现用外部规则集 54 + geosite/geoip 18，与 luestr/ShuntRules 目录 668 个 Clash 条目。以下为现用未覆盖、且与张成常用场景相关者；链接均已实测 200（clash UA，payload 正常），规则数为文件头 RuleCount。**仅清单备好，未改 reka 配置**；补入时走云端同步+验热重载，order 为建议插入位（现配置行号口径，插入后顺延重对）。
+2026-12-28 对比：reka 现用外部规则集 54 + geosite/geoip 18，与 luestr/ShuntRules 目录 668 个 Clash 条目。以下为现用未覆盖、且与张成常用场景相关者；链接均已实测 200（clash UA，payload 正常），规则数为文件头 RuleCount。**2026-12-28 张成说全补，22 个已补入 reka 云端配置并同步两库**（国内14 direct order167–180；国外8 order184–191，窄规则排 globalmedia 前防遮蔽，与下表建议位略有调整）；upstream.json 已同步 policy/order，check.py 探活覆盖。
 
 ## 优先补：国内 App 直连（现靠 geosite:cn 兜底，App 级更准、防误走代理）
 

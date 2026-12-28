@@ -4,7 +4,7 @@
 
 ## 结构
 
-- `upstream.json`：reka 现用规则引用清单（geosite/geoip 内置分类 18 + 外部规则集 54 + custom 6，只记公开 URL）。每条带 `policy`（reka 里走哪个组）与 `order`（2026-12-28 云端配置 rules 行号，增删规则后须重对）。`id` 取自 reka rule-sets 键名，`twitter-2` 等 `-2` 后缀是 reka 内同名冲突自动消歧，不是上游命名；改组名可能使 id 漂移，check.py 查重复。
+- `upstream.json`：reka 现用规则引用清单（geosite/geoip 内置分类 18 + 外部规则集 76 + custom 6，只记公开 URL）。每条带 `policy`（reka 里走哪个组）与 `order`（2026-12-28 云端配置 rules 行号，增删规则后须重对）。`id` 取自 reka rule-sets 键名，`twitter-2` 等 `-2` 后缀是 reka 内同名冲突自动消歧，不是上游命名；改组名可能使 id 漂移，check.py 查重复。
 - `custom/`：自有修正规则，reka 以规则集引用本目录文件（fastly CDN 拉取，地址记在 upstream.json 的 `custom` 段）。
   - `allowlist-direct.yaml` / `allowlist-proxy.yaml`：误杀放行，拆直连/代理两份（旧 `allowlist.yaml` 已停用，保留空文件兼容旧引用）。
   - `reject-extra.yaml`：广告/追踪拦截补充。
@@ -18,7 +18,7 @@
 - geosite/geoip：reka 内置分类，源头 MetaCubeX/meta-rules-dat（GPL-3.0）/ v2fly domain-list-community（MIT）。
 - blackmatrix7/ios_rule_script（GPL-2.0）：App 级规则集，只引用单文件不复制内容。
 - kelee（rule.kelee.one）：模块净化规则，只引用。
-- luestr/ShuntRules（补充源，2026-12-28 纳入盯着）：App 级合并规则目录，Clash 链接走 rule.kelee.one；数据源来自 blackmatrix7/ios_rule_script，与现用 blackmatrix7 大量重叠，只作补充源盯更新/缺项补齐，不替换主力、reka 未引用，清单记在 upstream.json 的 `supplement_sources`，check.py 每日探活其 README 与代表性 Clash 规则。
+- luestr/ShuntRules（补充源，2026-12-28 纳入盯着）：App 级合并规则目录，Clash 链接走 rule.kelee.one；数据源来自 blackmatrix7/ios_rule_script，与现用 blackmatrix7 大量重叠，只作补充源盯更新/缺项补齐，不替换主力；2026-12-28 已按 SHUNTRULES-GAPS 清单全补 22 个进 reka 云端（国内14 direct 插 twitter 后、国外8 窄规则排 globalmedia 前防遮蔽，order 167–191），清单记在 upstream.json 的 `supplement_sources`，check.py 每日探活其 README 与代表性 Clash 规则。
 - fmz200/wool_scripts：Twitter 规则，只引用；它是唯一 surge-list 格式（其余 classical/yaml），reka 原生支持故保留，format 字段统一命名 `yaml|surge-list`。
 - 本目录自有修正规则为张成个人使用整理。
 
@@ -28,7 +28,7 @@
 
 层内（custom 之间，check.py 按此序查遮蔽）：allowlist-direct / allowlist-proxy > reject-extra > ai-extra > cn-direct-extra。同条同时出现在 allowlist 与 reject 时 allowlist 在先生效，reject 那条冗余，只提示不报错。
 
-现配置顺序确认（2026-12-28 实查）：geosite `category-ads-all`（order 107）在 `private`（108）之前——广告分类先于局域网直连，局域网域名若被 ads 分类误收会被拦；目前无实测误伤，保持现状，出现误伤再把 private 提前或加 allowlist-direct。`microsoft@cn`（167）与 `microsoft`（168）同走 direct，@cn 是子集、属冗余但无害，保留以便将来 microsoft 改走代理时国内子集仍直连。
+现配置顺序确认（2026-12-28 实查）：geosite `category-ads-all`（order 107）在 `private`（108）之前——广告分类先于局域网直连，局域网域名若被 ads 分类误收会被拦；目前无实测误伤，保持现状，出现误伤再把 private 提前或加 allowlist-direct。`microsoft@cn`（181）与 `microsoft`（182）同走 direct，@cn 是子集、属冗余但无害，保留以便将来 microsoft 改走代理时国内子集仍直连。
 
 ## 零命中口径
 
