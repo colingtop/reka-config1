@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule
+# Category: 凭据获取 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-bilibili-login
+  name:
+    zh-Hans: Bilibili签到
+  description: B站自动签到
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 凭据获取
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.bilibili.com
+  - m.bilibili.com
+script-sources:
+  src-80cb5937da:
+    url: https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Task/BiliBili.js
+    interval: 86400
+scripts:
+- id: b
+  name: B站每日任务
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: 30 7 * * *
+  source: src-80cb5937da
+- id: b-cookie-app
+  name: B站获取Cookie(APP)
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/app\.bilibili\.com\/x\/resource\/domain\?
+  source: src-80cb5937da

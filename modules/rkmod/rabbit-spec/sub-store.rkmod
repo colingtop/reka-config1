@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-sub-store
+  name:
+    zh-Hans: Sub-Store
+  description: 高级订阅管理工具 @Peng-YM  带 ability 参数版本
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: enhance
+  tags:
+  - 功能增强
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - sub.store
+script-sources:
+  src-4f4ae3e604:
+    url: https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js
+    interval: 86400
+  src-7b423cafc0:
+    url: https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js
+    interval: 86400
+scripts:
+- id: sub-store-core
+  name: Sub-Store Core
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info)))
+  requires-body: true
+  timeout: 120
+  source: src-4f4ae3e604
+- id: sub-store-simple
+  name: Sub-Store Simple
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/sub\.store
+  requires-body: true
+  source: src-7b423cafc0

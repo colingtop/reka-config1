@@ -1,0 +1,250 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Weibo/Moore/Weibo-Test.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo-Test.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-weibo-test
+  name:
+    zh-Hans: 微博净化
+  description: 微博官方App净化
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: adblock
+  tags:
+  - 去广告
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.e.weibo.com'
+  - '*.sc.weibo.com'
+  - '*.uve.weibo.com'
+  - '*api.weibo.cn'
+  - '*api.weibo.com'
+  - captcha.weibo.com
+  - h5.sinaimg.cn
+  - js.t.sinajs.cn
+  - new.vip.weibo.cn
+  - wx*.sinaimg.cn
+rules:
+- URL-REGEX,^https?:\/\/.+\/wbts\.png$,REJECT
+- URL-REGEX,^https?:\/\/.+\/licai\.png$,REJECT
+- URL-REGEX,^https?:\/\/.+\/3fc\.png$,REJECT
+- URL-REGEX,^https?:\/\/.+\/pull-flv-(.*)\.douyincdn\.com\/stage\/.+\.flv,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/NavigationBar_Video_Icon_Live_Normal\.png$,REJECT
+- URL-REGEX,^https?:\/\/.+\.sinaimg\.cn\/.+\/(.*)?(fish|redicon|redpacket)(.*)?\.(png|jpg|jpeg|gif)$,REJECT
+- URL-REGEX,^https?:\/\/.+\.sinaimg\.cn\/.+\/lipin_dongtu\.gif$,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/m\/taskcenter,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/m\/taskcenter\/js\/vendor\.+\.js$,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/m\/taskcenter\/js\/app\.+\.js$,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/m\/taskcenter\/js\/0\.+\.js$,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/m\/taskcenter\/js\/index\.lazy\.+\.js$,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/m\/taskcenter\/js\/app\.+\.js$,REJECT
+- URL-REGEX,^https?:\/\/h5\.sinaimg\.cn\/m\/taskcenter\/js\/vendor\.+\.js$,REJECT
+- URL-REGEX,^https?:\/\/captcha\.weibo\.com\/static\/js\/jigsawLock\.min\.js$,REJECT
+- URL-REGEX,^https?:\/\/wx[0-9]\.sinaimg\.cn\/large\/.+\.gif$,REJECT
+map-local:
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/fhy_dongtu\.gif$
+  data-type: text
+  data: https://hub.nange.cn/Mock/Weibo/hy_dongtu.gif
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/bianjijiantou\.png$
+  data-type: text
+  data: https://hub.nange.cn/Mock/Weibo/jiantougaocheng.png
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/Vip\.png$
+  data-type: text
+  data: https://hub.nange.cn/Mock/Weibo/avatar_vip_golden.png
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/vip[0-9]_default\.png$
+  data-type: text
+  data: https://hub.nange.cn/Mock/Weibo/feed_icon_100vip_7_default.png
+- match: ^https?:\/\/luck\.sc\.weibo\.com\/aj\/Action\/indexInfo$
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/new\.vip\.weibo\.c(n|om)\/aj\/vipcenter\/popalert
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/new\.vip\.weibo\.c(n|om)\/aj\/vipcenter\/userdata
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/unread_hot_timeline\?gsid=
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/device\/get
+  data-type: text
+  data: https://hub.nange.cn/Mock/Weibo/getDevice.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/search\/container_discover\?gsid=
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/huati\/discovery_home_bottom_getdotinfo
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/huati\/discovery_home_bottom_channel_list
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/unread_topic_timeline
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/container_timeline_topic
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/carrier\/get\/info
+  data-type: text
+  data: https://hub.nange.cn/Mock/Weibo/carrier.json
+- match: ^https?:\/\/shop\.sc\.weibo\.com\/aj\/h5\/order\/prolist
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/video\/redpacket
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/video\/community_tab
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/multimedia\/playback\/batch_get
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/multimedia\/video\/comments\/get_comments_order_by_hot
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/video\/tiny_stream_channel_list
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/video\/tiny_stream_video_list
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/letsgo\.e\.weibo\.com\/stracker\/fe\/report
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/multimedia\/video\/red_package\/grow_follower\/active_uids
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/client\/tabbar
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/push\/daily
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/page\/get_fragment
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/push\/active
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m\.weibo\.cn\/c\/checkin
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/video\/machine
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/fastimage\.uve\.weibo\.com\/interface\/sdk\/getad\.php$
+  data-type: text
+  data: https://hub.nange.cn/Mock/Weibo/fastimage.json
+- match: ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/actionpro\.php
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/sdkclick\.uve\.weibo\.com\/interface\/sdk\/sdkclick\.php
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkconfig\.php
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/2\/hot\/repost_daily
+  data-type: text
+  data: https://hub.nange.cn/Mock/Blank/Blank_Dict.json
+script-sources:
+  src-69e97fb1b5:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Profile.js
+    interval: 86400
+  src-ef9fcd7c2e:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/UserShow.js
+    interval: 86400
+  src-d201e52566:
+    url: https://hub.nan.ge/Script/Weibo/Message.js
+    interval: 86400
+  src-3cf3c4b477:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo.js
+    interval: 86400
+  src-33975c14f1:
+    url: https://hub.nan.ge/Script/Weibo/Launch.js
+    interval: 86400
+  src-7a6c2429c1:
+    url: https://hub.nange.cn/Script/Weibo/Timeline.js
+    interval: 86400
+  src-b98672a68a:
+    url: https://hub.nange.cn/Script/Weibo/Wallet.js
+    interval: 86400
+  src-81c6539065:
+    url: https://hub.nange.cn/Script/Weibo/Config.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 主页
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.weibo\.cn\/2\/profile\?gsid=
+  requires-body: true
+  max-size: 0
+  source: src-69e97fb1b5
+- id: mod-2
+  name: 个人信息
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.weibo\.cn\/2\/users\/(show|relation)
+  requires-body: true
+  max-size: 0
+  source: src-ef9fcd7c2e
+- id: mod-3
+  name: 消息列表
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.weibo\.cn\/2\/(direct_messages\/user_list|messageflow\/notice)\?gsid=
+  requires-body: true
+  max-size: 0
+  source: src-d201e52566
+- id: mod-4
+  name: 微博
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://m?api\.weibo\.c(n|om)/2/(profile/(me|statuses)|searchall|statuses/(unread_hot_timeline|extend|video_mixtimeline)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|container/get_item)
+  requires-body: true
+  max-size: 0
+  source: src-3cf3c4b477
+- id: mod-5
+  name: 开屏
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)
+  requires-body: true
+  source: src-33975c14f1
+- id: mod-6
+  name: 微博信息流
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)/2/(statuses/(unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist|wbox\/.+\/createrIndex|st_videos\/tiny\/effect\/shoot_display_config)|video/tiny_stream_video_list|photo/info|remind/unread_count|search/finder|search/container_timeline|!\/huati\/discovery_home_bottom_channel_list|statuses\/unread_topic_timeline)
+  requires-body: true
+  source: src-7a6c2429c1
+- id: mod-7
+  name: 微博钱包订单
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: (^https?:\/\/js\.t\.sinajs\.cn\/c2p\/sam\/frontend\/assets\/walletcache\.json|^https?:\/\/pay\.sc\.weibo\.com\/api\/client\/sdk\/app\/indexnew\/(index|person)|^https?:\/\/shop\.sc\.weibo\.com\/aj\/h5\/order\/center)
+  requires-body: true
+  max-size: 0
+  source: src-b98672a68a
+- id: mod-8
+  name: 微博去广告配置注入
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: 0 0 1 ? * MON
+  source: src-81c6539065

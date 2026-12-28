@@ -1,0 +1,137 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Weibo/Moore/Weibo.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-weibo
+  name:
+    zh-Hans: 微博净化
+  description: 微博官方App净化
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: adblock
+  tags:
+  - 去广告
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.uve.weibo.com'
+  - api.weibo.cn
+  - api.weibo.com
+  - h5.sinaimg.cn
+  - mapi.weibo.cn
+  - mapi.weibo.com
+  - pay.sc.weibo.com
+map-local:
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/fhy_dongtu\.gif$
+  data-type: text
+  data: https://hub.nan.ge/Mock/Weibo/hy_dongtu.gif
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/bianjijiantou\.png$
+  data-type: text
+  data: https://hub.nan.ge/Mock/Weibo/jiantougaocheng.png
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/Vip\.png$
+  data-type: text
+  data: https://hub.nan.ge/Mock/Weibo/avatar_vip_golden.png
+- match: ^https?:\/\/h5\.sinaimg\.cn\/upload\/.+\/vip[0-9]_default\.png$
+  data-type: text
+  data: https://hub.nan.ge/Mock/Weibo/feed_icon_100vip_7_default.png
+script-sources:
+  src-69e97fb1b5:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Profile.js
+    interval: 86400
+  src-ef9fcd7c2e:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/UserShow.js
+    interval: 86400
+  src-d201e52566:
+    url: https://hub.nan.ge/Script/Weibo/Message.js
+    interval: 86400
+  src-3cf3c4b477:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo.js
+    interval: 86400
+  src-33975c14f1:
+    url: https://hub.nan.ge/Script/Weibo/Launch.js
+    interval: 86400
+  src-5e58dbbc52:
+    url: https://hub.nan.ge/Script/Weibo/Timeline.js
+    interval: 86400
+  src-b9baa4ee27:
+    url: https://hub.nan.ge/Script/Weibo/Wallet.js
+    interval: 86400
+  src-8d9a763d5d:
+    url: https://hub.nan.ge/Script/Weibo/Config.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 主页
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.weibo\.cn\/2\/profile\?gsid=
+  requires-body: true
+  max-size: 0
+  source: src-69e97fb1b5
+- id: mod-2
+  name: 个人信息
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.weibo\.cn\/2\/users\/(show|relation)
+  requires-body: true
+  max-size: 0
+  source: src-ef9fcd7c2e
+- id: mod-3
+  name: 消息列表
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.weibo\.cn\/2\/(direct_messages\/user_list|messageflow\/notice)\?gsid=
+  requires-body: true
+  max-size: 0
+  source: src-d201e52566
+- id: mod-4
+  name: 扩展
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://m?api\.weibo\.c(n|om)/2/(profile/(me|statuses)|searchall|statuses/(unread_hot_timeline|extend|video_mixtimeline)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|container/get_item)
+  requires-body: true
+  max-size: 0
+  source: src-3cf3c4b477
+- id: mod-5
+  name: 开屏
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)
+  requires-body: true
+  source: src-33975c14f1
+- id: mod-6
+  name: 微博
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://m?api\.weibo\.c(n|om)/2/(statuses/(unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist|wbox\/.+\/createrIndex|st_videos\/tiny\/effect\/shoot_display_config)|video/tiny_stream_video_list|photo/info|remind/unread_count)
+  requires-body: true
+  source: src-5e58dbbc52
+- id: mod-7
+  name: 微博钱包
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/pay\.sc\.weibo\.com\/api\/client\/sdk\/app\/indexnew\/(index|person)
+  requires-body: true
+  max-size: 0
+  source: src-b9baa4ee27
+- id: mod-8
+  name: 微博去广告配置
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: '0 0 1 1 * ? '
+  source: src-8d9a763d5d

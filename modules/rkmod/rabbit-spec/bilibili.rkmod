@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Bilibili/Moore/Bilibili.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili/Moore/Bilibili.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-bilibili
+  name:
+    zh-Hans: B站净化
+  description: B站官方App净化
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: adblock
+  tags:
+  - 去广告
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.bilibili.com
+  - grpc.biliapi.net
+script-sources:
+  src-e76dfc4aab:
+    url: https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js
+    interval: 86400
+  src-4c38952a72:
+    url: https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js
+    interval: 86400
+scripts:
+- id: b
+  name: B站净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/app\.bilibili\.com\/x\/(v2\/(splash\/(list|show)|feed\/index\?)|resource\/show\/tab\/v2)
+  requires-body: true
+  max-size: 0
+  source: src-e76dfc4aab
+- id: bili-proto
+  name: bili-proto
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.(view\.v1\.View\/View|dynamic\.v2\.Dynamic\/DynAll)$
+  requires-body: true
+  binary-body-mode: true
+  max-size: 0
+  source: src-4c38952a72

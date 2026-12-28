@@ -23380,5 +23380,1000 @@
    "map-local": 0
   },
   "mitm_hosts": 4
+ },
+ {
+  "name": "Flush DNS",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: FlushDNS"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/flush-dns.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/flush-dns.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/flush-dns.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Group-Panel",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Group-Panel/Moore/Group-Panel.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Group-Panel/Moore/Group-Panel.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: Group-Panel"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/group-panel.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/group-panel.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/group-panel.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "IP-Check",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/IP-Check/Moore/IP-Check.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/IP-Check/Moore/IP-Check.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: IP-Check"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/ip-check.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ip-check.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ip-check.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "网络接口信息",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: 网络接口信息面板"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/interface-info-ncompact.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/interface-info-ncompact.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/interface-info-ncompact.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "网络接口信息",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Interface-Info/Moore/interface-info-normal.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Interface-Info/Moore/interface-info-normal.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: 网络接口信息面板"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/interface-info-normal.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/interface-info-normal.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/interface-info-normal.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "网络信息 𝕏",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: {{{PANEL_NAME}}}"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/net-lsp-x.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/net-lsp-x.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/net-lsp-x.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 3,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 1
+ },
+ {
+  "name": "Network Info Panel",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Network-Info/Moore/Network-Info.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Network-Info/Moore/Network-Info.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: NetInfoPanel",
+   "unsupported section [host] (1 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/network-info.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/network-info.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/network-info.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "流媒体解锁检测Lite",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: Panel"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/stream-al-lite.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-al-lite.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-al-lite.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "流媒体解锁检测Lite",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: Stream-All-Lite"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/stream-all-lite.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all-lite.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all-lite.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "流媒体解锁检测",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Stream-All/Moore/Stream-All-Mini.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All-Mini.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: Panel"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/stream-all-mini.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all-mini.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all-mini.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "流媒体解锁检测",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Stream-All/Moore/Stream-All.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: stream-all"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/stream-all.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Sub-Sync 订阅同步",
+  "category": "工具",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: Sub-Sync-Panel",
+   "unsupported section [host] (1 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/sub-sync.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-sync.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-sync.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "机场流量信息",
+  "category": "工具",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Sub-info/Moore/Sub-info.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: {{{NAME}}}"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/sub-info.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-info.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-info.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "机场流量信息Max",
+  "category": "工具",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: {{{NAME_1}}}",
+   "panel script-name link needs manual check: {{{NAME_2}}}",
+   "panel script-name link needs manual check: {{{NAME_3}}}",
+   "panel script-name link needs manual check: {{{NAME_4}}}"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/sub-info-max.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-info-max.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-info-max.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 4,
+   "map-local": 0,
+   "panels": 4
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Surge Pro",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Surge-Pro/Moore/SurgePro.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Surge-Pro/Moore/SurgePro.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: SurgePro_ReloadProfile"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/surgepro.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/surgepro.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/surgepro.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "节假日信息",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/Timecard/Moore/Timecard.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Timecard/Moore/Timecard.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: Timecard"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/timecard.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/timecard.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/timecard.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "ZTE-Modem",
+  "category": "工具",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "local script-path not bundled: zte_panel.js",
+   "local script-path not bundled: zte_panel.js"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/zte-modem.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/zte-modem.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/zte-modem.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Baidu 首页",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/baidu-index.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/baidu-index.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/baidu-index.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 0,
+   "map-local": 1,
+   "panels": 0
+  },
+  "mitm_hosts": 2
+ },
+ {
+  "name": "Bilibili签到",
+  "category": "凭据获取",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/bilibili-login.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/bilibili-login.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/bilibili-login.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 2
+ },
+ {
+  "name": "B站净化",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Bilibili/Moore/Bilibili.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili/Moore/Bilibili.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/bilibili.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/bilibili.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/bilibili.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 2
+ },
+ {
+  "name": "Ali-DNS over QUIC",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "unsupported section [general] (2 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/ali-doq.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ali-doq.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ali-doq.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 0,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Ali-DoH",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/DoH/Moore/Ali-DoH.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DoH/Moore/Ali-DoH.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "unsupported section [general] (2 lines) not converted",
+   "unsupported section [host] (1 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/ali-doh.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ali-doh.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ali-doh.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 0,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "DNSPod-DoH",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/DoH/Moore/DNSPod-DoH.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DoH/Moore/DNSPod-DoH.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "unsupported section [general] (2 lines) not converted",
+   "unsupported section [host] (1 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/dnspod-doh.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/dnspod-doh.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/dnspod-doh.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 0,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Google Rewrite",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/googlerewrite.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/googlerewrite.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/googlerewrite.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 2,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 0,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 2
+ },
+ {
+  "name": "Hide VPN Icon",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "unsupported section [general] (1 lines) not converted",
+   "source placeholder/tiny module, verify before use"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/hide-vpn-icon.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/hide-vpn-icon.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/hide-vpn-icon.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 0,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "京东比价Lite",
+  "category": "凭据获取",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/jd-price-lite.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/jd-price-lite.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/jd-price-lite.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 1
+ },
+ {
+  "name": "京东比价",
+  "category": "凭据获取",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/JD_Price/Moore/JD_Price.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/JD_Price/Moore/JD_Price.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/jd-price.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/jd-price.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/jd-price.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 1
+ },
+ {
+  "name": "Siri 大模型",
+  "category": "功能增强",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Siri-LLM/Siri.LLM.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/Siri.LLM.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "panel script-name link needs manual check: SiriLLM"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/siri-llm.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/siri-llm.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/siri-llm.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 5,
+   "map-local": 0,
+   "panels": 1
+  },
+  "mitm_hosts": 3
+ },
+ {
+  "name": "Sub-Store Sync",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Sub-Store/Moore/12hours.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/12hours.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/12hours.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/12hours.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/12hours.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Sub-Store Sync",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Sub-Store/Moore/24hours.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/24hours.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/24hours.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/24hours.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/24hours.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Sub-Store Sync",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Sub-Store/Moore/6hours.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/6hours.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/6hours.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/6hours.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/6hours.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "Sub-Store",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/sub-store.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-store.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-store.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 1
+ },
+ {
+  "name": "TestFlight区域限制解除",
+  "category": "解锁",
+  "risk": "R4",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/TestFlight/Moore/TestFlight.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/TestFlight/Moore/TestFlight.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "unsupported section [general] (1 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/testflight.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/testflight.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/testflight.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 1
+ },
+ {
+  "name": "TestFlight账户管理",
+  "category": "凭据获取",
+  "risk": "R3",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/TestFlight/Moore/TestFlightAccount.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/TestFlight/Moore/TestFlightAccount.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "unsupported section [general] (1 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/testflightaccount.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/testflightaccount.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/testflightaccount.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 1,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 1
+ },
+ {
+  "name": "贴吧净化",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Tieba/Moore/Tieba.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Tieba/Moore/Tieba.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/tieba.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/tieba.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/tieba.rkmod",
+  "counts": {
+   "rules": 1,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 1
+ },
+ {
+  "name": "微博净化",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Weibo/Moore/Weibo-Test.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo-Test.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/weibo-test.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/weibo-test.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/weibo-test.rkmod",
+  "counts": {
+   "rules": 16,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 8,
+   "map-local": 35,
+   "panels": 0
+  },
+  "mitm_hosts": 10
+ },
+ {
+  "name": "微博净化",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/Weibo/Moore/Weibo.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/weibo.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/weibo.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/weibo.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 8,
+   "map-local": 4,
+   "panels": 0
+  },
+  "mitm_hosts": 7
+ },
+ {
+  "name": "macOS翻译",
+  "category": "功能增强",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule",
+  "status": "WARN",
+  "warnings": [
+   "unsupported section [general] (1 lines) not converted"
+  ],
+  "rkmod_path": "modules/rkmod/rabbit-spec/macos-translate.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/macos-translate.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/macos-translate.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 0,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 0
+ },
+ {
+  "name": "什么值得买",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "Rabbit-Spec/Surge",
+  "source_path": "Module/Spec/smzdm/Moore/smzdm.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/smzdm/Moore/smzdm.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/rabbit-spec/smzdm.rkmod",
+  "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/smzdm.rkmod",
+  "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/smzdm.rkmod",
+  "counts": {
+   "rules": 0,
+   "http-rewrites": 3,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 10,
+   "map-local": 0,
+   "panels": 0
+  },
+  "mitm_hosts": 8
  }
 ]

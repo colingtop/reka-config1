@@ -1,0 +1,32 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-googlerewrite
+  name:
+    zh-Hans: Google Rewrite
+  description: Safari 谷歌搜索重定向（Surge）
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: enhance
+  tags:
+  - 功能增强
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - www.g.cn
+  - www.google.cn
+http-rewrites:
+- match: ^https?://(www.)?g.cn
+  action: '302'
+  target: https://www.google.com
+- match: ^https?://(www.)?google.cn
+  action: '302'
+  target: https://www.google.com

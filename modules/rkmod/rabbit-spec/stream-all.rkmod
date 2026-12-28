@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Stream-All/Moore/Stream-All.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: stream-all
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-stream-all
+  name:
+    zh-Hans: 流媒体解锁检测
+  description: Netflix, Disney+, YouTube Unlock Detection
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-b7a0aa66a0:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All.js
+    interval: 86400
+scripts:
+- id: stream-all
+  name: stream-all
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 15
+  source: src-b7a0aa66a0
+panels:
+- id: stream-all
+  title: 流媒体解锁检测
+  content: 请刷新面板
+  interval: 600

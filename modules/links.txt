@@ -1056,3 +1056,42 @@ WPS破解	https://fastly.jsdelivr.net/gh/Moli-X/Resources@main/Loon/WPS.plugin
 获取cookie&token合集	https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/Loon/plugin/cookies.plugin
 Follow每日签到	https://fastly.jsdelivr.net/gh/fkingikelee/fkikelee@main/lpx/FollowRSS_checkin.lpx
 阿里云盘签到	https://fastly.jsdelivr.net/gh/Moli-X/Resources@main/Loon/AliYun/AliYunCheckIn.plugin
+Flush DNS	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/flush-dns.rkmod
+Group-Panel	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/group-panel.rkmod
+IP-Check	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ip-check.rkmod
+网络接口信息	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/interface-info-ncompact.rkmod
+网络接口信息	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/interface-info-normal.rkmod
+网络信息 𝕏	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/net-lsp-x.rkmod
+Network Info Panel	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/network-info.rkmod
+流媒体解锁检测Lite	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-al-lite.rkmod
+流媒体解锁检测Lite	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all-lite.rkmod
+流媒体解锁检测	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all-mini.rkmod
+流媒体解锁检测	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/stream-all.rkmod
+Sub-Sync 订阅同步	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-sync.rkmod
+机场流量信息	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-info.rkmod
+机场流量信息Max	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-info-max.rkmod
+Surge Pro	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/surgepro.rkmod
+节假日信息	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/timecard.rkmod
+ZTE-Modem	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/zte-modem.rkmod
+Baidu 首页	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/baidu-index.rkmod
+Bilibili签到	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/bilibili-login.rkmod
+B站净化	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/bilibili.rkmod
+Ali-DNS over QUIC	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ali-doq.rkmod
+Ali-DoH	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/ali-doh.rkmod
+DNSPod-DoH	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/dnspod-doh.rkmod
+Google Rewrite	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/googlerewrite.rkmod
+Hide VPN Icon	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/hide-vpn-icon.rkmod
+京东比价Lite	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/jd-price-lite.rkmod
+京东比价	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/jd-price.rkmod
+Siri 大模型	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/siri-llm.rkmod
+Sub-Store Sync	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/12hours.rkmod
+Sub-Store Sync	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/24hours.rkmod
+Sub-Store Sync	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/6hours.rkmod
+Sub-Store	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/sub-store.rkmod
+TestFlight区域限制解除	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/testflight.rkmod
+TestFlight账户管理	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/testflightaccount.rkmod
+贴吧净化	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/tieba.rkmod
+微博净化	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/weibo-test.rkmod
+微博净化	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/weibo.rkmod
+macOS翻译	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/macos-translate.rkmod
+什么值得买	https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/smzdm.rkmod

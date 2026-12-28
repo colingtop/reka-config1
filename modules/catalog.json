@@ -1,6 +1,6 @@
 {
  "name": "鲸鲸 reka 模块候选库",
- "updated_at": "2026-12-28T21:19:41+08:00",
+ "updated_at": "2026-12-28T22:05:00+08:00",
  "note": "公开上游收集索引，未安装未确认；installed=true 为与现装76个按名称/链接匹配。风险按GPT分级、Gemini复核要点标记，头部抓取分类，非全文审计。R4仅登记不推荐安装，R3默认禁用隔离。",
  "upstreams": [
   {
@@ -22,26 +22,30 @@
   {
    "repo": "kokoryh/Sparkle",
    "note": "Sparkle Surge 模块 GPL-3.0"
+  },
+  {
+   "repo": "Rabbit-Spec/Surge",
+   "note": "Rabbit-Spec Surge自用模块 Panel/Spec，Master分支"
   }
  ],
- "total_candidates": 1058,
+ "total_candidates": 1097,
  "installed_matched": 25,
  "categories": {
-  "凭据获取": 4,
-  "功能增强": 51,
-  "去广告": 942,
-  "工具": 37,
+  "凭据获取": 8,
+  "功能增强": 62,
+  "去广告": 948,
+  "工具": 54,
   "签到任务": 2,
-  "解锁": 22
+  "解锁": 23
  },
  "risks": {
-  "R3": 9,
-  "R2": 1027,
-  "R4": 22
+  "R3": 17,
+  "R2": 1057,
+  "R4": 23
  },
  "formats": {
   "lpx": 274,
-  "sgmodule": 744,
+  "sgmodule": 783,
   "plugin": 39,
   "module": 1
  },
@@ -32783,6 +32787,958 @@
      "repo": "Moli-X/Resources",
      "path": "Loon/CaixinWeekly.plugin",
      "url": "https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/CaixinWeekly.plugin"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Flush DNS",
+   "description": "快速清除Surge的DNS缓存",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Group-Panel",
+   "description": "快速切换节点",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Group-Panel/Moore/Group-Panel.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Group-Panel/Moore/Group-Panel.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Group-Panel/Moore/Group-Panel.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Group-Panel/Moore/Group-Panel.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "IP-Check",
+   "description": "查看节点IP信息",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/IP-Check/Moore/IP-Check.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/IP-Check/Moore/IP-Check.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/IP-Check/Moore/IP-Check.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/IP-Check/Moore/IP-Check.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "网络接口信息",
+   "description": "查询网络接口的网速和流量 https://t.me/zhetengsha",
+   "author": "@xream https://t.me/zhetengsha",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "网络接口信息",
+   "description": "查询网络接口的网速和流量 https://t.me/zhetengsha",
+   "author": "@xream https://t.me/zhetengsha",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Interface-Info/Moore/interface-info-normal.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Interface-Info/Moore/interface-info-normal.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Interface-Info/Moore/interface-info-normal.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Interface-Info/Moore/interface-info-normal.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "网络信息 𝕏",
+   "description": "国内外 IP, 运营商, ASN, ORG, 位置, 策略; IPv6; 入口落地; 隐私; LAN; SSID. 自己设置对应域名的分流. 支持网络变化时进行查询通知. 提供 https://net-lsp-x.com 数据接口, 参数与模块参数相同. https://t.me/zhetengsha",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Network Info Panel",
+   "description": "详细的显示你当前的网络信息",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Network-Info/Moore/Network-Info.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Network-Info/Moore/Network-Info.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Network-Info/Moore/Network-Info.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Network-Info/Moore/Network-Info.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "流媒体解锁检测Lite",
+   "description": "Netflix, Disney+, YouTube Unlock Detection",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "流媒体解锁检测Lite",
+   "description": "信息面板",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "流媒体解锁检测",
+   "description": "Netflix, Disney+, YouTube Unlock Detection",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Stream-All/Moore/Stream-All-Mini.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All-Mini.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Stream-All/Moore/Stream-All-Mini.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All-Mini.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "流媒体解锁检测",
+   "description": "Netflix, Disney+, YouTube Unlock Detection",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Stream-All/Moore/Stream-All.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Stream-All/Moore/Stream-All.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Sub-Sync 订阅同步",
+   "description": "填入机场 Surge 托管链接 (/nodes.list) 与 DoH/Host 模块 (/module.sgmodule)",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R3",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-Sync/Moore/Sub-Sync.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "机场流量信息",
+   "description": "显示机场剩余流量信息以及套餐到期日期",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R3",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Sub-info/Moore/Sub-info.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Sub-info/Moore/Sub-info.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "机场流量信息Max",
+   "description": "显示机场剩余流量信息以及套餐到期日期",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R3",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Surge Pro",
+   "description": "显示Surge的启动时间",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Surge-Pro/Moore/SurgePro.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Surge-Pro/Moore/SurgePro.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Surge-Pro/Moore/SurgePro.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Surge-Pro/Moore/SurgePro.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "节假日信息",
+   "description": "显示节假日的信息",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/Timecard/Moore/Timecard.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Timecard/Moore/Timecard.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/Timecard/Moore/Timecard.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Timecard/Moore/Timecard.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "ZTE-Modem",
+   "description": "",
+   "author": "Rabbit-Spec",
+   "category": "工具",
+   "risk": "R2",
+   "tags": [],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Baidu 首页",
+   "description": "纯净搜索 @key",
+   "author": "Rabbit-Spec",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Bilibili签到",
+   "description": "B站自动签到",
+   "author": "Rabbit-Spec",
+   "category": "凭据获取",
+   "risk": "R3",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili-Login/Moore/Bilibili-Login.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "B站净化",
+   "description": "B站官方App净化",
+   "author": "Rabbit-Spec",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Bilibili/Moore/Bilibili.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili/Moore/Bilibili.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Bilibili/Moore/Bilibili.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Bilibili/Moore/Bilibili.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Ali-DNS over QUIC",
+   "description": "使用阿里DNS-over-QUIC",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Ali-DoH",
+   "description": "使用阿里DNS-over-HTTPS (DoH)",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/DoH/Moore/Ali-DoH.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DoH/Moore/Ali-DoH.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/DoH/Moore/Ali-DoH.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DoH/Moore/Ali-DoH.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "DNSPod-DoH",
+   "description": "使用腾讯DNS-over-HTTPS (DoH)",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/DoH/Moore/DNSPod-DoH.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DoH/Moore/DNSPod-DoH.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/DoH/Moore/DNSPod-DoH.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DoH/Moore/DNSPod-DoH.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Google Rewrite",
+   "description": "Safari 谷歌搜索重定向（Surge）",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [
+    "MITM"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Hide VPN Icon",
+   "description": "隐藏VPN图标",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "京东比价Lite",
+   "description": "京东、淘宝历史价格",
+   "author": "Rabbit-Spec",
+   "category": "凭据获取",
+   "risk": "R3",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "京东比价",
+   "description": "京东历史价格",
+   "author": "Rabbit-Spec",
+   "category": "凭据获取",
+   "risk": "R3",
+   "tags": [
+    "MITM"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/JD_Price/Moore/JD_Price.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/JD_Price/Moore/JD_Price.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/JD_Price/Moore/JD_Price.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/JD_Price/Moore/JD_Price.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Siri 大模型",
+   "description": "把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\\n支持 Grok / Claude / GPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\\n状态看 Surge 的面板。",
+   "author": "baby",
+   "category": "功能增强",
+   "risk": "R3",
+   "tags": [
+    "MITM",
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Siri-LLM/Siri.LLM.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/Siri.LLM.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Siri-LLM/Siri.LLM.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/Siri.LLM.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Sub-Store Sync",
+   "description": "托管订阅更新",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Sub-Store/Moore/12hours.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/12hours.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Sub-Store/Moore/12hours.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/12hours.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Sub-Store Sync",
+   "description": "托管订阅更新",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Sub-Store/Moore/24hours.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/24hours.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Sub-Store/Moore/24hours.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/24hours.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Sub-Store Sync",
+   "description": "托管订阅更新",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Sub-Store/Moore/6hours.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/6hours.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Sub-Store/Moore/6hours.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/6hours.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "Sub-Store",
+   "description": "高级订阅管理工具 @Peng-YM  带 ability 参数版本",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/Sub-Store.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "TestFlight区域限制解除",
+   "description": "该模块适用于TestFlight更新时，提示\"APP不可用\"的问题。",
+   "author": "NobyDa",
+   "category": "解锁",
+   "risk": "R4",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/TestFlight/Moore/TestFlight.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/TestFlight/Moore/TestFlight.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/TestFlight/Moore/TestFlight.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/TestFlight/Moore/TestFlight.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "TestFlight账户管理",
+   "description": "自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight App。",
+   "author": "NobyDa",
+   "category": "凭据获取",
+   "risk": "R3",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/TestFlight/Moore/TestFlightAccount.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/TestFlight/Moore/TestFlightAccount.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/TestFlight/Moore/TestFlightAccount.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/TestFlight/Moore/TestFlightAccount.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "贴吧净化",
+   "description": "贴吧官方App净化",
+   "author": "Rabbit-Spec",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Tieba/Moore/Tieba.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Tieba/Moore/Tieba.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Tieba/Moore/Tieba.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Tieba/Moore/Tieba.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "微博净化",
+   "description": "微博官方App净化",
+   "author": "Rabbit-Spec",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Weibo/Moore/Weibo-Test.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo-Test.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Weibo/Moore/Weibo-Test.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo-Test.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "微博净化",
+   "description": "微博官方App净化",
+   "author": "Rabbit-Spec",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/Weibo/Moore/Weibo.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/Weibo/Moore/Weibo.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "macOS翻译",
+   "description": "解决macOS下翻译功能不可用的问题",
+   "author": "Rabbit-Spec",
+   "category": "功能增强",
+   "risk": "R2",
+   "tags": [],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule"
+    }
+   ],
+   "header_fetched": true
+  },
+  {
+   "name": "什么值得买",
+   "description": "每日自动签到+去广告",
+   "author": "Rabbit-Spec",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "source_repo": "Rabbit-Spec/Surge",
+   "source_path": "Module/Spec/smzdm/Moore/smzdm.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/smzdm/Moore/smzdm.sgmodule",
+   "variants": [
+    {
+     "repo": "Rabbit-Spec/Surge",
+     "path": "Module/Spec/smzdm/Moore/smzdm.sgmodule",
+     "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/smzdm/Moore/smzdm.sgmodule"
     }
    ],
    "header_fetched": true

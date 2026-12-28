@@ -1,0 +1,29 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Baidu_index/Moore/Baidu_index.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-baidu-index
+  name:
+    zh-Hans: Baidu 首页
+  description: 纯净搜索 @key
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: adblock
+  tags:
+  - 去广告
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - m.baidu.com
+  - www.baidu.com
+map-local:
+- match: ^https?:\/\/(?:www|m)\.baidu\.com(?:\/|\/\?(tn=&)?from=\w+)?$
+  data-type: text
+  data: 'https://raw.githubusercontent.com/Keywos/rule/master/script/baidu_index/html/index.html" header="Content-Type: text/html; charset=utf-8'

@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/IP-Check/Moore/IP-Check.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/IP-Check/Moore/IP-Check.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: IP-Check
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-ip-check
+  name:
+    zh-Hans: IP-Check
+  description: 查看节点IP信息
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-cc7979df79:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/IP-Check/Moore/IP-Check.js
+    interval: 86400
+scripts:
+- id: ip-check
+  name: IP-Check
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 3
+  source: src-cc7979df79
+panels:
+- id: ip-check
+  title: 节点详情
+  content: 请刷新
+  interval: 1

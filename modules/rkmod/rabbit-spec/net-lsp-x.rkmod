@@ -1,0 +1,158 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Net-lsp-x/Moore/net-lsp-x.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: {{{PANEL_NAME}}}
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-net-lsp-x
+  name:
+    zh-Hans: 网络信息 𝕏
+  description: 国内外 IP, 运营商, ASN, ORG, 位置, 策略; IPv6; 入口落地; 隐私; LAN; SSID. 自己设置对应域名的分流. 支持网络变化时进行查询通知. 提供 https://net-lsp-x.com 数据接口, 参数与模块参数相同. https://t.me/zhetengsha
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  domestic-ipv4-spcn:
+    type: string
+    default: ''
+    label: DOMESTIC_IPv4:spcn
+  domestic-ipv4-key:
+    type: string
+    default: ''
+    label: DOMESTIC_IPv4_KEY:若接口需要就填这里
+  domestic-ipv6-ddnspod:
+    type: string
+    default: ''
+    label: DOMESTIC_IPv6:ddnspod
+  landing-ipv4-ipapi:
+    type: string
+    default: ''
+    label: LANDING_IPv4:ipapi
+  landing-ipv6-ipsb:
+    type: string
+    default: ''
+    label: LANDING_IPv6:ipsb
+  dns-ali:
+    type: string
+    default: ''
+    label: DNS:ali
+  flag-1:
+    type: string
+    default: ''
+    label: FLAG:1
+  asn-0:
+    type: string
+    default: ''
+    label: ASN:0
+  org-0:
+    type: string
+    default: ''
+    label: ORG:0
+  privacy-0:
+    type: string
+    default: ''
+    label: PRIVACY:0
+  lan-0:
+    type: string
+    default: ''
+    label: LAN:0
+  ssid-0:
+    type: string
+    default: ''
+    label: SSID:0
+  ipv6-0:
+    type: string
+    default: ''
+    label: IPv6:0
+  mask-0:
+    type: string
+    default: ''
+    label: MASK:0
+  timeout-5:
+    type: string
+    default: ''
+    label: TIMEOUT:5
+  retries-1:
+    type: string
+    default: ''
+    label: RETRIES:1
+  retry-delay-1:
+    type: string
+    default: ''
+    label: RETRY_DELAY:1
+  entrance-delay-0:
+    type: string
+    default: ''
+    label: ENTRANCE_DELAY:0
+  event-script-name:
+    type: string
+    default: ''
+    label: EVENT_SCRIPT_NAME:网络信息变化
+  event-delay-3:
+    type: string
+    default: ''
+    label: EVENT_DELAY:3
+  panel-name:
+    type: string
+    default: ''
+    label: PANEL_NAME:网络信息面板
+  update-interval-1:
+    type: string
+    default: ''
+    label: UPDATE-INTERVAL:-1
+  icon-globe-asia-australia:
+    type: string
+    default: ''
+    label: ICON:globe.asia.australia
+  icon-color-6699ff:
+    type: string
+    default: ''
+    label: ICON-COLOR:#6699FF
+mitm:
+  hostnames:
+  - net-lsp-x.com
+script-sources:
+  src-933ad08278:
+    url: https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-info/net-lsp-x.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 网络信息请求
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/net-lsp-x\.com
+  timeout: 120
+  source: src-933ad08278
+- id: event-script-name
+  name: '{{{EVENT_SCRIPT_NAME}}}'
+  api: legacy
+  format: surge
+  'on': event
+  event: network-changed
+  timeout: 120
+  argument: TYPE=EVENT&icon={{arg.ICON}}&icon-color={{arg.ICON-COLOR}}&LAN={{arg.LAN}}&SSID={{arg.SSID}}&IPv6={{arg.IPv6}}&MASK={{arg.MASK}}&DOMESTIC_IPv4={{arg.DOMESTIC_IPv4}}&DOMESTIC_IPv6={{arg.DOMESTIC_IPv6}}&LANDING_IPv4={{arg.LANDING_IPv4}}&LANDING_IPv6={{arg.LANDING_IPv6}}&PRIVACY={{arg.PRIVACY}}&FLAG={{arg.FLAG}}&ENTRANCE_DELAY={{arg.ENTRANCE_DELAY}}&EVENT_DELAY={{arg.EVENT_DELAY}}&RETRIES={{arg.RETRIES}}&RETRY_DELAY={{arg.RETRY_DELAY}}&ASN={{arg.ASN}}&ORG={{arg.ORG}}&DOMESTIC_IPv4_KEY={{arg.DOMESTIC_IPv4_KEY}}
+  source: src-933ad08278
+- id: mod-2
+  name: 网络信息面板
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 120
+  argument: icon=globe.asia.australia&icon-color=#6699FF&LAN={{arg.LAN}}&SSID={{arg.SSID}}&IPv6={{arg.IPv6}}&MASK={{arg.MASK}}&DOMESTIC_IPv4={{arg.DOMESTIC_IPv4}}&DOMESTIC_IPv6={{arg.DOMESTIC_IPv6}}&LANDING_IPv4={{arg.LANDING_IPv4}}&LANDING_IPv6={{arg.LANDING_IPv6}}&PRIVACY={{arg.PRIVACY}}&FLAG={{arg.FLAG}}&ENTRANCE_DELAY={{arg.ENTRANCE_DELAY}}&EVENT_DELAY={{arg.EVENT_DELAY}}&RETRIES={{arg.RETRIES}}&RETRY_DELAY={{arg.RETRY_DELAY}}&ASN={{arg.ASN}}&ORG={{arg.ORG}}&DOMESTIC_IPv4_KEY={{arg.DOMESTIC_IPv4_KEY}}
+  source: src-933ad08278
+panels:
+- id: panel-name
+  title: '{{{PANEL_NAME}}}'
+  content: ''
+  interval: 600

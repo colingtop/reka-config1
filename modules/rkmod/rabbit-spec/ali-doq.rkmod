@@ -1,0 +1,23 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/DNS-QUIC/Moore/Ali-DoQ.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (2 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-ali-doq
+  name:
+    zh-Hans: Ali-DNS over QUIC
+  description: 使用阿里DNS-over-QUIC
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: enhance
+  tags:
+  - 功能增强
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos

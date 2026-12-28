@@ -1,0 +1,24 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Hide-VPN-Icon/Moore/Hide-VPN-Icon.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (1 lines) not converted
+# - source placeholder/tiny module, verify before use
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-hide-vpn-icon
+  name:
+    zh-Hans: Hide VPN Icon
+  description: 隐藏VPN图标
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: enhance
+  tags:
+  - 功能增强
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos

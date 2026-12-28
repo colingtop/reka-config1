@@ -4,10 +4,10 @@
 
 ## 规模
 
-- 上游 5 个公开库：可莉 `fkingikelee/fkikelee`、Maasea `Maasea/sgmodule`、奶思 `fmz200/wool_scripts`、Moli-X `Moli-X/Resources`、Sparkle `kokoryh/Sparkle`
-- 原始文件 2563 个，跨格式/同名去重后 **1058** 个候选（`catalog.json`，含变体链接）
-- 分类：去广告 942 · 功能增强 51 · 工具 37 · 解锁 22 · 凭据获取 4 · 签到任务 2
-- 格式：sgmodule 744 · lpx 274 · plugin 39 · module 1（reka 官方支持 .rkmod/.sgmodule/.plugin/.stoverride/rewrite；.lpx 现装用；.module 未测）
+- 上游 6 个公开库：可莉 `fkingikelee/fkikelee`、Maasea `Maasea/sgmodule`、奶思 `fmz200/wool_scripts`、Moli-X `Moli-X/Resources`、Sparkle `kokoryh/Sparkle`、Rabbit-Spec `Rabbit-Spec/Surge`（Master，Panel/Spec 39 个 sgmodule）
+- 原始文件 2602 个，跨格式/同名去重后 **1097** 个候选（`catalog.json`，含变体链接）
+- 分类：去广告 948 · 功能增强 62 · 工具 54 · 解锁 23 · 凭据获取 8 · 签到任务 2
+- 格式：sgmodule 783 · lpx 274 · plugin 39 · module 1（reka 官方支持 .rkmod/.sgmodule/.plugin/.stoverride/rewrite；.lpx 现装用；.module 未测）
 - 与现装 76 个匹配 25 个（`installed: true`），其余为候选
 
 ## 风险口径（GPT 分级 + Gemini 复核）

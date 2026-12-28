@@ -1,0 +1,161 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info_Max.sgmodule
+# Category: 工具 Risk: R3 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: {{{NAME_1}}}
+# - panel script-name link needs manual check: {{{NAME_2}}}
+# - panel script-name link needs manual check: {{{NAME_3}}}
+# - panel script-name link needs manual check: {{{NAME_4}}}
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-sub-info-max
+  name:
+    zh-Hans: 机场流量信息Max
+  description: 显示机场剩余流量信息以及套餐到期日期
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  name-1:
+    type: string
+    default: ''
+    label: NAME_1:第一个机场的名字
+  url-1:
+    type: string
+    default: ''
+    label: URL_1:编码后的机场订阅
+  reset-day-1:
+    type: string
+    default: ''
+    label: RESET-Day_1:重置日期
+  icon-1-externaldrive-fill-badge-icloud:
+    type: string
+    default: ''
+    label: ICON_1:externaldrive.fill.badge.icloud
+  color-1-ffb6c1:
+    type: string
+    default: ''
+    label: COLOR_1:#FFB6C1
+  name-2:
+    type: string
+    default: ''
+    label: NAME_2:#第二个机场的名字
+  url-2:
+    type: string
+    default: ''
+    label: URL_2:编码后的机场订阅
+  reset-day-2:
+    type: string
+    default: ''
+    label: RESET-Day_2:重置日期
+  icon-2-internaldrive-fill:
+    type: string
+    default: ''
+    label: ICON_2:internaldrive.fill
+  color-2-87cefa:
+    type: string
+    default: ''
+    label: COLOR_2:#87CEFA
+  name-3:
+    type: string
+    default: ''
+    label: NAME_3:#第三个机场的名字
+  url-3:
+    type: string
+    default: ''
+    label: URL_3:编码后的机场订阅
+  reset-day-3:
+    type: string
+    default: ''
+    label: RESET-Day_3:重置日期
+  icon-3-externaldrive-connected-to-line-below-fill:
+    type: string
+    default: ''
+    label: ICON_3:externaldrive.connected.to.line.below.fill
+  color-3-e980ab:
+    type: string
+    default: ''
+    label: COLOR_3:#E980AB
+  name-4:
+    type: string
+    default: ''
+    label: NAME_4:#第四个机场的名字
+  url-4:
+    type: string
+    default: ''
+    label: URL_4:编码后的机场订阅
+  reset-day-4:
+    type: string
+    default: ''
+    label: RESET-Day_4:重置日期
+  icon-4-externaldrive-fill:
+    type: string
+    default: ''
+    label: ICON_4:externaldrive.fill
+  color-4-bddc9d:
+    type: string
+    default: ''
+    label: COLOR_4:#BDDC9D
+script-sources:
+  src-98864cb819:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.js
+    interval: 86400
+scripts:
+- id: name-1
+  name: '{{{NAME_1}}}'
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  argument: url={{arg.URL_1}}&reset_day={{arg.RESET-Day_1}}&title={{arg.NAME_1}}&icon={{arg.ICON_1}}&color={{arg.COLOR_1}}
+  source: src-98864cb819
+- id: name-2
+  name: '{{{NAME_2}}}'
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  argument: url={{arg.URL_2}}&reset_day={{arg.RESET-Day_2}}&title={{arg.NAME_2}}&icon={{arg.ICON_2}}&color={{arg.COLOR_2}}
+  source: src-98864cb819
+- id: name-3
+  name: '{{{NAME_3}}}'
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  argument: url={{arg.URL_3}}&reset_day={{arg.RESET-Day_3}}&title={{arg.NAME_3}}&icon={{arg.ICON_3}}&color={{arg.COLOR_3}}
+  source: src-98864cb819
+- id: name-4
+  name: '{{{NAME_4}}}'
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  argument: url={{arg.URL_4}}&reset_day={{arg.RESET-Day_4}}&title={{arg.NAME_4}}&icon={{arg.ICON_4}}&color={{arg.COLOR_4}}
+  source: src-98864cb819
+panels:
+- id: name-1
+  title: '{{{NAME_1}}}'
+  content: ''
+  interval: 3600
+- id: name-2
+  title: '{{{NAME_2}}}'
+  content: ''
+  interval: 3600
+- id: name-3
+  title: '{{{NAME_3}}}'
+  content: ''
+  interval: 3600
+- id: name-4
+  title: '{{{NAME_4}}}'
+  content: ''
+  interval: 3600

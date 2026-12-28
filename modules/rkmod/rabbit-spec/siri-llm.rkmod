@@ -1,0 +1,216 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Siri-LLM/Siri.LLM.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/Siri.LLM.sgmodule
+# Category: 功能增强 Risk: R3 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: SiriLLM
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-siri-llm
+  name:
+    zh-Hans: Siri 大模型
+  description: 把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\n支持 Grok / Claude / GPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\n状态看 Surge 的面板。
+  version: 1.0.0
+  author: baby
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: enhance
+  tags:
+  - 功能增强
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  provider-grok:
+    type: string
+    default: ''
+    label: Provider:"grok"
+  grokkey:
+    type: string
+    default: ''
+    label: GrokKey:""
+  grokmodel-grok-4:
+    type: string
+    default: ''
+    label: GrokModel:"grok-4"
+  claudekey:
+    type: string
+    default: ''
+    label: ClaudeKey:""
+  claudemodel-claude-sonnet-5-5:
+    type: string
+    default: ''
+    label: ClaudeModel:"claude-sonnet-5-5"
+  openaikey:
+    type: string
+    default: ''
+    label: OpenAIKey:""
+  openaimodel-gpt-5:
+    type: string
+    default: ''
+    label: OpenAIModel:"gpt-5"
+  geminikey:
+    type: string
+    default: ''
+    label: GeminiKey:""
+  geminimodel-gemini-2-5-flash:
+    type: string
+    default: ''
+    label: GeminiModel:"gemini-2.5-flash"
+  deepseekkey:
+    type: string
+    default: ''
+    label: DeepSeekKey:""
+  deepseekmodel-deepseek-chat:
+    type: string
+    default: ''
+    label: DeepSeekModel:"deepseek-chat"
+  relayurl:
+    type: string
+    default: ''
+    label: RelayURL:""
+  relaykey:
+    type: string
+    default: ''
+    label: RelayKey:""
+  relaymodel:
+    type: string
+    default: ''
+    label: RelayModel:""
+  relayformat-openai:
+    type: string
+    default: ''
+    label: RelayFormat:"openai"
+  imageprovider:
+    type: string
+    default: ''
+    label: ImageProvider:""
+  imagemodel:
+    type: string
+    default: ''
+    label: ImageModel:""
+  systemprompt:
+    type: string
+    default: ''
+    label: SystemPrompt:""
+  composeprompt:
+    type: string
+    default: ''
+    label: ComposePrompt:""
+  visionprompt:
+    type: string
+    default: ''
+    label: VisionPrompt:""
+  maxtokens:
+    type: string
+    default: ''
+    label: MaxTokens:""
+  timeout-60:
+    type: string
+    default: ''
+    label: Timeout:"60"
+  policy:
+    type: string
+    default: ''
+    label: Policy:""
+  accounttext-model-balance:
+    type: string
+    default: ''
+    label: AccountText:"{model} · {balance}"
+  enablechat-1:
+    type: string
+    default: ''
+    label: EnableChat:"1"
+  enablecompose-1:
+    type: string
+    default: ''
+    label: EnableCompose:"1"
+  enablevision-1:
+    type: string
+    default: ''
+    label: EnableVision:"1"
+  enableaccount-1:
+    type: string
+    default: ''
+    label: EnableAccount:"1"
+  loglevel-warn:
+    type: string
+    default: ''
+    label: LogLevel:"WARN"
+mitm:
+  hostnames:
+  - oauth2-open.qianwen.com
+  - prod-yabuli.qianwen.com
+  - yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
+script-sources:
+  src-22cea326f7:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/dist/SiriLLM.request.js
+    interval: 86400
+  src-def5ae98a3:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/dist/SiriLLM.account.js
+    interval: 86400
+  src-617a32af8f:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/dist/SiriLLM.image.js
+    interval: 86400
+  src-8e9f8981b2:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/dist/SiriLLM.web.js
+    interval: 86400
+  src-951c4d2516:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Siri-LLM/dist/SiriLLM.panel.js
+    interval: 86400
+scripts:
+- id: sirillm-request
+  name: SiriLLM.request
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[^\/]+\/)?responses(?:\?.*)?$
+  requires-body: true
+  timeout: 120
+  max-size: 4194304
+  argument: Provider="{{arg.Provider}}"&GrokKey="{{arg.GrokKey}}"&GrokModel="{{arg.GrokModel}}"&ClaudeKey="{{arg.ClaudeKey}}"&ClaudeModel="{{arg.ClaudeModel}}"&OpenAIKey="{{arg.OpenAIKey}}"&OpenAIModel="{{arg.OpenAIModel}}"&GeminiKey="{{arg.GeminiKey}}"&GeminiModel="{{arg.GeminiModel}}"&DeepSeekKey="{{arg.DeepSeekKey}}"&DeepSeekModel="{{arg.DeepSeekModel}}"&RelayURL="{{arg.RelayURL}}"&RelayKey="{{arg.RelayKey}}"&RelayModel="{{arg.RelayModel}}"&RelayFormat="{{arg.RelayFormat}}"&ImageProvider="{{arg.ImageProvider}}"&ImageModel="{{arg.ImageModel}}"&SystemPrompt="{{arg.SystemPrompt}}"&ComposePrompt="{{arg.ComposePrompt}}"&VisionPrompt="{{arg.VisionPrompt}}"&MaxTokens="{{arg.MaxTokens}}"&Timeout="{{arg.Timeout}}"&Policy="{{arg.Policy}}"&AccountText="{{arg.AccountText}}"&EnableChat="{{arg.EnableChat}}"&EnableCompose="{{arg.EnableCompose}}"&EnableVision="{{arg.EnableVision}}"&EnableAccount="{{arg.EnableAccount}}"&LogLevel="{{arg.LogLevel}}
+  source: src-22cea326f7
+- id: sirillm-account
+  name: SiriLLM.account
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$
+  timeout: 30
+  argument: Provider="{{arg.Provider}}"&GrokKey="{{arg.GrokKey}}"&GrokModel="{{arg.GrokModel}}"&ClaudeKey="{{arg.ClaudeKey}}"&ClaudeModel="{{arg.ClaudeModel}}"&OpenAIKey="{{arg.OpenAIKey}}"&OpenAIModel="{{arg.OpenAIModel}}"&GeminiKey="{{arg.GeminiKey}}"&GeminiModel="{{arg.GeminiModel}}"&DeepSeekKey="{{arg.DeepSeekKey}}"&DeepSeekModel="{{arg.DeepSeekModel}}"&RelayURL="{{arg.RelayURL}}"&RelayKey="{{arg.RelayKey}}"&RelayModel="{{arg.RelayModel}}"&RelayFormat="{{arg.RelayFormat}}"&ImageProvider="{{arg.ImageProvider}}"&ImageModel="{{arg.ImageModel}}"&SystemPrompt="{{arg.SystemPrompt}}"&ComposePrompt="{{arg.ComposePrompt}}"&VisionPrompt="{{arg.VisionPrompt}}"&MaxTokens="{{arg.MaxTokens}}"&Timeout="{{arg.Timeout}}"&Policy="{{arg.Policy}}"&AccountText="{{arg.AccountText}}"&EnableChat="{{arg.EnableChat}}"&EnableCompose="{{arg.EnableCompose}}"&EnableVision="{{arg.EnableVision}}"&EnableAccount="{{arg.EnableAccount}}"&LogLevel="{{arg.LogLevel}}
+  source: src-def5ae98a3
+- id: sirillm-image
+  name: SiriLLM.image
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$
+  binary-body-mode: true
+  timeout: 30
+  argument: LogLevel="{{arg.LogLevel}}
+  source: src-617a32af8f
+- id: sirillm-web
+  name: SiriLLM.web
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$
+  requires-body: true
+  timeout: 70
+  max-size: 262144
+  argument: Provider="{{arg.Provider}}"&GrokKey="{{arg.GrokKey}}"&GrokModel="{{arg.GrokModel}}"&ClaudeKey="{{arg.ClaudeKey}}"&ClaudeModel="{{arg.ClaudeModel}}"&OpenAIKey="{{arg.OpenAIKey}}"&OpenAIModel="{{arg.OpenAIModel}}"&GeminiKey="{{arg.GeminiKey}}"&GeminiModel="{{arg.GeminiModel}}"&DeepSeekKey="{{arg.DeepSeekKey}}"&DeepSeekModel="{{arg.DeepSeekModel}}"&RelayURL="{{arg.RelayURL}}"&RelayKey="{{arg.RelayKey}}"&RelayModel="{{arg.RelayModel}}"&RelayFormat="{{arg.RelayFormat}}"&ImageProvider="{{arg.ImageProvider}}"&ImageModel="{{arg.ImageModel}}"&SystemPrompt="{{arg.SystemPrompt}}"&ComposePrompt="{{arg.ComposePrompt}}"&VisionPrompt="{{arg.VisionPrompt}}"&MaxTokens="{{arg.MaxTokens}}"&Timeout="{{arg.Timeout}}"&Policy="{{arg.Policy}}"&AccountText="{{arg.AccountText}}"&EnableChat="{{arg.EnableChat}}"&EnableCompose="{{arg.EnableCompose}}"&EnableVision="{{arg.EnableVision}}"&EnableAccount="{{arg.EnableAccount}}"&LogLevel="{{arg.LogLevel}}
+  source: src-8e9f8981b2
+- id: sirillm-panel
+  name: SiriLLM.panel
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 30
+  argument: Provider="{{arg.Provider}}"&GrokKey="{{arg.GrokKey}}"&GrokModel="{{arg.GrokModel}}"&ClaudeKey="{{arg.ClaudeKey}}"&ClaudeModel="{{arg.ClaudeModel}}"&OpenAIKey="{{arg.OpenAIKey}}"&OpenAIModel="{{arg.OpenAIModel}}"&GeminiKey="{{arg.GeminiKey}}"&GeminiModel="{{arg.GeminiModel}}"&DeepSeekKey="{{arg.DeepSeekKey}}"&DeepSeekModel="{{arg.DeepSeekModel}}"&RelayURL="{{arg.RelayURL}}"&RelayKey="{{arg.RelayKey}}"&RelayModel="{{arg.RelayModel}}"&RelayFormat="{{arg.RelayFormat}}"&ImageProvider="{{arg.ImageProvider}}"&ImageModel="{{arg.ImageModel}}"&SystemPrompt="{{arg.SystemPrompt}}"&ComposePrompt="{{arg.ComposePrompt}}"&VisionPrompt="{{arg.VisionPrompt}}"&MaxTokens="{{arg.MaxTokens}}"&Timeout="{{arg.Timeout}}"&Policy="{{arg.Policy}}"&AccountText="{{arg.AccountText}}"&EnableChat="{{arg.EnableChat}}"&EnableCompose="{{arg.EnableCompose}}"&EnableVision="{{arg.EnableVision}}"&EnableAccount="{{arg.EnableAccount}}"&LogLevel="{{arg.LogLevel}}
+  source: src-951c4d2516
+panels:
+- id: sirillm
+  title: Siri 大模型
+  content: 点面板上的刷新按钮，测试模型是否连通
+  interval: 1

@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Timecard/Moore/Timecard.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Timecard/Moore/Timecard.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: Timecard
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-timecard
+  name:
+    zh-Hans: 节假日信息
+  description: 显示节假日的信息
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-fa22d2f570:
+    url: https://raw.githubusercontent.com/smartmimi/conf/master/surge/timecard.js
+    interval: 86400
+scripts:
+- id: timecard
+  name: Timecard
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  source: src-fa22d2f570
+panels:
+- id: timecard
+  title: Timecard
+  content: ''
+  interval: 3600

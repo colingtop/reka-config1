@@ -8,8 +8,8 @@ except ImportError:
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 CAT=json.load(open(ROOT/'catalog.json'))
 OUT=ROOT/'rkmod'
-REPO_SLUG={'fkingikelee/fkikelee':'kelee','Maasea/sgmodule':'maasea','fmz200/wool_scripts':'fmz200','Moli-X/Resources':'moli-x','kokoryh/Sparkle':'sparkle'}
-REPO_NAME={'kelee':'可莉 fkikelee','maasea':'Maasea','fmz200':'奶思 fmz200','moli-x':'Moli-X','sparkle':'Sparkle'}
+REPO_SLUG={'fkingikelee/fkikelee':'kelee','Maasea/sgmodule':'maasea','fmz200/wool_scripts':'fmz200','Moli-X/Resources':'moli-x','kokoryh/Sparkle':'sparkle','Rabbit-Spec/Surge':'rabbit-spec'}
+REPO_NAME={'kelee':'可莉 fkikelee','maasea':'Maasea','fmz200':'奶思 fmz200','moli-x':'Moli-X','sparkle':'Sparkle','rabbit-spec':'Rabbit-Spec Surge'}
 CATMAP={'去广告':'adblock','净化':'adblock','功能增强':'enhance','工具':'tool','解锁':'unlock','凭据获取':'tool','签到任务':'tool'}
 def slug(s):
     s=re.sub(r'[^A-Za-z0-9]+','-',s).strip('-').lower()
@@ -315,7 +315,7 @@ def main():
             lines.append(f"- [{r['name']}]({r['cdn_url']}) · {r['category']} · {r['risk']} · {r['status']}" if 'cdn_url' in r else f"- {r['name']} · FAILED")
         (OUT/repo/'README.md').write_text("\n".join(lines)+"\n",encoding='utf-8')
     cnt=collections.Counter(r['status'] for r in report)
-    lines=["# reka .rkmod 模块库（1058 转换）\n","按上游库分类，每模块单独 CDN 链接，点开复制链接到 reka 导入。未安装，装前看 Import Report，MITM 主机需确认。\n"]
+    lines=["# reka .rkmod 模块库（1097 转换）\n","按上游库分类，每模块单独 CDN 链接，点开复制链接到 reka 导入。未安装，装前看 Import Report，MITM 主机需确认。\n"]
     for repo in REPO_SLUG.values():
         items=[r for r in report if REPO_SLUG[r['source_repo']]==repo]
         lines.append(f"- [{REPO_NAME[repo]}]({repo}/README.md)：{len(items)} 个")

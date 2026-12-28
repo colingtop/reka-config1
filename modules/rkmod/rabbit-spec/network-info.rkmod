@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Network-Info/Moore/Network-Info.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Network-Info/Moore/Network-Info.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: NetInfoPanel
+# - unsupported section [host] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-network-info
+  name:
+    zh-Hans: Network Info Panel
+  description: 详细的显示你当前的网络信息
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-ef0a6019a0:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Network-Info/Moore/Network-Info.js
+    interval: 86400
+scripts:
+- id: net-info-panel-js
+  name: net-info-panel.js
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 30
+  source: src-ef0a6019a0
+panels:
+- id: netinfopanel
+  title: ''
+  content: ''
+  interval: 1

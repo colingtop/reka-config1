@@ -1,0 +1,33 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Sub-Store/Moore/24hours.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Sub-Store/Moore/24hours.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-24hours
+  name:
+    zh-Hans: Sub-Store Sync
+  description: 托管订阅更新
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: enhance
+  tags:
+  - 功能增强
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-6e26489ec1:
+    url: https://raw.githubusercontent.com/Peng-YM/Sub-Store/master/backend/dist/cron-sync-artifacts.min.js
+    interval: 86400
+scripts:
+- id: sub-store-sync
+  name: Sub-Store Sync
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: 0 01 * * *
+  source: src-6e26489ec1

@@ -1,0 +1,54 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Flush-DNS/Moore/Flush-DNS.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: FlushDNS
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-flush-dns
+  name:
+    zh-Hans: Flush DNS
+  description: 快速清除Surge的DNS缓存
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  title-dns-flush:
+    type: string
+    default: ''
+    label: TITLE:DNS Flush
+  icon-cube:
+    type: string
+    default: ''
+    label: ICON:cube
+  color-afe59a:
+    type: string
+    default: ''
+    label: COLOR:#AFE59A
+script-sources:
+  src-13cffd80d7:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Flush-DNS/Moore/Flush-DNS.js
+    interval: 86400
+scripts:
+- id: flushdns
+  name: FlushDNS
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  argument: title={{arg.TITLE}}&icon={{arg.ICON}}&color={{arg.COLOR}}&server=false
+  source: src-13cffd80d7
+panels:
+- id: flushdns
+  title: FlushDNS
+  content: ''
+  interval: 600

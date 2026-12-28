@@ -1,0 +1,53 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/Tieba/Moore/Tieba.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Tieba/Moore/Tieba.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-tieba
+  name:
+    zh-Hans: 贴吧净化
+  description: 贴吧官方App净化
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: adblock
+  tags:
+  - 去广告
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - tiebac.baidu.com
+rules:
+- RULE-SET,https://raw.githubusercontent.com/app2smile/rules/master/rule/tieba-ad.list,REJECT-DROP
+script-sources:
+  src-cfe44e47f5:
+    url: https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js
+    interval: 86400
+  src-cc0b706e7e:
+    url: https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 贴吧净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(tiebaads\/commonbatch|c\/s\/sync)
+  requires-body: true
+  max-size: 0
+  source: src-cfe44e47f5
+- id: proto
+  name: 贴吧Proto
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)
+  requires-body: true
+  binary-body-mode: true
+  max-size: 0
+  source: src-cc0b706e7e

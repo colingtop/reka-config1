@@ -1,0 +1,41 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: Stream-All-Lite
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-stream-all-lite
+  name:
+    zh-Hans: 流媒体解锁检测Lite
+  description: 信息面板
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-37fad3f346:
+    url: https://raw.githubusercontent.com/githubdulong/Script/master/Stream-All.js
+    interval: 86400
+scripts:
+- id: stream-all-lite
+  name: Stream-All-Lite
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 30
+  argument: title=流媒体解锁检测&icon=play.tv.fill&color=#D22F28
+  source: src-37fad3f346
+panels:
+- id: stream-all-lite
+  title: Stream-All-Lite
+  content: ''
+  interval: 7200

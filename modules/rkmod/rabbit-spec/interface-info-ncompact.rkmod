@@ -1,0 +1,58 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Interface-Info/Moore/interface-info-ncompact.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: 网络接口信息面板
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-interface-info-ncompact
+  name:
+    zh-Hans: 网络接口信息
+  description: 查询网络接口的网速和流量 https://t.me/zhetengsha
+  version: 1.0.0
+  author: '@xream https://t.me/zhetengsha'
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  style-compact:
+    type: string
+    default: ''
+    label: STYLE:compact
+  update-interval-1:
+    type: string
+    default: ''
+    label: UPDATE-INTERVAL:1
+  icon-wifi-router:
+    type: string
+    default: ''
+    label: ICON:wifi.router
+  icon-color-6699ff:
+    type: string
+    default: ''
+    label: ICON-COLOR:#6699FF
+script-sources:
+  src-999e1a1eef:
+    url: https://raw.githubusercontent.com/xream/scripts/main/surge/modules/interface-info/interface-info.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 网络接口信息面板
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 120
+  argument: icon=wifi.router&icon-color=#6699FF&STYLE=ncompact
+  source: src-999e1a1eef
+panels:
+- id: mod
+  title: 网络接口信息面板
+  content: ''
+  interval: 600

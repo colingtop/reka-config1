@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/TestFlight/Moore/TestFlight.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/TestFlight/Moore/TestFlight.sgmodule
+# Category: 解锁 Risk: R4 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-testflight
+  name:
+    zh-Hans: TestFlight区域限制解除
+  description: 该模块适用于TestFlight更新时，提示"APP不可用"的问题。
+  version: 1.0.0
+  author: NobyDa
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: unlock
+  tags:
+  - 解锁
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - testflight.apple.com
+script-sources:
+  src-d53294de36:
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/source/javascript/94e30f41890b0534a28ac4e45edb8c76.js
+    interval: 86400
+scripts:
+- id: testflight
+  name: TestFlight下载修正
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/testflight\.apple\.com\/v\d\/accounts\/.+?\/install$
+  requires-body: true
+  argument: \d+-\d+,\d+->143441-19,29
+  source: src-d53294de36

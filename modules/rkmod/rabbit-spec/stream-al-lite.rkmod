@@ -1,0 +1,58 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-Al-Lite.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: Panel
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-stream-al-lite
+  name:
+    zh-Hans: 流媒体解锁检测Lite
+  description: Netflix, Disney+, YouTube Unlock Detection
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  update-interval-7200:
+    type: string
+    default: ''
+    label: UPDATE_INTERVAL:7200
+  title:
+    type: string
+    default: ''
+    label: TITLE:流媒体解锁检测
+  icon-play-tv-fill:
+    type: string
+    default: ''
+    label: ICON:play.tv.fill
+  color-ff2d55:
+    type: string
+    default: ''
+    label: COLOR:#FF2D55
+script-sources:
+  src-408e791c7f:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All-Lite/Moore/Stream-All-Lite.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 流媒体解锁检测
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 30
+  argument: title={{arg.TITLE}}&icon={{arg.ICON}}&color={{arg.COLOR}}
+  source: src-408e791c7f
+panels:
+- id: panel
+  title: Panel
+  content: ''
+  interval: 600

@@ -1,0 +1,23 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/macOS-Translate/Moore/macOS-Translate.sgmodule
+# Category: 功能增强 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - unsupported section [general] (1 lines) not converted
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-macos-translate
+  name:
+    zh-Hans: macOS翻译
+  description: 解决macOS下翻译功能不可用的问题
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: enhance
+  tags:
+  - 功能增强
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos

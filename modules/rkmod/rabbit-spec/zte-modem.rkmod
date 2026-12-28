@@ -1,0 +1,44 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/ZTE-Modem/Spec/ZTE-Modem.sgmodule
+# Category: 工具 Risk: R2 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - local script-path not bundled: zte_panel.js
+# - local script-path not bundled: zte_panel.js
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-zte-modem
+  name:
+    zh-Hans: ZTE-Modem
+  description: ''
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+scripts:
+- id: zte-modem-status
+  name: ZTE_Modem_Status
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  code: '// source script not bundled: zte_panel.js
+
+    $done();'
+- id: zte-time-sync
+  name: ZTE_Time_Sync
+  api: legacy
+  format: surge
+  'on': cron
+  cronexp: 0 4 * * *
+  argument: sync
+  code: '// source script not bundled: zte_panel.js
+
+    $done();'

@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/JD_Price/Moore/JD_Price-Lite.sgmodule
+# Category: 凭据获取 Risk: R3 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-jd-price-lite
+  name:
+    zh-Hans: 京东比价Lite
+  description: 京东、淘宝历史价格
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 凭据获取
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.m.jd.com
+script-sources:
+  src-0e7fe242af:
+    url: https://raw.githubusercontent.com/yichahucha/surge/master/jd_price_lite.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 京东比价
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://api\.m\.jd\.com/client\.action\?functionId=(wareBusiness|serverConfig|basicConfig)
+  requires-body: true
+  source: src-0e7fe242af

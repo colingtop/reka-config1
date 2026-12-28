@@ -1,0 +1,62 @@
+# Converted to reka .rkmod from Rabbit-Spec/Surge Module/Panel/Sub-info/Moore/Sub-info.sgmodule
+# Source: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.sgmodule
+# Category: 工具 Risk: R3 (MITM/remote JS: review before enabling)
+# Conversion warnings:
+# - panel script-name link needs manual check: {{{NAME}}}
+schema-version: 1
+kind: module
+meta:
+  id: rabbit-spec-sub-info
+  name:
+    zh-Hans: 机场流量信息
+  description: 显示机场剩余流量信息以及套餐到期日期
+  version: 1.0.0
+  author: Rabbit-Spec
+  homepage: https://github.com/Rabbit-Spec/Surge
+  category: tool
+  tags:
+  - 工具
+  - Rabbit-Spec/Surge
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+arguments:
+  name:
+    type: string
+    default: ''
+    label: NAME:机场名字
+  url:
+    type: string
+    default: ''
+    label: URL:编码后的机场订阅
+  reset-day:
+    type: string
+    default: ''
+    label: RESET_Day:重置日期
+  icon-externaldrive-fill-badge-icloud:
+    type: string
+    default: ''
+    label: ICON:externaldrive.fill.badge.icloud
+  color-ffb6c1:
+    type: string
+    default: ''
+    label: COLOR:#FFB6C1
+script-sources:
+  src-98864cb819:
+    url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.js
+    interval: 86400
+scripts:
+- id: name
+  name: '{{{NAME}}}'
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  argument: url={{arg.URL}}&reset_day={{arg.RESET_Day}}&title={{arg.NAME}}&icon={{arg.ICON}}&color={{arg.COLOR}}
+  source: src-98864cb819
+panels:
+- id: name
+  title: '{{{NAME}}}'
+  content: ''
+  interval: 3600
