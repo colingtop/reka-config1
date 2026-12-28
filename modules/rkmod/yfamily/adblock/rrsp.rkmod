@@ -1,0 +1,128 @@
+# Converted to reka .rkmod from yfamily module/rrsp.module
+# Source: https://yfamilys.com/module/rrsp.module (original author: ddgksf2013; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-rrsp
+  name:
+    zh-Hans: 人人视频去广告
+  description: 人人（多多）视频去广告
+  version: 1.0.0
+  author: ddgksf2013
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.rr.tv
+script-sources:
+  src-18238d96d4:
+    url: https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/rrtv_json.js
+    interval: 86400
+scripts:
+- id: '1'
+  name: 人人视频去广告1
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.rr\.tv\/\w{3}\/level\/info
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '2'
+  name: 人人视频去广告2
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: https://api.rr.tv/v3plus/index/channel\?pageNum=1&position=CHANNEL_INDEX
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '3'
+  name: 人人视频去广告3
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.rr\.tv\/app\/config\/h5NativeBar
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '4'
+  name: 人人视频去广告4
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.rr\.tv\/v3plus\/index\/channel\?pageNum=1&position=CHANNEL_MY
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '5'
+  name: 人人视频去广告5
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api\.rr\.tv\/user\/privilege\/list
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '6'
+  name: 人人视频去广告6
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api\.rr\.tv\/ad\/getAll
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '7'
+  name: 人人视频去广告7
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api\.rr\.tv\/drama\/app\/get_combined_drama_detail
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '8'
+  name: 人人视频去广告8
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https://api.rr.tv/watch/v4
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '9'
+  name: 人人视频去广告9
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https://api.rr.tv/watch/v4
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '10'
+  name: 人人视频去广告10
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https://api.rr.tv/user/profile
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4
+- id: '11'
+  name: 人人视频去广告11
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https://api.rr.tv/watch/v4
+  requires-body: true
+  max-size: 0
+  source: src-18238d96d4

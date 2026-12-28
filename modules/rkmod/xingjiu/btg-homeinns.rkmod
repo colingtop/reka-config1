@@ -1,0 +1,109 @@
+# Converted to reka .rkmod from xingjiu29/BTG-Homeinns BTG-Homeinns.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V11.16.0 clients=loon,surge,qx dedup=同名重复 (首旅如家(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-btg-homeinns
+  name:
+    zh-Hans: 首旅如家去广告
+  description: 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/BTG-Homeinns
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  homeServices:
+    type: bool
+    default: true
+    label: 首页-金刚位
+  homeMemberRights:
+    type: bool
+    default: true
+    label: 首页-如会员权益
+  homeNewUserGift:
+    type: bool
+    default: true
+    label: 首页-新人礼包
+  homeSaleRecommend:
+    type: bool
+    default: true
+    label: 首页-优惠推荐
+  homeCommunity:
+    type: bool
+    default: true
+    label: 首页-旅行研究所
+  homeFranchise:
+    type: bool
+    default: true
+    label: 首页-加盟合作
+  homeBrandHall:
+    type: bool
+    default: true
+    label: 首页-品牌馆
+  homeBrandEndorsement:
+    type: bool
+    default: true
+    label: 首页-低价保证与反馈
+  minePrivilege:
+    type: bool
+    default: true
+    label: 我的-专属特权
+  mineRainbowBean:
+    type: bool
+    default: true
+    label: 我的-彩虹如愿豆
+  mineRuheShop:
+    type: bool
+    default: true
+    label: 我的-如盒商城
+  mineMemberActivity:
+    type: bool
+    default: true
+    label: 我的-会员活动
+  detailMoreHotels:
+    type: bool
+    default: true
+    label: 酒店详情-更多酒店
+mitm:
+  hostnames:
+  - app-core.homeinns.com
+  - app.homeinns.com
+  - shop.bthhotels.com
+rules:
+- DOMAIN,gator.volces.com,REJECT-NO-DROP
+- DOMAIN,lf3-data.volccdn.com,REJECT-NO-DROP
+- DOMAIN,wkdcm1v6.tingyun.com,REJECT-NO-DROP
+- DOMAIN,wkrt.tingyun.com,REJECT-NO-DROP
+- DOMAIN-SUFFIX,homeinns.com,DIRECT
+- DOMAIN-SUFFIX,bthhotels.com,DIRECT
+script-sources:
+  src-1780f60455:
+    url: https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 首旅如家拦截弹窗与清缓存
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/(?:app\.homeinns\.com\/api\/(?:landing|v7\/index_popups(?:\/display_callback)?|v5\/(?:splashes\/top_brand|index_configs\?.*version=[^&]*)|v6\/index_service_badges)|shop\.bthhotels\.com\/apiapplets\/(?:marketing\/(?:getPopUpSettingH5|couponActivity\/skuPage\/available)|customer\/(?:coupon\/(?:queryFreshCustomerCouponInfo|remindCouponMessage)|customer\/behavior\/addCustomerBehaviorByType)))(?:\?|$|&)
+  source: src-1780f60455
+- id: mod-2
+  name: 首旅如家去广告与界面净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/app(?:-core)?\.homeinns\.com\/api\/(?:v5\/(?:index_configs|splashes)|v6\/indexs\/(?:new_index_v\d+|community)|v7\/club\/combine_tab(?:_v\d+)?|v8\/(?:recommend_hotels\/nearest|schedules)|v3\/(?:hotels|rooms)|v2\/hotels\/[^/?]+)(?:\?|$)
+  requires-body: true
+  argument: homeServices={{arg.homeServices}}&homeMemberRights={{arg.homeMemberRights}}&homeNewUserGift={{arg.homeNewUserGift}}&homeSaleRecommend={{arg.homeSaleRecommend}}&homeCommunity={{arg.homeCommunity}}&homeFranchise={{arg.homeFranchise}}&homeBrandHall={{arg.homeBrandHall}}&homeBrandEndorsement={{arg.homeBrandEndorsement}}&minePrivilege={{arg.minePrivilege}}&mineRainbowBean={{arg.mineRainbowBean}}&mineRuheShop={{arg.mineRuheShop}}&mineMemberActivity={{arg.mineMemberActivity}}&detailMoreHotels={{arg.detailMoreHotels}}
+  source: src-1780f60455

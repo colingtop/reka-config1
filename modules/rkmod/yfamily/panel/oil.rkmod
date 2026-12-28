@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/oil.sgmodule
+# Source: https://yfamilys.com/sgmodule/oil.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-oil
+  name:
+    zh-Hans: 油价
+  description: 复制内容到本地模块 在provname=后面填写所在省份名，如不填写 默认江苏油价。provname的值不带"省"字 范例：provname=江苏，provname=上海，provname=广东。此脚本使用的公开apikey ，建议自行申请apikey 然后自行修改脚本内的apikey
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-54516da083:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/oil.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 油价
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=car&color=#c932a9&provname=
+  source: src-54516da083
+panels:
+- id: mod
+  title: 油价
+  content: ''
+  interval: 600
+  script: mod

@@ -1,0 +1,189 @@
+# Converted to reka .rkmod from xingjiu29/Maoyan Maoyan.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V9.85.0 clients=loon,surge,qx dedup=同名重复 (猫眼(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-maoyan
+  name:
+    zh-Hans: 猫眼去广告
+  description: 精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Maoyan
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  homeBroadcast:
+    type: bool
+    default: true
+    label: 隐藏首页抢票播报站
+  homeDiscountCard:
+    type: bool
+    default: true
+    label: 隐藏首页金刚位爆款周边
+  homeGoodsFloor:
+    type: bool
+    default: true
+    label: 隐藏首页中部爆款周边楼层
+  homeSightsFloor:
+    type: bool
+    default: false
+    label: 隐藏首页景点门票楼层
+  homeMustSeeFloor:
+    type: bool
+    default: false
+    label: 隐藏首页必看演出楼层
+  homeWaterfall:
+    type: bool
+    default: true
+    label: 隐藏首页底部瀑布流
+  showFeatured:
+    type: bool
+    default: true
+    label: 隐藏演出页精选专区
+  mineWaterfall:
+    type: bool
+    default: true
+    label: 隐藏我的页底部瀑布流
+  searchHotWords:
+    type: bool
+    default: true
+    label: 隐藏搜索框热词
+  searchRanking:
+    type: bool
+    default: true
+    label: 隐藏搜索页热搜榜单
+  searchBoardSights:
+    type: bool
+    default: true
+    label: 隐藏搜索页景点玩乐榜
+  searchResultVideo:
+    type: bool
+    default: true
+    label: 隐藏搜索结果视频区块
+  searchResultNews:
+    type: bool
+    default: true
+    label: 隐藏搜索结果资讯区块
+  searchExtraTabs:
+    type: bool
+    default: true
+    label: 精简搜索页非核心标签
+  movieHotTopic:
+    type: bool
+    default: true
+    label: 隐藏电影详情页热议话题
+  movieRelatedNews:
+    type: bool
+    default: true
+    label: 隐藏电影详情页相关快讯
+  movieRelatedMovies:
+    type: bool
+    default: true
+    label: 隐藏喜欢这部电影的人也喜欢
+mitm:
+  hostnames:
+  - ad.maoyan.com
+  - api.maoyan.com
+  - config.maoyan.com
+  - mapi.dianping.com
+  - portal-portm.meituan.com
+  - yanchu.maoyan.com
+rules:
+- DOMAIN,ad.maoyan.com,REJECT
+- DOMAIN,ad.meituan.com,REJECT
+- DOMAIN,shark-mt.meituan.com,REJECT
+- DOMAIN,shark-dp.meituan.com,REJECT
+- DOMAIN,shark-default.meituan.com,REJECT
+- DOMAIN,shark-ps.meituan.com,REJECT
+- DOMAIN,shark.dianping.com,REJECT
+- DOMAIN,shark-wm.sankuai.com,REJECT
+- DOMAIN,httpdns.meituan.com,REJECT
+- DOMAIN,httpdnsvip.meituan.com,REJECT
+- IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+- IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+- IP-CIDR,203.76.217.243/32,REJECT,no-resolve
+- IP-CIDR,203.76.217.241/32,REJECT,no-resolve
+- IP-CIDR,119.29.48.215/32,REJECT,no-resolve
+- IP-CIDR,103.37.155.77/32,REJECT,no-resolve
+- IP-CIDR,103.63.160.69/32,REJECT,no-resolve
+- IP-CIDR,103.202.146.30/32,REJECT,no-resolve
+- IP-CIDR,203.76.217.51/32,REJECT,no-resolve
+- IP-CIDR,42.193.128.160/32,REJECT,no-resolve
+- IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+- IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:2000:3::5/128,REJECT,no-resolve
+- URL-REGEX,^https?:\/\/[^/]+\/api\/multi\/loadbalance,REJECT
+script-sources:
+  src-257958d661:
+    url: https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js
+    interval: 86400
+scripts:
+- id: tunnel
+  name: 猫眼Tunnel降级
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/mapi\.dianping\.com\/mapi\/networktunnel\.bin
+  requires-body: true
+  binary-body-mode: true
+  timeout: 10
+  source: src-257958d661
+- id: shark
+  name: 猫眼Shark配置降级
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/portal-portm\.meituan\.com\/horn_ios(\/mergeRequest)?(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-257958d661
+- id: mod
+  name: 猫眼核心净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.maoyan\.com\/(intelligent\/opening-popup\/query|operation\/(v[23]\/queryAd|reservation\/list)|asset\/integration\/user\/coupon\/queryUserAsset|media\/activity\/ad\/.+|avitrade\/gateway\/(tag\/popus\/cinemapoint|attractions\/homes\/sights|resk\/project\/list)|goods\/queryItemForHomePage|market\/user\/coupon\/couponReceive|mmdb\/support\/entrance\/(notification|boardSights)|sns\/user\/mine\/tip|sns\/common\/feed\/(channel\/(type|v3\/type|v3\/list|list|recommend)|overseas\/list)|mmdb\/core\/(movie\/hotWords(V2)?|hot\/search\/ranking)|mmdb\/search\/integrated\/(tabs(V2)?|keyword\/(v1\/)?list))\.json
+  requires-body: true
+  timeout: 10
+  argument: homeBroadcast={{arg.homeBroadcast}}&homeDiscountCard={{arg.homeDiscountCard}}&homeGoodsFloor={{arg.homeGoodsFloor}}&homeSightsFloor={{arg.homeSightsFloor}}&homeMustSeeFloor={{arg.homeMustSeeFloor}}&homeWaterfall={{arg.homeWaterfall}}&mineWaterfall={{arg.mineWaterfall}}&searchHotWords={{arg.searchHotWords}}&searchRanking={{arg.searchRanking}}&searchBoardSights={{arg.searchBoardSights}}&searchResultVideo={{arg.searchResultVideo}}&searchResultNews={{arg.searchResultNews}}&searchExtraTabs={{arg.searchExtraTabs}}
+  source: src-257958d661
+- id: mod-2
+  name: 猫眼电影详情页净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api\.maoyan\.com\/(mmdb\/support\/hotTopic\/list|review\/topic\/hotList|review\/v2\/comments\/movie\/(commentsTopic|tagAndTopic)|sns\/news\/v3\/type\/\d+\/target\/\d+(\/top)?|mmdb\/movie\/(like\/list|v5\/\d+|\d+\/feature\/(v2\/list|related[^\/]*)))\.json
+  requires-body: true
+  timeout: 10
+  argument: movieHotTopic={{arg.movieHotTopic}}&movieRelatedNews={{arg.movieRelatedNews}}&movieRelatedMovies={{arg.movieRelatedMovies}}
+  source: src-257958d661
+- id: mod-3
+  name: 猫眼广告配置净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/config\.maoyan\.com\/api\/(alert\/getUpdates|config\/getOperates)\.json
+  requires-body: true
+  timeout: 10
+  source: src-257958d661
+- id: mod-4
+  name: 猫眼演出页净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/yanchu\.maoyan\.com\/(myshow\/ajax\/(ad\/detail|position\/detail|recommend\/(performances|groupPurchase\/list|brand\/query|algoBillBoard\/list)|tx\/yellowStrip\/query)|my\/ianvs\/(categoryChannel\/giantFloor|movie\/mustSeeShows\/v2))
+  requires-body: true
+  timeout: 10
+  argument: homeMustSeeFloor={{arg.homeMustSeeFloor}}&showFeatured={{arg.showFeatured}}
+  source: src-257958d661

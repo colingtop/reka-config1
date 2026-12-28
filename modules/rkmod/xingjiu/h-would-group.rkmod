@@ -1,0 +1,113 @@
+# Converted to reka .rkmod from xingjiu29/H-Would-Group H Would Group.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V9.50.0 clients=loon,surge,qx dedup=同名重复 (华住会(fmz200)+华住会去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-h-would-group
+  name:
+    zh-Hans: 华住会去广告
+  description: 移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/H-Would-Group
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  removeTabMall:
+    type: bool
+    default: true
+    label: 去除底栏商城
+  removeTabService:
+    type: bool
+    default: true
+    label: 去除底栏服务
+  removeTabMember:
+    type: bool
+    default: true
+    label: 去除底栏会员
+  removeSearchWord:
+    type: bool
+    default: true
+    label: 去除搜索框推荐词
+  removeHomeNewGuest:
+    type: bool
+    default: true
+    label: 去除首页新客专享
+  removeHomeQuickEntry:
+    type: bool
+    default: true
+    label: 去除首页快捷入口
+  removeHomeMember:
+    type: bool
+    default: true
+    label: 去除首页星会员特权
+  removeHomeActivity:
+    type: bool
+    default: true
+    label: 去除首页活动优惠
+  removeHomeBrand:
+    type: bool
+    default: true
+    label: 去除首页华住品牌
+  removeHomeAbout:
+    type: bool
+    default: true
+    label: 去除首页了解华住会
+  removeMeTools:
+    type: bool
+    default: true
+    label: 去除我的常用工具
+  removeDetailRecommend:
+    type: bool
+    default: true
+    label: 去除附近推荐酒店
+mitm:
+  hostnames:
+  - callback.huazhu.com
+  - hweb-hotel.huazhu.com
+  - hweb-manager.huazhu.com
+  - hweb-personalcenter.huazhu.com
+  - res-pub.huazhu.com
+script-sources:
+  src-e6bf897e52:
+    url: https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group-Surge.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 华住会-静态配置同步
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/hweb-manager\.huazhu\.com\/config\/getStaticConfig
+  requires-body: true
+  timeout: 20
+  argument: removeTabMall={{arg.removeTabMall}}&removeTabService={{arg.removeTabService}}&removeTabMember={{arg.removeTabMember}}&removeSearchWord={{arg.removeSearchWord}}&removeHomeNewGuest={{arg.removeHomeNewGuest}}&removeHomeQuickEntry={{arg.removeHomeQuickEntry}}&removeHomeMember={{arg.removeHomeMember}}&removeHomeActivity={{arg.removeHomeActivity}}&removeHomeBrand={{arg.removeHomeBrand}}&removeHomeAbout={{arg.removeHomeAbout}}&removeMeTools={{arg.removeMeTools}}&removeDetailRecommend={{arg.removeDetailRecommend}}
+  source: src-e6bf897e52
+- id: mod-2
+  name: 华住会-静态配置下发
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/res-pub\.huazhu\.com\/frontconf\/(tabbarconfig_45|homeconfig_45|personalconfig|membercentermarketingconfig)\/
+  timeout: 10
+  argument: removeTabMall={{arg.removeTabMall}}&removeTabService={{arg.removeTabService}}&removeTabMember={{arg.removeTabMember}}&removeSearchWord={{arg.removeSearchWord}}&removeHomeNewGuest={{arg.removeHomeNewGuest}}&removeHomeQuickEntry={{arg.removeHomeQuickEntry}}&removeHomeMember={{arg.removeHomeMember}}&removeHomeActivity={{arg.removeHomeActivity}}&removeHomeBrand={{arg.removeHomeBrand}}&removeHomeAbout={{arg.removeHomeAbout}}&removeMeTools={{arg.removeMeTools}}&removeDetailRecommend={{arg.removeDetailRecommend}}
+  source: src-e6bf897e52
+- id: mod-3
+  name: 华住会-广告与页面净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(hweb-manager\.huazhu\.com\/(start\/getAppStartPage|notice\/getAppPopupNotifyAlert|hotels\/ad\/getHotelListNotice(Merge)?)|hweb-personalcenter\.huazhu\.com\/(notice\/getMemberCenterAlert|v2\/personalCenter\/rightAndInterest\/(getTabbarPop|getLoinBanner)|login\/secNumVerify\/guidePopup)|hweb-hotel\.huazhu\.com\/+(home\/getHomeLoinBanner|hotels\/hotel\/search\/defaultword|home\/(queryNewNotice|v2\/queryMemberRight|querySelectHotel|queryHotelBrand)|v2\/hotels\/hotelDetail\/getMergeDetail)|callback\.huazhu\.com\/api\/ma\/v1\/callback\/client\/popUp\/list)
+  requires-body: true
+  timeout: 10
+  argument: removeTabMall={{arg.removeTabMall}}&removeTabService={{arg.removeTabService}}&removeTabMember={{arg.removeTabMember}}&removeSearchWord={{arg.removeSearchWord}}&removeHomeNewGuest={{arg.removeHomeNewGuest}}&removeHomeQuickEntry={{arg.removeHomeQuickEntry}}&removeHomeMember={{arg.removeHomeMember}}&removeHomeActivity={{arg.removeHomeActivity}}&removeHomeBrand={{arg.removeHomeBrand}}&removeHomeAbout={{arg.removeHomeAbout}}&removeMeTools={{arg.removeMeTools}}&removeDetailRecommend={{arg.removeDetailRecommend}}
+  source: src-e6bf897e52

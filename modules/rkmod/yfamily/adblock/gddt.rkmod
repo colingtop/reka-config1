@@ -1,0 +1,81 @@
+# Converted to reka .rkmod from yfamily sgmodule/gddt.module
+# Source: https://yfamilys.com/sgmodule/gddt.module (original author: ddgksf2013; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-gddt
+  name:
+    zh-Hans: 高德地图去广告
+  description: 高德地图去广告
+  version: 1.0.0
+  author: ddgksf2013
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*amap.com'
+http-rewrites:
+- match: ^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information
+  data-type: text
+  data: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/reject-200.txt
+- match: ^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend
+  data-type: text
+  data: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/reject-dict.json
+- match: ^https?:\/\/.*\.amap\.com\/uploadimg\/\w+\.gif
+  data-type: text
+  data: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/reject-img.gif
+- match: ^https?:\/\/.*\.amap\.com\/ws\/valueadded\/weather
+  data-type: text
+  data: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/reject-dict.json
+script-sources:
+  src-788a3ba721:
+    url: https://github.com/ddgksf2013/Scripts/raw/master/amap.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 高德地图去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  requires-body: true
+  source: src-788a3ba721
+- id: '1'
+  name: 高德地图去广告1
+  api: legacy
+  format: surge
+  'on': http-response
+  requires-body: true
+  source: src-788a3ba721
+- id: '2'
+  name: 高德地图去广告2
+  api: legacy
+  format: surge
+  'on': http-response
+  requires-body: true
+  source: src-788a3ba721
+- id: '3'
+  name: 高德地图去广告3
+  api: legacy
+  format: surge
+  'on': http-response
+  requires-body: true
+  source: src-788a3ba721
+- id: '4'
+  name: 高德地图去广告4
+  api: legacy
+  format: surge
+  'on': http-response
+  requires-body: true
+  source: src-788a3ba721

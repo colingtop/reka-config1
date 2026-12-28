@@ -1,0 +1,34 @@
+# Converted to reka .rkmod from yfamily module/Bodian.module
+# Source: https://yfamilys.com/module/Bodian.module (original author: zqzess; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-bodian
+  name:
+    zh-Hans: 波点音乐
+  description: 波点音乐去广告
+  version: 1.0.0
+  author: zqzess
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+http-rewrites:
+- match: ^http:\/\/bd-api\.kuwo\.cn\/api\/service\/resource\/musicResource\/.+
+  action: reject
+  response: error
+- match: ^https:\/\/bodiancdn\.kuwo\.cn\/.+\.mp4
+  action: reject
+  response: error
+- match: ^http:\/\/bd-api\.kuwo\.cn\/api\/service\/resource\/view\?uid
+  action: reject
+  response: error
+- match: ^http:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\?uid
+  action: reject
+  response: error

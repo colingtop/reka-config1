@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from yfamily module/dyd.module
+# Source: https://yfamilys.com/module/dyd.module (original author: MiaoMiao; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-dyd
+  name:
+    zh-Hans: 第一弹
+  description: 第一弹去广告+原画
+  version: 1.0.0
+  author: MiaoMiao
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.diyidan.net
+script-sources:
+  src-14d3e17bba:
+    url: https://raw.githubusercontent.com/deezertidal/shadowrocket-rules/main/js/dyd.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 第一弹去广告+原画
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api\.diyidan\.net\/v0\.3\/(user\/personal_homepage|vip_user\/info|tv_series\/index\?appChanne)
+  requires-body: true
+  source: src-14d3e17bba

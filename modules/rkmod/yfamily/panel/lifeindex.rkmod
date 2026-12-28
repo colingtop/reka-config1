@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/lifeindex.sgmodule
+# Source: https://yfamilys.com/sgmodule/lifeindex.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-lifeindex
+  name:
+    zh-Hans: 生活指数
+  description: 生活指数面板
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-68017d9382:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/lifeindex.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 生活指数
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=umbrella.fill&color=#4287f5
+  source: src-68017d9382
+panels:
+- id: mod
+  title: 生活指数
+  content: ''
+  interval: 600
+  script: mod

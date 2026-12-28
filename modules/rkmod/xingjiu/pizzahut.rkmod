@@ -1,0 +1,86 @@
+# Converted to reka .rkmod from xingjiu29/PizzaHut PizzaHut.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V6.63.0 clients=loon,surge,qx dedup=同名重复 (必胜客(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-pizzahut
+  name:
+    zh-Hans: 必胜客去广告
+  description: 移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/PizzaHut
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  homeAssetsGuide:
+    type: bool
+    default: true
+    label: 首页-资产卡优惠条
+  homeMarketingBanner:
+    type: bool
+    default: true
+    label: 首页-活动横幅
+  homePromoZone:
+    type: bool
+    default: true
+    label: 首页-今日热卖与领券区
+  homeFeeds:
+    type: bool
+    default: true
+    label: 首页-底部活动与商品瀑布流
+  mineBenefits:
+    type: bool
+    default: true
+    label: 我的-套餐立即领取与权益卡
+  mineFeeds:
+    type: bool
+    default: true
+    label: 我的-底部推荐活动
+mitm:
+  hostnames:
+  - appcommon.phdapp.cn
+  - appcommon.pizzahut.com.cn
+  - appcoupon.pizzahut.com.cn
+  - dynamicad.pizzahut.com.cn
+  - mkt.pizzahut.com.cn
+  - res.pizzahut.com.cn
+rules:
+- DOMAIN,adttrackingprd.hwwt8.com,REJECT
+- DOMAIN,trackingprd.hwwt8.com,REJECT
+- IP-CIDR,203.107.1.1/32,REJECT,no-resolve
+- IP-CIDR,203.107.1.33/32,REJECT,no-resolve
+- IP-CIDR,203.107.1.34/32,REJECT,no-resolve
+- IP-CIDR,203.107.1.35/32,REJECT,no-resolve
+script-sources:
+  src-5ac14356c3:
+    url: https://raw.githubusercontent.com/xingjiu29/PizzaHut/refs/heads/main/PizzaHut.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 必胜客缓存去重
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/(?:media_pop|vipmine\/app|vipland\/vipCommon\/rn)\/
+  timeout: 5
+  source: src-5ac14356c3
+- id: mod-2
+  name: 必胜客净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(?:dynamicad\.pizzahut\.com\.cn\/api\/(?:app\/(?:newad(?:\/(?:bootStrap|newpop|promotionZone|feeds|multiBrand))?|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd|ad\/primeThemePage|ordering\/ad)|appcommon\.(?:phdapp\.cn|pizzahut\.com\.cn)\/api\/(?:common\/multi\/send|popup\/v2\/needPopup)|mkt\.pizzahut\.com\.cn\/display_vip\/benefit\/v2\/vip\/query|appcoupon\.pizzahut\.com\.cn\/api\/vip\/queryBenefitForHomePage|res\.pizzahut\.com\.cn\/CRM\/phad\/(?:media_pop|vipmine\/app|vipland\/vipCommon\/rn)\/)
+  requires-body: true
+  timeout: 10
+  argument: homeAssetsGuide={{arg.homeAssetsGuide}}&homeMarketingBanner={{arg.homeMarketingBanner}}&homePromoZone={{arg.homePromoZone}}&homeFeeds={{arg.homeFeeds}}&mineBenefits={{arg.mineBenefits}}&mineFeeds={{arg.mineFeeds}}
+  source: src-5ac14356c3

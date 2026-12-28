@@ -1,0 +1,82 @@
+# Converted to reka .rkmod from xingjiu29/Hilton Hilton.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V2.22.2 clients=loon,surge,qx dedup=同App别名 (希尔顿(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-hilton
+  name:
+    zh-Hans: 希尔顿荣誉客会去广告
+  description: 移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Hilton
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  homeTopBanner:
+    type: bool
+    default: true
+    label: 首页-顶部轮播图
+  homeSelected:
+    type: bool
+    default: true
+    label: 首页-为您甄选
+  homePopularDest:
+    type: bool
+    default: true
+    label: 首页-热门目的地
+  homeNewHotels:
+    type: bool
+    default: true
+    label: 首页-新店开幕
+  searchHotCities:
+    type: bool
+    default: true
+    label: 搜索页-热门城市
+  accountBenefits:
+    type: bool
+    default: true
+    label: 账户页-会员专属入口
+  accountPoints:
+    type: bool
+    default: true
+    label: 账户页-赚取与使用积分
+mitm:
+  hostnames:
+  - digital.hilton.com.cn
+  - sdk.iad-05.braze.com
+script-sources:
+  src-f42374f39c:
+    url: https://raw.githubusercontent.com/xingjiu29/Hilton/refs/heads/main/Hilton.js
+    interval: 86400
+scripts:
+- id: hiltongraphql
+  name: HiltonGraphQL
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/digital\.hilton\.com\.cn\/app-middleware\/graphql\?.*type=(splashAd|promotionSlots|homeLayoutConfig|queryNewHotels|MemberZone|getPopularCities|hotel)(&|$)
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  argument: homeTopBanner={{arg.homeTopBanner}}&homeSelected={{arg.homeSelected}}&homePopularDest={{arg.homePopularDest}}&homeNewHotels={{arg.homeNewHotels}}&searchHotCities={{arg.searchHotCities}}&accountBenefits={{arg.accountBenefits}}&accountPoints={{arg.accountPoints}}
+  source: src-f42374f39c
+- id: hiltonbraze
+  name: HiltonBraze
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/sdk\.iad-05\.braze\.com\/api\/v3\/(data|template|content_cards\/sync)(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  source: src-f42374f39c

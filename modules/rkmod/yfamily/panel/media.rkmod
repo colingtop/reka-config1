@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from yfamily sgmodule/media.sgmodule
+# Source: https://yfamilys.com/sgmodule/media.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-media
+  name:
+    zh-Hans: 流媒体检测
+  description: 流媒体检测面板
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-059eb6c998:
+    url: https://raw.githubusercontent.com/LucaLin233/Proxy/refs/heads/main/surge/scripts/stream_all.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 流媒体检测
+  api: legacy
+  format: surge
+  'on': manual
+  source: src-059eb6c998
+panels:
+- id: mod
+  title: 流媒体检测
+  content: ''
+  interval: 600
+  script: mod

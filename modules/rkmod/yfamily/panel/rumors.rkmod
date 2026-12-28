@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/rumors.sgmodule
+# Source: https://yfamilys.com/sgmodule/rumors.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-rumors
+  name:
+    zh-Hans: 今日辟谣
+  description: 今日辟谣面板
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-76d717d07f:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/rumors.js
+    interval: 86400
+scripts:
+- id: rumors
+  name: rumors
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=questionmark&color=#b01919
+  source: src-76d717d07f
+panels:
+- id: rumors
+  title: 今日辟谣
+  content: ''
+  interval: 600
+  script: rumors

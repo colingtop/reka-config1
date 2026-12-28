@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/bb100.sgmodule
+# Source: https://yfamilys.com/sgmodule/bb100.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-bb100
+  name:
+    zh-Hans: Billboard Ranking
+  description: 美国公告牌面板。将想要显示的条目数量填入songCount=，想要的榜单类型（有四种类型：billboard-200，billboard-artist-100，billboard-global-200，billboard-hot-100）填入sort=。例：songCount=10&sort=billboard-artist-100。不填默认展示前5条billboard-hot-100
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-5e4cb56ea6:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/bb100.js
+    interval: 86400
+scripts:
+- id: bb100
+  name: bb100
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=music.note.list&color=#fc5656&songCount=&sort=
+  source: src-5e4cb56ea6
+panels:
+- id: bb100
+  title: Billboard Ranking
+  content: ''
+  interval: 600
+  script: bb100

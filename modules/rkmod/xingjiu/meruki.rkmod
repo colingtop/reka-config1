@@ -1,0 +1,67 @@
+# Converted to reka .rkmod from xingjiu29/Meruki Meruki.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Meruki/main/Meruki.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V2.1.14 clients=loon dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-meruki
+  name:
+    zh-Hans: 挖煤姬去广告
+  description: 移除广告 支持自定义界面
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Meruki
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+arguments:
+  guides:
+    type: bool
+    default: true
+    label: 隐藏首页「日淘攻略」
+  experiences:
+    type: bool
+    default: true
+    label: 隐藏首页「购物体验」
+  zones:
+    type: bool
+    default: true
+    label: 隐藏相机专区 / 明星专区 / 分类专区
+  goods:
+    type: bool
+    default: true
+    label: 隐藏首页商品瀑布流
+  coupon:
+    type: bool
+    default: true
+    label: 隐藏卡券中心与购物车优惠券
+  hotsearch:
+    type: bool
+    default: true
+    label: 隐藏搜索页热搜词
+mitm:
+  hostnames:
+  - app.meruki.cn
+  - h5.meruki.cn
+  - web.doorzo.cn
+script-sources:
+  src-566f8392f5:
+    url: https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 挖煤姬去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.
+  requires-body: true
+  argument: '[{{arg.guides}},{{arg.experiences}},{{arg.zones}},{{arg.goods}},{{arg.coupon}},{{arg.hotsearch}}]'
+  source: src-566f8392f5

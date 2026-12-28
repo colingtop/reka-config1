@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/km.sgmodule
+# Source: https://yfamilys.com/sgmodule/km.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-km
+  name:
+    zh-Hans: 酷狗音乐热歌榜
+  description: 酷狗音乐热歌榜面板。将想要显示的条目数量填入songCount=，例：songCount=10。不填默认展示前8条
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-d49fe88f0e:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/km.js
+    interval: 86400
+scripts:
+- id: km
+  name: km
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=headphones&color=#5094fa&songCount=
+  source: src-d49fe88f0e
+panels:
+- id: km
+  title: 酷狗音乐热歌榜
+  content: ''
+  interval: 600
+  script: km

@@ -1,0 +1,42 @@
+# Converted to reka .rkmod from xingjiu29/McDonalds McDonalds.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V7.0.48.0 clients=loon dedup=同名重复 (麦当劳(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-mcdonalds
+  name:
+    zh-Hans: 麦当劳去广告
+  description: 移除开屏广告
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/McDonalds
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.mcd.cn
+  - api2.mcd.cn
+  - api3.mcd.cn
+script-sources:
+  src-ebefe08416:
+    url: https://raw.githubusercontent.com/xingjiu29/McDonalds/refs/heads/main/McDonalds.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 麦当劳开屏
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/api\d*\.mcd\.cn\/bff\/portal\/home\/splash
+  requires-body: true
+  timeout: 10
+  source: src-ebefe08416

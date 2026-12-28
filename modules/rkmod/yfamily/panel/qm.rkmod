@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/qm.sgmodule
+# Source: https://yfamilys.com/sgmodule/qm.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-qm
+  name:
+    zh-Hans: QQ音乐热歌榜
+  description: QQ音乐热歌榜面板。将想要显示的条目数量填入songCount=，例：songCount=10。不填默认展示前8条
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-0f254e80c0:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/qm.js
+    interval: 86400
+scripts:
+- id: qm
+  name: qm
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=music.note.list&color=#31c27c&songCount=
+  source: src-0f254e80c0
+panels:
+- id: qm
+  title: QQ音乐热歌榜
+  content: ''
+  interval: 600
+  script: qm

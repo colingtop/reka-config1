@@ -1,0 +1,121 @@
+# Converted to reka .rkmod from xingjiu29/Jin-Jiang-Hotels Jin Jiang Hotels.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V6.4.1 clients=loon,surge,qx dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-jin-jiang-hotels
+  name:
+    zh-Hans: 锦江荟去广告
+  description: 移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Jin-Jiang-Hotels
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+arguments:
+  homeTopBanner:
+    type: bool
+    default: true
+    label: 首页-顶部轮播图
+  aiAssistant:
+    type: bool
+    default: true
+    label: 问AI或按住说话
+  homeMemberDay:
+    type: bool
+    default: true
+    label: 首页-疯狂星期五
+  homeMemberCards:
+    type: bool
+    default: true
+    label: 首页-会员四格卡片
+  homeHighlights:
+    type: bool
+    default: true
+    label: 首页-精彩活动
+  listBanner:
+    type: bool
+    default: true
+    label: 列表页-活动横幅
+  minePlusCard:
+    type: bool
+    default: true
+    label: 我的-Plus卡横幅
+  detailNearby:
+    type: bool
+    default: true
+    label: 详情页-附近酒店
+mitm:
+  hostnames:
+  - agents.bestwehotel.com
+  - booking.bestwehotel.com
+  - hwy-gapi.bestwehotel.com
+  - sensors-ma.bestwehotel.com
+script-sources:
+  src-d26a0322a6:
+    url: https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js
+    interval: 86400
+scripts:
+- id: jinjianggapi
+  name: JinJiangGapi
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/hwy-gapi\.bestwehotel\.com\/(message\/adLabel\/v2\/getAdList|message\/alert|cli\/app\/frame\/v1\/(flist|fdetail))(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  argument: homeTopBanner={{arg.homeTopBanner}}&aiAssistant={{arg.aiAssistant}}&homeMemberDay={{arg.homeMemberDay}}&homeMemberCards={{arg.homeMemberCards}}&homeHighlights={{arg.homeHighlights}}&minePlusCard={{arg.minePlusCard}}
+  source: src-d26a0322a6
+- id: jinjianglistad
+  name: JinJiangListAd
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-hotel-banner\/activity\/getActivityInfo(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  argument: listBanner={{arg.listBanner}}
+  source: src-d26a0322a6
+- id: jinjiangpopup
+  name: JinJiangPopup
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/sensors-ma\.bestwehotel\.com\/api\/v2\/sfo\/user_popup_configs(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  source: src-d26a0322a6
+- id: jinjiangaiquestion
+  name: JinJiangAiQuestion
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/agents\.bestwehotel\.com\/booking-agent\/booking\/question\/list(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  argument: aiAssistant={{arg.aiAssistant}}
+  source: src-d26a0322a6
+- id: jinjiangnearby
+  name: JinJiangNearby
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-search\/search\/findHotel(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  argument: detailNearby={{arg.detailNearby}}
+  source: src-d26a0322a6

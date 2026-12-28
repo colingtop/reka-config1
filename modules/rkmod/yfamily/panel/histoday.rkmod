@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/histoday.sgmodule
+# Source: https://yfamilys.com/sgmodule/histoday.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-histoday
+  name:
+    zh-Hans: 历史上的今天
+  description: Histoday面板 显示条数由count定义。若count=8 则显示8条。不填默认5条
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-09b91bfcde:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/histoday.js
+    interval: 86400
+scripts:
+- id: histoday
+  name: Histoday
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=calendar&color=#bf2f24&count=
+  source: src-09b91bfcde
+panels:
+- id: histoday
+  title: 历史上的今天
+  content: ''
+  interval: 600
+  script: histoday

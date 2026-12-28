@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from xingjiu29/3HK 3HK.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/3HK/main/3HK.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V3.8.6 clients=loon dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-3hk
+  name:
+    zh-Hans: 3HK去广告
+  description: 移除 My3 App 的 Christmas Crush 全屏活动弹窗，并移除首页 Travel AI 头像入口
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/3HK
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - capps.three.com.hk
+script-sources:
+  src-bb165a5910:
+    url: https://raw.githubusercontent.com/xingjiu29/3HK/refs/heads/main/3HK.js
+    interval: 86400
+scripts:
+- id: 3hk
+  name: 3HK弹窗
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/capps\.three\.com\.hk\/My3App\/banner
+  requires-body: true
+  timeout: 10
+  source: src-bb165a5910
+- id: travel-ai
+  name: Travel AI
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/capps\.three\.com\.hk\/My3App\/appConfig
+  requires-body: true
+  timeout: 10
+  source: src-bb165a5910

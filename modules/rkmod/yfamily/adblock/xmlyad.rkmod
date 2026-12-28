@@ -1,0 +1,106 @@
+# Converted to reka .rkmod from yfamily module/xmlyad.module
+# Source: https://yfamilys.com/module/xmlyad.module (original author: ddgksf2013; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-xmlyad
+  name:
+    zh-Hans: 喜马拉雅去广告
+  description: 喜马拉雅去广告
+  version: 1.0.0
+  author: ddgksf2013
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.xima*.*'
+  - '*.xmcdn.*'
+http-rewrites:
+- match: ^https?:\/\/.*\.xima.*\.com\/mobile-playpage\/view\/
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/chaos-notice-web\/v1\/message\/preview\/list
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/social-web\/bottomTabs\/dynamicEntrance\/status
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xmcdn\.com\/\w{8}\/\w{4}-\w{16}\/.+gif$
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/(dog-portal\/checkOld|(child-mobile\/child|aged-mobile\/aged)\/mode\/query)
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/discovery-feed\/isShowUserGiftPendant
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/mobile-user\/unread
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com/mobile-user/minorProtection/pop
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/collector\/xl\/v\d
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/butler-portal\/versionCheck
+  action: reject
+  response: error
+- match: ^https?:\/\/(adse\.wsa|adse|adbehavior|xdcs-collector)\.xima.*\.com\/.*
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/mobile\/discovery\/v\d\/location
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/hotWord
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/guideWord
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/api\/v\d\/adRealTime
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/ting\/(loading|feed|home)?
+  action: reject
+  response: error
+- match: ^https?:\/\/.*\.xima.*\.com\/discovery-feed\/focus\/queryF
+  action: reject
+  response: error
+script-sources:
+  src-b44e9ffc89:
+    url: https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/xmly_json.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 喜马拉雅去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix
+  requires-body: true
+  source: src-b44e9ffc89
+- id: '1'
+  name: 喜马拉雅去广告1
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/.*\.xima.*\.com\/discovery-category\/v\d/category
+  requires-body: true
+  source: src-b44e9ffc89
+- id: '2'
+  name: 喜马拉雅去广告2
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/.*\.xima.*\.com\/mobile-user\/v\d\/homePage
+  requires-body: true
+  source: src-b44e9ffc89

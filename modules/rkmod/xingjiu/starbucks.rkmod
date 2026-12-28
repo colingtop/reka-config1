@@ -1,0 +1,76 @@
+# Converted to reka .rkmod from xingjiu29/Starbucks Starbucks.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V10.33.3 clients=loon dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-starbucks
+  name:
+    zh-Hans: 星巴克中国去广告
+  description: 移除开屏广告、弹窗广告 精简首页 精简我的页 移除咖快/专星送顶部横幅
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Starbucks
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - bff.starbucks.com.cn
+script-sources:
+  src-bcefc75b0c:
+    url: https://raw.githubusercontent.com/xingjiu29/Starbucks/refs/heads/main/Starbucks.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 星巴克-去除开屏广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/app-config\/full(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-bcefc75b0c
+- id: mod-2
+  name: 星巴克-去除弹窗与推广
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/event\/promotion\/distribution(\/refresh)?(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-bcefc75b0c
+- id: mod-3
+  name: 星巴克-首页净化
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/(api\/)?home\/v2|app-bff-api\/(auth|default)\/getRecommendStarNews|bff2\/marketing\/banners)(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-bcefc75b0c
+- id: mod-4
+  name: 星巴克-我的页面净化
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/user\/account\/profile|app-bff-api\/(auth|default)\/mine\/info)(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-bcefc75b0c
+- id: mod-5
+  name: 星巴克-点单页横幅净化
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/bff\.starbucks\.com\.cn\/bff2\/merge\/(mop|mod)\/store-menu(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-bcefc75b0c

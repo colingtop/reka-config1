@@ -1,0 +1,59 @@
+# Converted to reka .rkmod from xingjiu29/Poizon Poizon.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Poizon/main/Poizon.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V6.3.7 clients=loon dedup=同名重复 (得物(fmz200)+得物去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-poizon
+  name:
+    zh-Hans: 得物去广告
+  description: 移除「我的」页创作中心/钱包/卖家入口/省钱神券/工具箱、「探索」页鉴别服务/玩一玩/买卖闲置/得物月付、「得物」页顶部玉龙出场tab/灵感tab/视频tab、「购买」页顶部11.11tab、搜索词联想、猜你想搜、热搜榜、评价页顶部去晒单、搜索页顶部视频tab、订单页热销/回购提示气泡及为你推荐
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Poizon
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.dewu.com
+http-rewrites:
+- match: ^https?:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement\/
+  action: reject
+  response: dict
+- match: ^https?:\/\/app\.dewu\.com\/hacking-newbie\/v1\/common\/home\/new-activate\/adv\/layer
+  action: reject
+  response: dict
+- match: ^https?:\/\/app\.dewu\.com\/api\/v1\/app\/userConfig-biz\/popUpWindowApi\/queryPopUpWindows
+  action: reject
+  response: dict
+- match: ^https?:\/\/app\.dewu\.com\/hacking-growth-app\/v1\/common\/pop\/all-config
+  action: reject
+  response: dict
+- match: ^https?:\/\/app\.dewu\.com\/hacking-activity\/v1\/landing-page\/adv-bar
+  action: reject
+  response: dict
+- match: ^https?:\/\/app\.dewu\.com\/sns-act\/v1\/h5\/slidebar\/home
+  action: reject
+  response: dict
+script-sources:
+  src-ff25743957:
+    url: https://raw.githubusercontent.com/xingjiu29/Poizon/main/Poizon.js?v=20
+    interval: 86400
+scripts:
+- id: mod
+  name: 得物去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/app\.dewu\.com\/(identify-discovery\/v1\/discovery\/index|api\/v1\/app\/index\/ice\/purchase-tab\/list|sns-rec\/v1\/(search\/word-skip\/new-list|search\/content-tabs|search\/hotword-list|du-tab)|api\/v1\/app\/biz-aggregate\/(me\/user-index|order\/buyerOrderList\/agg)|api\/v1\/app\/search\/lexicon\/(v3\/background_words|v1\/)|sns-dp\/v1\/order\/info-agg)
+  requires-body: true
+  timeout: 30
+  source: src-ff25743957

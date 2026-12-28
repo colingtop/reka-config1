@@ -1,0 +1,40 @@
+# Converted to reka .rkmod from yfamily sgmodule/hotoday.sgmodule
+# Source: https://yfamilys.com/sgmodule/hotoday.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-hotoday
+  name:
+    zh-Hans: 今日平台热榜
+  description: 平台热榜面板。在platform=和count=中填入参数 platform参数有：微博 知乎 微信 今日头条 澎湃 百度 36氪 少数派 财新 ZAKER 新京报 南方周末 科普中国 威锋网 起点小说 纵横小说 北美票房。不填默认今日头条。count是显示条数 不填默认显示6条。示例：platform=微博&count=4
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-189a44b1da:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/hotoday.js
+    interval: 86400
+scripts:
+- id: hotoday
+  name: hotoday
+  api: legacy
+  format: surge
+  'on': manual
+  timeout: 10
+  argument: icon=text.badge.star&color=#FFD700&platform=&count=
+  source: src-189a44b1da
+panels:
+- id: hotoday
+  title: 今日平台热榜
+  content: ''
+  interval: 600
+  script: hotoday

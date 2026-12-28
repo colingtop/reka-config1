@@ -1,0 +1,192 @@
+# Converted to reka .rkmod from xingjiu29/1688 1688.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/1688/main/1688.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V12.32.2 clients=loon,surge dedup=同名重复 (阿里巴巴(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-1688
+  name:
+    zh-Hans: 阿里巴巴去广告
+  description: 移除开屏广告、弹窗广告、首页与搜索P4P推广广告、大促横幅广告、埋点上报以及消息/采购车/商详看了又看/订单/我的页全部底部推荐瀑布流 支持自定义首页顶栏与分类频道、新人专享卡片、信息流你可能喜欢的、搜索框热词/发现/热搜榜、我的页限时福利及找工厂/工业品顶部卡片
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/1688
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  home_hide_zgc:
+    type: bool
+    default: true
+    label: 首页-隐藏顶栏「找工厂」
+  home_hide_gyp:
+    type: bool
+    default: true
+    label: 首页-隐藏顶栏「工业品」
+  tab_hide_maozi:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「帽子/头巾」
+  tab_hide_shoushi:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「手饰」
+  tab_hide_gongzai:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「公仔玩偶」
+  tab_hide_chufang:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「厨房工具」
+  tab_hide_jujia:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「居家日用」
+  tab_hide_jiajufu:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「家居服」
+  tab_hide_gaodian:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「糕点点心」
+  tab_hide_shipin:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「饰品配件」
+  tab_hide_zhuomian:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「桌面用品」
+  tab_hide_qingjie:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「身体清洁」
+  tab_hide_zhipin:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「纸品湿巾」
+  tab_hide_nvxie:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「女鞋」
+  tab_hide_fashi:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「发饰/头饰」
+  tab_hide_shouna:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「收纳防尘」
+  tab_hide_baodai:
+    type: bool
+    default: true
+    label: 首页-隐藏频道「女士包袋」
+  tab_hide_other:
+    type: bool
+    default: true
+    label: 首页-隐藏其余动态频道
+  home_hide_newuser_card:
+    type: bool
+    default: true
+    label: 首页-隐藏新人专享与0元拿样
+  home_hide_doorway:
+    type: bool
+    default: true
+    label: 首页-隐藏常逛频道
+  home_hide_maybe_like:
+    type: bool
+    default: true
+    label: 首页-隐藏信息流「你可能喜欢的」
+  search_hide_hotword:
+    type: bool
+    default: true
+    label: 搜索-隐藏搜索框滚动热词
+  search_hide_discovery:
+    type: bool
+    default: true
+    label: 搜索-隐藏搜索发现
+  search_hide_hotrank:
+    type: bool
+    default: true
+    label: 搜索-隐藏热搜榜单
+  mine_hide_newuser_card:
+    type: bool
+    default: true
+    label: 我的-隐藏新人专享限时福利
+  zgc_hide_modules:
+    type: bool
+    default: true
+    label: 找工厂-隐藏顶部金刚位与榜单
+  gyp_hide_modules:
+    type: bool
+    default: true
+    label: 工业品-隐藏顶部商家与采购卡片
+mitm:
+  hostnames:
+  - acs.m.taobao.com
+  - acs.m.taobao.com.gds.alibabadns.com
+  - amdc.m.taobao.com
+rules:
+- AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+- AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+- AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+- AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+- DOMAIN,dj.1688.com,REJECT
+- DOMAIN,gm.mmstat.com,REJECT
+- DOMAIN,s-gm.mmstat.com,REJECT
+- DOMAIN,log.mmstat.com,REJECT
+- DOMAIN,ali-ctf-req.cn-hangzhou.log.aliyuncs.com,REJECT
+- DOMAIN,wireless-app-log.cn-hangzhou.log.aliyuncs.com,REJECT
+- DOMAIN,cbu-search-app.cn-shanghai.log.aliyuncs.com,REJECT
+- DOMAIN,cbu-offer.cn-shanghai.log.aliyuncs.com,REJECT
+- DOMAIN,1688-onerror.cn-shanghai.log.aliyuncs.com,REJECT
+- DOMAIN-SUFFIX,tanx.com,REJECT
+- DOMAIN,adashx.m.taobao.com,REJECT
+- DOMAIN,h-adashx.ut.taobao.com,REJECT
+- DOMAIN,adashbc.ut.taobao.com,REJECT
+- DOMAIN,adashxgc.ut.taobao.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21622010
+  action: reject
+  response: error
+- match: ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cbu\.(?:global\.ads\.skan\.query|user\.movingline\.gateway)\/
+  action: reject
+  response: dict
+header-rewrites:
+- match: ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.)
+  phase: request
+  op: replace
+  name: Accept-Encoding
+  value: gzip
+- match: ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.)
+  phase: request
+  op: del
+  name: available-dictionary
+- match: ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.)
+  phase: request
+  op: del
+  name: x-zstd
+script-sources:
+  src-72df1c0574:
+    url: https://raw.githubusercontent.com/xingjiu29/1688/refs/heads/main/1688.js
+    interval: 86400
+scripts:
+- id: '1688'
+  name: 1688净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.upp\.service\.gateway\/2\.0|alibaba\.cbu\.(?:rehoboam\.(?:getprotocol|taskinstance\.makedecision)|app\.(?:homepage\.(?:protocol|startup)|page\.protocol\.ssrgateway\/(?:1|2)\.0|workbench\.tpp))|alibaba\.(?:cybert\.getlayoutprotocols|wcs\.getpurecomponentdata)|1688\.(?:wirelesscenter\.recommend\.getpokerirecomcard|buyerservice\.promotion\.qomolangma\.card\.build|industry\.app\.homepage\.v5\.topcontrol)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0)\/
+  requires-body: true
+  timeout: 15
+  argument: home_hide_zgc={{arg.home_hide_zgc}}&home_hide_gyp={{arg.home_hide_gyp}}&tab_hide_maozi={{arg.tab_hide_maozi}}&tab_hide_shoushi={{arg.tab_hide_shoushi}}&tab_hide_gongzai={{arg.tab_hide_gongzai}}&tab_hide_chufang={{arg.tab_hide_chufang}}&tab_hide_jujia={{arg.tab_hide_jujia}}&tab_hide_jiajufu={{arg.tab_hide_jiajufu}}&tab_hide_gaodian={{arg.tab_hide_gaodian}}&tab_hide_shipin={{arg.tab_hide_shipin}}&tab_hide_zhuomian={{arg.tab_hide_zhuomian}}&tab_hide_qingjie={{arg.tab_hide_qingjie}}&tab_hide_zhipin={{arg.tab_hide_zhipin}}&tab_hide_nvxie={{arg.tab_hide_nvxie}}&tab_hide_fashi={{arg.tab_hide_fashi}}&tab_hide_shouna={{arg.tab_hide_shouna}}&tab_hide_baodai={{arg.tab_hide_baodai}}&tab_hide_other={{arg.tab_hide_other}}&home_hide_newuser_card={{arg.home_hide_newuser_card}}&home_hide_doorway={{arg.home_hide_doorway}}&home_hide_maybe_like={{arg.home_hide_maybe_like}}&search_hide_hotword={{arg.search_hide_hotword}}&search_hide_discovery={{arg.search_hide_discovery}}&search_hide_hotrank={{arg.search_hide_hotrank}}&mine_hide_newuser_card={{arg.mine_hide_newuser_card}}&zgc_hide_modules={{arg.zgc_hide_modules}}&gyp_hide_modules={{arg.gyp_hide_modules}}
+  source: src-72df1c0574

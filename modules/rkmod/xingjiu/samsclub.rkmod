@@ -1,0 +1,69 @@
+# Converted to reka .rkmod from xingjiu29/SamsClub SamsClub.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/SamsClub/main/SamsClub.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V5.0.157 clients=loon dedup=同App别名 (山姆会员商店(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-samsclub
+  name:
+    zh-Hans: 山姆去广告
+  description: 移除弹窗广告、精简首页、精简购物车页、精简我的页、精简搜索页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/SamsClub
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-sams.walmartmobile.cn
+rules:
+- AND,((DOMAIN,api-sams.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,api-sams.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
+http-rewrites:
+- match: ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend
+  action: reject
+  response: dict
+script-sources:
+  src-16e7334480:
+    url: https://raw.githubusercontent.com/xingjiu29/SamsClub/refs/heads/main/SamsClub.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 山姆去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/
+  requires-body: true
+  timeout: 10
+  source: src-16e7334480
+header-rewrites:
+- match: ^https?:\/\/api-sams\.walmartmobile\.cn\/
+  phase: request
+  op: replace
+  name: Accept-Encoding
+  value: gzip
+- match: ^https?:\/\/api-sams\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: available-dictionary
+- match: ^https?:\/\/api-sams\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: Available-Dictionary
+- match: ^https?:\/\/api-sams\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: x-zstd
+- match: ^https?:\/\/api-sams\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: X-Zstd

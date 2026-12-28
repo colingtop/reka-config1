@@ -1,0 +1,103 @@
+# Converted to reka .rkmod from xingjiu29/Damai Damai.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V9.0.40 clients=loon dedup=同名重复 (大麦(fmz200)+大麦去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-damai
+  name:
+    zh-Hans: 大麦去广告
+  description: 移除开屏广告、弹窗广告、更新提示、精简首页、精简影院·场馆页、精简我的页、精简搜索页，支持自定义首页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Damai
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  hide_home_hotitem:
+    type: bool
+    default: true
+    label: 首页隐藏「必看演出」
+  hide_home_hotshow:
+    type: bool
+    default: true
+    label: 首页隐藏「热映电影」
+  hide_home_movie_coming:
+    type: bool
+    default: true
+    label: 首页隐藏「待映电影」
+mitm:
+  hostnames:
+  - '*.gds.alibabadns.com'
+  - acs.m.taobao.com
+  - guide-acs.m.taobao.com
+rules:
+- AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+script-sources:
+  src-8afb45cbf7:
+    url: https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 大麦去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\.
+  requires-body: true
+  timeout: 10
+  argument: '[{{arg.hide_home_hotitem}},{{arg.hide_home_hotshow}},{{arg.hide_home_movie_coming}}]'
+  source: src-8afb45cbf7
+- id: mod-2
+  name: 大麦更新提示
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.emas\.publish\.update\.get\/
+  requires-body: true
+  timeout: 10
+  argument: '[{{arg.hide_home_hotitem}},{{arg.hide_home_hotshow}},{{arg.hide_home_movie_coming}}]'
+  source: src-8afb45cbf7
+- id: mod-3
+  name: 大麦电影广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.film\.
+  requires-body: true
+  timeout: 10
+  argument: '[{{arg.hide_home_hotitem}},{{arg.hide_home_hotshow}},{{arg.hide_home_movie_coming}}]'
+  source: src-8afb45cbf7
+header-rewrites:
+- match: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/
+  phase: request
+  op: replace
+  name: Accept-Encoding
+  value: gzip
+- match: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/
+  phase: request
+  op: del
+  name: available-dictionary
+- match: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/
+  phase: request
+  op: del
+  name: Available-Dictionary
+- match: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/
+  phase: request
+  op: del
+  name: x-zstd
+- match: ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/
+  phase: request
+  op: del
+  name: X-Zstd

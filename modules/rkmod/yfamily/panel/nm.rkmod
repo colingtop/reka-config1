@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/nm.sgmodule
+# Source: https://yfamilys.com/sgmodule/nm.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-nm
+  name:
+    zh-Hans: 网易云热歌榜
+  description: 网易云热歌榜面板。将想要显示的条目数量填入songCount=，例：songCount=10。不填默认展示前8条
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-430ff2b558:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/nm.js
+    interval: 86400
+scripts:
+- id: nm
+  name: nm
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=headphones&color=#e20000&songCount=
+  source: src-430ff2b558
+panels:
+- id: nm
+  title: 网易云热歌榜
+  content: ''
+  interval: 600
+  script: nm

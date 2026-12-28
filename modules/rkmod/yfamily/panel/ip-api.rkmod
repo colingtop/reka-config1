@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/ip-api.sgmodule
+# Source: https://yfamilys.com/sgmodule/ip-api.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-ip-api
+  name:
+    zh-Hans: IP信息
+  description: IP信息面板
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-bf6678849d:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/ip-api.js
+    interval: 86400
+scripts:
+- id: ip
+  name: IP信息
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=mappin.and.ellipse&color=#f50505
+  source: src-bf6678849d
+panels:
+- id: ip
+  title: IP信息
+  content: ''
+  interval: 600
+  script: ip

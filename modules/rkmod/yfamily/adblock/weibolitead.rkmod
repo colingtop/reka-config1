@@ -1,0 +1,79 @@
+# Converted to reka .rkmod from yfamily sgmodule/weibolitead.module
+# Source: https://yfamilys.com/sgmodule/weibolitead.module (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-weibolitead
+  name:
+    zh-Hans: 微博轻享版去广告
+  description: 微博轻享版（原国际版）去广告
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*api.weibo*'
+  - sdkapp.uve.weibo.com
+http-rewrites:
+- match: ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php
+  action: reject
+  response: error
+- match: ^ttps?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*user&a=get_searching_info
+  action: reject
+  response: error
+- match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*feed&a=search_topic
+  action: reject
+  response: error
+- match: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*ads
+  action: reject
+  response: error
+map-local:
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/page\/get_search_suggest
+  data-type: text
+  data: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/reject-dict.json
+script-sources:
+  src-8692180091:
+    url: https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/weibo_json.js
+    interval: 86400
+scripts:
+- id: tab-tab
+  name: 微博国际版_推荐tab|热门tab
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses\/unread_hot_timeline
+  requires-body: true
+  source: src-8692180091
+- id: tab
+  name: 微博国际版_关注tab去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses\/friends_timeline
+  requires-body: true
+  source: src-8692180091
+- id: tab-2
+  name: 微博国际版_趋势tab
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/cardlist
+  requires-body: true
+  source: src-8692180091
+- id: tab-3
+  name: 微博国际版_趋势tab去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*feed&a=trends
+  requires-body: true
+  source: src-8692180091

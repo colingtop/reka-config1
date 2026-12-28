@@ -1,0 +1,348 @@
+# Converted to reka .rkmod from xingjiu29/Zhihu Zhihu.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V11.20.0 clients=loon,surge,qx dedup=同名重复 (知乎净化(moli-x)+知乎去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-zhihu
+  name:
+    zh-Hans: 知乎去广告
+  description: 移除开屏/首页Banner/信息流/搜索/回答等全场景广告 支持插件开关及App内「首页/我的页-侧边栏-Zhihu」控制隐藏/恢复60项细分开关
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Zhihu
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  homeClub:
+    type: bool
+    default: true
+    label: 首页-活动Tab(CLUB)
+  homeFollow:
+    type: bool
+    default: false
+    label: 首页-关注Tab
+  homeHot:
+    type: bool
+    default: true
+    label: 首页-热榜Tab
+  hotWatching:
+    type: bool
+    default: true
+    label: 热榜-底部大家都在看
+  homeAudio:
+    type: bool
+    default: true
+    label: 首页-右上角听
+  homeBubble:
+    type: bool
+    default: true
+    label: 首页-底部悬浮气泡
+  homeSbRing:
+    type: bool
+    default: false
+    label: 首页侧边栏-常逛圈子
+  sPreset:
+    type: bool
+    default: true
+    label: 搜索-搜索框预设热词
+  sGuess:
+    type: bool
+    default: true
+    label: 搜索-猜你想搜
+  sHot:
+    type: bool
+    default: true
+    label: 搜索-大家都在搜
+  sAI:
+    type: bool
+    default: true
+    label: 搜索-AI搜索Tab与卡片
+  sVoiceHold:
+    type: bool
+    default: true
+    label: 搜索-按住提问
+  sVoiceBar:
+    type: bool
+    default: true
+    label: 搜索-继续提问或按住说话
+  sRelSearch:
+    type: bool
+    default: true
+    label: 搜索-搜索结果相关搜索
+  sAlsoSearch:
+    type: bool
+    default: true
+    label: 搜索-大家还搜了
+  sRelAnswer:
+    type: bool
+    default: true
+    label: 搜索-回答流相关搜索
+  flContact:
+    type: bool
+    default: true
+    label: 关注-通讯录朋友横幅
+  flRecFollow:
+    type: bool
+    default: true
+    label: 关注-推荐关注列表
+  flRecFeed:
+    type: bool
+    default: true
+    label: 关注-为你推荐
+  ansClub:
+    type: bool
+    default: true
+    label: 回答-相关圈子
+  ansSearch:
+    type: bool
+    default: true
+    label: 回答-底部搜索词
+  ansFloatSearch:
+    type: bool
+    default: true
+    label: 回答-右下角悬浮搜索词
+  ansGift:
+    type: bool
+    default: true
+    label: 回答-送礼物
+  ansCol:
+    type: bool
+    default: true
+    label: 回答-内容所属专栏
+  ansHotCmt:
+    type: bool
+    default: true
+    label: 回答-底部悬浮热评
+  ansAudio:
+    type: bool
+    default: true
+    label: 回答-语音听过条
+  ansAISummary:
+    type: bool
+    default: true
+    label: 回答-AI总结与划重点
+  ansNext:
+    type: bool
+    default: true
+    label: 回答-其他问题与推荐文章
+  ansNextAll:
+    type: bool
+    default: false
+    label: 回答-隐藏下方全部回答与推荐
+  pinSearch:
+    type: bool
+    default: true
+    label: 想法-底部搜索词
+  pinRelRec:
+    type: bool
+    default: true
+    label: 内容-底部相关推荐
+  cmtDiscuss:
+    type: bool
+    default: true
+    label: 评论-大家在讨论
+  cmtAuthor:
+    type: bool
+    default: true
+    label: 评论-作者关注卡
+  cmtSurvey:
+    type: bool
+    default: true
+    label: 评论-评论氛围调查
+  mcSvip:
+    type: bool
+    default: true
+    label: 我的-开通盐选会员卡
+  mcKvip:
+    type: bool
+    default: true
+    label: 我的-开通知识会员卡
+  mcRecent:
+    type: bool
+    default: true
+    label: 我的-横滑卡最近浏览
+  mcBookshelf:
+    type: bool
+    default: true
+    label: 我的-横滑卡我的书架
+  mcGalaxy:
+    type: bool
+    default: true
+    label: 我的-横滑卡社交星系
+  mcRing:
+    type: bool
+    default: true
+    label: 我的-横滑卡圈子广场
+  mineInsp:
+    type: bool
+    default: true
+    label: 我的-灵感Tab
+  mineCreate:
+    type: bool
+    default: false
+    label: 我的-创作Tab
+  mineComment:
+    type: bool
+    default: false
+    label: 我的-评论Tab
+  mineVote:
+    type: bool
+    default: false
+    label: 我的-赞同Tab
+  mineFav:
+    type: bool
+    default: false
+    label: 我的-收藏Tab
+  mineFollow:
+    type: bool
+    default: false
+    label: 我的-关注Tab
+  sbChallenge:
+    type: bool
+    default: true
+    label: 侧边栏-打卡挑战
+  sbCreator:
+    type: bool
+    default: true
+    label: 侧边栏-创作中心
+  sbShelf:
+    type: bool
+    default: true
+    label: 侧边栏-我的书架
+  sbWallet:
+    type: bool
+    default: true
+    label: 侧边栏-我的钱包
+  sbCourse:
+    type: bool
+    default: true
+    label: 侧边栏-我的课程
+  sbYanxuan:
+    type: bool
+    default: true
+    label: 侧边栏-盐言作者助手
+  sbCoupon:
+    type: bool
+    default: true
+    label: 侧边栏-超赞包
+  sbMall:
+    type: bool
+    default: true
+    label: 侧边栏-商城
+  sbVipGift:
+    type: bool
+    default: true
+    label: 侧边栏-会员好礼
+  sbConsult:
+    type: bool
+    default: true
+    label: 侧边栏-付费咨询
+  sbAIWorks:
+    type: bool
+    default: true
+    label: 侧边栏-AI Works
+  sbYearly:
+    type: bool
+    default: true
+    label: 侧边栏-年度盘点
+  sbCoin:
+    type: bool
+    default: true
+    label: 侧边栏-金币中心
+  sbCloud:
+    type: bool
+    default: true
+    label: 侧边栏-云空间
+mitm:
+  hostnames:
+  - api.zhihu.com
+  - billboard-er.zhihu.com
+  - m-cloud.zhihu.com
+  - page-info.zhihu.com
+  - www.zhihu.com
+rules:
+- DOMAIN,sugar.zhihu.com,REJECT
+script-sources:
+  src-d712baada5:
+    url: https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 知乎开关面板
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/www\.zhihu\.com\/zhihu-clean-settings
+  argument: homeClub={{arg.homeClub}}&homeFollow={{arg.homeFollow}}&homeHot={{arg.homeHot}}&hotWatching={{arg.hotWatching}}&homeAudio={{arg.homeAudio}}&homeBubble={{arg.homeBubble}}&homeSbRing={{arg.homeSbRing}}&sPreset={{arg.sPreset}}&sGuess={{arg.sGuess}}&sHot={{arg.sHot}}&sAI={{arg.sAI}}&sVoiceHold={{arg.sVoiceHold}}&sVoiceBar={{arg.sVoiceBar}}&sRelSearch={{arg.sRelSearch}}&sAlsoSearch={{arg.sAlsoSearch}}&sRelAnswer={{arg.sRelAnswer}}&flContact={{arg.flContact}}&flRecFollow={{arg.flRecFollow}}&flRecFeed={{arg.flRecFeed}}&ansClub={{arg.ansClub}}&ansSearch={{arg.ansSearch}}&ansFloatSearch={{arg.ansFloatSearch}}&ansGift={{arg.ansGift}}&ansCol={{arg.ansCol}}&ansHotCmt={{arg.ansHotCmt}}&ansAudio={{arg.ansAudio}}&ansAISummary={{arg.ansAISummary}}&ansNext={{arg.ansNext}}&ansNextAll={{arg.ansNextAll}}&pinSearch={{arg.pinSearch}}&pinRelRec={{arg.pinRelRec}}&cmtDiscuss={{arg.cmtDiscuss}}&cmtAuthor={{arg.cmtAuthor}}&cmtSurvey={{arg.cmtSurvey}}&mcSvip={{arg.mcSvip}}&mcKvip={{arg.mcKvip}}&mcRecent={{arg.mcRecent}}&mcBookshelf={{arg.mcBookshelf}}&mcGalaxy={{arg.mcGalaxy}}&mcRing={{arg.mcRing}}&mineInsp={{arg.mineInsp}}&mineCreate={{arg.mineCreate}}&mineComment={{arg.mineComment}}&mineVote={{arg.mineVote}}&mineFav={{arg.mineFav}}&mineFollow={{arg.mineFollow}}&sbChallenge={{arg.sbChallenge}}&sbCreator={{arg.sbCreator}}&sbShelf={{arg.sbShelf}}&sbWallet={{arg.sbWallet}}&sbCourse={{arg.sbCourse}}&sbYanxuan={{arg.sbYanxuan}}&sbCoupon={{arg.sbCoupon}}&sbMall={{arg.sbMall}}&sbVipGift={{arg.sbVipGift}}&sbConsult={{arg.sbConsult}}&sbAIWorks={{arg.sbAIWorks}}&sbYearly={{arg.sbYearly}}&sbCoin={{arg.sbCoin}}&sbCloud={{arg.sbCloud}}
+  source: src-d712baada5
+- id: mod-2
+  name: 知乎侧边栏响应
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/api\.zhihu\.com\/people\/sidebar_card(\?|$)
+  argument: sbChallenge={{arg.sbChallenge}}&sbCreator={{arg.sbCreator}}&sbShelf={{arg.sbShelf}}&sbWallet={{arg.sbWallet}}&sbCourse={{arg.sbCourse}}&sbYanxuan={{arg.sbYanxuan}}&sbCoupon={{arg.sbCoupon}}&sbMall={{arg.sbMall}}&sbVipGift={{arg.sbVipGift}}&sbConsult={{arg.sbConsult}}&sbAIWorks={{arg.sbAIWorks}}&sbYearly={{arg.sbYearly}}&sbCoin={{arg.sbCoin}}&sbCloud={{arg.sbCloud}}
+  source: src-d712baada5
+- id: mod-3
+  name: 知乎去广告与搜索
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/(api|page-info|www|billboard-er)\.zhihu\.com\/(content-distribution-core\/bubble\/common\/show|commercial_api\/(launch_v2|real_time_launch_v2|real_time_second_floor_v2|real_time_pull_refresh_v2|app_float_layer|search_eggs|reward_video|sdk\/prefetch|banners_v3\/[^\/\?]+|(answer|article|question|pin)\/\d+\/[^\/\?]+)|ad-style-service\/request|me\/guides|guide_center\/strategy|slytherin\/(plus_panel_v2|scene\/coupon_countdown|scenes\/material)|event-center\/recommend\/window|content-promotion\/super-coupon\/remind|members\/[^\/]+\/medal_windows|unlimited\/go\/my_card\/all|related_recommend\/feed\/waterfall|(v\d+\/)?topstory\/hot-lists?\/everyone-seeing|rhea\/qa_ad_card\/.+|(?:api\/v\d+\/)?brand\/questions?\/\d+\/(?:activity\/.+|card|brand_info)|brand\/question\/lottery\/answer\/\d+\/info|api\/v1\/(?:blue_page\/(?:superquestion\/\d+\/answer\/\d+\/coupon|blue_box(?:\/.+)?)|coin_center\/client\/content_config)|api\/v4\/(answers|articles|pins)\/\d+\/recommendations|api\/v4\/(answers|articles)\/\d+\/included-column|api\/v4\/search\/related_queries\/(answer|article|pin)\/\d+|api\/v4\/crm\/(answer|article|question|pin)\/\d+\/advisor_cards|api\/v4\/creator\/people\/[^\/]+\/promotion|search\/(preset_words|recommend_query\/v2(\/tabs)?|hot_search))(\?|$)
+  argument: homeBubble={{arg.homeBubble}}&hotWatching={{arg.hotWatching}}&sPreset={{arg.sPreset}}&sGuess={{arg.sGuess}}&sHot={{arg.sHot}}&mcSvip={{arg.mcSvip}}&mcKvip={{arg.mcKvip}}&pinRelRec={{arg.pinRelRec}}&ansSearch={{arg.ansSearch}}&ansCol={{arg.ansCol}}
+  source: src-d712baada5
+- id: mod-4
+  name: 知乎首页侧边栏
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api\.zhihu\.com\/unify-consumption\/convenient_entrance_panel(\?|$)
+  requires-body: true
+  argument: homeSbRing={{arg.homeSbRing}}
+  source: src-d712baada5
+- id: mod-5
+  name: 知乎实验配置
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api\.zhihu\.com\/lab\/api\/config(\?|$)
+  requires-body: true
+  binary-body-mode: true
+  argument: sAI={{arg.sAI}}&sVoiceHold={{arg.sVoiceHold}}&sVoiceBar={{arg.sVoiceBar}}&flRecFeed={{arg.flRecFeed}}&ansAISummary={{arg.ansAISummary}}
+  source: src-d712baada5
+- id: mod-6
+  name: 知乎云端配置
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all(\?|$)
+  requires-body: true
+  argument: homeAudio={{arg.homeAudio}}&sPreset={{arg.sPreset}}&sGuess={{arg.sGuess}}&sHot={{arg.sHot}}&sAI={{arg.sAI}}&sVoiceBar={{arg.sVoiceBar}}&ansGift={{arg.ansGift}}&ansHotCmt={{arg.ansHotCmt}}&ansAISummary={{arg.ansAISummary}}
+  source: src-d712baada5
+- id: mod-7
+  name: 知乎我的页面
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api\.zhihu\.com\/(unlimited\/go\/my_card\/all|people\/[^\/]+\/profile(\/tab)?)(\?|$)
+  requires-body: true
+  argument: mcSvip={{arg.mcSvip}}&mcKvip={{arg.mcKvip}}&mcRecent={{arg.mcRecent}}&mcBookshelf={{arg.mcBookshelf}}&mcGalaxy={{arg.mcGalaxy}}&mcRing={{arg.mcRing}}&mineInsp={{arg.mineInsp}}&mineCreate={{arg.mineCreate}}&mineComment={{arg.mineComment}}&mineVote={{arg.mineVote}}&mineFav={{arg.mineFav}}&mineFollow={{arg.mineFollow}}
+  source: src-d712baada5
+- id: mod-8
+  name: 知乎内容净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(api|page-info|www|billboard-er)\.zhihu\.com\/((v\d+\/)?topstory\/(recommend|hot-lists?\/[^\/\?]+)|root\/tab\/v2|search\/tabs|api\/v4\/search\/clicked_recommendation|search_v3|moments\/contacts|moments_v3|(v4\/)?questions\/\d+\/(feeds|answers)|v5\.1\/topics\/\d+\/feeds\/[^\/\?]+|rings\/v1\/\d+\/feeds\/[^\/\?]+|(answers|articles|pins)\/v2\/\d+|appview\/v2\/(answer|article)\/\d+|(simple-)?next-render|comment_v5\/[^\/]+\/\d+\/(list-headers|root_comment))(\?|$)
+  requires-body: true
+  argument: homeClub={{arg.homeClub}}&homeFollow={{arg.homeFollow}}&homeHot={{arg.homeHot}}&hotWatching={{arg.hotWatching}}&sAI={{arg.sAI}}&sRelSearch={{arg.sRelSearch}}&sAlsoSearch={{arg.sAlsoSearch}}&sRelAnswer={{arg.sRelAnswer}}&flContact={{arg.flContact}}&flRecFollow={{arg.flRecFollow}}&flRecFeed={{arg.flRecFeed}}&ansClub={{arg.ansClub}}&ansSearch={{arg.ansSearch}}&ansFloatSearch={{arg.ansFloatSearch}}&ansGift={{arg.ansGift}}&ansCol={{arg.ansCol}}&ansHotCmt={{arg.ansHotCmt}}&ansAudio={{arg.ansAudio}}&ansAISummary={{arg.ansAISummary}}&ansNext={{arg.ansNext}}&ansNextAll={{arg.ansNextAll}}&pinSearch={{arg.pinSearch}}&cmtDiscuss={{arg.cmtDiscuss}}&cmtAuthor={{arg.cmtAuthor}}&cmtSurvey={{arg.cmtSurvey}}
+  source: src-d712baada5

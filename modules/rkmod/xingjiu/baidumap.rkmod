@@ -1,0 +1,207 @@
+# Converted to reka .rkmod from xingjiu29/BaiduMap BaiduMap.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V22.4.0 clients=loon,surge,qx dedup=同名重复 (百度地图(fmz200)+百度地图去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-baidumap
+  name:
+    zh-Hans: 百度地图去广告
+  description: 移除开屏广告、首页横幅广告、底栏「出行问想想」、底栏「打车」、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 15 个独立开关 关闭即可恢复
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/BaiduMap
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  tab_hide_ai:
+    type: bool
+    default: true
+    label: 底栏-隐藏出行问想想
+  tab_hide_taxi:
+    type: bool
+    default: true
+    label: 底栏-隐藏打车
+  home_hide_feed:
+    type: bool
+    default: true
+    label: 首页-隐藏推荐与内容精选
+  home_hide_ai_trip:
+    type: bool
+    default: true
+    label: 首页-隐藏AI此刻出行卡
+  search_hide_hotword:
+    type: bool
+    default: true
+    label: 搜索-隐藏搜索框热词
+  search_hide_hotrank:
+    type: bool
+    default: true
+    label: 搜索-隐藏热度飙升榜
+  search_hide_ai:
+    type: bool
+    default: true
+    label: 搜索-隐藏AI模式与问一问
+  search_hide_xiaodu:
+    type: bool
+    default: true
+    label: 搜索-隐藏小度想想浮标
+  poi_hide_ask_ai:
+    type: bool
+    default: true
+    label: 详情页-隐藏问一问AI
+  poi_hide_ai_search:
+    type: bool
+    default: true
+    label: 详情页-隐藏AI你可能想搜
+  poi_hide_notes:
+    type: bool
+    default: true
+    label: 详情页-隐藏相关笔记
+  poi_hide_ai_review:
+    type: bool
+    default: true
+    label: 详情页-隐藏AI评价
+  poi_hide_hotel:
+    type: bool
+    default: true
+    label: 详情页-隐藏附近酒店推荐
+  poi_hide_surrounding:
+    type: bool
+    default: true
+    label: 详情页-隐藏周边推荐
+  poi_hide_discover:
+    type: bool
+    default: true
+    label: 详情页-隐藏发现瀑布流
+  route_hide_scenic:
+    type: bool
+    default: true
+    label: 路线-隐藏沿途热门景区
+  mine_hide_ugc:
+    type: bool
+    default: true
+    label: 我的-隐藏全民共建
+mitm:
+  hostnames:
+  - lbsugc.cdn.bcebos.com
+  - map-push.cdn.bcebos.com
+  - navimso.map.baidu.com
+  - newclient.map.baidu.com
+  - yongche.baidu.com
+rules:
+- DOMAIN,httpdns.baidubce.com,REJECT
+- DOMAIN,httpsdns.baidu.com,REJECT
+- AND,((DOMAIN-SUFFIX,map.baidu.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,yongche.baidu.com),(PROTOCOL,QUIC)),REJECT
+- DOMAIN,ecom.map.baidu.com,REJECT
+- DOMAIN,afdconf.baidu.com,REJECT
+- DOMAIN,bz-ipdx.baidu.com,REJECT
+- DOMAIN,integralwall.baidu.com,REJECT
+- DOMAIN,mobads.baidu.com,REJECT
+- DOMAIN,mobads-logs.baidu.com,REJECT
+- DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+- DOMAIN,cpro.baidustatic.com,REJECT
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+- DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+- DOMAIN-SUFFIX,adapi.izuiyou.com,REJECT
+- DOMAIN-SUFFIX,api.htp.hubcloud.com.cn,REJECT
+- DOMAIN-SUFFIX,sdk.beizi.biz,REJECT
+- DOMAIN-SUFFIX,api-htp.beizi.biz,REJECT
+- DOMAIN-SUFFIX,adx-os.anythinktech.com,REJECT
+- DOMAIN-SUFFIX,api.ad.xiaomi.com,REJECT
+- DOMAIN-SUFFIX,sdk.meishu.cn,REJECT
+- DOMAIN-SUFFIX,ad.qumeng.com,REJECT
+- DOMAIN,cpc-service-square.58iclick.com,REJECT
+- DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+- DOMAIN-SUFFIX,api.wangmai.cn,REJECT
+http-rewrites:
+- match: ^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome
+  action: reject
+  response: dict
+- match: ^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend
+  action: reject
+  response: dict
+- match: ^https?:\/\/map-push\.cdn\.bcebos\.com\/0a90a35786360906817193cf161afd00\.png
+  action: reject
+  response: gif
+- match: ^https?:\/\/lbsugc\.cdn\.bcebos\.com\/ad_ops\/
+  action: reject
+  response: gif
+script-sources:
+  src-3770e1f7e8:
+    url: https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js
+    interval: 86400
+scripts:
+- id: baidumap-cm
+  name: BaiduMap CM
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/newclient\.map\.baidu\.com\/client\/crossmarketing\/\?(?:oem|container.yuanfang|container.navi_tab|container.the_first|container.du_card_ugc_talos)
+  requires-body: true
+  binary-body-mode: true
+  timeout: 15
+  argument: tab_hide_ai={{arg.tab_hide_ai}}&tab_hide_taxi={{arg.tab_hide_taxi}}&home_hide_feed={{arg.home_hide_feed}}&home_hide_ai_trip={{arg.home_hide_ai_trip}}&search_hide_hotword={{arg.search_hide_hotword}}&search_hide_hotrank={{arg.search_hide_hotrank}}&search_hide_ai={{arg.search_hide_ai}}&search_hide_xiaodu={{arg.search_hide_xiaodu}}&poi_hide_ask_ai={{arg.poi_hide_ask_ai}}&poi_hide_ai_search={{arg.poi_hide_ai_search}}&poi_hide_notes={{arg.poi_hide_notes}}&poi_hide_ai_review={{arg.poi_hide_ai_review}}&poi_hide_hotel={{arg.poi_hide_hotel}}&poi_hide_surrounding={{arg.poi_hide_surrounding}}&poi_hide_discover={{arg.poi_hide_discover}}&route_hide_scenic={{arg.route_hide_scenic}}&mine_hide_ugc={{arg.mine_hide_ugc}}
+  source: src-3770e1f7e8
+- id: baidumap-suggest
+  name: BaiduMap Suggest
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/newclient\.map\.baidu\.com\/client\/su\?
+  requires-body: true
+  binary-body-mode: true
+  timeout: 15
+  argument: tab_hide_ai={{arg.tab_hide_ai}}&tab_hide_taxi={{arg.tab_hide_taxi}}&home_hide_feed={{arg.home_hide_feed}}&home_hide_ai_trip={{arg.home_hide_ai_trip}}&search_hide_hotword={{arg.search_hide_hotword}}&search_hide_hotrank={{arg.search_hide_hotrank}}&search_hide_ai={{arg.search_hide_ai}}&search_hide_xiaodu={{arg.search_hide_xiaodu}}&poi_hide_ask_ai={{arg.poi_hide_ask_ai}}&poi_hide_ai_search={{arg.poi_hide_ai_search}}&poi_hide_notes={{arg.poi_hide_notes}}&poi_hide_ai_review={{arg.poi_hide_ai_review}}&poi_hide_hotel={{arg.poi_hide_hotel}}&poi_hide_surrounding={{arg.poi_hide_surrounding}}&poi_hide_discover={{arg.poi_hide_discover}}&route_hide_scenic={{arg.route_hide_scenic}}&mine_hide_ugc={{arg.mine_hide_ugc}}
+  source: src-3770e1f7e8
+- id: baidumap-binary
+  name: BaiduMap Binary
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?.*qt=(?:ads|hw|s)(?:&|$)
+  requires-body: true
+  binary-body-mode: true
+  timeout: 15
+  argument: tab_hide_ai={{arg.tab_hide_ai}}&tab_hide_taxi={{arg.tab_hide_taxi}}&home_hide_feed={{arg.home_hide_feed}}&home_hide_ai_trip={{arg.home_hide_ai_trip}}&search_hide_hotword={{arg.search_hide_hotword}}&search_hide_hotrank={{arg.search_hide_hotrank}}&search_hide_ai={{arg.search_hide_ai}}&search_hide_xiaodu={{arg.search_hide_xiaodu}}&poi_hide_ask_ai={{arg.poi_hide_ask_ai}}&poi_hide_ai_search={{arg.poi_hide_ai_search}}&poi_hide_notes={{arg.poi_hide_notes}}&poi_hide_ai_review={{arg.poi_hide_ai_review}}&poi_hide_hotel={{arg.poi_hide_hotel}}&poi_hide_surrounding={{arg.poi_hide_surrounding}}&poi_hide_discover={{arg.poi_hide_discover}}&route_hide_scenic={{arg.route_hide_scenic}}&mine_hide_ugc={{arg.mine_hide_ugc}}
+  source: src-3770e1f7e8
+- id: baidumap-detail
+  name: BaiduMap Detail
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?.*qt=avocado(?:&|$)
+  requires-body: true
+  timeout: 15
+  argument: tab_hide_ai={{arg.tab_hide_ai}}&tab_hide_taxi={{arg.tab_hide_taxi}}&home_hide_feed={{arg.home_hide_feed}}&home_hide_ai_trip={{arg.home_hide_ai_trip}}&search_hide_hotword={{arg.search_hide_hotword}}&search_hide_hotrank={{arg.search_hide_hotrank}}&search_hide_ai={{arg.search_hide_ai}}&search_hide_xiaodu={{arg.search_hide_xiaodu}}&poi_hide_ask_ai={{arg.poi_hide_ask_ai}}&poi_hide_ai_search={{arg.poi_hide_ai_search}}&poi_hide_notes={{arg.poi_hide_notes}}&poi_hide_ai_review={{arg.poi_hide_ai_review}}&poi_hide_hotel={{arg.poi_hide_hotel}}&poi_hide_surrounding={{arg.poi_hide_surrounding}}&poi_hide_discover={{arg.poi_hide_discover}}&route_hide_scenic={{arg.route_hide_scenic}}&mine_hide_ugc={{arg.mine_hide_ugc}}
+  source: src-3770e1f7e8
+- id: baidumap-json
+  name: BaiduMap Json
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/noticebar\/get|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips)
+  requires-body: true
+  timeout: 15
+  argument: tab_hide_ai={{arg.tab_hide_ai}}&tab_hide_taxi={{arg.tab_hide_taxi}}&home_hide_feed={{arg.home_hide_feed}}&home_hide_ai_trip={{arg.home_hide_ai_trip}}&search_hide_hotword={{arg.search_hide_hotword}}&search_hide_hotrank={{arg.search_hide_hotrank}}&search_hide_ai={{arg.search_hide_ai}}&search_hide_xiaodu={{arg.search_hide_xiaodu}}&poi_hide_ask_ai={{arg.poi_hide_ask_ai}}&poi_hide_ai_search={{arg.poi_hide_ai_search}}&poi_hide_notes={{arg.poi_hide_notes}}&poi_hide_ai_review={{arg.poi_hide_ai_review}}&poi_hide_hotel={{arg.poi_hide_hotel}}&poi_hide_surrounding={{arg.poi_hide_surrounding}}&poi_hide_discover={{arg.poi_hide_discover}}&route_hide_scenic={{arg.route_hide_scenic}}&mine_hide_ugc={{arg.mine_hide_ugc}}
+  source: src-3770e1f7e8
+- id: baidumap-ride
+  name: BaiduMap Ride
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(?:yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)|navimso\.map\.baidu\.com\/mso\/scene_engine\/navi_resource)
+  requires-body: true
+  timeout: 15
+  source: src-3770e1f7e8

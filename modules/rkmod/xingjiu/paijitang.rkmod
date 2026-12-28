@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from xingjiu29/Paijitang Paijitang.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Paijitang/main/Paijitang.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V3.51.2 clients=loon dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-paijitang
+  name:
+    zh-Hans: 拍机堂去广告
+  description: 移除开屏/弹窗/浮窗/横幅广告
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Paijitang
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - sjapi-app.aihuishou.com
+  - sjapi-h5.aihuishou.com
+rules:
+- DOMAIN-SUFFIX,bi-log.aihuishou.com,REJECT
+http-rewrites:
+- match: ^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/ad-content\/new
+  action: reject
+  response: dict
+- match: ^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/notice\/content
+  action: reject
+  response: dict
+- match: ^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/detail
+  action: reject
+  response: dict
+- match: ^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/reward-show-detail
+  action: reject
+  response: dict
+- match: ^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/case\/by-appid
+  action: reject
+  response: dict
+body-rewrites:
+- match: ^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home
+  phase: response
+  jq: del(.data.seller, .data.buyer)

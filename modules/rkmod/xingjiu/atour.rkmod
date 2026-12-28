@@ -1,0 +1,95 @@
+# Converted to reka .rkmod from xingjiu29/Atour Atour.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V4.17.0 clients=loon,surge,qx dedup=同App别名 (亚朵开屏(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-atour
+  name:
+    zh-Hans: 亚朵去广告
+  description: 精简首页 精简搜索页 精简我的页 支持自定义首页/我的页/搜索页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Atour
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  newUserGift:
+    type: bool
+    default: true
+    label: 首页-新人礼包
+  homeQuickEntry:
+    type: bool
+    default: true
+    label: 首页-快捷入口
+  homeBrand:
+    type: bool
+    default: true
+    label: 首页-亚朵品牌
+  homeRecommend:
+    type: bool
+    default: true
+    label: 首页-推荐更多
+  homeBottom:
+    type: bool
+    default: true
+    label: 首页-底部入口
+  searchHotArea:
+    type: bool
+    default: true
+    label: 搜索页-热门商圈
+  memberTask:
+    type: bool
+    default: true
+    label: 会员页-任务中心
+  memberRights:
+    type: bool
+    default: true
+    label: 会员页-权益精选
+  memberPointHotel:
+    type: bool
+    default: true
+    label: 会员页-积分换房
+  memberPointMall:
+    type: bool
+    default: true
+    label: 会员页-积分商城
+mitm:
+  hostnames:
+  - api2.yaduo.com
+  - user-gateway.yaduo.com
+script-sources:
+  src-b2363e6f66:
+    url: https://raw.githubusercontent.com/xingjiu29/Atour/refs/heads/main/Atour.js
+    interval: 86400
+scripts:
+- id: atourcleanapi2
+  name: AtourCleanApi2
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/api2\.yaduo\.com\/atourlife\/(activity\/appLaunch|material\/listMaterials|home\/homeUserDataV2|member\/queryMarketingDataV2)(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  argument: newUserGift={{arg.newUserGift}}&memberTask={{arg.memberTask}}&memberRights={{arg.memberRights}}&memberPointHotel={{arg.memberPointHotel}}&memberPointMall={{arg.memberPointMall}}
+  source: src-b2363e6f66
+- id: atourcleangateway
+  name: AtourCleanGateway
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/user-gateway\.yaduo\.com\/api\/hotel\/(home\/resource|home\/recommend|search\/searchPageContent)(\?.*)?$
+  requires-body: true
+  timeout: 10
+  max-size: 0
+  argument: newUserGift={{arg.newUserGift}}&homeQuickEntry={{arg.homeQuickEntry}}&homeBrand={{arg.homeBrand}}&homeRecommend={{arg.homeRecommend}}&homeBottom={{arg.homeBottom}}&searchHotArea={{arg.searchHotArea}}
+  source: src-b2363e6f66

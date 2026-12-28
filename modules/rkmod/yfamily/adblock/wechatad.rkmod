@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from yfamily module/wechatad.module
+# Source: https://yfamilys.com/module/wechatad.module (original author: HotKids; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-wechatad
+  name:
+    zh-Hans: 微信公众号去广告
+  description: 微信公众号去广告
+  version: 1.0.0
+  author: HotKids
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - mp.weixin.qq.com
+script-sources:
+  src-65b2381630:
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/Wechat.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 微信公众号去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad
+  requires-body: true
+  source: src-65b2381630

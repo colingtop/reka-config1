@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from yfamily module/rmrb.module
+# Source: https://yfamilys.com/module/rmrb.module (original author: #!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/rmrb.png; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-rmrb
+  name:
+    zh-Hans: 人民日报去广告
+  description: 人民日报去广告
+  version: 1.0.0
+  author: '#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/rmrb.png'
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - app.peopleapp.com
+script-sources:
+  src-d5549ffa5a:
+    url: https://raw.githubusercontent.com/irenemsIrenes/profiles/master/Quantumult/X/js/people-news.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 人民日报去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/app\.peopleapp\.com\/Api\/\d+\/HomeApi\/getContentList
+  requires-body: true
+  source: src-d5549ffa5a

@@ -1,0 +1,49 @@
+# Converted to reka .rkmod from xingjiu29/foodpanda foodpanda.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/foodpanda/main/foodpanda.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V26.44.0 clients=loon dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-foodpanda
+  name:
+    zh-Hans: foodpanda去广告
+  description: 移除「美食」页横幅/再次訂購/觀看精選/快閃優惠/人氣品牌/人氣餐廳/最低運費/一人餐/不如試新嘢、「生活百貨」页日常必需品/精選內容 以及搜索页人氣品牌与熱門搜尋
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/foodpanda
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.fd-api.com'
+  - global.fd-api.com
+  - hk.fd-api.com
+  - localization.fd-api.com
+  - sg.fd-api.com
+  - static.fd-api.com
+rules:
+- DOMAIN-SUFFIX,dh-adtech.net,REJECT
+- DOMAIN,at-display-as.deliveryhero.io,REJECT
+- DOMAIN-SUFFIX,display-cdn.dh-adtech.net,REJECT
+script-sources:
+  src-29403695ca:
+    url: https://raw.githubusercontent.com/xingjiu29/foodpanda/refs/heads/main/foodpanda.js?v=6
+    interval: 86400
+scripts:
+- id: foodpanda
+  name: foodpanda去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/[a-z]+\.fd-api\.com\/graphql
+  requires-body: true
+  timeout: 30
+  source: src-29403695ca

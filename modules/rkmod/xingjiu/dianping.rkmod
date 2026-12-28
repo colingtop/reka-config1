@@ -1,0 +1,289 @@
+# Converted to reka .rkmod from xingjiu29/Dianping Dianping.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V11.77.3 clients=loon,surge dedup=同名重复 (大众点评(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-dianping
+  name:
+    zh-Hans: 大众点评去广告
+  description: 移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Dianping
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  home_hide_feed:
+    type: bool
+    default: false
+    label: 首页-隐藏信息流瀑布
+  hide_tab_city:
+    type: bool
+    default: false
+    label: 首页-顶栏-城市频道
+  hide_tab_hottopic:
+    type: bool
+    default: true
+    label: 首页-顶栏-热点
+  hide_tab_nearby:
+    type: bool
+    default: true
+    label: 首页-顶栏-附近
+  hide_tab_follow:
+    type: bool
+    default: true
+    label: 首页-顶栏-关注
+  hide_tab_pocket:
+    type: bool
+    default: true
+    label: 首页-顶栏-口袋专辑
+  hide_tab_waimai:
+    type: bool
+    default: true
+    label: 首页-顶栏-品质外卖
+  hide_tab_weekend:
+    type: bool
+    default: true
+    label: 首页-顶栏-周末去哪
+  hide_tab_travel:
+    type: bool
+    default: true
+    label: 首页-顶栏-旅行
+  hide_sidebar_float:
+    type: bool
+    default: true
+    label: 首页-侧边栏小浮窗
+  my_hide_wallet_row:
+    type: bool
+    default: true
+    label: 我的-卡券与钱包行
+  hide_note_center:
+    type: bool
+    default: true
+    label: 我的-笔记达人中心
+  hide_checkin_review_cards:
+    type: bool
+    default: true
+    label: 我的-打卡足迹与评友中心
+  hide_king_meishi:
+    type: bool
+    default: false
+    label: 首页-金刚区-隐藏美食
+  hide_king_xiuxian:
+    type: bool
+    default: false
+    label: 首页-金刚区-隐藏休闲玩乐
+  hide_king_jiudian:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏酒店民宿
+  hide_king_jingdian:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏景点游玩
+  hide_king_waimai:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏美团外卖
+  hide_king_yiliao:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏医疗口腔
+  hide_king_tejia:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏特价团
+  hide_king_shangchang:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏商场购物
+  hide_king_yangche:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏养车用车
+  hide_king_dianying:
+    type: bool
+    default: false
+    label: 首页-金刚区-隐藏电影演出
+  hide_king_shenghuo:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏生活服务
+  hide_king_shangou:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏闪购
+  hide_king_xiaoxiang:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏小象超市
+  hide_king_kanbing:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏看病买药
+  hide_king_lifa:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏男士理发
+  hide_king_anmo:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏按摩足疗
+  hide_king_xiyu:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏洗浴汗蒸
+  hide_king_ktv:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏KTV
+  hide_king_yimei:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏医学美容
+  hide_king_jiuba:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏酒吧
+  hide_king_jianshen:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏游泳健身
+  hide_king_qinzi:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏亲子乐园
+  hide_king_spa:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏美容SPA
+  hide_king_zizhi:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏资质规则
+  hide_king_all:
+    type: bool
+    default: false
+    label: 首页-金刚区-隐藏全部服务
+  hide_king_yuangongcan:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏员工餐
+  hide_king_yuangongchalv:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏员工差旅
+  hide_king_chongwu:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏宠物
+  hide_king_liren:
+    type: bool
+    default: true
+    label: 首页-金刚区-隐藏丽人美发
+mitm:
+  hostnames:
+  - httpdns.meituan.com
+  - httpdnsmultiapi.meituan.com
+  - httpdnsmultiapivip.meituan.com
+  - httpdnsvip.meituan.com
+  - mapi.dianping.com
+rules:
+- DOMAIN,shark-dp.meituan.com,REJECT
+- DOMAIN,shark.dianping.com,REJECT
+- DOMAIN,shark-default.meituan.com,REJECT
+- AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+- AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,mapi.dianping.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- DOMAIN,httpdns.meituan.com,REJECT
+- DOMAIN,httpdnsvip.meituan.com,REJECT
+- DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+- DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
+- DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
+- DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
+- IP-CIDR,202.90.108.68/32,REJECT,no-resolve
+- IP-CIDR,202.90.110.48/32,REJECT,no-resolve
+- IP-CIDR,103.63.160.63/32,REJECT,no-resolve
+- IP-CIDR,101.50.8.36/32,REJECT,no-resolve
+- IP-CIDR,103.63.160.27/32,REJECT,no-resolve
+- IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+- IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+- IP-CIDR,103.37.152.92/32,REJECT,no-resolve
+- IP-CIDR,103.37.152.97/32,REJECT,no-resolve
+- IP-CIDR,103.37.152.224/32,REJECT,no-resolve
+- IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+- IP-CIDR,101.236.69.43/32,REJECT,no-resolve
+- IP-CIDR6,2405:1480:3000:303d::303d/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:3000:3044::3044/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:3000:300f::300f/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:3000:400c::400c/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:3000:303f::303f/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:2000:3::5/128,REJECT,no-resolve
+http-rewrites:
+- match: ^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/
+  action: reject
+  response: error
+- match: ^http:\/\/103\.37\.155\.60\/fetch
+  action: reject
+  response: error
+- match: ^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin
+  action: reject
+  response: error
+- match: ^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/visualpage\/
+  action: reject
+  response: error
+header-rewrites:
+- match: ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin
+  phase: request
+  op: replace
+  name: pragma-compress
+  value: gzip
+- match: ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin
+  phase: request
+  op: del
+  name: zstd-v
+script-sources:
+  src-1b5993de4a:
+    url: https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js
+    interval: 86400
+scripts:
+- id: dianping-purify
+  name: Dianping Purify
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/mapi\.dianping\.com\/mapi\/(?:dphomepage\/(?:homeframe|operationcomponents)|mytabfeedpromote(?:v2)?|getmytabelements(?:v2|v3)?|noble\/mytablifeartistcard|friendship\/mynobleuser|user|searchindexprompt|hotsuggest|searchdirectsuggest|guesslike\/(?:index|oversea)feeds)\.bin
+  requires-body: true
+  binary-body-mode: true
+  timeout: 15
+  argument: home_hide_feed={{arg.home_hide_feed}}&hide_tab_city={{arg.hide_tab_city}}&hide_tab_hottopic={{arg.hide_tab_hottopic}}&hide_tab_nearby={{arg.hide_tab_nearby}}&hide_tab_follow={{arg.hide_tab_follow}}&hide_tab_pocket={{arg.hide_tab_pocket}}&hide_tab_waimai={{arg.hide_tab_waimai}}&hide_tab_weekend={{arg.hide_tab_weekend}}&hide_tab_travel={{arg.hide_tab_travel}}&hide_sidebar_float={{arg.hide_sidebar_float}}&my_hide_wallet_row={{arg.my_hide_wallet_row}}&hide_note_center={{arg.hide_note_center}}&hide_checkin_review_cards={{arg.hide_checkin_review_cards}}
+  source: src-1b5993de4a
+- id: dianping-kingkong
+  name: Dianping KingKong
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin
+  requires-body: true
+  binary-body-mode: true
+  timeout: 15
+  argument: hide_king_meishi={{arg.hide_king_meishi}}&hide_king_xiuxian={{arg.hide_king_xiuxian}}&hide_king_jiudian={{arg.hide_king_jiudian}}&hide_king_jingdian={{arg.hide_king_jingdian}}&hide_king_waimai={{arg.hide_king_waimai}}&hide_king_yiliao={{arg.hide_king_yiliao}}&hide_king_tejia={{arg.hide_king_tejia}}&hide_king_shangchang={{arg.hide_king_shangchang}}&hide_king_yangche={{arg.hide_king_yangche}}&hide_king_dianying={{arg.hide_king_dianying}}&hide_king_shenghuo={{arg.hide_king_shenghuo}}&hide_king_shangou={{arg.hide_king_shangou}}&hide_king_xiaoxiang={{arg.hide_king_xiaoxiang}}&hide_king_kanbing={{arg.hide_king_kanbing}}&hide_king_lifa={{arg.hide_king_lifa}}&hide_king_anmo={{arg.hide_king_anmo}}&hide_king_xiyu={{arg.hide_king_xiyu}}&hide_king_ktv={{arg.hide_king_ktv}}&hide_king_yimei={{arg.hide_king_yimei}}&hide_king_jiuba={{arg.hide_king_jiuba}}&hide_king_jianshen={{arg.hide_king_jianshen}}&hide_king_qinzi={{arg.hide_king_qinzi}}&hide_king_spa={{arg.hide_king_spa}}&hide_king_zizhi={{arg.hide_king_zizhi}}&hide_king_all={{arg.hide_king_all}}&hide_king_yuangongcan={{arg.hide_king_yuangongcan}}&hide_king_yuangongchalv={{arg.hide_king_yuangongchalv}}&hide_king_chongwu={{arg.hide_king_chongwu}}&hide_king_liren={{arg.hide_king_liren}}
+  source: src-1b5993de4a
+- id: dianping-halo
+  name: Dianping Halo
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam
+  requires-body: true
+  timeout: 10
+  source: src-1b5993de4a

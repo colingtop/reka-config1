@@ -1,0 +1,37 @@
+# Converted to reka .rkmod from yfamily module/ppx.module
+# Source: https://yfamilys.com/module/ppx.module (original author: NobyDa; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-ppx
+  name:
+    zh-Hans: 皮皮虾
+  description: 皮皮虾去广告和水印
+  version: 1.0.0
+  author: NobyDa
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.snssdk.com'
+script-sources:
+  src-a6a1acee9a:
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Super.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 皮皮虾去广告和水印
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://.*\.snssdk\.com/bds/(feed/stream|comment/cell_reply|cell/cell_comment|cell/detail|ward/list|user/favorite|user/cell_coment|user/cell_userfeed|user/publish_list)
+  requires-body: true
+  source: src-a6a1acee9a

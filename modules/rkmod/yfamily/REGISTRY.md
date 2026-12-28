@@ -1,0 +1,407 @@
+# yfamily 隔离登记（只登记，不转不装）
+
+Surge 页 424 个模块分类：{'panel': 21, 'other-registry': 45, 'fusion-material': 5, 'unlock-registry': 337, 'adblock': 15, 'signin-registry': 1}。面板+纯去广告已转 `panel/`、`adblock/`；以下隔离登记。
+
+
+## fusion-material（5）
+
+- 去广告融合版 · APP启动页去广告 · APP启动页去广告融合版
+- 去广告融合版ultra · APP启动页去广告ultra · APP启动页去广告融合ultra
+- 去广告融合版ultra max · APP启动页去广告ultra max · APP启动页去广告融合ultra max
+- 去广告融合版ultra+ · APP启动页去广告ultra+ · APP启动页去广告融合ultra+
+- 去广告轻量版 · APP启动页去广告lite · APP启动页去广告轻量版
+
+## unlock-registry（337）
+
+- 1blocker · 1blocker · 1blocker会员解锁
+- 7分钟HIIT运动 · 7分钟HIIT运动 · 7分钟HIIT运动解锁会员
+- 7动 · 7动 · 7动解锁会员
+- AI换脸秀 · AI换脸秀 · AI换脸秀会员解锁
+- APTV · APTV · APTV解锁会员
+- AdGuard · AdGuard · AdGuard 美区 解锁会员
+- Agenda · Agenda · Agenda解锁会员
+- Art Widget · Art Widget · Art Widget解锁
+- Beelinguapp · Beelinguapp · Beelinguapp解锁会员
+- CEO周课 · CEO周课 · CEO周课解锁
+- CUBOX · Cubox · Cubox解锁
+- Calm解锁 · Calm解锁限制 · Calm解锁限制
+- Clica · Clica · Clica解锁
+- Craft · Craft · Craft解锁会员
+- Currency · Currency · Currency解锁
+- DVD相机 · DVD相机 · DVD相机解锁
+- Day One · Day One · Day One解锁会员
+- Documents · Documents · Documents解锁会员
+- Dofm · Dofm · Dofm解锁
+- Drafts · Drafts · Drafts解锁会员
+- EFEKT美易 · EFEKT美易 · EFEKT美易解锁会员
+- Ego Reader · Ego Reader · Ego Reader解锁会员
+- Emote · Emote · Emote解锁会员
+- Endel · Endel · Endel解锁会员
+- Faintv · FainTV · FainTV解锁会员去广告
+- Fileball · Fileball · Fileball会员
+- FitnessView · FitnessView · FitnessView解锁会员
+- Flomo · Flomo · Flomo解锁会员
+- Flowkey钢琴 · Flowkey钢琴 · Flowkey钢琴解锁
+- FoMz · FoMz · FoMz解锁会员
+- GUGA一超级白板 · GUGA一超级白板 · GUGA一超级白板解锁
+- HTTPS抓包 · Https抓包 · https抓包解锁订阅
+- Happy:Days · Happy:Days · Happy:Days解锁会员
+- Keep · Keep · Keep解锁会员
+- Koan 提问日记 · Koan 提问日记 · Koan 提问日记解锁
+- Lifeviewer · Lifeviewer · Lifeviewer解锁会员
+- Lingokids · Lingokids · Lingokids解锁会员
+- MEMRISE · Memrise · Memrise解锁会员
+- MOJi辞書 · MOJi辞書 · MOJi辞書解锁
+- Mondly · Mondly · Mondly解锁会员
+- MoneyThings · MoneyThings · MoneyThings解锁会员
+- Motivation · Motivation · Motivation解锁会员
+- Now冥想 · now冥想会员 · now冥想会员
+- OneTodo · OneTodo · OneTodo解锁
+- PDF Viewer · PDF Viewer · PDF Viewer解锁会员
+- Panda小组件 · Panda widget · Panda桌面小组件解锁
+- Percento · Percento · Percento解锁会员
+- PhotoRoom · PhotoRoom · PhotoRoom解锁
+- Pixelance · Pixelance · Pixelance解锁会员
+- Planny · Planny · Planny会员解锁
+- PrettyUp · PrettyUp · PrettyUp视频美化解锁
+- Relens · Relens大光圈单反相机 · Relens大光圈单反相机解锁会员
+- Retake · Retake · Retake解锁会员
+- SODA相机 · SODA相机 · SODA相机解锁
+- SSA丝社 · SSA丝社 · SSA丝社解锁会员
+- Silimini · Silimini · Silimini解锁
+- Smart Al · Smart Al · Smart Al解锁
+- Sorted · Sorted · Sorted日历解锁
+- Spark Mail · Spark Mail · Spark Mail解锁会员
+- Styleart · Styleart · Styleart解锁会员
+- TODO清单 · Todo清单 · Todo清单解锁会员
+- ToonMe卡通头像 · ToonMe卡通头像 · ToonMe卡通头像解锁
+- TouchRetouch · TouchRetouch · TouchRetouch解锁
+- Usage · Usage · Usage解锁会员
+- VCUS · VCUS · VCUS会员解锁
+- VN视频剪辑 · VN视频剪辑 · VN视频剪辑解锁会员
+- Varlens · Varlens · Varlens解锁会员
+- Vivacut · Vivacut · Vivacut解锁会员
+- WPS稻壳会员 · WPS稻壳会员 · 稻壳会员解锁
+- Wake瑜伽 · Wake瑜伽 · Wake瑜伽解锁
+- Watchout · Watchout · Watchout小组件解锁会员
+- Weather Fit · Weather Fit · Weather Fit解锁
+- Wink · Wink · Wink解锁会员
+- You're So Great · You're So Great · You're So Great解锁
+- accuweather解锁 · AccuWeather · AccuWeather解锁会员
+- alarmy · Alarmy Premium · 使命闹钟会员解锁
+- audiomack · AudioMack · AudioMack解锁永久订阅
+- b612相机 · B612咔叽 · B612咔叽会员解锁
+- bazaart · bazaart会员解锁 · bazaart会员解锁
+- bedtime fan · Bedtime Fan · 助眠风扇解锁
+- chic · Chic · chic相机解锁会员
+- collart · Collart · collart解锁会员
+- emmo · Emmo · Emmo解锁会员
+- fabulous · FabulousPremium · FabulousPremium
+- fantastical · Fantastical · Fantastical解锁会员
+- grammarly · Grammarly · Grammarly解锁订阅 subscription.grammarly.com
+- grow · Grow · Grow解锁会员
+- hyperweb · HyperWeb · hyperweb会员解锁
+- iconKiller · icon Killer · icon Killer解锁会员
+- imuseum · IMuseum · IMuseum会员解锁
+- invideo · invideo会员 · invideo会员
+- kika · kika解锁 · kika解锁
+- lUV-万能小组件 · lUV-万能小组件 · lUV-万能小组件解锁
+- lightroom · LightRoom · Adobe LightRoom解锁
+- meistertask · MeisterTask · MeisterTask解锁会员
+- mojo · MOJO会员解锁 · MOJO会员解锁
+- molycam · Molycam · Molycam会员解锁
+- musixmatch · Musixmatch解锁 · Musixmatch解锁
+- myplate · My Plate · My Plate解锁会员
+- nicegram · Nicegram会员 · Nicegram会员
+- notability · Notability Plus · Notability解锁
+- oldroll · OldRoll · OldRoll相机解锁
+- pandora · Pandora订阅管理 · Pandora订阅管理会员
+- peak · Peak · Peak解锁Pro
+- photomath · Photomath · Photomath会员解锁
+- photoshop Express · PhotoshopExpress · PhotoshopExpress解锁高级订阅
+- piccollage · Piccollage解锁 · Piccollage解锁
+- picsart · Picsart · picsart解锁会员
+- pillow · Pillow · Pillow解锁会员
+- pixelcut · Pixelcut解锁 · Pixelcut解锁
+- pocket lists · Pocket Lists · Pocket Lists解锁会员
+- proknockout · proKnockout · proKnockout解锁会员
+- shadowlinkVPN · ShadowLinkVPN解锁会员节点 · ShadowLinkVPN解锁会员节点
+- smallpdf · Smallpdf解锁 · Smallpdf解锁
+- spotify · Spotify Premium · 部分解锁premium,建议重新登录,音质不能设置为超高
+- substore · Sub-Store · 高级订阅管理工具 @Peng-YM
+- tangerine · Tangerine解锁 · Tangerine解锁
+- tenpercent · 10percent解锁 · 10percent解锁
+- tok cam · TOKCAM · TOKCAM解锁永久订阅
+- vista看天下 · Vista看天下 · Vista看天下会员解锁
+- vsco · VSCO · vsco解锁
+- wallcraft · WallCraft · WallCraft解锁永久专业版
+- widgetsmith · Widgetsmith解锁 · Widgetsmith解锁
+- workout for women · WorkoutForWomen解锁 · WorkoutForWomen解锁
+- xmind思维导图 · Xmind思维导图 · 解锁Xmind思维导图订阅到2030年
+- 一万年日记 · 一万年日记 · 一万年日记解锁
+- 一书一课 · 一书一课 · 一书一课解锁会员
+- 一天阅读 · 一天阅读 · 一天阅读解锁
+- 一寸证件照 · 一寸证件照 · 一寸证件照解锁会员
+- 一木记账 · 一木记账 · 一木记账解锁会员
+- 一甜相机 · 一甜相机 · 一甜相机解锁会员
+- 一言 · 一言 · 一言解锁会员
+- 一起欺词 · 一起欺词 · 一起欺词解锁
+- 一键换脸 · 一键换脸 · 一键换脸解锁会员
+- 丁香医考 · 丁香医考 · 丁香医考解锁
+- 七猫小说 · 七猫小说 · 七猫小说解锁
+- 万源阅读 · 万源阅读 · 万源阅读解锁
+- 万能变声器 · 万能变声器解锁 · 万能变声器解锁
+- 不折叠输入法 · 不折叠输入法 · 不折叠输入法解锁
+- 中华日历 · 中华日历 · 中华日历解锁
+- 中华诗词库 · 中华诗词库 · 中华诗词库解锁会员
+- 乃糖小组件 · 乃糖小组件 · 乃糖小组件解锁会员
+- 乐刷短剧 · 乐刷短剧 · 乐刷短剧解锁
+- 九州短剧 · 九州短剧 · 九州短剧解锁
+- 习惯管家 · 习惯管家 · 习惯管家解锁
+- 云听 · 云听 · 云听解锁会员
+- 五年日记本 · 五年日记本 · 五年日记本解锁
+- 亚瑟浏览器 · 亚瑟浏览器 · 亚瑟浏览器解锁
+- 亦飞GIF · 忆飞Gif解锁 · 忆飞Gif解锁
+- 佐糖 · 佐糖 · 佐糖解锁会员
+- 倒放挑战 · 倒放挑战 · 倒放挑战解锁
+- 倒数鸭 · 倒数鸭 · 倒数鸭解锁
+- 傲软PDF编辑 · 傲软PDF编辑 · 傲软PDF编辑解锁会员
+- 傲软投屏 · 傲软投屏 · 傲软投屏解锁会员
+- 儿哥点点 · 儿歌点点 · 儿歌点点会员
+- 元气桌面壁纸 · 元气桌面壁纸 · 元气桌面壁纸解锁
+- 充电助手 · 充电助手 · 充电助手解锁会员
+- 免耽漫画 · 免耽漫画 · 免耽漫画解锁
+- 全民幸福社 · 全民幸福社 · 全民幸福社解锁
+- 减脂食谱 · 减脂食谱 · 减脂食谱解锁
+- 凹凸啦查妆 · 凹凸啦查妆 · 凹凸啦查妆解锁
+- 分贝仪 · 分贝仪 · 分贝仪解锁
+- 医考帮 · 医考帮 · 医考帮解锁
+- 千本笔记 · 千本笔记 · 千本笔记解锁
+- 博商小麦 · 博商小麦 · 博商小麦解锁会员
+- 卡片日记 · 卡片日记 · 卡片日记解锁会员
+- 即刻运动 · Agenda · Agenda解锁会员
+- 古诗词大全 · 古诗词大全 · 古诗词大全解锁会员
+- 句读 · 句读解锁 · 句读解锁
+- 叮叮水印相机 · 叮叮水印相机 · 叮叮水印相机解锁会员
+- 可拍 · 可拍 · 可拍解锁会员
+- 向日葵阅读 · 向日葵阅读 · 向日葵阅读解锁会员
+- 呼吸 小组件 · 呼吸 小组件 · 呼吸 小组件解锁
+- 咖映 · 咖映 · 咖映会员解锁
+- 图图记账 · 图图记账 · 图图记账解锁永久高级版
+- 堆糖 · 堆糖 · 堆糖解锁会员
+- 多漫 · 多漫 · 多漫解锁
+- 大神水印 · 大神水印 · 大神水印解锁
+- 大蓝鲸 · 大蓝鲸 · 大蓝鲸解锁会员
+- 天天豆 · 天天豆 · 天天豆解锁会员
+- 套路键盘 · 套路键盘 · 套路键盘解锁
+- 奶由壁纸 · 奶由壁纸会员 · 奶由壁纸会员
+- 好事发生 · 好事发生 · 好事发生解锁会员
+- 如期 · 如期 · 如期会员解锁
+- 婚礼精选 · 婚礼精选 · 婚礼精选解锁
+- 字体册 · 字体册 · 字体册解锁会员
+- 安心天气 · 安心天气 · 安心天气解锁
+- 小习惯 · 小习惯 · 小习惯解锁会员
+- 小伴龙学数学 · 小伴龙学数学 · 小伴龙学数学解锁
+- 小决定 · 小决定 · 小决定解锁会员
+- 小小优趣 · 小小优趣 · 小小优趣解锁会员
+- 小影 · 小影 · 小影解锁
+- 小熊便签 · 小熊便签 · 小熊便签解锁
+- 小熊录屏 · 小熊录屏 · 小熊录屏解锁
+- 小熊油耗 · 小熊油耗 · 小熊油耗解锁
+- 小组件盒子 · 小组件盒子 · 小组件盒子解锁会员
+- 小鸡专注 · 小鸡专注 · 小鸡专注解锁
+- 小鹦看看 · 小鹦看看 · 小鹦看看解锁
+- 小鹿声文 · 小鹿声文 · 小鹿声文解锁
+- 少年得到 · 少年得到 · 少年得到解锁会员
+- 尽简衣橱 · 尽简衣橱 · 尽简衣橱解锁会员
+- 工地记工 · 工地记工 · 工地记工解锁
+- 幻休 · 幻休 · 幻休解锁会员
+- 幻影相册 · 幻影相册 · 幻影相册VIP
+- 建工计算器 · 建工计算器 · 建工计算器解锁
+- 开心拍 · 开心拍 · 开心拍解锁
+- 录音专业版 · 录音专业版 · 录音专业版解锁
+- 录音机 · 录音机 · 录音机解锁
+- 徕卡水印相机 · 徕卡水印相机 · 徕卡水印相机解锁
+- 得间小说 · 得间小说 · 得间小说解锁
+- 微信听书 · 微信听书 · 微信听书解锁
+- 微信读书免费卡解锁 · 微信读书 · 微信读书无限卡解锁 version:6.0.1/5.4.3
+- 快影 · 快影 · 快影解锁
+- 情侣飞行棋 · 情侣飞行棋 · 情侣飞行棋解锁
+- 慧考智学 · 慧考智学 · 慧考智学解锁
+- 我的番茄 · 我的番茄 · 我的番茄解锁会员
+- 手机扫描仪 · 手机扫描仪 · 手机扫描仪会员解锁
+- 手机通话录音机 · 手机通话录音机 · 手机通话录音机解锁
+- 才士题库 · 才士题库 · 才士题库解锁
+- 扫描全能王 · 扫描全能王 · 解锁扫描全能王
+- 拼图酱 · 拼图酱 · 拼图酱解锁会员
+- 指南针定位 · 指南针定位 · 指南针定位解锁
+- 指尖时光 · 指尖时光解锁 · 指尖时光解锁
+- 指尖笔记 · 指尖笔记 · 指尖笔记解锁会员
+- 搜图神器 · 搜图神器 · 搜图神器解锁会员
+- 故事飞船 · 故事飞船 · 故事飞船解锁
+- 斑马海报 · 斑马海报 · 斑马海报解锁会员
+- 新语听书 · 新语听书 · 新语听书解锁会员
+- 无痕去水印 · 无痕去水印 · 无痕去水印解锁会员
+- 日杂相机 · 日杂相机 · 日杂相机解锁会员
+- 时光序 · 时光序 · 时光序解锁
+- 时光手账 · 时光手账解锁 · 时光手账解锁
+- 易截图2 · 易截图2 · 易截图2解锁
+- 普通话测试 · 普通话测试 · 普通话测试解锁
+- 智能视频抠图 · 智能视频抠图 · 智能视频抠图解锁
+- 有道云笔记 · 有道云笔记 · 有道云笔记VIP
+- 有道词典 · 有道词典 · 有道词典会员解锁
+- 朝暮计划 · 朝暮计划 · 朝暮计划解锁
+- 杂志天下 · 杂志天下 · 杂志天下解锁
+- 来音智能陪练 · 来音智能陪练 · 来音智能陪练解锁
+- 极简日记 · 极简日记 · 极简日记解锁
+- 极简时钟 · 极简时钟 · 极简时钟解锁
+- 极速扫描仪 · 极速扫描仪 · 极速扫描仪解锁会员
+- 查妆妆 · 查妆妆 · 查妆妆解锁
+- 格至日记 · 格志日记 · 格志日记解锁会员
+- 梦剧场 · 梦剧场 · 梦剧场解锁
+- 汇中考 · 汇中考 · 汇中考解锁会员
+- 汉堡儿童故事 · 汉堡儿童故事 · 汉堡儿童故事解锁会员
+- 派客 · 派客 · 派客解锁
+- 海报工厂 · 海报工厂 · 海报工厂解锁会员
+- 海豚儿童英语 · 海豚儿童英语 · 海豚儿童英语解锁
+- 海豚记账本 · 海豚记账本 · 海豚记账本解锁会员
+- 漫画台 · 漫画台lite · 漫画台lite微信小程序解锁
+- 灵敢提词器 · 灵敢提词器 · 灵敢提词器解锁
+- 灵敢足迹 · 灵敢足迹 · 灵敢足迹解锁会员
+- 烘焙小屋 · 烘焙小屋 · 烘焙小屋解锁会员
+- 熊掌记 · 熊掌记 · 熊掌记解锁
+- 熊猫睡眠 · 熊猫睡眠 · 熊猫睡眠解锁
+- 爱企查 · 爱企查 · 爱企查vip
+- 爱提词 · 爱提词 · 爱提词解锁会员
+- 爱美剧 · 爱美剧解锁 · 爱美剧解锁部分功能+去广告
+- 爱证件 · 爱证件 · 爱证件解锁
+- 猫头鹰文件 · 猫头鹰文件 · 猫头鹰文件解锁会员
+- 瑞网微视 · 瑞网微视 · 瑞网微视解锁
+- 瓜瓜龙启蒙 · 瓜瓜龙启蒙 · 瓜瓜龙启蒙解锁
+- 电子请柬制作 · 电子请柬制作 · 电子请柬制作解锁会员
+- 电工计算器 · 电工计算器 · 电工计算器解锁
+- 电视家 · 电视家 · 电视家解锁会员
+- 电音阁DJ解锁 · 电音阁DJ解锁 · 电音阁DJ
+- 画世界 · 画世界 · 画世界解锁
+- 白描 · 白描 · 白描黄金会员
+- 百度文库 · 百度文库 · 解锁文档阅读权限
+- 目标地图 · 目标地图 · 目标地图解锁
+- 看剧学英语 · 看剧学英语 · 看剧学英语解锁
+- 看理想 · 看理想 · 看理想解锁会员
+- 真心话大冒险 · 真心话大冒险 · 真心话大冒险解锁
+- 真题伴侣 · 真题伴侣 · 真题伴侣解锁
+- 知音漫客 · 知音漫客 · 解锁知音漫客付费章节 (需登录)
+- 石墨文档 · 石墨文档 · 石墨文档解锁
+- 私密相册管家 · 私密相册管家 · 私密相册管家解锁会员
+- 站酷高高手 · 站酷高高手 · 站酷高高手解锁
+- 简影 · 简影 · 简影解锁
+- 简易表格 · 简易表格 · 简易表格解锁
+- 简讯 · 简讯 · 简讯解锁会员
+- 米克锁屏 · 米克锁屏 · 米克锁屏解锁会员
+- 精塾国学 · 精塾国学 · 精塾国学解锁会员
+- 纸条 · 纸条 · 纸条年度会员解锁
+- 绘影字幕 · 绘影字幕 · 绘影字幕解锁会员
+- 网易蜗牛读书 · 网易蜗牛读书 · 网易蜗牛读书解锁会员
+- 网速测试大师 · 网速测试大师 · 网速测试大师解锁会员
+- 网速管家 · 网速管家 · 网速管家解锁会员
+- 美篇 · 美篇 · 美篇解锁vip
+- 翻译全能王 · 翻译全能王 · 翻译全能王解锁
+- 色采 · 色采 · 色采解锁会员
+- 莉景天气 · 莉景天气 · 莉景天气解锁会员
+- 蓝基因 · 蓝基因 · 蓝基因解锁
+- 蓝基因 · 蓝基因 · 蓝基因解锁
+- 薄荷健康 · 薄荷健康 · 薄荷健康解锁
+- 薄荷壁纸 · 薄荷壁纸 · 薄荷壁纸解锁
+- 蛋啵 · 蛋啵 · 蛋啵解锁会员
+- 表格大师 · 表格大师 · 表格大师解锁
+- 西窗烛 · 西窗烛 · 西窗烛会员解锁
+- 计算器HD · 计算器HD · 计算器HD解锁会员
+- 记乎 · 记乎 · 记乎解锁
+- 证件照高清版 · 证件照高清版 · 证件照高清版解锁
+- 语文趣配音 · 语文趣配音 · 语文趣配音解锁会员
+- 读书笔记 · 读书笔记 · 读书笔记解锁会员
+- 谜底时钟 · 谜底时钟 · 谜底时钟解锁会员
+- 豌豆清单 · 豌豆清单 · 豌豆清单解锁会员
+- 财新文章解锁 · 财新会员 · 财新会员
+- 超级简历 · 超级简历 · 超级简历解锁
+- 趣拍 · 趣拍 · 趣拍解锁
+- 趣铃 · 趣铃 · 趣铃解锁
+- 趣颜 · 趣颜 · 趣颜解锁
+- 车票票 · 车票票 · 车票票解锁
+- 轻图 · 轻图 · 轻图解锁
+- 迅雷 · 迅雷会员 · 迅雷会员
+- 过期啦 · 过期啦 · 过期啦解锁会员
+- 通话录音 · 通话录音 · 通话录音解锁
+- 配音 · 配音 · 配音解锁会员
+- 配音秀 · 配音秀 · 配音秀解锁会员
+- 酷我音乐 · 酷我音乐会员 · 酷我音乐会员解锁
+- 钱迹 · 钱迹 · 钱迹解锁会员
+- 长相思 · 长相思 · 长相思解锁会员
+- 闪萌表情 · 闪萌表情 · 闪萌表情解锁会员
+- 问真八字 · 问真八字 · 问真八字解锁
+- 阅读记录 · 阅读记录 · 阅读记录解锁
+- 阿布睡前故事 · 阿布睡前故事 · 阿布睡前故事解锁会员
+- 青柠海报 · 青柠海报 · 青柠海报设计解锁
+- 音频剪辑 · 音频剪辑 · 音频剪辑解锁会员
+- 飞鱼计划 · 飞鱼计划 · 飞鱼计划解锁会员
+- 饭橘减肥 · 饭橘减肥 · 饭橘减肥解锁
+- 香哈菜谱大全 · 菜谱大全&香哈菜谱 · 菜谱大全&香哈菜谱解锁会员
+- 香蕉视频 · 香蕉视频 · 解锁观看限制
+- 马卡龙玩图 · 马卡龙玩图 · 马卡龙玩图解锁会员
+- 高级恋爱话术 · 高级恋爱话术 · 高级恋爱话术解锁
+- 黄油相机 · 黄油相机 · 黄油相机解锁会员
+
+## signin-registry（1）
+
+- 阿里云盘签到 · 阿里云盘签到 · 阿里云盘定时签到
+
+## credential-registry（0）
+
+
+## other-registry（45）
+
+- BILI自动地区 · bilibili自动换区 · 哔哩哔哩, 港澳台番剧自动切换地区 & 显示豆瓣评分
+- BOOM · Boom · Boom
+- Background Eraser · 奥软抠图 · 奥软抠图
+- BingAI for Safari · BingAI For Safari · bing ai伪装edge浏览器
+- Four in One · 4 in 1 · 模块插件重写合集
+- NFC门禁卡公交卡 · NFC门禁卡公交卡 · NFC门禁卡公交卡读写神器
+- Spotify歌词翻译 · Spotify歌词翻译 · 自行修改自己的appid和密钥
+- WPS · WPS · WPS
+- YouTube双字幕 · 🍿️ DualSubs: ▶️ YouTube · YouTube字幕增强及双语模块
+- aloha · AlohaVPN浏览器 · AlohaVPN浏览器
+- appraven · Appraven · Appraven
+- bilibili HD · Bili1080P · Bili1080P
+- boxjs · BoxJs · http://boxjs.com
+- colorwidgets · Color桌面小组件 · Color桌面小组件
+- dailyyoga · DailyYoga · DailyYoga
+- darkroom · Darkroom · Darkroom
+- ellabook · ellabook · ellabook
+- emby · EMBY · Emby插件
+- fimo · Fimo · Fimo
+- iScreen · iScreen · iScreen
+- iScreen · iScreen · iScreen
+- ilovepdf · ILovePDF · ILovePDF
+- jibjab · JibJab · JibJab
+- mix-camera · mix相机 · mix相机
+- myfitnesspal · MyFitnessPal · MyFitnessPal
+- polarr · Polarr · Polarr
+- soundcloud · SoundCloudGo+ · SoundCloudGo+
+- symbolab · Symbolab · Symbolab Pro
+- 京东历史价格 · 历史价格 · 京东比价
+- 克拉壁纸 · 克拉壁纸 · 克拉壁纸
+- 多重搜索 · MultiSearch · 多重搜索
+- 奈飞评分+双字幕 · Netflix · netflix双字幕，豆瓣评分
+- 布丁锁屏 · 布丁锁屏 · 布丁锁屏
+- 当燃 · 当燃 · 当燃 - 运动健身饮食卡路里热量管理
+- 彩云天气 · 彩云天气pro · 彩云天气pro
+- 彩云天气通知任务 · 彩云天气 · 自动定位 异常天气预警 实时天气预报
+- 微信阅读积分兑换 · 微信自动阅读 · 微信自动阅读积分兑换
+- 油价提醒 · 油价提醒 · 复制 油价提醒 = type=cron,script-path=https://raw.githubusercontent.com/deezertidal/private/main/oil.js,cronexp="9 9 9 * * ?",
+- 流利说·阅读 · 流利说·阅读 · 流利说·阅读
+- 淘票票评分 · 淘票票评分 · 支付宝内淘票票显示豆瓣评分
+- 生活指数定时提醒 · 生活指数 · 生活指数提醒
+- 百度云倍速 · 百度云加速 · 百度云倍速播放
+- 知乎优化 · Zhihu · 知乎网页显示优化
+- 美图秀秀 · 美图秀秀 · 美图秀秀
+- 起伏 · 起伏 · 起伏

@@ -1,0 +1,2730 @@
+{
+ "source": "https://yfamilys.com",
+ "note": "yfamily 隔离登记：解锁/签到/凭据/融合巨包/其他只登记不转不装；面板+纯去广告已转 rkmod/yfamily/",
+ "counts": {
+  "panel": 21,
+  "other-registry": 45,
+  "fusion-material": 5,
+  "unlock-registry": 337,
+  "adblock": 15,
+  "signin-registry": 1
+ },
+ "entries": [
+  {
+   "label": "去广告融合版",
+   "name": "APP启动页去广告",
+   "desc": "APP启动页去广告融合版",
+   "kind": "fusion-material",
+   "source_url": "https://yfamilys.com/module/startingad.sgmodule"
+  },
+  {
+   "label": "去广告融合版ultra",
+   "name": "APP启动页去广告ultra",
+   "desc": "APP启动页去广告融合ultra",
+   "kind": "fusion-material",
+   "source_url": "https://yfamilys.com/module/adultra.sgmodule"
+  },
+  {
+   "label": "去广告融合版ultra max",
+   "name": "APP启动页去广告ultra max",
+   "desc": "APP启动页去广告融合ultra max",
+   "kind": "fusion-material",
+   "source_url": "https://yfamilys.com/module/adultramax.sgmodule"
+  },
+  {
+   "label": "去广告融合版ultra+",
+   "name": "APP启动页去广告ultra+",
+   "desc": "APP启动页去广告融合ultra+",
+   "kind": "fusion-material",
+   "source_url": "https://yfamilys.com/module/adultraplus.sgmodule"
+  },
+  {
+   "label": "去广告轻量版",
+   "name": "APP启动页去广告lite",
+   "desc": "APP启动页去广告轻量版",
+   "kind": "fusion-material",
+   "source_url": "https://yfamilys.com/module/adlite.sgmodule"
+  },
+  {
+   "label": "BILI自动地区",
+   "name": "bilibili自动换区",
+   "desc": "哔哩哔哩, 港澳台番剧自动切换地区 & 显示豆瓣评分",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/bili-region.module"
+  },
+  {
+   "label": "BOOM",
+   "name": "Boom",
+   "desc": "Boom",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/boom.module"
+  },
+  {
+   "label": "Background Eraser",
+   "name": "奥软抠图",
+   "desc": "奥软抠图",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/aosoft.module"
+  },
+  {
+   "label": "BingAI for Safari",
+   "name": "BingAI For Safari",
+   "desc": "bing ai伪装edge浏览器",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/bfs.module"
+  },
+  {
+   "label": "Four in One",
+   "name": "4 in 1",
+   "desc": "模块插件重写合集",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/4in1.module"
+  },
+  {
+   "label": "NFC门禁卡公交卡",
+   "name": "NFC门禁卡公交卡",
+   "desc": "NFC门禁卡公交卡读写神器",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/nfc.module"
+  },
+  {
+   "label": "Spotify歌词翻译",
+   "name": "Spotify歌词翻译",
+   "desc": "自行修改自己的appid和密钥",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/spotify_lyric.module"
+  },
+  {
+   "label": "WPS",
+   "name": "WPS",
+   "desc": "WPS",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/WPS.module"
+  },
+  {
+   "label": "YouTube双字幕",
+   "name": "🍿️ DualSubs: ▶️ YouTube",
+   "desc": "YouTube字幕增强及双语模块",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/ytbdualsub.module"
+  },
+  {
+   "label": "aloha",
+   "name": "AlohaVPN浏览器",
+   "desc": "AlohaVPN浏览器",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/aloha.module"
+  },
+  {
+   "label": "appraven",
+   "name": "Appraven",
+   "desc": "Appraven",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/appraven.module"
+  },
+  {
+   "label": "bilibili HD",
+   "name": "Bili1080P",
+   "desc": "Bili1080P",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/bili.module"
+  },
+  {
+   "label": "boxjs",
+   "name": "BoxJs",
+   "desc": "http://boxjs.com",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/boxjs.sgmodule"
+  },
+  {
+   "label": "colorwidgets",
+   "name": "Color桌面小组件",
+   "desc": "Color桌面小组件",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/colorwidgets.module"
+  },
+  {
+   "label": "dailyyoga",
+   "name": "DailyYoga",
+   "desc": "DailyYoga",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/dailyyoga.module"
+  },
+  {
+   "label": "darkroom",
+   "name": "Darkroom",
+   "desc": "Darkroom",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/darkroom.module"
+  },
+  {
+   "label": "ellabook",
+   "name": "ellabook",
+   "desc": "ellabook",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/ellabook.module"
+  },
+  {
+   "label": "emby",
+   "name": "EMBY",
+   "desc": "Emby插件",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/emby.sgmodule"
+  },
+  {
+   "label": "fimo",
+   "name": "Fimo",
+   "desc": "Fimo",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/fimo.module"
+  },
+  {
+   "label": "iScreen",
+   "name": "iScreen",
+   "desc": "iScreen",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/iscreen.module"
+  },
+  {
+   "label": "iScreen",
+   "name": "iScreen",
+   "desc": "iScreen",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/iscreen.module"
+  },
+  {
+   "label": "ilovepdf",
+   "name": "ILovePDF",
+   "desc": "ILovePDF",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/ilovepdf.module"
+  },
+  {
+   "label": "jibjab",
+   "name": "JibJab",
+   "desc": "JibJab",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/jibjab.module"
+  },
+  {
+   "label": "mix-camera",
+   "name": "mix相机",
+   "desc": "mix相机",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/mix-camera.module"
+  },
+  {
+   "label": "myfitnesspal",
+   "name": "MyFitnessPal",
+   "desc": "MyFitnessPal",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/myfitnesspal.module"
+  },
+  {
+   "label": "polarr",
+   "name": "Polarr",
+   "desc": "Polarr",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/polarr.module"
+  },
+  {
+   "label": "soundcloud",
+   "name": "SoundCloudGo+",
+   "desc": "SoundCloudGo+",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/soundcloud.module"
+  },
+  {
+   "label": "symbolab",
+   "name": "Symbolab",
+   "desc": "Symbolab Pro",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/symbolab.module"
+  },
+  {
+   "label": "京东历史价格",
+   "name": "历史价格",
+   "desc": "京东比价",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/HistoryPrice.sgmodule"
+  },
+  {
+   "label": "克拉壁纸",
+   "name": "克拉壁纸",
+   "desc": "克拉壁纸",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/clarity.module"
+  },
+  {
+   "label": "多重搜索",
+   "name": "MultiSearch",
+   "desc": "多重搜索",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/multisearch.module"
+  },
+  {
+   "label": "奈飞评分+双字幕",
+   "name": "Netflix",
+   "desc": "netflix双字幕，豆瓣评分",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/netflix_rating.sgmodule"
+  },
+  {
+   "label": "布丁锁屏",
+   "name": "布丁锁屏",
+   "desc": "布丁锁屏",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/bdsp.module"
+  },
+  {
+   "label": "当燃",
+   "name": "当燃",
+   "desc": "当燃 - 运动健身饮食卡路里热量管理",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/dangran.module"
+  },
+  {
+   "label": "彩云天气",
+   "name": "彩云天气pro",
+   "desc": "彩云天气pro",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/caiyun.module"
+  },
+  {
+   "label": "彩云天气通知任务",
+   "name": "彩云天气",
+   "desc": "自动定位 异常天气预警 实时天气预报",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/caiyun_cron.module"
+  },
+  {
+   "label": "微信阅读积分兑换",
+   "name": "微信自动阅读",
+   "desc": "微信自动阅读积分兑换",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/wechatread.module"
+  },
+  {
+   "label": "油价提醒",
+   "name": "油价提醒",
+   "desc": "复制 油价提醒 = type=cron,script-path=https://raw.githubusercontent.com/deezertidal/private/main/oil.js,cronexp=\"9 9 9 * * ?\",",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/oil.module"
+  },
+  {
+   "label": "流利说·阅读",
+   "name": "流利说·阅读",
+   "desc": "流利说·阅读",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/lls.module"
+  },
+  {
+   "label": "淘票票评分",
+   "name": "淘票票评分",
+   "desc": "支付宝内淘票票显示豆瓣评分",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/tpp.module"
+  },
+  {
+   "label": "生活指数定时提醒",
+   "name": "生活指数",
+   "desc": "生活指数提醒",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/lifeindex.module"
+  },
+  {
+   "label": "百度云倍速",
+   "name": "百度云加速",
+   "desc": "百度云倍速播放",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/baiducloud.sgmodule"
+  },
+  {
+   "label": "知乎优化",
+   "name": "Zhihu",
+   "desc": "知乎网页显示优化",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/ZhihuOpt.sgmodule"
+  },
+  {
+   "label": "美图秀秀",
+   "name": "美图秀秀",
+   "desc": "美图秀秀",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/meituxx.module"
+  },
+  {
+   "label": "起伏",
+   "name": "起伏",
+   "desc": "起伏",
+   "kind": "other-registry",
+   "source_url": "https://yfamilys.com/module/qifu.module"
+  },
+  {
+   "label": "阿里云盘签到",
+   "name": "阿里云盘签到",
+   "desc": "阿里云盘定时签到",
+   "kind": "signin-registry",
+   "source_url": "https://yfamilys.com/module/aliyun.module"
+  },
+  {
+   "label": "1blocker",
+   "name": "1blocker",
+   "desc": "1blocker会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/1blocker.module"
+  },
+  {
+   "label": "7分钟HIIT运动",
+   "name": "7分钟HIIT运动",
+   "desc": "7分钟HIIT运动解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/seven.module"
+  },
+  {
+   "label": "7动",
+   "name": "7动",
+   "desc": "7动解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/7dong.module"
+  },
+  {
+   "label": "AI换脸秀",
+   "name": "AI换脸秀",
+   "desc": "AI换脸秀会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ai.module"
+  },
+  {
+   "label": "APTV",
+   "name": "APTV",
+   "desc": "APTV解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/aptv.module"
+  },
+  {
+   "label": "AdGuard",
+   "name": "AdGuard",
+   "desc": "AdGuard 美区 解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/adguard.module"
+  },
+  {
+   "label": "Agenda",
+   "name": "Agenda",
+   "desc": "Agenda解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/agenda.module"
+  },
+  {
+   "label": "Art Widget",
+   "name": "Art Widget",
+   "desc": "Art Widget解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/artwidget.module"
+  },
+  {
+   "label": "Beelinguapp",
+   "name": "Beelinguapp",
+   "desc": "Beelinguapp解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/beelinguapp.module"
+  },
+  {
+   "label": "CEO周课",
+   "name": "CEO周课",
+   "desc": "CEO周课解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ceo.module"
+  },
+  {
+   "label": "CUBOX",
+   "name": "Cubox",
+   "desc": "Cubox解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/cubox.sgmodule"
+  },
+  {
+   "label": "Calm解锁",
+   "name": "Calm解锁限制",
+   "desc": "Calm解锁限制",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/calm.module"
+  },
+  {
+   "label": "Clica",
+   "name": "Clica",
+   "desc": "Clica解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/clica.module"
+  },
+  {
+   "label": "Craft",
+   "name": "Craft",
+   "desc": "Craft解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/craft.module"
+  },
+  {
+   "label": "Currency",
+   "name": "Currency",
+   "desc": "Currency解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/currency.module"
+  },
+  {
+   "label": "DVD相机",
+   "name": "DVD相机",
+   "desc": "DVD相机解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dvd.module"
+  },
+  {
+   "label": "Day One",
+   "name": "Day One",
+   "desc": "Day One解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dayone.module"
+  },
+  {
+   "label": "Documents",
+   "name": "Documents",
+   "desc": "Documents解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/documents.module"
+  },
+  {
+   "label": "Dofm",
+   "name": "Dofm",
+   "desc": "Dofm解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dofm.module"
+  },
+  {
+   "label": "Drafts",
+   "name": "Drafts",
+   "desc": "Drafts解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/drafts.module"
+  },
+  {
+   "label": "EFEKT美易",
+   "name": "EFEKT美易",
+   "desc": "EFEKT美易解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/efekt.module"
+  },
+  {
+   "label": "Ego Reader",
+   "name": "Ego Reader",
+   "desc": "Ego Reader解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ego.module"
+  },
+  {
+   "label": "Emote",
+   "name": "Emote",
+   "desc": "Emote解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/emote.module"
+  },
+  {
+   "label": "Endel",
+   "name": "Endel",
+   "desc": "Endel解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/endel.module"
+  },
+  {
+   "label": "Faintv",
+   "name": "FainTV",
+   "desc": "FainTV解锁会员去广告",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/faintv.module"
+  },
+  {
+   "label": "Fileball",
+   "name": "Fileball",
+   "desc": "Fileball会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fileball.module"
+  },
+  {
+   "label": "FitnessView",
+   "name": "FitnessView",
+   "desc": "FitnessView解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fnv.module"
+  },
+  {
+   "label": "Flomo",
+   "name": "Flomo",
+   "desc": "Flomo解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/flomo.module"
+  },
+  {
+   "label": "Flowkey钢琴",
+   "name": "Flowkey钢琴",
+   "desc": "Flowkey钢琴解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/flowkey.module"
+  },
+  {
+   "label": "FoMz",
+   "name": "FoMz",
+   "desc": "FoMz解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fomz.module"
+  },
+  {
+   "label": "GUGA一超级白板",
+   "name": "GUGA一超级白板",
+   "desc": "GUGA一超级白板解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/guga.module"
+  },
+  {
+   "label": "HTTPS抓包",
+   "name": "Https抓包",
+   "desc": "https抓包解锁订阅",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/https.module"
+  },
+  {
+   "label": "Happy:Days",
+   "name": "Happy:Days",
+   "desc": "Happy:Days解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/happydays.module"
+  },
+  {
+   "label": "Keep",
+   "name": "Keep",
+   "desc": "Keep解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/keep.module"
+  },
+  {
+   "label": "Koan 提问日记",
+   "name": "Koan 提问日记",
+   "desc": "Koan 提问日记解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/koan.module"
+  },
+  {
+   "label": "Lifeviewer",
+   "name": "Lifeviewer",
+   "desc": "Lifeviewer解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lifeviewer.module"
+  },
+  {
+   "label": "Lingokids",
+   "name": "Lingokids",
+   "desc": "Lingokids解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lingokids.module"
+  },
+  {
+   "label": "MEMRISE",
+   "name": "Memrise",
+   "desc": "Memrise解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/memrise.module"
+  },
+  {
+   "label": "MOJi辞書",
+   "name": "MOJi辞書",
+   "desc": "MOJi辞書解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/moji.module"
+  },
+  {
+   "label": "Mondly",
+   "name": "Mondly",
+   "desc": "Mondly解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mondly.module"
+  },
+  {
+   "label": "MoneyThings",
+   "name": "MoneyThings",
+   "desc": "MoneyThings解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/moneythings.module"
+  },
+  {
+   "label": "Motivation",
+   "name": "Motivation",
+   "desc": "Motivation解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/motivation.module"
+  },
+  {
+   "label": "Now冥想",
+   "name": "now冥想会员",
+   "desc": "now冥想会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/now.module"
+  },
+  {
+   "label": "OneTodo",
+   "name": "OneTodo",
+   "desc": "OneTodo解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/onetodo.module"
+  },
+  {
+   "label": "PDF Viewer",
+   "name": "PDF Viewer",
+   "desc": "PDF Viewer解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/pdfviewer.module"
+  },
+  {
+   "label": "Panda小组件",
+   "name": "Panda widget",
+   "desc": "Panda桌面小组件解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/panda.module"
+  },
+  {
+   "label": "Percento",
+   "name": "Percento",
+   "desc": "Percento解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/percento.module"
+  },
+  {
+   "label": "PhotoRoom",
+   "name": "PhotoRoom",
+   "desc": "PhotoRoom解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/photoroom.module"
+  },
+  {
+   "label": "Pixelance",
+   "name": "Pixelance",
+   "desc": "Pixelance解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/pixelance.module"
+  },
+  {
+   "label": "Planny",
+   "name": "Planny",
+   "desc": "Planny会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/planny.module"
+  },
+  {
+   "label": "PrettyUp",
+   "name": "PrettyUp",
+   "desc": "PrettyUp视频美化解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/prettyup.module"
+  },
+  {
+   "label": "Relens",
+   "name": "Relens大光圈单反相机",
+   "desc": "Relens大光圈单反相机解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/relens.module"
+  },
+  {
+   "label": "Retake",
+   "name": "Retake",
+   "desc": "Retake解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/retake.module"
+  },
+  {
+   "label": "SODA相机",
+   "name": "SODA相机",
+   "desc": "SODA相机解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/soda.module"
+  },
+  {
+   "label": "SSA丝社",
+   "name": "SSA丝社",
+   "desc": "SSA丝社解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ssa.module"
+  },
+  {
+   "label": "Silimini",
+   "name": "Silimini",
+   "desc": "Silimini解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/silimini.module"
+  },
+  {
+   "label": "Smart Al",
+   "name": "Smart Al",
+   "desc": "Smart Al解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/smartai.module"
+  },
+  {
+   "label": "Sorted",
+   "name": "Sorted",
+   "desc": "Sorted日历解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sorted.module"
+  },
+  {
+   "label": "Spark Mail",
+   "name": "Spark Mail",
+   "desc": "Spark Mail解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/spark.module"
+  },
+  {
+   "label": "Styleart",
+   "name": "Styleart",
+   "desc": "Styleart解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/styleart.module"
+  },
+  {
+   "label": "TODO清单",
+   "name": "Todo清单",
+   "desc": "Todo清单解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/todo.module"
+  },
+  {
+   "label": "ToonMe卡通头像",
+   "name": "ToonMe卡通头像",
+   "desc": "ToonMe卡通头像解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/toonme.module"
+  },
+  {
+   "label": "TouchRetouch",
+   "name": "TouchRetouch",
+   "desc": "TouchRetouch解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/touchretouch.module"
+  },
+  {
+   "label": "Usage",
+   "name": "Usage",
+   "desc": "Usage解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/usage.module"
+  },
+  {
+   "label": "VCUS",
+   "name": "VCUS",
+   "desc": "VCUS会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/vcus.module"
+  },
+  {
+   "label": "VN视频剪辑",
+   "name": "VN视频剪辑",
+   "desc": "VN视频剪辑解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/vn.module"
+  },
+  {
+   "label": "Varlens",
+   "name": "Varlens",
+   "desc": "Varlens解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/varlens.module"
+  },
+  {
+   "label": "Vivacut",
+   "name": "Vivacut",
+   "desc": "Vivacut解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/vivacut.module"
+  },
+  {
+   "label": "WPS稻壳会员",
+   "name": "WPS稻壳会员",
+   "desc": "稻壳会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/doc.module"
+  },
+  {
+   "label": "Wake瑜伽",
+   "name": "Wake瑜伽",
+   "desc": "Wake瑜伽解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wakeyj.module"
+  },
+  {
+   "label": "Watchout",
+   "name": "Watchout",
+   "desc": "Watchout小组件解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/watchout.module"
+  },
+  {
+   "label": "Weather Fit",
+   "name": "Weather Fit",
+   "desc": "Weather Fit解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/weatherfit.module"
+  },
+  {
+   "label": "Wink",
+   "name": "Wink",
+   "desc": "Wink解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wink.module"
+  },
+  {
+   "label": "You're So Great",
+   "name": "You're So Great",
+   "desc": "You're So Great解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sogreat.module"
+  },
+  {
+   "label": "accuweather解锁",
+   "name": "AccuWeather",
+   "desc": "AccuWeather解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/accu.module"
+  },
+  {
+   "label": "alarmy",
+   "name": "Alarmy Premium",
+   "desc": "使命闹钟会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/alarmy.module"
+  },
+  {
+   "label": "audiomack",
+   "name": "AudioMack",
+   "desc": "AudioMack解锁永久订阅",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/audiomack.module"
+  },
+  {
+   "label": "b612相机",
+   "name": "B612咔叽",
+   "desc": "B612咔叽会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/b612.module"
+  },
+  {
+   "label": "bazaart",
+   "name": "bazaart会员解锁",
+   "desc": "bazaart会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/bazaart.module"
+  },
+  {
+   "label": "bedtime fan",
+   "name": "Bedtime Fan",
+   "desc": "助眠风扇解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/bedtime-fan.module"
+  },
+  {
+   "label": "chic",
+   "name": "Chic",
+   "desc": "chic相机解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/chic.module"
+  },
+  {
+   "label": "collart",
+   "name": "Collart",
+   "desc": "collart解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/collart.module"
+  },
+  {
+   "label": "emmo",
+   "name": "Emmo",
+   "desc": "Emmo解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/emmo.module"
+  },
+  {
+   "label": "fabulous",
+   "name": "FabulousPremium",
+   "desc": "FabulousPremium",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fabulous.module"
+  },
+  {
+   "label": "fantastical",
+   "name": "Fantastical",
+   "desc": "Fantastical解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fantastical.module"
+  },
+  {
+   "label": "grammarly",
+   "name": "Grammarly",
+   "desc": "Grammarly解锁订阅 subscription.grammarly.com",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/grammarly.module"
+  },
+  {
+   "label": "grow",
+   "name": "Grow",
+   "desc": "Grow解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/grow.module"
+  },
+  {
+   "label": "hyperweb",
+   "name": "HyperWeb",
+   "desc": "hyperweb会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hyperweb.module"
+  },
+  {
+   "label": "iconKiller",
+   "name": "icon Killer",
+   "desc": "icon Killer解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/iconkiller.module"
+  },
+  {
+   "label": "imuseum",
+   "name": "IMuseum",
+   "desc": "IMuseum会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/imuseum.module"
+  },
+  {
+   "label": "invideo",
+   "name": "invideo会员",
+   "desc": "invideo会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/invideo.module"
+  },
+  {
+   "label": "kika",
+   "name": "kika解锁",
+   "desc": "kika解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/kika.module"
+  },
+  {
+   "label": "lUV-万能小组件",
+   "name": "lUV-万能小组件",
+   "desc": "lUV-万能小组件解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/luv.module"
+  },
+  {
+   "label": "lightroom",
+   "name": "LightRoom",
+   "desc": "Adobe LightRoom解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lightroom.module"
+  },
+  {
+   "label": "meistertask",
+   "name": "MeisterTask",
+   "desc": "MeisterTask解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/meistertask.module"
+  },
+  {
+   "label": "mojo",
+   "name": "MOJO会员解锁",
+   "desc": "MOJO会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mojo.module"
+  },
+  {
+   "label": "molycam",
+   "name": "Molycam",
+   "desc": "Molycam会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/molycam.module"
+  },
+  {
+   "label": "musixmatch",
+   "name": "Musixmatch解锁",
+   "desc": "Musixmatch解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/musixmatch.module"
+  },
+  {
+   "label": "myplate",
+   "name": "My Plate",
+   "desc": "My Plate解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/myplate.module"
+  },
+  {
+   "label": "nicegram",
+   "name": "Nicegram会员",
+   "desc": "Nicegram会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/nicegram.module"
+  },
+  {
+   "label": "notability",
+   "name": "Notability Plus",
+   "desc": "Notability解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/notability.module"
+  },
+  {
+   "label": "oldroll",
+   "name": "OldRoll",
+   "desc": "OldRoll相机解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/oldroll.module"
+  },
+  {
+   "label": "pandora",
+   "name": "Pandora订阅管理",
+   "desc": "Pandora订阅管理会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/pandora.module"
+  },
+  {
+   "label": "peak",
+   "name": "Peak",
+   "desc": "Peak解锁Pro",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/peak.module"
+  },
+  {
+   "label": "photomath",
+   "name": "Photomath",
+   "desc": "Photomath会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/photomath.module"
+  },
+  {
+   "label": "photoshop Express",
+   "name": "PhotoshopExpress",
+   "desc": "PhotoshopExpress解锁高级订阅",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/photoshop.module"
+  },
+  {
+   "label": "piccollage",
+   "name": "Piccollage解锁",
+   "desc": "Piccollage解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/piccollage.module"
+  },
+  {
+   "label": "picsart",
+   "name": "Picsart",
+   "desc": "picsart解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/picsart.module"
+  },
+  {
+   "label": "pillow",
+   "name": "Pillow",
+   "desc": "Pillow解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/pillow.module"
+  },
+  {
+   "label": "pixelcut",
+   "name": "Pixelcut解锁",
+   "desc": "Pixelcut解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/pixelcut.module"
+  },
+  {
+   "label": "pocket lists",
+   "name": "Pocket Lists",
+   "desc": "Pocket Lists解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/pocketlists.module"
+  },
+  {
+   "label": "proknockout",
+   "name": "proKnockout",
+   "desc": "proKnockout解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/proknockout.module"
+  },
+  {
+   "label": "shadowlinkVPN",
+   "name": "ShadowLinkVPN解锁会员节点",
+   "desc": "ShadowLinkVPN解锁会员节点",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/shadowlinkVPN.module"
+  },
+  {
+   "label": "smallpdf",
+   "name": "Smallpdf解锁",
+   "desc": "Smallpdf解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/smallpdf.module"
+  },
+  {
+   "label": "spotify",
+   "name": "Spotify Premium",
+   "desc": "部分解锁premium,建议重新登录,音质不能设置为超高",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/sgmodule/spotifyVIP.sgmodule"
+  },
+  {
+   "label": "substore",
+   "name": "Sub-Store",
+   "desc": "高级订阅管理工具 @Peng-YM",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/substore.sgmodule"
+  },
+  {
+   "label": "tangerine",
+   "name": "Tangerine解锁",
+   "desc": "Tangerine解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/tangerine.module"
+  },
+  {
+   "label": "tenpercent",
+   "name": "10percent解锁",
+   "desc": "10percent解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/tenpercent.module"
+  },
+  {
+   "label": "tok cam",
+   "name": "TOKCAM",
+   "desc": "TOKCAM解锁永久订阅",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/tokcam.module"
+  },
+  {
+   "label": "vista看天下",
+   "name": "Vista看天下",
+   "desc": "Vista看天下会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/vista.module"
+  },
+  {
+   "label": "vsco",
+   "name": "VSCO",
+   "desc": "vsco解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/vsco.module"
+  },
+  {
+   "label": "wallcraft",
+   "name": "WallCraft",
+   "desc": "WallCraft解锁永久专业版",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wallcraft.module"
+  },
+  {
+   "label": "widgetsmith",
+   "name": "Widgetsmith解锁",
+   "desc": "Widgetsmith解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/widgetsmith.module"
+  },
+  {
+   "label": "workout for women",
+   "name": "WorkoutForWomen解锁",
+   "desc": "WorkoutForWomen解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wfw.module"
+  },
+  {
+   "label": "xmind思维导图",
+   "name": "Xmind思维导图",
+   "desc": "解锁Xmind思维导图订阅到2030年",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xmind.module"
+  },
+  {
+   "label": "一万年日记",
+   "name": "一万年日记",
+   "desc": "一万年日记解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ywnrj.module"
+  },
+  {
+   "label": "一书一课",
+   "name": "一书一课",
+   "desc": "一书一课解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ysyk.module"
+  },
+  {
+   "label": "一天阅读",
+   "name": "一天阅读",
+   "desc": "一天阅读解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ytyd.module"
+  },
+  {
+   "label": "一寸证件照",
+   "name": "一寸证件照",
+   "desc": "一寸证件照解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yczjz.module"
+  },
+  {
+   "label": "一木记账",
+   "name": "一木记账",
+   "desc": "一木记账解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ymjz.module"
+  },
+  {
+   "label": "一甜相机",
+   "name": "一甜相机",
+   "desc": "一甜相机解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yitian.module"
+  },
+  {
+   "label": "一言",
+   "name": "一言",
+   "desc": "一言解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yiyan.module"
+  },
+  {
+   "label": "一起欺词",
+   "name": "一起欺词",
+   "desc": "一起欺词解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yqqc.module"
+  },
+  {
+   "label": "一键换脸",
+   "name": "一键换脸",
+   "desc": "一键换脸解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yjhl.module"
+  },
+  {
+   "label": "丁香医考",
+   "name": "丁香医考",
+   "desc": "丁香医考解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dxyk.module"
+  },
+  {
+   "label": "七猫小说",
+   "name": "七猫小说",
+   "desc": "七猫小说解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qmxs.module"
+  },
+  {
+   "label": "万源阅读",
+   "name": "万源阅读",
+   "desc": "万源阅读解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wnyd.module"
+  },
+  {
+   "label": "万能变声器",
+   "name": "万能变声器解锁",
+   "desc": "万能变声器解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wnbsq.module"
+  },
+  {
+   "label": "不折叠输入法",
+   "name": "不折叠输入法",
+   "desc": "不折叠输入法解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/bzdsrf.module"
+  },
+  {
+   "label": "中华日历",
+   "name": "中华日历",
+   "desc": "中华日历解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zhrl.module"
+  },
+  {
+   "label": "中华诗词库",
+   "name": "中华诗词库",
+   "desc": "中华诗词库解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zhsck.module"
+  },
+  {
+   "label": "乃糖小组件",
+   "name": "乃糖小组件",
+   "desc": "乃糖小组件解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/nt.module"
+  },
+  {
+   "label": "乐刷短剧",
+   "name": "乐刷短剧",
+   "desc": "乐刷短剧解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lsdj.module"
+  },
+  {
+   "label": "九州短剧",
+   "name": "九州短剧",
+   "desc": "九州短剧解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jzdj.module"
+  },
+  {
+   "label": "习惯管家",
+   "name": "习惯管家",
+   "desc": "习惯管家解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xggj.module"
+  },
+  {
+   "label": "云听",
+   "name": "云听",
+   "desc": "云听解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yunting.module"
+  },
+  {
+   "label": "五年日记本",
+   "name": "五年日记本",
+   "desc": "五年日记本解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wnrjb.module"
+  },
+  {
+   "label": "亚瑟浏览器",
+   "name": "亚瑟浏览器",
+   "desc": "亚瑟浏览器解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yase.module"
+  },
+  {
+   "label": "亦飞GIF",
+   "name": "忆飞Gif解锁",
+   "desc": "忆飞Gif解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yifeigif.module"
+  },
+  {
+   "label": "佐糖",
+   "name": "佐糖",
+   "desc": "佐糖解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zt.module"
+  },
+  {
+   "label": "倒放挑战",
+   "name": "倒放挑战",
+   "desc": "倒放挑战解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dftz.module"
+  },
+  {
+   "label": "倒数鸭",
+   "name": "倒数鸭",
+   "desc": "倒数鸭解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dsy.module"
+  },
+  {
+   "label": "傲软PDF编辑",
+   "name": "傲软PDF编辑",
+   "desc": "傲软PDF编辑解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/arpdfbj.module"
+  },
+  {
+   "label": "傲软投屏",
+   "name": "傲软投屏",
+   "desc": "傲软投屏解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/artp.module"
+  },
+  {
+   "label": "儿哥点点",
+   "name": "儿歌点点",
+   "desc": "儿歌点点会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/egdd.module"
+  },
+  {
+   "label": "元气桌面壁纸",
+   "name": "元气桌面壁纸",
+   "desc": "元气桌面壁纸解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yuanqi.module"
+  },
+  {
+   "label": "充电助手",
+   "name": "充电助手",
+   "desc": "充电助手解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/cdzs.module"
+  },
+  {
+   "label": "免耽漫画",
+   "name": "免耽漫画",
+   "desc": "免耽漫画解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mdmanhua.module"
+  },
+  {
+   "label": "全民幸福社",
+   "name": "全民幸福社",
+   "desc": "全民幸福社解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qmxfs.module"
+  },
+  {
+   "label": "减脂食谱",
+   "name": "减脂食谱",
+   "desc": "减脂食谱解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jfsp.module"
+  },
+  {
+   "label": "凹凸啦查妆",
+   "name": "凹凸啦查妆",
+   "desc": "凹凸啦查妆解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/atlcz.module"
+  },
+  {
+   "label": "分贝仪",
+   "name": "分贝仪",
+   "desc": "分贝仪解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fenbeiyi.module"
+  },
+  {
+   "label": "医考帮",
+   "name": "医考帮",
+   "desc": "医考帮解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ykb.module"
+  },
+  {
+   "label": "千本笔记",
+   "name": "千本笔记",
+   "desc": "千本笔记解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qbbj.module"
+  },
+  {
+   "label": "博商小麦",
+   "name": "博商小麦",
+   "desc": "博商小麦解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/bsxm.module"
+  },
+  {
+   "label": "卡片日记",
+   "name": "卡片日记",
+   "desc": "卡片日记解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/kprj.module"
+  },
+  {
+   "label": "即刻运动",
+   "name": "Agenda",
+   "desc": "Agenda解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/agenda.module"
+  },
+  {
+   "label": "古诗词大全",
+   "name": "古诗词大全",
+   "desc": "古诗词大全解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/gscdq.module"
+  },
+  {
+   "label": "句读",
+   "name": "句读解锁",
+   "desc": "句读解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/judou.module"
+  },
+  {
+   "label": "叮叮水印相机",
+   "name": "叮叮水印相机",
+   "desc": "叮叮水印相机解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ddsyxj.module"
+  },
+  {
+   "label": "可拍",
+   "name": "可拍",
+   "desc": "可拍解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/kepai.module"
+  },
+  {
+   "label": "向日葵阅读",
+   "name": "向日葵阅读",
+   "desc": "向日葵阅读解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xrk.module"
+  },
+  {
+   "label": "呼吸 小组件",
+   "name": "呼吸 小组件",
+   "desc": "呼吸 小组件解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hxxzj.module"
+  },
+  {
+   "label": "咖映",
+   "name": "咖映",
+   "desc": "咖映会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ky.module"
+  },
+  {
+   "label": "图图记账",
+   "name": "图图记账",
+   "desc": "图图记账解锁永久高级版",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/tutu.module"
+  },
+  {
+   "label": "堆糖",
+   "name": "堆糖",
+   "desc": "堆糖解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/duitang.module"
+  },
+  {
+   "label": "多漫",
+   "name": "多漫",
+   "desc": "多漫解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/duoman.module"
+  },
+  {
+   "label": "大神水印",
+   "name": "大神水印",
+   "desc": "大神水印解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dssy.module"
+  },
+  {
+   "label": "大蓝鲸",
+   "name": "大蓝鲸",
+   "desc": "大蓝鲸解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dalanjing.module"
+  },
+  {
+   "label": "天天豆",
+   "name": "天天豆",
+   "desc": "天天豆解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ttd.module"
+  },
+  {
+   "label": "套路键盘",
+   "name": "套路键盘",
+   "desc": "套路键盘解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/tljp.module"
+  },
+  {
+   "label": "奶由壁纸",
+   "name": "奶由壁纸会员",
+   "desc": "奶由壁纸会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/nybz.module"
+  },
+  {
+   "label": "好事发生",
+   "name": "好事发生",
+   "desc": "好事发生解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hsfs.module"
+  },
+  {
+   "label": "如期",
+   "name": "如期",
+   "desc": "如期会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/rq.module"
+  },
+  {
+   "label": "婚礼精选",
+   "name": "婚礼精选",
+   "desc": "婚礼精选解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hljx.module"
+  },
+  {
+   "label": "字体册",
+   "name": "字体册",
+   "desc": "字体册解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ztc.module"
+  },
+  {
+   "label": "安心天气",
+   "name": "安心天气",
+   "desc": "安心天气解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/axtq.module"
+  },
+  {
+   "label": "小习惯",
+   "name": "小习惯",
+   "desc": "小习惯解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xxg.module"
+  },
+  {
+   "label": "小伴龙学数学",
+   "name": "小伴龙学数学",
+   "desc": "小伴龙学数学解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xblxsx.module"
+  },
+  {
+   "label": "小决定",
+   "name": "小决定",
+   "desc": "小决定解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xjd.module"
+  },
+  {
+   "label": "小小优趣",
+   "name": "小小优趣",
+   "desc": "小小优趣解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xxyq.module"
+  },
+  {
+   "label": "小影",
+   "name": "小影",
+   "desc": "小影解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xiaoying.module"
+  },
+  {
+   "label": "小熊便签",
+   "name": "小熊便签",
+   "desc": "小熊便签解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xxbq.module"
+  },
+  {
+   "label": "小熊录屏",
+   "name": "小熊录屏",
+   "desc": "小熊录屏解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xxlp.module"
+  },
+  {
+   "label": "小熊油耗",
+   "name": "小熊油耗",
+   "desc": "小熊油耗解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xxyh.module"
+  },
+  {
+   "label": "小组件盒子",
+   "name": "小组件盒子",
+   "desc": "小组件盒子解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xzjhz.module"
+  },
+  {
+   "label": "小鸡专注",
+   "name": "小鸡专注",
+   "desc": "小鸡专注解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xjzz.module"
+  },
+  {
+   "label": "小鹦看看",
+   "name": "小鹦看看",
+   "desc": "小鹦看看解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xykk.module"
+  },
+  {
+   "label": "小鹿声文",
+   "name": "小鹿声文",
+   "desc": "小鹿声文解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xlsw.module"
+  },
+  {
+   "label": "少年得到",
+   "name": "少年得到",
+   "desc": "少年得到解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sndd.module"
+  },
+  {
+   "label": "尽简衣橱",
+   "name": "尽简衣橱",
+   "desc": "尽简衣橱解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jjyc.module"
+  },
+  {
+   "label": "工地记工",
+   "name": "工地记工",
+   "desc": "工地记工解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/gdrj.module"
+  },
+  {
+   "label": "幻休",
+   "name": "幻休",
+   "desc": "幻休解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hx.module"
+  },
+  {
+   "label": "幻影相册",
+   "name": "幻影相册",
+   "desc": "幻影相册VIP",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hyxc.module"
+  },
+  {
+   "label": "建工计算器",
+   "name": "建工计算器",
+   "desc": "建工计算器解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jgjsq.module"
+  },
+  {
+   "label": "开心拍",
+   "name": "开心拍",
+   "desc": "开心拍解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/kaixinpai.module"
+  },
+  {
+   "label": "录音专业版",
+   "name": "录音专业版",
+   "desc": "录音专业版解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lyzyb.module"
+  },
+  {
+   "label": "录音机",
+   "name": "录音机",
+   "desc": "录音机解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lyj.module"
+  },
+  {
+   "label": "徕卡水印相机",
+   "name": "徕卡水印相机",
+   "desc": "徕卡水印相机解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/laika.module"
+  },
+  {
+   "label": "得间小说",
+   "name": "得间小说",
+   "desc": "得间小说解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/djxs.module"
+  },
+  {
+   "label": "微信听书",
+   "name": "微信听书",
+   "desc": "微信听书解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wxts.module"
+  },
+  {
+   "label": "微信读书免费卡解锁",
+   "name": "微信读书",
+   "desc": "微信读书无限卡解锁 version:6.0.1/5.4.3",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wxds.module"
+  },
+  {
+   "label": "快影",
+   "name": "快影",
+   "desc": "快影解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/kuaiying.module"
+  },
+  {
+   "label": "情侣飞行棋",
+   "name": "情侣飞行棋",
+   "desc": "情侣飞行棋解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qlfxq.module"
+  },
+  {
+   "label": "慧考智学",
+   "name": "慧考智学",
+   "desc": "慧考智学解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hkzx.module"
+  },
+  {
+   "label": "我的番茄",
+   "name": "我的番茄",
+   "desc": "我的番茄解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wdfq.module"
+  },
+  {
+   "label": "手机扫描仪",
+   "name": "手机扫描仪",
+   "desc": "手机扫描仪会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sjsmy.module"
+  },
+  {
+   "label": "手机通话录音机",
+   "name": "手机通话录音机",
+   "desc": "手机通话录音机解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sjthly.module"
+  },
+  {
+   "label": "才士题库",
+   "name": "才士题库",
+   "desc": "才士题库解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/cstk.module"
+  },
+  {
+   "label": "扫描全能王",
+   "name": "扫描全能王",
+   "desc": "解锁扫描全能王",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/camscanner.sgmodule"
+  },
+  {
+   "label": "拼图酱",
+   "name": "拼图酱",
+   "desc": "拼图酱解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ptj.module"
+  },
+  {
+   "label": "指南针定位",
+   "name": "指南针定位",
+   "desc": "指南针定位解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/znzdw.module"
+  },
+  {
+   "label": "指尖时光",
+   "name": "指尖时光解锁",
+   "desc": "指尖时光解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zjsg.module"
+  },
+  {
+   "label": "指尖笔记",
+   "name": "指尖笔记",
+   "desc": "指尖笔记解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zjbj.module"
+  },
+  {
+   "label": "搜图神器",
+   "name": "搜图神器",
+   "desc": "搜图神器解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/stsq.module"
+  },
+  {
+   "label": "故事飞船",
+   "name": "故事飞船",
+   "desc": "故事飞船解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/gsfc.module"
+  },
+  {
+   "label": "斑马海报",
+   "name": "斑马海报",
+   "desc": "斑马海报解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zebra.module"
+  },
+  {
+   "label": "新语听书",
+   "name": "新语听书",
+   "desc": "新语听书解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xyts.module"
+  },
+  {
+   "label": "无痕去水印",
+   "name": "无痕去水印",
+   "desc": "无痕去水印解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/whqsy.module"
+  },
+  {
+   "label": "日杂相机",
+   "name": "日杂相机",
+   "desc": "日杂相机解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/rzxj.module"
+  },
+  {
+   "label": "时光序",
+   "name": "时光序",
+   "desc": "时光序解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sgx.module"
+  },
+  {
+   "label": "时光手账",
+   "name": "时光手账解锁",
+   "desc": "时光手账解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sgsz.module"
+  },
+  {
+   "label": "易截图2",
+   "name": "易截图2",
+   "desc": "易截图2解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/yjt2.module"
+  },
+  {
+   "label": "普通话测试",
+   "name": "普通话测试",
+   "desc": "普通话测试解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/pthcs.module"
+  },
+  {
+   "label": "智能视频抠图",
+   "name": "智能视频抠图",
+   "desc": "智能视频抠图解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/znspkt.module"
+  },
+  {
+   "label": "有道云笔记",
+   "name": "有道云笔记",
+   "desc": "有道云笔记VIP",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ydybj.module"
+  },
+  {
+   "label": "有道词典",
+   "name": "有道词典",
+   "desc": "有道词典会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ydcd.module"
+  },
+  {
+   "label": "朝暮计划",
+   "name": "朝暮计划",
+   "desc": "朝暮计划解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zmjh.module"
+  },
+  {
+   "label": "杂志天下",
+   "name": "杂志天下",
+   "desc": "杂志天下解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zztx.module"
+  },
+  {
+   "label": "来音智能陪练",
+   "name": "来音智能陪练",
+   "desc": "来音智能陪练解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ly.module"
+  },
+  {
+   "label": "极简日记",
+   "name": "极简日记",
+   "desc": "极简日记解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jjrj.module"
+  },
+  {
+   "label": "极简时钟",
+   "name": "极简时钟",
+   "desc": "极简时钟解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jjsz.module"
+  },
+  {
+   "label": "极速扫描仪",
+   "name": "极速扫描仪",
+   "desc": "极速扫描仪解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jssmy.module"
+  },
+  {
+   "label": "查妆妆",
+   "name": "查妆妆",
+   "desc": "查妆妆解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/czz.module"
+  },
+  {
+   "label": "格至日记",
+   "name": "格志日记",
+   "desc": "格志日记解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/gzrj.module"
+  },
+  {
+   "label": "梦剧场",
+   "name": "梦剧场",
+   "desc": "梦剧场解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mjc.module"
+  },
+  {
+   "label": "汇中考",
+   "name": "汇中考",
+   "desc": "汇中考解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hzk.module"
+  },
+  {
+   "label": "汉堡儿童故事",
+   "name": "汉堡儿童故事",
+   "desc": "汉堡儿童故事解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hbetgs.module"
+  },
+  {
+   "label": "派客",
+   "name": "派客",
+   "desc": "派客解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/paike.module"
+  },
+  {
+   "label": "海报工厂",
+   "name": "海报工厂",
+   "desc": "海报工厂解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hbgc.module"
+  },
+  {
+   "label": "海豚儿童英语",
+   "name": "海豚儿童英语",
+   "desc": "海豚儿童英语解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/htetyy.module"
+  },
+  {
+   "label": "海豚记账本",
+   "name": "海豚记账本",
+   "desc": "海豚记账本解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/htjzb.module"
+  },
+  {
+   "label": "漫画台",
+   "name": "漫画台lite",
+   "desc": "漫画台lite微信小程序解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mht.module"
+  },
+  {
+   "label": "灵敢提词器",
+   "name": "灵敢提词器",
+   "desc": "灵敢提词器解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lgtcq.module"
+  },
+  {
+   "label": "灵敢足迹",
+   "name": "灵敢足迹",
+   "desc": "灵敢足迹解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lgzj.module"
+  },
+  {
+   "label": "烘焙小屋",
+   "name": "烘焙小屋",
+   "desc": "烘焙小屋解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hbxw.module"
+  },
+  {
+   "label": "熊掌记",
+   "name": "熊掌记",
+   "desc": "熊掌记解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xzj.module"
+  },
+  {
+   "label": "熊猫睡眠",
+   "name": "熊猫睡眠",
+   "desc": "熊猫睡眠解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xmsm.module"
+  },
+  {
+   "label": "爱企查",
+   "name": "爱企查",
+   "desc": "爱企查vip",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/aqc.module"
+  },
+  {
+   "label": "爱提词",
+   "name": "爱提词",
+   "desc": "爱提词解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/atc.module"
+  },
+  {
+   "label": "爱美剧",
+   "name": "爱美剧解锁",
+   "desc": "爱美剧解锁部分功能+去广告",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/sgmodule/amj.module"
+  },
+  {
+   "label": "爱证件",
+   "name": "爱证件",
+   "desc": "爱证件解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/azj.module"
+  },
+  {
+   "label": "猫头鹰文件",
+   "name": "猫头鹰文件",
+   "desc": "猫头鹰文件解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mtywj.module"
+  },
+  {
+   "label": "瑞网微视",
+   "name": "瑞网微视",
+   "desc": "瑞网微视解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/rwws.module"
+  },
+  {
+   "label": "瓜瓜龙启蒙",
+   "name": "瓜瓜龙启蒙",
+   "desc": "瓜瓜龙启蒙解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/gglqm.module"
+  },
+  {
+   "label": "电子请柬制作",
+   "name": "电子请柬制作",
+   "desc": "电子请柬制作解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dzqj.module"
+  },
+  {
+   "label": "电工计算器",
+   "name": "电工计算器",
+   "desc": "电工计算器解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dgjsj.module"
+  },
+  {
+   "label": "电视家",
+   "name": "电视家",
+   "desc": "电视家解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dsj.module"
+  },
+  {
+   "label": "电音阁DJ解锁",
+   "name": "电音阁DJ解锁",
+   "desc": "电音阁DJ",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dygdj.module"
+  },
+  {
+   "label": "画世界",
+   "name": "画世界",
+   "desc": "画世界解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/huashijie.module"
+  },
+  {
+   "label": "白描",
+   "name": "白描",
+   "desc": "白描黄金会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/baimiao.module"
+  },
+  {
+   "label": "百度文库",
+   "name": "百度文库",
+   "desc": "解锁文档阅读权限",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/bdwk.module"
+  },
+  {
+   "label": "目标地图",
+   "name": "目标地图",
+   "desc": "目标地图解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mbdt.module"
+  },
+  {
+   "label": "看剧学英语",
+   "name": "看剧学英语",
+   "desc": "看剧学英语解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/kjxyy.module"
+  },
+  {
+   "label": "看理想",
+   "name": "看理想",
+   "desc": "看理想解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/klx.module"
+  },
+  {
+   "label": "真心话大冒险",
+   "name": "真心话大冒险",
+   "desc": "真心话大冒险解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zxhdmx.module"
+  },
+  {
+   "label": "真题伴侣",
+   "name": "真题伴侣",
+   "desc": "真题伴侣解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ztbl.module"
+  },
+  {
+   "label": "知音漫客",
+   "name": "知音漫客",
+   "desc": "解锁知音漫客付费章节 (需登录)",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zymk.module"
+  },
+  {
+   "label": "石墨文档",
+   "name": "石墨文档",
+   "desc": "石墨文档解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/smwd.module"
+  },
+  {
+   "label": "私密相册管家",
+   "name": "私密相册管家",
+   "desc": "私密相册管家解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/smxcgj.module"
+  },
+  {
+   "label": "站酷高高手",
+   "name": "站酷高高手",
+   "desc": "站酷高高手解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zkggs.module"
+  },
+  {
+   "label": "简影",
+   "name": "简影",
+   "desc": "简影解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jianying.module"
+  },
+  {
+   "label": "简易表格",
+   "name": "简易表格",
+   "desc": "简易表格解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jybg.module"
+  },
+  {
+   "label": "简讯",
+   "name": "简讯",
+   "desc": "简讯解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/sgmodule/jianxun.module"
+  },
+  {
+   "label": "米克锁屏",
+   "name": "米克锁屏",
+   "desc": "米克锁屏解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mksp.module"
+  },
+  {
+   "label": "精塾国学",
+   "name": "精塾国学",
+   "desc": "精塾国学解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jsgx.module"
+  },
+  {
+   "label": "纸条",
+   "name": "纸条",
+   "desc": "纸条年度会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zhitiao.module"
+  },
+  {
+   "label": "绘影字幕",
+   "name": "绘影字幕",
+   "desc": "绘影字幕解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hyzm.module"
+  },
+  {
+   "label": "网易蜗牛读书",
+   "name": "网易蜗牛读书",
+   "desc": "网易蜗牛读书解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wnds.module"
+  },
+  {
+   "label": "网速测试大师",
+   "name": "网速测试大师",
+   "desc": "网速测试大师解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wscsds.module"
+  },
+  {
+   "label": "网速管家",
+   "name": "网速管家",
+   "desc": "网速管家解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wsgj.module"
+  },
+  {
+   "label": "美篇",
+   "name": "美篇",
+   "desc": "美篇解锁vip",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/meipian.module"
+  },
+  {
+   "label": "翻译全能王",
+   "name": "翻译全能王",
+   "desc": "翻译全能王解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fyqnw.module"
+  },
+  {
+   "label": "色采",
+   "name": "色采",
+   "desc": "色采解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/sc.module"
+  },
+  {
+   "label": "莉景天气",
+   "name": "莉景天气",
+   "desc": "莉景天气解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ljtq.module"
+  },
+  {
+   "label": "蓝基因",
+   "name": "蓝基因",
+   "desc": "蓝基因解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/lanjiyin.module"
+  },
+  {
+   "label": "蓝基因",
+   "name": "蓝基因",
+   "desc": "蓝基因解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ljy.module"
+  },
+  {
+   "label": "薄荷健康",
+   "name": "薄荷健康",
+   "desc": "薄荷健康解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/bhjk.module"
+  },
+  {
+   "label": "薄荷壁纸",
+   "name": "薄荷壁纸",
+   "desc": "薄荷壁纸解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mint.module"
+  },
+  {
+   "label": "蛋啵",
+   "name": "蛋啵",
+   "desc": "蛋啵解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/danbo.module"
+  },
+  {
+   "label": "表格大师",
+   "name": "表格大师",
+   "desc": "表格大师解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/bgds.module"
+  },
+  {
+   "label": "西窗烛",
+   "name": "西窗烛",
+   "desc": "西窗烛会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xcz.module"
+  },
+  {
+   "label": "计算器HD",
+   "name": "计算器HD",
+   "desc": "计算器HD解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/calculator.module"
+  },
+  {
+   "label": "记乎",
+   "name": "记乎",
+   "desc": "记乎解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/jihu.module"
+  },
+  {
+   "label": "证件照高清版",
+   "name": "证件照高清版",
+   "desc": "证件照高清版解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/zjzgqb.module"
+  },
+  {
+   "label": "语文趣配音",
+   "name": "语文趣配音",
+   "desc": "语文趣配音解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ywqpy.module"
+  },
+  {
+   "label": "读书笔记",
+   "name": "读书笔记",
+   "desc": "读书笔记解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/dsbj.module"
+  },
+  {
+   "label": "谜底时钟",
+   "name": "谜底时钟",
+   "desc": "谜底时钟解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mdsz.module"
+  },
+  {
+   "label": "豌豆清单",
+   "name": "豌豆清单",
+   "desc": "豌豆清单解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wdqd.module"
+  },
+  {
+   "label": "财新文章解锁",
+   "name": "财新会员",
+   "desc": "财新会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/caixin.module"
+  },
+  {
+   "label": "超级简历",
+   "name": "超级简历",
+   "desc": "超级简历解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/cjjl.module"
+  },
+  {
+   "label": "趣拍",
+   "name": "趣拍",
+   "desc": "趣拍解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qupai.module"
+  },
+  {
+   "label": "趣铃",
+   "name": "趣铃",
+   "desc": "趣铃解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/quling.module"
+  },
+  {
+   "label": "趣颜",
+   "name": "趣颜",
+   "desc": "趣颜解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/quyan.module"
+  },
+  {
+   "label": "车票票",
+   "name": "车票票",
+   "desc": "车票票解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/cpp.module"
+  },
+  {
+   "label": "轻图",
+   "name": "轻图",
+   "desc": "轻图解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qingtu.module"
+  },
+  {
+   "label": "迅雷",
+   "name": "迅雷会员",
+   "desc": "迅雷会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/thunder.module"
+  },
+  {
+   "label": "过期啦",
+   "name": "过期啦",
+   "desc": "过期啦解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/gql.module"
+  },
+  {
+   "label": "通话录音",
+   "name": "通话录音",
+   "desc": "通话录音解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/thly.module"
+  },
+  {
+   "label": "配音",
+   "name": "配音",
+   "desc": "配音解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/peiyin.module"
+  },
+  {
+   "label": "配音秀",
+   "name": "配音秀",
+   "desc": "配音秀解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/peiyinxiu.module"
+  },
+  {
+   "label": "酷我音乐",
+   "name": "酷我音乐会员",
+   "desc": "酷我音乐会员解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/kuwo-unlock.sgmodule"
+  },
+  {
+   "label": "钱迹",
+   "name": "钱迹",
+   "desc": "钱迹解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qj.module"
+  },
+  {
+   "label": "长相思",
+   "name": "长相思",
+   "desc": "长相思解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/cxs.module"
+  },
+  {
+   "label": "闪萌表情",
+   "name": "闪萌表情",
+   "desc": "闪萌表情解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/smbq.module"
+  },
+  {
+   "label": "问真八字",
+   "name": "问真八字",
+   "desc": "问真八字解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/wzbz.module"
+  },
+  {
+   "label": "阅读记录",
+   "name": "阅读记录",
+   "desc": "阅读记录解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ydjl.module"
+  },
+  {
+   "label": "阿布睡前故事",
+   "name": "阿布睡前故事",
+   "desc": "阿布睡前故事解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/absqgs.module"
+  },
+  {
+   "label": "青柠海报",
+   "name": "青柠海报",
+   "desc": "青柠海报设计解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/qnhb.module"
+  },
+  {
+   "label": "音频剪辑",
+   "name": "音频剪辑",
+   "desc": "音频剪辑解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/ypjj.module"
+  },
+  {
+   "label": "飞鱼计划",
+   "name": "飞鱼计划",
+   "desc": "飞鱼计划解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fyjh.module"
+  },
+  {
+   "label": "饭橘减肥",
+   "name": "饭橘减肥",
+   "desc": "饭橘减肥解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/fanju.module"
+  },
+  {
+   "label": "香哈菜谱大全",
+   "name": "菜谱大全&香哈菜谱",
+   "desc": "菜谱大全&香哈菜谱解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/cp.module"
+  },
+  {
+   "label": "香蕉视频",
+   "name": "香蕉视频",
+   "desc": "解锁观看限制",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/xjsp.module"
+  },
+  {
+   "label": "马卡龙玩图",
+   "name": "马卡龙玩图",
+   "desc": "马卡龙玩图解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/mklwt.module"
+  },
+  {
+   "label": "高级恋爱话术",
+   "name": "高级恋爱话术",
+   "desc": "高级恋爱话术解锁",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/gjlahs.module"
+  },
+  {
+   "label": "黄油相机",
+   "name": "黄油相机",
+   "desc": "黄油相机解锁会员",
+   "kind": "unlock-registry",
+   "source_url": "https://yfamilys.com/module/hyxj.module"
+  }
+ ]
+}

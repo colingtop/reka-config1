@@ -1,0 +1,118 @@
+# Converted to reka .rkmod from xingjiu29/Fliggy Fliggy.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V10.0.15.101 clients=loon dedup=同名重复 (飞猪(fmz200)+飞猪旅行去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-fliggy
+  name:
+    zh-Hans: 飞猪去广告
+  description: 移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Fliggy
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - acs.m.taobao.com
+rules:
+- DOMAIN-SUFFIX,h-adashx.ut.fliggy.com,REJECT
+- DOMAIN-SUFFIX,wgo.mmstat.com,REJECT
+- DOMAIN-SUFFIX,log.mmstat.com,REJECT
+- DOMAIN-SUFFIX,s-gm.mmstat.com,REJECT
+http-rewrites:
+- match: mtop\.fliggy\.crm\.pageresources
+  action: reject
+  response: dict
+- match: mtop\.fliggy\.crm\.popresource
+  action: reject
+  response: dict
+- match: mtop\.fliggy\.crm\.screen\.predict
+  action: reject
+  response: dict
+- match: mtop\.trip\.my\.recommendcard
+  action: reject
+  response: dict
+- match: mtop\.fliggy\.tripzoo\.newcrowd\.couponlist
+  action: reject
+  response: dict
+- match: mtop\.trip\.marketing\.section
+  action: reject
+  response: dict
+- match: mtop\.trip\.hotel\.bnbguessyoulikev2
+  action: reject
+  response: dict
+- match: mtop\.trip\.hotel\.guess\.recommend
+  action: reject
+  response: dict
+- match: mtop\.trip\.hotel\.homerecommend
+  action: reject
+  response: dict
+- match: mtop\.trip\.hotel\.hotelhome
+  action: reject
+  response: dict
+- match: mtop\.trip\.train\.coupon
+  action: reject
+  response: dict
+- match: mtop\.trip\.train\.queryrecommendroute
+  action: reject
+  response: dict
+- match: mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds
+  action: reject
+  response: dict
+- match: mtop\.trip\.tfsug\.home\.topbanner
+  action: reject
+  response: dict
+- match: mtop\.trip\.traffic\.prefetchresource
+  action: reject
+  response: dict
+- match: mtop\.trip\.train\.homepage
+  action: reject
+  response: dict
+- match: mtop\.trip\.tfsug\.sug\.list
+  action: reject
+  response: dict
+- match: mtop\.trip\.cheap\.flight\.suggest
+  action: reject
+  response: dict
+- match: mtop\.trip\.train\.searchranklist
+  action: reject
+  response: dict
+- match: mtop\.trip\.bus\.bushomepage
+  action: reject
+  response: dict
+- match: mtop\.trip\.tfsug\.home
+  action: reject
+  response: dict
+- match: mtop\.trip\.traffic\.homepage\.gateway
+  action: reject
+  response: dict
+- match: mtop\.trip\.ftaxi\.promotion\.cards\.suggest
+  action: reject
+  response: dict
+- match: mtop\.trip\.hotel\.recommend
+  action: reject
+  response: dict
+script-sources:
+  src-0aa179a355:
+    url: https://raw.githubusercontent.com/xingjiu29/Fliggy/refs/heads/main/Fliggy.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 飞猪去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+
+  requires-body: true
+  timeout: 30
+  source: src-0aa179a355

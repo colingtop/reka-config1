@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/appsdoor.sgmodule
+# Source: https://yfamilys.com/sgmodule/appsdoor.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-appsdoor
+  name:
+    zh-Hans: AppStore限免APP
+  description: 限免App面板。在appCount=后面填上想要显示的条数 不填默认8条
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-b284fa2790:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/appsdoor.js
+    interval: 86400
+scripts:
+- id: appsdoor
+  name: appsdoor
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=applelogo&color=#b8b8b8&appCount=
+  source: src-b284fa2790
+panels:
+- id: appsdoor
+  title: AppStore限免APP
+  content: ''
+  interval: 600
+  script: appsdoor

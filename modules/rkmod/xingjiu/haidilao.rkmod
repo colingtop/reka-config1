@@ -1,0 +1,77 @@
+# Converted to reka .rkmod from xingjiu29/Haidilao Haidilao.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Haidilao/main/Haidilao.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V9.11.3 clients=loon dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-haidilao
+  name:
+    zh-Hans: 海底捞去广告
+  description: 移除开屏广告与首页顶部轮播/广告位
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Haidilao
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - superapp-public.kiwa-tech.com
+  - superapp.kiwa-tech.com
+script-sources:
+  src-ce6c286ebd:
+    url: https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 海底捞开屏
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/superapp\.kiwa-tech\.com\/app\/screenAds\/v2\/queryValidAds
+  requires-body: true
+  timeout: 30
+  source: src-ce6c286ebd
+- id: mod-2
+  name: 海底捞广告位
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/superapp\.kiwa-tech\.com\/app\/ads\/selectList
+  requires-body: true
+  timeout: 30
+  source: src-ce6c286ebd
+- id: mod-3
+  name: 海底捞活动弹窗
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/card\/activity\/dialog\/benefit\/v3show
+  requires-body: true
+  timeout: 30
+  source: src-ce6c286ebd
+- id: mod-4
+  name: 海底捞速成挑战
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/superapp\.kiwa-tech\.com\/activity\/wxapp\/member\/task\/first\/list
+  requires-body: true
+  timeout: 30
+  source: src-ce6c286ebd
+- id: mod-5
+  name: 海底捞参与活动
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/offline\/activity\/list
+  requires-body: true
+  timeout: 30
+  source: src-ce6c286ebd

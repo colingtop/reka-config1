@@ -1,0 +1,74 @@
+# Converted to reka .rkmod from xingjiu29/BurgerKing BurgerKing.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V2.1.11 clients=loon,surge,qx dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-burgerking
+  name:
+    zh-Hans: 汉堡王中国去广告
+  description: 移除弹窗广告、首页顶部轮播、首页国王卡推广横幅、首页热门活动卡片、首页活动浮窗/新人专享券/推广通知条、优惠页顶部推广横幅、点餐页顶部推广横幅与弹窗广告、点餐券包横幅与搜索热词、订单详情页与支付页广告及商城页国王卡横幅
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/BurgerKing
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - bdp-api.bkchina.cn
+  - bdp-cdn.bkchina.cn
+  - k8s-log-ca01611ad81414ceeb6e7da0916de6f6b.cn-shanghai.log.aliyuncs.com
+  - saas.e-pointchina.com.cn
+http-rewrites:
+- match: ^https?:\/\/k8s-log-ca01611ad81414ceeb6e7da0916de6f6b\.cn-shanghai\.log\.aliyuncs\.com\/logstores\/prod_mini_tracking\/track
+  action: reject
+  response: '200'
+script-sources:
+  src-60045d5224:
+    url: https://raw.githubusercontent.com/xingjiu29/BurgerKing/refs/heads/main/BurgerKing.js
+    interval: 86400
+scripts:
+- id: burgerking-adlist
+  name: BurgerKing AdList
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/bdp-api\.bkchina\.cn\/miniprogram\/(?:homePagePopupAds|headBackgroundImages|benefitCards|popularActivityZones|activityEntrances|messageNotifications|promoPageDecorations|menuPageDecorations|voucherPackageBannerSettings|orderDetailPageBanners|orderDetailPopupAdvertisements|paymentPageBanners|hotWords)\/action\/queryList
+  requires-body: true
+  timeout: 10
+  source: src-60045d5224
+- id: burgerking-adobj
+  name: BurgerKing AdObj
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/bdp-api\.bkchina\.cn\/miniprogram\/(?:newVipExclusiveCoupons\/action\/queryCouponsList|menuPageSearchWords\/action\/queryOne)
+  requires-body: true
+  timeout: 10
+  source: src-60045d5224
+- id: burgerking-staticfallback
+  name: BurgerKing StaticFallback
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/bdp-cdn\.bkchina\.cn\/mpstatic\/homeStatic\/(?:homePagePopupAds|headBackgroundImages\d*|benefitCards|popularActivityZones\d*|activityEntrances\d*|messageNotifications|newVipExclusiveCoupons|couponcenterbanner\d*|orderDetailPopup)\.json
+  requires-body: true
+  timeout: 10
+  source: src-60045d5224
+- id: burgerking-mallbanner
+  name: BurgerKing MallBanner
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/saas\.e-pointchina\.com\.cn\/shop\/base\/serv\/banner\/list
+  requires-body: true
+  timeout: 10
+  source: src-60045d5224

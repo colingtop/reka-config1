@@ -1,0 +1,459 @@
+# Converted to reka .rkmod from xingjiu29/Youku Youku.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V11.2.31 clients=loon,surge dedup=同名重复 (优酷(fmz200)+优酷视频去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-youku
+  name:
+    zh-Hans: 优酷去广告
+  description: 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 67 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Youku
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  tabShortDrama:
+    type: bool
+    default: true
+    label: 底栏-短剧Tab
+  tabVip:
+    type: bool
+    default: true
+    label: 底栏-会员Tab
+  tabFindMovie:
+    type: bool
+    default: true
+    label: 底栏-淘好片Tab
+  homeDramaPromo:
+    type: bool
+    default: true
+    label: 首页-新剧开播推荐卡
+  homeStudyIcon:
+    type: bool
+    default: true
+    label: 首页-学习时刻图标
+  homeFloatBall:
+    type: bool
+    default: true
+    label: 首页-活动悬浮球
+  homePromo:
+    type: bool
+    default: true
+    label: 首页-老朋友限时特惠横幅
+  chTv:
+    type: bool
+    default: true
+    label: 顶栏频道-剧集
+  chMovie:
+    type: bool
+    default: true
+    label: 顶栏频道-电影
+  chComic:
+    type: bool
+    default: true
+    label: 顶栏频道-动漫
+  chVariety:
+    type: bool
+    default: true
+    label: 顶栏频道-综艺
+  chChild:
+    type: bool
+    default: true
+    label: 顶栏频道-少儿
+  chDoc:
+    type: bool
+    default: true
+    label: 顶栏频道-纪录片
+  chJuhaokan:
+    type: bool
+    default: true
+    label: 顶栏频道-剧好看
+  chSports:
+    type: bool
+    default: true
+    label: 顶栏频道-体育
+  chCulture:
+    type: bool
+    default: true
+    label: 顶栏频道-人文
+  chAi:
+    type: bool
+    default: true
+    label: 顶栏频道-AI专区
+  chLive:
+    type: bool
+    default: true
+    label: 顶栏频道-直播
+  chEnt:
+    type: bool
+    default: true
+    label: 顶栏频道-娱乐
+  chGame:
+    type: bool
+    default: true
+    label: 顶栏频道-游戏
+  chNews:
+    type: bool
+    default: true
+    label: 顶栏频道-资讯
+  chZhenxiang:
+    type: bool
+    default: true
+    label: 顶栏频道-帧享
+  chKnowledge:
+    type: bool
+    default: true
+    label: 顶栏频道-新知
+  chLexue:
+    type: bool
+    default: true
+    label: 顶栏频道-乐学
+  chHealth:
+    type: bool
+    default: true
+    label: 顶栏频道-健康
+  chAuto:
+    type: bool
+    default: true
+    label: 顶栏频道-汽车
+  chOther:
+    type: bool
+    default: true
+    label: 顶栏频道-其他与新增频道
+  sbCoin:
+    type: bool
+    default: true
+    label: 侧边栏-酷金币兑好礼
+  sbBuy:
+    type: bool
+    default: true
+    label: 侧边栏-周边好物
+  sbGame:
+    type: bool
+    default: true
+    label: 侧边栏-即点即玩
+  sPreset:
+    type: bool
+    default: true
+    label: 搜索-搜索框预设热词
+  sHomeAIIcon:
+    type: bool
+    default: true
+    label: 搜索-主页左上角AI图标
+  sHomeAIBubble:
+    type: bool
+    default: true
+    label: 搜索-欢迎使用AI搜索气泡
+  sResultAI:
+    type: bool
+    default: true
+    label: 搜索-结果页问AI入口
+  sDiscover:
+    type: bool
+    default: true
+    label: 搜索-搜索发现
+  sRankList:
+    type: bool
+    default: true
+    label: 搜索-榜单
+  sFilterMovie:
+    type: bool
+    default: true
+    label: 搜索-筛选找片
+  sShortVideoTab:
+    type: bool
+    default: true
+    label: 搜索-短视频Tab
+  sRelSearch:
+    type: bool
+    default: true
+    label: 搜索-相关搜索
+  sRelWorks:
+    type: bool
+    default: false
+    label: 搜索-相关作品
+  sRelShortVideo:
+    type: bool
+    default: true
+    label: 搜索-短视频
+  sMoreWorks:
+    type: bool
+    default: true
+    label: 搜索-更多影视作品
+  mineHot:
+    type: bool
+    default: true
+    label: 我的-畅享热播好内容
+  minePromo:
+    type: bool
+    default: true
+    label: 我的-会员特惠横条
+  mineVipBenefit:
+    type: bool
+    default: true
+    label: 我的-会员权益
+  mineActivity:
+    type: bool
+    default: true
+    label: 我的-兴趣活动
+  mineWelfare:
+    type: bool
+    default: true
+    label: 我的-福利中心
+  mineExclusiveRec:
+    type: bool
+    default: true
+    label: 我的-今日给您的专属推荐
+  mineGuessLike:
+    type: bool
+    default: true
+    label: 我的-猜你喜欢
+  vipCoin:
+    type: bool
+    default: true
+    label: 会员-酷金币兑好物
+  playFreeFlow:
+    type: bool
+    default: true
+    label: 播放页-我要免流量提示
+  playVipBanner:
+    type: bool
+    default: true
+    label: 播放页-88VIP开通横幅与按钮
+  playHighlightsTab:
+    type: bool
+    default: true
+    label: 播放页-看点Tab
+  playDirectCard:
+    type: bool
+    default: true
+    label: 播放页-直通卡Tab
+  playBookmark:
+    type: bool
+    default: true
+    label: 播放页-抽书签Tab
+  playRoleWall:
+    type: bool
+    default: true
+    label: 播放页-角色墙Tab
+  playCloudMerch:
+    type: bool
+    default: true
+    label: 播放页-云周边Tab
+  playMatchGame:
+    type: bool
+    default: true
+    label: 播放页-对对碰Tab
+  playClub:
+    type: bool
+    default: true
+    label: 播放页-剧乐部Tab
+  playStarCard:
+    type: bool
+    default: true
+    label: 播放页-星星卡Tab
+  playOtherTabs:
+    type: bool
+    default: true
+    label: 播放页-其他运营活动Tab
+  playBehindScenes:
+    type: bool
+    default: true
+    label: 播放页-花絮与精彩片段
+  playExtraClips:
+    type: bool
+    default: true
+    label: 播放页-周边与专题视频
+  playRank:
+    type: bool
+    default: true
+    label: 播放页-播放页榜单
+  playRec:
+    type: bool
+    default: true
+    label: 播放页-为你推荐
+  cmtNotice:
+    type: bool
+    default: true
+    label: 讨论区-顶部滚动公告
+  cmtTopic:
+    type: bool
+    default: true
+    label: 讨论区-主创团建与热聊
+mitm:
+  hostnames:
+  - acs.m.taobao.com
+  - acs.youku.com
+  - acs.youkuplay.com
+  - activity.youku.com
+  - dorangesource.alicdn.com
+  - un-acs.youku.com
+  - ups.youku.com
+  - yk-ssp.ad.youku.com
+  - youku-acs.m.taobao.com
+rules:
+- DOMAIN,amdc.m.youku.com,REJECT
+- DOMAIN,msgacs.youku.com,REJECT
+- IP-CIDR,203.119.169.134/32,REJECT,no-resolve
+- IP-CIDR,203.119.169.225/32,REJECT,no-resolve
+- IP-CIDR,39.98.22.144/32,REJECT,no-resolve
+- IP-CIDR,203.119.191.219/32,REJECT,no-resolve
+- IP-CIDR,203.119.169.70/32,REJECT,no-resolve
+- IP-CIDR,11.165.222.230/32,REJECT,no-resolve
+- IP-CIDR6,2408:4001:f00::19e/128,REJECT,no-resolve
+- IP-CIDR6,2408:4001:f10::1f2/128,REJECT,no-resolve
+- IP-CIDR6,2408:4001:f10::c6/128,REJECT,no-resolve
+- IP-CIDR6,2408:4001:f00::bc/128,REJECT,no-resolve
+- IP-CIDR6,2408:4001:f10::fe/128,REJECT,no-resolve
+- IP-CIDR,59.82.113.219/32,REJECT,no-resolve
+- IP-CIDR,59.82.113.10/32,REJECT,no-resolve
+- AND,((PROTOCOL,UDP),(DOMAIN,youku-acs.m.taobao.com)),REJECT
+- AND,((PROTOCOL,UDP),(DOMAIN,acs.youku.com)),REJECT
+- AND,((PROTOCOL,UDP),(DOMAIN,acs.youkuplay.com)),REJECT
+- AND,((DEST-PORT,80),(DOMAIN,youku-acs.m.taobao.com)),REJECT
+- AND,((DEST-PORT,80),(DOMAIN,acs.youku.com)),REJECT
+- AND,((DEST-PORT,80),(DOMAIN,acs.youkuplay.com)),REJECT
+- DOMAIN,adx-core.youku.com,REJECT
+- DOMAIN,adx-open-service.youku.com,REJECT
+- DOMAIN,cad.youku.com,REJECT
+- DOMAIN,ykad-data.youku.com,REJECT
+- DOMAIN,youku-dsp-cdn.youku.com,REJECT
+- DOMAIN,youku-crm-product.youku.com,REJECT
+- DOMAIN-SUFFIX,atm.youku.com,REJECT
+- DOMAIN-SUFFIX,innoads.cn,REJECT
+- DOMAIN-SUFFIX,yunxish.com,REJECT
+- DOMAIN,cpc-service-square.iggrowth.cn,REJECT
+- DOMAIN,cap-rta-toc.wldmarket.com,REJECT
+- DOMAIN,v2.reachmax.cn,REJECT
+- DOMAIN,tk2.vlion.cn,REJECT
+- DOMAIN,sdk.1rtb.net,REJECT
+- DOMAIN,sdk-log.partner.sm.cn,REJECT
+- DOMAIN,impdsp.meituan.com,REJECT
+- DOMAIN,clickdsp.meituan.com,REJECT
+- DOMAIN,t-dsp.pinduoduo.com,REJECT
+- DOMAIN,origin-api.vryfh.top,REJECT
+- DOMAIN,rcv.aiclk.com,REJECT
+- DOMAIN,yktd.m.cn.miaozhen.com,REJECT
+- DOMAIN,pyk.in-neo.cn,REJECT
+script-sources:
+  src-579512f7e1:
+    url: https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 优酷开关面板
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/activity\.youku\.com\/youku-clean-settings
+  argument: tabShortDrama={{arg.tabShortDrama}}&tabVip={{arg.tabVip}}&tabFindMovie={{arg.tabFindMovie}}&homeDramaPromo={{arg.homeDramaPromo}}&homeStudyIcon={{arg.homeStudyIcon}}&homeFloatBall={{arg.homeFloatBall}}&homePromo={{arg.homePromo}}&chTv={{arg.chTv}}&chMovie={{arg.chMovie}}&chComic={{arg.chComic}}&chVariety={{arg.chVariety}}&chChild={{arg.chChild}}&chDoc={{arg.chDoc}}&chJuhaokan={{arg.chJuhaokan}}&chSports={{arg.chSports}}&chCulture={{arg.chCulture}}&chAi={{arg.chAi}}&chLive={{arg.chLive}}&chEnt={{arg.chEnt}}&chGame={{arg.chGame}}&chNews={{arg.chNews}}&chZhenxiang={{arg.chZhenxiang}}&chKnowledge={{arg.chKnowledge}}&chLexue={{arg.chLexue}}&chHealth={{arg.chHealth}}&chAuto={{arg.chAuto}}&chOther={{arg.chOther}}&sbCoin={{arg.sbCoin}}&sbBuy={{arg.sbBuy}}&sbGame={{arg.sbGame}}&sPreset={{arg.sPreset}}&sHomeAIIcon={{arg.sHomeAIIcon}}&sHomeAIBubble={{arg.sHomeAIBubble}}&sResultAI={{arg.sResultAI}}&sDiscover={{arg.sDiscover}}&sRankList={{arg.sRankList}}&sFilterMovie={{arg.sFilterMovie}}&sShortVideoTab={{arg.sShortVideoTab}}&sRelSearch={{arg.sRelSearch}}&sRelWorks={{arg.sRelWorks}}&sRelShortVideo={{arg.sRelShortVideo}}&sMoreWorks={{arg.sMoreWorks}}&mineHot={{arg.mineHot}}&minePromo={{arg.minePromo}}&mineVipBenefit={{arg.mineVipBenefit}}&mineActivity={{arg.mineActivity}}&mineWelfare={{arg.mineWelfare}}&mineExclusiveRec={{arg.mineExclusiveRec}}&mineGuessLike={{arg.mineGuessLike}}&vipCoin={{arg.vipCoin}}&playFreeFlow={{arg.playFreeFlow}}&playVipBanner={{arg.playVipBanner}}&playHighlightsTab={{arg.playHighlightsTab}}&playDirectCard={{arg.playDirectCard}}&playBookmark={{arg.playBookmark}}&playRoleWall={{arg.playRoleWall}}&playCloudMerch={{arg.playCloudMerch}}&playMatchGame={{arg.playMatchGame}}&playClub={{arg.playClub}}&playStarCard={{arg.playStarCard}}&playOtherTabs={{arg.playOtherTabs}}&playBehindScenes={{arg.playBehindScenes}}&playExtraClips={{arg.playExtraClips}}&playRank={{arg.playRank}}&playRec={{arg.playRec}}&cmtNotice={{arg.cmtNotice}}&cmtTopic={{arg.cmtTopic}}
+  source: src-579512f7e1
+- id: mod-2
+  name: 优酷云控本地下发
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/dorangesource\.alicdn\.com\/nsyk[a-z]+\.json(\?|$)
+  source: src-579512f7e1
+- id: mod-3
+  name: 优酷去广告
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/yk-ssp\.ad\.youku\.com\/(uts\/v1\/.+|unite|ui|rule|adcache|mhtmlv2|dot\/video|yk\/exp\.json)(\?|$)
+  source: src-579512f7e1
+- id: mod-4
+  name: 优酷弹窗拦截
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.(xspace\.poplayer\.position\.query|xspace\.system\.layer\.query|xspace\.intelligence\.gettotalconfig\.withdebug|vip\.vserve\.dialog\.query|xmop\.strategyfacadeservice\.getcontent|vip\.onepay\.smart\.(event\.get|rule\.check))\/
+  source: src-579512f7e1
+- id: mod-5
+  name: 优酷云控索引接管
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$)
+  requires-body: true
+  source: src-579512f7e1
+- id: mod-6
+  name: 优酷预览流去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/ups\.youku\.com\/ups\/qget\.json(\?|$)
+  requires-body: true
+  source: src-579512f7e1
+- id: mod-7
+  name: 优酷去前贴片与内嵌广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.pisp\.scripts\.get)\/
+  requires-body: true
+  source: src-579512f7e1
+- id: mod-8
+  name: 优酷底栏净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get\/
+  requires-body: true
+  argument: tabShortDrama={{arg.tabShortDrama}}&tabVip={{arg.tabVip}}&tabFindMovie={{arg.tabFindMovie}}
+  source: src-579512f7e1
+- id: mod-9
+  name: 优酷首页净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.home\.(query|feed|module)\/
+  requires-body: true
+  argument: homeDramaPromo={{arg.homeDramaPromo}}&homeStudyIcon={{arg.homeStudyIcon}}&homeFloatBall={{arg.homeFloatBall}}&homePromo={{arg.homePromo}}&chTv={{arg.chTv}}&chMovie={{arg.chMovie}}&chComic={{arg.chComic}}&chVariety={{arg.chVariety}}&chChild={{arg.chChild}}&chDoc={{arg.chDoc}}&chJuhaokan={{arg.chJuhaokan}}&chSports={{arg.chSports}}&chCulture={{arg.chCulture}}&chAi={{arg.chAi}}&chLive={{arg.chLive}}&chEnt={{arg.chEnt}}&chGame={{arg.chGame}}&chNews={{arg.chNews}}&chZhenxiang={{arg.chZhenxiang}}&chKnowledge={{arg.chKnowledge}}&chLexue={{arg.chLexue}}&chHealth={{arg.chHealth}}&chAuto={{arg.chAuto}}&chOther={{arg.chOther}}
+  source: src-579512f7e1
+- id: mod-10
+  name: 优酷我的与侧边栏
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.uc\.query\/
+  requires-body: true
+  argument: sbCoin={{arg.sbCoin}}&sbBuy={{arg.sbBuy}}&sbGame={{arg.sbGame}}&mineHot={{arg.mineHot}}&minePromo={{arg.minePromo}}&mineVipBenefit={{arg.mineVipBenefit}}&mineActivity={{arg.mineActivity}}&mineWelfare={{arg.mineWelfare}}&mineExclusiveRec={{arg.mineExclusiveRec}}&mineGuessLike={{arg.mineGuessLike}}
+  source: src-579512f7e1
+- id: mod-11
+  name: 优酷搜索净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/
+  requires-body: true
+  argument: sPreset={{arg.sPreset}}&sHomeAIIcon={{arg.sHomeAIIcon}}&sHomeAIBubble={{arg.sHomeAIBubble}}&sResultAI={{arg.sResultAI}}&sDiscover={{arg.sDiscover}}&sRankList={{arg.sRankList}}&sFilterMovie={{arg.sFilterMovie}}&sShortVideoTab={{arg.sShortVideoTab}}&sRelSearch={{arg.sRelSearch}}&sRelWorks={{arg.sRelWorks}}&sRelShortVideo={{arg.sRelShortVideo}}&sMoreWorks={{arg.sMoreWorks}}
+  source: src-579512f7e1
+- id: mod-12
+  name: 优酷播放与会员净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute)\/
+  requires-body: true
+  argument: vipCoin={{arg.vipCoin}}&playFreeFlow={{arg.playFreeFlow}}&playVipBanner={{arg.playVipBanner}}&playHighlightsTab={{arg.playHighlightsTab}}&playDirectCard={{arg.playDirectCard}}&playBookmark={{arg.playBookmark}}&playRoleWall={{arg.playRoleWall}}&playCloudMerch={{arg.playCloudMerch}}&playMatchGame={{arg.playMatchGame}}&playClub={{arg.playClub}}&playStarCard={{arg.playStarCard}}&playOtherTabs={{arg.playOtherTabs}}&playBehindScenes={{arg.playBehindScenes}}&playExtraClips={{arg.playExtraClips}}&playRank={{arg.playRank}}&playRec={{arg.playRec}}
+  source: src-579512f7e1
+- id: mod-13
+  name: 优酷讨论区净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.ycp\.query\/
+  requires-body: true
+  argument: cmtNotice={{arg.cmtNotice}}&cmtTopic={{arg.cmtTopic}}
+  source: src-579512f7e1

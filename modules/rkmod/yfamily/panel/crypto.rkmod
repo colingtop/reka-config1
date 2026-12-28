@@ -1,0 +1,38 @@
+# Converted to reka .rkmod from yfamily sgmodule/crypto.sgmodule
+# Source: https://yfamilys.com/sgmodule/crypto.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-crypto
+  name:
+    zh-Hans: 汇率-加密货币
+  description: 加密货币面板
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-5a89e3826e:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/crypto.js
+    interval: 86400
+scripts:
+- id: crypto
+  name: crypto
+  api: legacy
+  format: surge
+  'on': manual
+  source: src-5a89e3826e
+panels:
+- id: crypto
+  title: 汇率-加密货币
+  content: ''
+  interval: 600
+  script: crypto

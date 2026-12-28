@@ -1,0 +1,107 @@
+# Converted to reka .rkmod from yfamily module/fanqie.module
+# Source: https://yfamilys.com/module/fanqie.module (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-fanqie
+  name:
+    zh-Hans: 番茄小说
+  description: 番茄小说去广告
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.pangolin-sdk-toutiao'
+  - '*.pangolin-sdk-toutiao.*'
+  - '*.pglstatp-toutiao.com'
+  - '*.pglstatp-toutiao.com.*'
+  - '*.pstatp.com'
+  - '*.pstatp.com.*'
+  - '*default.ixigua.com'
+  - gurd.snssdk.com
+  - gurd.snssdk.com.*
+rules:
+- DOMAIN,p6-ad-sign.byteimg.com,REJECT
+- DOMAIN,p9-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,byteimg.com,DIRECT
+- DOMAIN,i.snssdk.com,REJECT
+- DOMAIN,i-lq.snssdk.com,REJECT
+- DOMAIN,dig.bdurl.net,REJECT
+- DOMAIN-KEYWORD,zijieapi,REJECT
+- DOMAIN,activity-ag.awemeughun.com,REJECT
+- DOMAIN,mcs.snssdk.com,REJECT
+- DOMAIN,tnc3-alisc1.snssdk.com,REJECT
+- DOMAIN,security-lq.snssdk.com,REJECT
+- DOMAIN,tnc3-aliec2.snssdk.com,REJECT
+- DOMAIN,is.snssdk.com,REJECT
+- DOMAIN,i.snssdk.com,REJECT
+- DOMAIN,v6-novelapp.ixigua.com,REJECT
+- DOMAIN,*novelapp.ixigua.com,REJECT
+- DOMAIN,*default.ixigua.com,REJECT
+- DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
+- DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
+- DOMAIN,api.iegadp.qq.com,REJECT
+- DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
+- DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+- DOMAIN-SUFFIX,byteorge.com,REJECT
+- DOMAIN-SUFFIX,bytegoofy.com,REJECT
+- DOMAIN-SUFFIX,bytedance.com,REJECT
+- IP-CIDR,49.71.37.101/32,REJECT,no-resolve
+- IP-CIDR,117.71.105.23/32,REJECT,no-resolve
+- IP-CIDR,218.94.207.205/32,REJECT,no-resolve
+- IP-CIDR,117.92.229.188/32,REJECT,no-resolve
+- IP-CIDR,101.36.166.16/32,REJECT,no-resolve
+- IP-CIDR,180.96.2.114/32,REJECT,no-resolve
+http-rewrites:
+- match: ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer
+  action: reject
+  response: error
+- match: ^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track-log\/src\/.+
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4
+  action: reject
+  response: error
+- match: ^https?:\/\/.+\.snssdk.com\/api\/ad\/.+
+  action: reject
+  response: error
+- match: ^http:\/\/.+\.byteimg\.com\/ad-app-package
+  action: reject
+  response: error
+- match: ^http:\/\/.+\.byteimg\.com\/web\.business\.image
+  action: reject
+  response: error
+- match: ^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/
+  action: reject
+  response: error

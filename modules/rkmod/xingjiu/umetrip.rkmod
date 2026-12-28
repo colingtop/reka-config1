@@ -1,0 +1,60 @@
+# Converted to reka .rkmod from xingjiu29/Umetrip umetrip.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Umetrip/main/umetrip.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V8.6.7 clients=loon dedup=同名重复 (航旅纵横(fmz200)+航旅纵横去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-umetrip
+  name:
+    zh-Hans: 航旅纵横去广告
+  description: 精简首页、精简我的页面
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Umetrip
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - appmsg.umetrip.com
+  - bkclient.umetrip.com.cn
+  - discardrp.umetrip.com
+  - home.umetrip.com
+  - oss.umetrip.com
+  - sns.umetrip.com
+  - startup.umetrip.com
+  - umehome.umetrip.com
+  - umerp.umetrip.com
+  - umerp.umetrip.com.cn
+rules:
+- DOMAIN,sensors.umetrip.com.cn,REJECT
+- DOMAIN,analytics.umetrip.com,REJECT
+http-rewrites:
+- match: ^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native
+  action: reject
+  response: error
+- match: ^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite
+  action: reject
+  response: dict
+script-sources:
+  src-bc5c3aea01:
+    url: https://raw.githubusercontent.com/xingjiu29/Umetrip/refs/heads/main/umetrip.js?v=4
+    interval: 86400
+scripts:
+- id: mod
+  name: 航旅纵横去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/(bkclient|umerp|home|umehome|sns|appmsg)\.umetrip\.com(\.cn)?\/gateway\/api\/umetrip\/native(?:\?.*)?$
+  requires-body: true
+  binary-body-mode: true
+  timeout: 30
+  source: src-bc5c3aea01

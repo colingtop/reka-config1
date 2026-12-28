@@ -1,0 +1,87 @@
+# Converted to reka .rkmod from xingjiu29/KFC KFC.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V6.41.0 clients=loon,surge,qx dedup=同名重复 (肯德基(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-kfc
+  name:
+    zh-Hans: 肯德基去广告
+  description: 移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/KFC
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  homePromoZone:
+    type: bool
+    default: true
+    label: 首页-热卖与推荐优惠
+  homeRetailFeeds:
+    type: bool
+    default: true
+    label: 首页-百胜出品与零售好物
+  orderRecommend:
+    type: bool
+    default: true
+    label: 点餐-为你推荐
+  aiOrderBubble:
+    type: bool
+    default: true
+    label: 底栏-AI点餐引导气泡
+  memberCampus:
+    type: bool
+    default: true
+    label: 会员-校园专区
+  memberCalendar:
+    type: bool
+    default: true
+    label: 会员-陪伴日历
+mitm:
+  hostnames:
+  - aiagent.kfc.com.cn
+  - delivery.4008823823.com.cn
+  - dynamicad.kfc.com.cn
+  - map.kfc.com.cn
+  - res.kfc.com.cn
+  - rnorder.kfc.com.cn
+rules:
+- DOMAIN,appprime.kfc.com.cn,REJECT
+- DOMAIN,adttrackingprd.hwwt8.com,REJECT
+- DOMAIN,trackingprd.hwwt8.com,REJECT
+- IP-CIDR,203.107.1.1/32,REJECT,no-resolve
+- IP-CIDR,203.107.1.33/32,REJECT,no-resolve
+- IP-CIDR,203.107.1.34/32,REJECT,no-resolve
+- IP-CIDR,203.107.1.35/32,REJECT,no-resolve
+script-sources:
+  src-8ff3972874:
+    url: https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 肯德基缓存去重
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:apphome6|bootStrap\/rn|pop|media_pop|newFeeds|promotionZone|components\/app\/calendar|custom_v2\/rn\/kfc(?:Delivery|Preorder)Config|configuration\/index\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)
+  timeout: 5
+  source: src-8ff3972874
+- id: mod-2
+  name: 肯德基净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/(?:newad(?:\/(?:bootStrap|newpop|promotionzone|newFeeds|multiBrand|aiOrderConfig))?|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd|ordering\/ad)|res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:apphome6|bootStrap\/rn|pop|media_pop|newFeeds|promotionZone|components\/app\/calendar|custom_v2\/rn\/kfc(?:Delivery|Preorder)Config|configuration\/index\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)|(?:delivery\.4008823823\.com\.cn\/delivery-portal|rnorder\.kfc\.com\.cn\/preorder-portal)\/api\/v2\/activity\/magicCube|map\.kfc\.com\.cn\/map_coupon\/crowdChannel\/memberCenter\/query|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/(?:menu\/)?getUserWelcome)
+  requires-body: true
+  timeout: 10
+  argument: homePromoZone={{arg.homePromoZone}}&homeRetailFeeds={{arg.homeRetailFeeds}}&orderRecommend={{arg.orderRecommend}}&aiOrderBubble={{arg.aiOrderBubble}}&memberCampus={{arg.memberCampus}}&memberCalendar={{arg.memberCalendar}}
+  source: src-8ff3972874

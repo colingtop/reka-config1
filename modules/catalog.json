@@ -1,6 +1,6 @@
 {
  "name": "鲸鲸 reka 模块候选库",
- "updated_at": "2026-12-28T22:05:00+08:00",
+ "updated_at": "2026-12-28T22:06:41+08:00",
  "note": "公开上游收集索引，未安装未确认；installed=true 为与现装76个按名称/链接匹配。风险按GPT分级、Gemini复核要点标记，头部抓取分类，非全文审计。R4仅登记不推荐安装，R3默认禁用隔离。",
  "upstreams": [
   {
@@ -26,28 +26,37 @@
   {
    "repo": "Rabbit-Spec/Surge",
    "note": "Rabbit-Spec Surge自用模块 Panel/Spec，Master分支"
+  },
+  {
+   "repo": "xingjiu29/XinG9",
+   "note": "杏九 XinG9 仓库，34个App去广告，Loon全有/Surge 20/QX 15，rkmod/xingjiu/"
+  },
+  {
+   "repo": "yfamilys.com",
+   "note": "yfamily 聚合站，只收面板+纯去广告，解锁/签到/凭据/融合巨包隔离登记"
   }
  ],
- "total_candidates": 1097,
+ "total_candidates": 1167,
  "installed_matched": 25,
  "categories": {
   "凭据获取": 8,
   "功能增强": 62,
-  "去广告": 948,
+  "去广告": 997,
   "工具": 54,
   "签到任务": 2,
-  "解锁": 23
+  "解锁": 23,
+  "面板": 21
  },
  "risks": {
-  "R3": 17,
-  "R2": 1057,
+  "R3": 18,
+  "R2": 1126,
   "R4": 23
  },
  "formats": {
   "lpx": 274,
-  "sgmodule": 783,
-  "plugin": 39,
-  "module": 1
+  "sgmodule": 826,
+  "plugin": 53,
+  "module": 14
  },
  "entries": [
   {
@@ -33742,6 +33751,2635 @@
     }
    ],
    "header_fetched": true
+  },
+  {
+   "name": "阿里巴巴去广告",
+   "description": "移除开屏广告、弹窗广告、首页与搜索P4P推广广告、大促横幅广告、埋点上报以及消息/采购车/商详看了又看/订单/我的页全部底部推荐瀑布流 支持自定义首页顶栏与分类频道、新人专享卡片、信息流你可能喜欢的、搜索框热词/发现/热搜榜、我的页限时福利及找工厂/工业品顶部卡片",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/1688",
+   "source_path": "1688.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/1688/main/1688.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/1688",
+     "path": "1688.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/1688/main/1688.plugin"
+    },
+    {
+     "repo": "xingjiu29/1688",
+     "path": "1688.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/1688/main/1688.sgmodule"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "阿里巴巴(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/1688.rkmod"
+  },
+  {
+   "name": "霸王茶姬去广告",
+   "description": "适配霸王茶姬微信/支付宝小程序、CHAGEE HK 及 CHAGEE 移除开屏广告、弹窗广告、悬浮挂件、首页轮播与活动横幅、点单页横幅、我的页腰部横幅及数据埋点 (不推荐大陆APP使用本插件）",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/CHAGEE",
+   "source_path": "CHAGEE.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/CHAGEE",
+     "path": "CHAGEE.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.plugin"
+    },
+    {
+     "repo": "xingjiu29/CHAGEE",
+     "path": "CHAGEE.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/CHAGEE",
+     "path": "CHAGEE.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同App别名",
+   "dedup_note": "企迈-QMAI含霸王茶姬(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/chagee.rkmod"
+  },
+  {
+   "name": "百度地图去广告",
+   "description": "移除开屏广告、首页横幅广告、底栏「出行问想想」、底栏「打车」、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 15 个独立开关 关闭即可恢复",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/BaiduMap",
+   "source_path": "BaiduMap.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/BaiduMap",
+     "path": "BaiduMap.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.plugin"
+    },
+    {
+     "repo": "xingjiu29/BaiduMap",
+     "path": "BaiduMap.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/BaiduMap",
+     "path": "BaiduMap.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "百度地图(fmz200)+百度地图去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/baidumap.rkmod"
+  },
+  {
+   "name": "必胜客去广告",
+   "description": "移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/PizzaHut",
+   "source_path": "PizzaHut.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/PizzaHut",
+     "path": "PizzaHut.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.plugin"
+    },
+    {
+     "repo": "xingjiu29/PizzaHut",
+     "path": "PizzaHut.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/PizzaHut",
+     "path": "PizzaHut.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "必胜客(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/pizzahut.rkmod"
+  },
+  {
+   "name": "菜鸟去广告",
+   "description": "已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Cainiao",
+   "source_path": "Cainiao.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Cainiao",
+     "path": "Cainiao.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.plugin"
+    },
+    {
+     "repo": "xingjiu29/Cainiao",
+     "path": "Cainiao.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.sgmodule"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "菜鸟去广告(kelee)+菜鸟裹裹(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/cainiao.rkmod"
+  },
+  {
+   "name": "大麦去广告",
+   "description": "移除开屏广告、弹窗广告、更新提示、精简首页、精简影院·场馆页、精简我的页、精简搜索页，支持自定义首页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Damai",
+   "source_path": "Damai.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Damai",
+     "path": "Damai.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "大麦(fmz200)+大麦去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/damai.rkmod"
+  },
+  {
+   "name": "大润发优鲜去广告",
+   "description": "移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类页顶部推广横幅、会员中心横幅与固定广告位、我的页营销图标/气泡/底部推荐瀑布流；支持自定义首页新人专享、我的页顶部省钱卡与大润发电子购物卡",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/RT-MART",
+   "source_path": "RT-MART.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/RT-MART/main/RT-MART.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/RT-MART",
+     "path": "RT-MART.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/RT-MART/main/RT-MART.plugin"
+    },
+    {
+     "repo": "xingjiu29/RT-MART",
+     "path": "RT-MART.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/RT-MART/main/RT-MART.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/RT-MART",
+     "path": "RT-MART.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/RT-MART/main/RT-MART.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/rt-mart.rkmod"
+  },
+  {
+   "name": "大众点评去广告",
+   "description": "移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Dianping",
+   "source_path": "Dianping.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Dianping",
+     "path": "Dianping.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.plugin"
+    },
+    {
+     "repo": "xingjiu29/Dianping",
+     "path": "Dianping.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.sgmodule"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "大众点评(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/dianping.rkmod"
+  },
+  {
+   "name": "得物去广告",
+   "description": "移除「我的」页创作中心/钱包/卖家入口/省钱神券/工具箱、「探索」页鉴别服务/玩一玩/买卖闲置/得物月付、「得物」页顶部玉龙出场tab/灵感tab/视频tab、「购买」页顶部11.11tab、搜索词联想、猜你想搜、热搜榜、评价页顶部去晒单、搜索页顶部视频tab、订单页热销/回购提示气泡及为你推荐",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Poizon",
+   "source_path": "Poizon.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Poizon/main/Poizon.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Poizon",
+     "path": "Poizon.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Poizon/main/Poizon.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "得物(fmz200)+得物去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/poizon.rkmod"
+  },
+  {
+   "name": "飞猪去广告",
+   "description": "移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Fliggy",
+   "source_path": "Fliggy.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Fliggy",
+     "path": "Fliggy.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "飞猪(fmz200)+飞猪旅行去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/fliggy.rkmod"
+  },
+  {
+   "name": "foodpanda去广告",
+   "description": "移除「美食」页横幅/再次訂購/觀看精選/快閃優惠/人氣品牌/人氣餐廳/最低運費/一人餐/不如試新嘢、「生活百貨」页日常必需品/精選內容 以及搜索页人氣品牌与熱門搜尋",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/foodpanda",
+   "source_path": "foodpanda.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/foodpanda/main/foodpanda.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/foodpanda",
+     "path": "foodpanda.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/foodpanda/main/foodpanda.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/foodpanda.rkmod"
+  },
+  {
+   "name": "海底捞去广告",
+   "description": "移除开屏广告与首页顶部轮播/广告位",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Haidilao",
+   "source_path": "Haidilao.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Haidilao/main/Haidilao.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Haidilao",
+     "path": "Haidilao.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Haidilao/main/Haidilao.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/haidilao.rkmod"
+  },
+  {
+   "name": "汉堡王中国去广告",
+   "description": "移除弹窗广告、首页顶部轮播、首页国王卡推广横幅、首页热门活动卡片、首页活动浮窗/新人专享券/推广通知条、优惠页顶部推广横幅、点餐页顶部推广横幅与弹窗广告、点餐券包横幅与搜索热词、订单详情页与支付页广告及商城页国王卡横幅",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/BurgerKing",
+   "source_path": "BurgerKing.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/BurgerKing",
+     "path": "BurgerKing.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.plugin"
+    },
+    {
+     "repo": "xingjiu29/BurgerKing",
+     "path": "BurgerKing.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/BurgerKing",
+     "path": "BurgerKing.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/burgerking.rkmod"
+  },
+  {
+   "name": "航旅纵横去广告",
+   "description": "精简首页、精简我的页面",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Umetrip",
+   "source_path": "umetrip.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Umetrip/main/umetrip.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Umetrip",
+     "path": "umetrip.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Umetrip/main/umetrip.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "航旅纵横(fmz200)+航旅纵横去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/umetrip.rkmod"
+  },
+  {
+   "name": "盒马去广告",
+   "description": "移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页 支持自定义我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Freshippo",
+   "source_path": "Freshippo.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Freshippo",
+     "path": "Freshippo.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.plugin"
+    },
+    {
+     "repo": "xingjiu29/Freshippo",
+     "path": "Freshippo.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/Freshippo",
+     "path": "Freshippo.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "盒马(fmz200)+盒马去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/freshippo.rkmod"
+  },
+  {
+   "name": "华住会去广告",
+   "description": "移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/H-Would-Group",
+   "source_path": "H Would Group.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/H-Would-Group",
+     "path": "H%20Would%20Group.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.plugin"
+    },
+    {
+     "repo": "xingjiu29/H-Would-Group",
+     "path": "H%20Would%20Group.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/H-Would-Group",
+     "path": "H%20Would%20Group.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "华住会(fmz200)+华住会去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/h-would-group.rkmod"
+  },
+  {
+   "name": "锦江荟去广告",
+   "description": "移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Jin-Jiang-Hotels",
+   "source_path": "Jin Jiang Hotels.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Jin-Jiang-Hotels",
+     "path": "Jin%20Jiang%20Hotels.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.plugin"
+    },
+    {
+     "repo": "xingjiu29/Jin-Jiang-Hotels",
+     "path": "Jin%20Jiang%20Hotels.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/Jin-Jiang-Hotels",
+     "path": "Jin%20Jiang%20Hotels.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/jin-jiang-hotels.rkmod"
+  },
+  {
+   "name": "肯德基去广告",
+   "description": "移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/KFC",
+   "source_path": "KFC.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/KFC",
+     "path": "KFC.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.plugin"
+    },
+    {
+     "repo": "xingjiu29/KFC",
+     "path": "KFC.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/KFC",
+     "path": "KFC.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "肯德基(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/kfc.rkmod"
+  },
+  {
+   "name": "麦当劳去广告",
+   "description": "移除开屏广告",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/McDonalds",
+   "source_path": "McDonalds.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/McDonalds",
+     "path": "McDonalds.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "麦当劳(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/mcdonalds.rkmod"
+  },
+  {
+   "name": "猫眼去广告",
+   "description": "精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Maoyan",
+   "source_path": "Maoyan.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Maoyan",
+     "path": "Maoyan.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.plugin"
+    },
+    {
+     "repo": "xingjiu29/Maoyan",
+     "path": "Maoyan.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/Maoyan",
+     "path": "Maoyan.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "猫眼(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/maoyan.rkmod"
+  },
+  {
+   "name": "拍机堂去广告",
+   "description": "移除开屏/弹窗/浮窗/横幅广告",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Paijitang",
+   "source_path": "Paijitang.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Paijitang/main/Paijitang.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Paijitang",
+     "path": "Paijitang.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Paijitang/main/Paijitang.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/paijitang.rkmod"
+  },
+  {
+   "name": "瑞幸咖啡去广告",
+   "description": "移除开屏广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运、礼品卡及咖啡日历",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/LuckinCoffee",
+   "source_path": "LuckinCoffee.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/LuckinCoffee",
+     "path": "LuckinCoffee.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.plugin"
+    },
+    {
+     "repo": "xingjiu29/LuckinCoffee",
+     "path": "LuckinCoffee.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/LuckinCoffee",
+     "path": "LuckinCoffee.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "瑞幸咖啡(fmz200)+瑞幸咖啡去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/luckincoffee.rkmod"
+  },
+  {
+   "name": "山姆去广告",
+   "description": "移除弹窗广告、精简首页、精简购物车页、精简我的页、精简搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/SamsClub",
+   "source_path": "SamsClub.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/SamsClub/main/SamsClub.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/SamsClub",
+     "path": "SamsClub.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/SamsClub/main/SamsClub.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同App别名",
+   "dedup_note": "山姆会员商店(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/samsclub.rkmod"
+  },
+  {
+   "name": "首旅如家去广告",
+   "description": "移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/BTG-Homeinns",
+   "source_path": "BTG-Homeinns.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/BTG-Homeinns",
+     "path": "BTG-Homeinns.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.plugin"
+    },
+    {
+     "repo": "xingjiu29/BTG-Homeinns",
+     "path": "BTG-Homeinns.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/BTG-Homeinns",
+     "path": "BTG-Homeinns.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "首旅如家(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/btg-homeinns.rkmod"
+  },
+  {
+   "name": "淘宝去广告",
+   "description": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流；已兼容淘宝全球版",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Taobao",
+   "source_path": "Taobao.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Taobao",
+     "path": "Taobao.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin"
+    },
+    {
+     "repo": "xingjiu29/Taobao",
+     "path": "Taobao.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "淘宝(fmz200)+淘宝去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/taobao.rkmod"
+  },
+  {
+   "name": "天猫去广告",
+   "description": "移除开屏广告与弹窗广告 移除浮标 精简首页 移除信息流广告 移除底部浮条 支持自定义首页 移除我的页与首页下拉二楼 移除搜索框填充词 精简搜索页 精简消息页 精简我的页 精简购物车页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Tmall",
+   "source_path": "Tmall.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Tmall",
+     "path": "Tmall.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/tmall.rkmod"
+  },
+  {
+   "name": "挖煤姬去广告",
+   "description": "移除广告 支持自定义界面",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Meruki",
+   "source_path": "Meruki.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Meruki/main/Meruki.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Meruki",
+     "path": "Meruki.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Meruki/main/Meruki.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/meruki.rkmod"
+  },
+  {
+   "name": "沃尔玛去广告",
+   "description": "移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车/我的页推荐瀑布流 我的页领购物卡营销行与体验调研横幅",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Walmart",
+   "source_path": "Walmart.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Walmart/main/Walmart.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Walmart",
+     "path": "Walmart.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Walmart/main/Walmart.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "沃尔玛去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/walmart.rkmod"
+  },
+  {
+   "name": "希尔顿荣誉客会去广告",
+   "description": "移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Hilton",
+   "source_path": "Hilton.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Hilton",
+     "path": "Hilton.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.plugin"
+    },
+    {
+     "repo": "xingjiu29/Hilton",
+     "path": "Hilton.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/Hilton",
+     "path": "Hilton.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同App别名",
+   "dedup_note": "希尔顿(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/hilton.rkmod"
+  },
+  {
+   "name": "星巴克中国去广告",
+   "description": "移除开屏广告、弹窗广告 精简首页 精简我的页 移除咖快/专星送顶部横幅",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Starbucks",
+   "source_path": "Starbucks.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/Starbucks",
+     "path": "Starbucks.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/starbucks.rkmod"
+  },
+  {
+   "name": "亚朵去广告",
+   "description": "精简首页 精简搜索页 精简我的页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Atour",
+   "source_path": "Atour.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Atour",
+     "path": "Atour.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.plugin"
+    },
+    {
+     "repo": "xingjiu29/Atour",
+     "path": "Atour.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/Atour",
+     "path": "Atour.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同App别名",
+   "dedup_note": "亚朵开屏(fmz200)",
+   "rkmod_path": "modules/rkmod/xingjiu/atour.rkmod"
+  },
+  {
+   "name": "优酷去广告",
+   "description": "移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 67 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Youku",
+   "source_path": "Youku.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Youku",
+     "path": "Youku.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.plugin"
+    },
+    {
+     "repo": "xingjiu29/Youku",
+     "path": "Youku.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.sgmodule"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "优酷(fmz200)+优酷视频去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/youku.rkmod"
+  },
+  {
+   "name": "知乎去广告",
+   "description": "移除开屏/首页Banner/信息流/搜索/回答等全场景广告 支持插件开关及App内「首页/我的页-侧边栏-Zhihu」控制隐藏/恢复60项细分开关",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "sgmodule",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/Zhihu",
+   "source_path": "Zhihu.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.sgmodule",
+   "variants": [
+    {
+     "repo": "xingjiu29/Zhihu",
+     "path": "Zhihu.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.plugin"
+    },
+    {
+     "repo": "xingjiu29/Zhihu",
+     "path": "Zhihu.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/Zhihu",
+     "path": "Zhihu.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "知乎净化(moli-x)+知乎去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/zhihu.rkmod"
+  },
+  {
+   "name": "3HK去广告",
+   "description": "移除 My3 App 的 Christmas Crush 全屏活动弹窗，并移除首页 Travel AI 头像入口",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "format": "plugin",
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "source_repo": "xingjiu29/3HK",
+   "source_path": "3HK.plugin",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/3HK/main/3HK.plugin",
+   "variants": [
+    {
+     "repo": "xingjiu29/3HK",
+     "path": "3HK.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/3HK/main/3HK.plugin"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有1097无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/3hk.rkmod"
+  },
+  {
+   "name": "美国消费者报告-汽车",
+   "description": "美国消费者报告-汽车面板。需要美国节点 。cat参数用来控制排名类别的数量，例：cat=4。中美汽车市场及文化存在差异 该排名仅供参考",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/car.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/car.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/car.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/car.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/car.stoverride",
+     "url": "https://yfamilys.com/stoverride/car.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "10779638419c97f8"
+  },
+  {
+   "name": "今日辟谣",
+   "description": "今日辟谣面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/rumors.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/rumors.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/rumors.module",
+     "url": "https://yfamilys.com/module/rumors.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/rumors.plugin",
+     "url": "https://yfamilys.com/plugin/rumors.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/rumors.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/rumors.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/rumors.stoverride",
+     "url": "https://yfamilys.com/stoverride/rumors.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "e38530a15b76b7eb"
+  },
+  {
+   "name": "AppStore限免APP",
+   "description": "限免App面板。在appCount=后面填上想要显示的条数 不填默认8条",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/appsdoor.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/appsdoor.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/appsdoor.module",
+     "url": "https://yfamilys.com/module/appsdoor.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/appsdoor.plugin",
+     "url": "https://yfamilys.com/plugin/appsdoor.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/appsdoor.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/appsdoor.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/appsdoor.stoverride",
+     "url": "https://yfamilys.com/stoverride/appsdoor.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "d67aaaacfe3b123a"
+  },
+  {
+   "name": "今日平台热榜",
+   "description": "平台热榜面板。在platform=和count=中填入参数 platform参数有：微博 知乎 微信 今日头条 澎湃 百度 36氪 少数派 财新 ZAKER 新京报 南方周末 科普中国 威锋网 起点小说 纵横小说 北美票房。不填默认今日头条。count是显示条数 不填默认显示6条。示例：platform=微博&count=4",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/hotoday.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/hotoday.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/hotoday.module",
+     "url": "https://yfamilys.com/module/hotoday.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/hotoday.plugin",
+     "url": "https://yfamilys.com/plugin/hotoday.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/hotoday.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/hotoday.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/hotoday.stoverride",
+     "url": "https://yfamilys.com/stoverride/hotoday.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "eba1547a287f3445"
+  },
+  {
+   "name": "QQ音乐热歌榜",
+   "description": "QQ音乐热歌榜面板。将想要显示的条目数量填入songCount=，例：songCount=10。不填默认展示前8条",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/qm.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/qm.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/qm.module",
+     "url": "https://yfamilys.com/module/qm.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/qm.plugin",
+     "url": "https://yfamilys.com/plugin/qm.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/qm.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/qm.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/qm.stoverride",
+     "url": "https://yfamilys.com/stoverride/qm.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "ab109dc60a730bf4"
+  },
+  {
+   "name": "网易云热歌榜",
+   "description": "网易云热歌榜面板。将想要显示的条目数量填入songCount=，例：songCount=10。不填默认展示前8条",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/nm.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/nm.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/nm.module",
+     "url": "https://yfamilys.com/module/nm.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/nm.plugin",
+     "url": "https://yfamilys.com/plugin/nm.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/nm.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/nm.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/nm.stoverride",
+     "url": "https://yfamilys.com/stoverride/nm.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "2fcea4a607bd0e96"
+  },
+  {
+   "name": "酷狗音乐热歌榜",
+   "description": "酷狗音乐热歌榜面板。将想要显示的条目数量填入songCount=，例：songCount=10。不填默认展示前8条",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/km.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/km.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/km.module",
+     "url": "https://yfamilys.com/module/km.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/km.plugin",
+     "url": "https://yfamilys.com/plugin/km.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/km.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/km.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/km.stoverride",
+     "url": "https://yfamilys.com/stoverride/km.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "7690f8cd8221aee2"
+  },
+  {
+   "name": "Billboard Ranking",
+   "description": "美国公告牌面板。将想要显示的条目数量填入songCount=，想要的榜单类型（有四种类型：billboard-200，billboard-artist-100，billboard-global-200，billboard-hot-100）填入sort=。例：songCount=10&sort=billboard-artist-100。不填默认展示前5条billboard-hot-100",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/bb100.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/bb100.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/bb100.module",
+     "url": "https://yfamilys.com/module/bb100.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/bb100.plugin",
+     "url": "https://yfamilys.com/plugin/bb100.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/bb100.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/bb100.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/bb100.stoverride",
+     "url": "https://yfamilys.com/stoverride/bb100.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "a4511138928e6a8d"
+  },
+  {
+   "name": "新书速递",
+   "description": "新书速递面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/book.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/book.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/book.module",
+     "url": "https://yfamilys.com/module/book.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/book.plugin",
+     "url": "https://yfamilys.com/plugin/book.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/book.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/book.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/book.stoverride",
+     "url": "https://yfamilys.com/stoverride/book.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "a9039273de4b4ebb"
+  },
+  {
+   "name": "热映电影",
+   "description": "热映电影面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/movie.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/movie.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/movie.module",
+     "url": "https://yfamilys.com/module/movie.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/movie.plugin",
+     "url": "https://yfamilys.com/plugin/movie.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/movie.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/movie.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/movie.stoverride",
+     "url": "https://yfamilys.com/stoverride/movie.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "296890b41225ff42"
+  },
+  {
+   "name": "电视剧热度榜",
+   "description": "电视热度面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/tv.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/tv.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/tv.module",
+     "url": "https://yfamilys.com/module/tv.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/tv.plugin",
+     "url": "https://yfamilys.com/plugin/tv.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/tv.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/tv.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/tv.stoverride",
+     "url": "https://yfamilys.com/stoverride/tv.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "ea49ad89aec80e6a"
+  },
+  {
+   "name": "今日天气",
+   "description": "复制内容到本地模块 在cityId=后面填写所在城市对应的代码 如cityId=101020100 如不填写 默认苏州天气",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/tianqi.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/tianqi.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/tianqi.module",
+     "url": "https://yfamilys.com/module/tianqi.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/tianqi.plugin",
+     "url": "https://yfamilys.com/plugin/tianqi.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/tianqi.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/tianqi.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/tianqi.stoverride",
+     "url": "https://yfamilys.com/stoverride/tianqi.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "0aa10f4391236cea"
+  },
+  {
+   "name": "当前汇率",
+   "description": "汇率面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/rates.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/rates.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/rates.module",
+     "url": "https://yfamilys.com/module/rates.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/rates.plugin",
+     "url": "https://yfamilys.com/plugin/rates.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/rates.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/rates.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/rates.stoverride",
+     "url": "https://yfamilys.com/stoverride/rates.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "5a780b0d7e76106b"
+  },
+  {
+   "name": "汇率-加密货币",
+   "description": "加密货币面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/crypto.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/crypto.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/crypto.module",
+     "url": "https://yfamilys.com/module/crypto.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/crypto.plugin",
+     "url": "https://yfamilys.com/plugin/crypto.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/crypto.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/crypto.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/crypto.stoverride",
+     "url": "https://yfamilys.com/stoverride/crypto.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "818c78a3820ca9be"
+  },
+  {
+   "name": "油价",
+   "description": "复制内容到本地模块 在provname=后面填写所在省份名，如不填写 默认江苏油价。provname的值不带\"省\"字 范例：provname=江苏，provname=上海，provname=广东。此脚本使用的公开apikey ，建议自行申请apikey 然后自行修改脚本内的apikey",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/oil.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/oil.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/oil.module",
+     "url": "https://yfamilys.com/module/oil.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/oil.module",
+     "url": "https://yfamilys.com/module/oil.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/oil.plugin",
+     "url": "https://yfamilys.com/plugin/oil.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/oil.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/oil.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/oil.stoverride",
+     "url": "https://yfamilys.com/stoverride/oil.stoverride"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/oil.stoverride",
+     "url": "https://yfamilys.com/stoverride/oil.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "9e7512e2a5e47d5f"
+  },
+  {
+   "name": "生活指数",
+   "description": "生活指数面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/lifeindex.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/lifeindex.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/lifeindex.module",
+     "url": "https://yfamilys.com/module/lifeindex.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/lifeindex.module",
+     "url": "https://yfamilys.com/module/lifeindex.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/lifeindex.plugin",
+     "url": "https://yfamilys.com/plugin/lifeindex.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/lifeindex.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/lifeindex.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/lifeindex.stoverride",
+     "url": "https://yfamilys.com/stoverride/lifeindex.stoverride"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/lifeindex.stoverride",
+     "url": "https://yfamilys.com/stoverride/lifeindex.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "68e550ead2dbbad5"
+  },
+  {
+   "name": "历史上的今天",
+   "description": "Histoday面板 显示条数由count定义。若count=8 则显示8条。不填默认5条",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/histoday.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/histoday.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/histoday.module",
+     "url": "https://yfamilys.com/module/histoday.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/histoday.plugin",
+     "url": "https://yfamilys.com/plugin/histoday.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/histoday.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/histoday.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/histoday.stoverride",
+     "url": "https://yfamilys.com/stoverride/histoday.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "289db369ab54a83d"
+  },
+  {
+   "name": "IP信息",
+   "description": "IP信息面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/ip-api.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/ip-api.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/ip-api.js",
+     "url": "https://yfamilys.com/rewrite/ip-api.js"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/ip-api.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/ip-api.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/ip-api.stoverride",
+     "url": "https://yfamilys.com/stoverride/ip-api.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "b076913324d0972d"
+  },
+  {
+   "name": "流媒体检测",
+   "description": "流媒体检测面板",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/media.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/media.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/media.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/media.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/media.stoverride",
+     "url": "https://yfamilys.com/stoverride/media.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "d392709420dd1ea1"
+  },
+  {
+   "name": "ChatGPT检测",
+   "description": "ChatGPT检测",
+   "author": "yfamily",
+   "category": "面板",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/gpt.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/gpt.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/gpt.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/gpt.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/gpt.stoverride",
+     "url": "https://yfamilys.com/stoverride/gpt.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "b2adddbfb2908917"
+  },
+  {
+   "name": "机场流量",
+   "description": "复制该文件内容至本地模块 修改URL encode后的机场节点链接",
+   "author": "mieqq",
+   "category": "面板",
+   "risk": "R3",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/sub.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/sub.sgmodule",
+   "tags": [
+    "PANEL",
+    "REMOTE-JS",
+    "SUBSCRIPTION-ARG"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/sub.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/sub.sgmodule"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "ae908b8c98aa78c2"
+  },
+  {
+   "name": "NoAd",
+   "description": "广告屏蔽",
+   "author": "Tartarus2014",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/AdBlock.module",
+   "source_url": "https://yfamilys.com/module/AdBlock.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/AdBlock.module",
+     "url": "https://yfamilys.com/module/AdBlock.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/AdBlock.module",
+     "url": "https://yfamilys.com/module/AdBlock.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/AdBlock.plugin",
+     "url": "https://yfamilys.com/plugin/AdBlock.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/AdBlock.conf",
+     "url": "https://yfamilys.com/rewrite/AdBlock.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/AdBlock.stoverride",
+     "url": "https://yfamilys.com/stoverride/AdBlock.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "d6aba6f71452c1c5"
+  },
+  {
+   "name": "哔哩哔哩去广告",
+   "description": "哔哩哔哩去广告",
+   "author": "ddgksf2013",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/biliad.module",
+   "source_url": "https://yfamilys.com/sgmodule/biliad.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/biliad.module",
+     "url": "https://yfamilys.com/module/biliad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/biliad.plugin",
+     "url": "https://yfamilys.com/plugin/biliad.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/biliad.conf",
+     "url": "https://yfamilys.com/rewrite/biliad.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/biliad.module",
+     "url": "https://yfamilys.com/sgmodule/biliad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/biliad.stoverride",
+     "url": "https://yfamilys.com/stoverride/biliad.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "6638e7a3e8e60af0"
+  },
+  {
+   "name": "波点音乐",
+   "description": "波点音乐去广告",
+   "author": "zqzess",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/Bodian.module",
+   "source_url": "https://yfamilys.com/module/Bodian.module",
+   "tags": [
+    "ADBLOCK"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/Bodian.module",
+     "url": "https://yfamilys.com/module/Bodian.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/Bodian.module",
+     "url": "https://yfamilys.com/module/Bodian.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/Bodian.plugin",
+     "url": "https://yfamilys.com/plugin/Bodian.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/Bodian.conf",
+     "url": "https://yfamilys.com/rewrite/Bodian.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/Bodian.stoverride",
+     "url": "https://yfamilys.com/stoverride/Bodian.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "f93d4f4507a876d9"
+  },
+  {
+   "name": "第一弹",
+   "description": "第一弹去广告+原画",
+   "author": "MiaoMiao",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/dyd.module",
+   "source_url": "https://yfamilys.com/module/dyd.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/dyd.module",
+     "url": "https://yfamilys.com/module/dyd.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/dyd.module",
+     "url": "https://yfamilys.com/module/dyd.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/dyd.plugin",
+     "url": "https://yfamilys.com/plugin/dyd.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/dyd.conf",
+     "url": "https://yfamilys.com/rewrite/dyd.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/dyd.stoverride",
+     "url": "https://yfamilys.com/stoverride/dyd.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "216702257f7f3312"
+  },
+  {
+   "name": "番茄小说",
+   "description": "番茄小说去广告",
+   "author": "yfamily",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/fanqie.module",
+   "source_url": "https://yfamilys.com/module/fanqie.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/fanqie.module",
+     "url": "https://yfamilys.com/module/fanqie.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/fanqie.module",
+     "url": "https://yfamilys.com/module/fanqie.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/fanqie.stoverride",
+     "url": "https://yfamilys.com/stoverride/fanqie.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "30e552ead51ad33f"
+  },
+  {
+   "name": "皮皮虾",
+   "description": "皮皮虾去广告和水印",
+   "author": "NobyDa",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/ppx.module",
+   "source_url": "https://yfamilys.com/module/ppx.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/ppx.module",
+     "url": "https://yfamilys.com/module/ppx.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/ppx.module",
+     "url": "https://yfamilys.com/module/ppx.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/ppx.plugin",
+     "url": "https://yfamilys.com/plugin/ppx.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/ppx.conf",
+     "url": "https://yfamilys.com/rewrite/ppx.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/ppx.stoverride",
+     "url": "https://yfamilys.com/stoverride/ppx.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "e4266eb0f35334cc"
+  },
+  {
+   "name": "人人视频去广告",
+   "description": "人人（多多）视频去广告",
+   "author": "ddgksf2013",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/rrsp.module",
+   "source_url": "https://yfamilys.com/module/rrsp.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/rrsp.module",
+     "url": "https://yfamilys.com/module/rrsp.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/rrsp.module",
+     "url": "https://yfamilys.com/module/rrsp.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/rrsp.plugin",
+     "url": "https://yfamilys.com/plugin/rrsp.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/rrsp.conf",
+     "url": "https://yfamilys.com/rewrite/rrsp.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/rrsp.stoverride",
+     "url": "https://yfamilys.com/stoverride/rrsp.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "f184e797e778b419"
+  },
+  {
+   "name": "微信公众号去广告",
+   "description": "微信公众号去广告",
+   "author": "HotKids",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/wechatad.module",
+   "source_url": "https://yfamilys.com/module/wechatad.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/wechatad.module",
+     "url": "https://yfamilys.com/module/wechatad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/wechatad.module",
+     "url": "https://yfamilys.com/module/wechatad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/wechatad.plugin",
+     "url": "https://yfamilys.com/plugin/wechatad.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/wechatad.conf",
+     "url": "https://yfamilys.com/rewrite/wechatad.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/wechatad.stoverride",
+     "url": "https://yfamilys.com/stoverride/wechatad.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "6442a27ca2daf710"
+  },
+  {
+   "name": "微博去广告",
+   "description": "微博去广告",
+   "author": "ddgksf2013",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/weiboad.module",
+   "source_url": "https://yfamilys.com/module/weiboad.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/weiboad.module",
+     "url": "https://yfamilys.com/module/weiboad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/weiboad.module",
+     "url": "https://yfamilys.com/module/weiboad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/weiboad.plugin",
+     "url": "https://yfamilys.com/plugin/weiboad.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/weiboad.conf",
+     "url": "https://yfamilys.com/rewrite/weiboad.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/weiboad.stoverride",
+     "url": "https://yfamilys.com/stoverride/weiboad.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "8526126af1f2a401"
+  },
+  {
+   "name": "喜马拉雅去广告",
+   "description": "喜马拉雅去广告",
+   "author": "ddgksf2013",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/xmlyad.module",
+   "source_url": "https://yfamilys.com/module/xmlyad.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/xmlyad.module",
+     "url": "https://yfamilys.com/module/xmlyad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/xmlyad.module",
+     "url": "https://yfamilys.com/module/xmlyad.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/xmlyad.plugin",
+     "url": "https://yfamilys.com/plugin/xmlyad.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/xmlyad.conf",
+     "url": "https://yfamilys.com/rewrite/xmlyad.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/xmlyad.stoverride",
+     "url": "https://yfamilys.com/stoverride/xmlyad.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "530dbd7e9590024c"
+  },
+  {
+   "name": "知乎",
+   "description": "知乎去广告",
+   "author": "yfamily",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/ZhihuBlock.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/ZhihuBlock.sgmodule",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/ZhihuBlock.sgmodule",
+     "url": "https://yfamilys.com/module/ZhihuBlock.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/ZhihuBlock.plugin",
+     "url": "https://yfamilys.com/plugin/ZhihuBlock.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/ZhihuBlock.conf",
+     "url": "https://yfamilys.com/rewrite/ZhihuBlock.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/ZhihuBlock.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/ZhihuBlock.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/ZhihuBlock.stoverride",
+     "url": "https://yfamilys.com/stoverride/ZhihuBlock.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "4eb1ea49dd0c157a"
+  },
+  {
+   "name": "微博轻享版去广告",
+   "description": "微博轻享版（原国际版）去广告",
+   "author": "yfamily",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/weibolitead.module",
+   "source_url": "https://yfamilys.com/sgmodule/weibolitead.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/weibolitead.module",
+     "url": "https://yfamilys.com/module/weibolitead.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/weibolitead.module",
+     "url": "https://yfamilys.com/sgmodule/weibolitead.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/weibolitead.stoverride",
+     "url": "https://yfamilys.com/stoverride/weibolitead.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "3b2fa83d2130a278"
+  },
+  {
+   "name": "人民日报去广告",
+   "description": "人民日报去广告",
+   "author": "#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/rmrb.png",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "module/rmrb.module",
+   "source_url": "https://yfamilys.com/module/rmrb.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/rmrb.module",
+     "url": "https://yfamilys.com/module/rmrb.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "module/rmrb.module",
+     "url": "https://yfamilys.com/module/rmrb.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/rmrb.plugin",
+     "url": "https://yfamilys.com/plugin/rmrb.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/rmrb.conf",
+     "url": "https://yfamilys.com/rewrite/rmrb.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/rmrb.stoverride",
+     "url": "https://yfamilys.com/stoverride/rmrb.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "e21746063f5376ee"
+  },
+  {
+   "name": "高德地图去广告",
+   "description": "高德地图去广告",
+   "author": "ddgksf2013",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "module",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/gddt.module",
+   "source_url": "https://yfamilys.com/sgmodule/gddt.module",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/gddt.module",
+     "url": "https://yfamilys.com/module/gddt.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "plugin/gddt.plugin",
+     "url": "https://yfamilys.com/plugin/gddt.plugin"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "rewrite/gddt.conf",
+     "url": "https://yfamilys.com/rewrite/gddt.conf"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/gddt.module",
+     "url": "https://yfamilys.com/sgmodule/gddt.module"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/gddt.stoverride",
+     "url": "https://yfamilys.com/stoverride/gddt.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "9d7219f841f49acb"
+  },
+  {
+   "name": "YouTube去广告",
+   "description": "支持pip，后台播放",
+   "author": "Maasea",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "yfamilys.com",
+   "source_path": "sgmodule/YouTubeAd.sgmodule",
+   "source_url": "https://yfamilys.com/sgmodule/YouTubeAd.sgmodule",
+   "tags": [
+    "ADBLOCK",
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE_SGMODULE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "yfamilys.com",
+     "path": "module/YouTubeAd.sgmodule",
+     "url": "https://yfamilys.com/module/YouTubeAd.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "sgmodule/YouTubeAd.sgmodule",
+     "url": "https://yfamilys.com/sgmodule/YouTubeAd.sgmodule"
+    },
+    {
+     "repo": "yfamilys.com",
+     "path": "stoverride/YouTubeAd.stoverride",
+     "url": "https://yfamilys.com/stoverride/YouTubeAd.stoverride"
+    }
+   ],
+   "header_fetched": true,
+   "source_sha256": "0afef6ff0b966b94"
   }
  ]
 }

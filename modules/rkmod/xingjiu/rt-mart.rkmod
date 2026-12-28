@@ -1,0 +1,74 @@
+# Converted to reka .rkmod from xingjiu29/RT-MART RT-MART.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/RT-MART/main/RT-MART.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V2.4.4 clients=loon,surge,qx dedup=净新增 (现有1097无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-rt-mart
+  name:
+    zh-Hans: 大润发优鲜去广告
+  description: 移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类页顶部推广横幅、会员中心横幅与固定广告位、我的页营销图标/气泡/底部推荐瀑布流；支持自定义首页新人专享、我的页顶部省钱卡与大润发电子购物卡
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/RT-MART
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 净新增App
+  platforms:
+  - ios
+  - macos
+arguments:
+  homeNewUser:
+    type: bool
+    default: true
+    label: 首页-新人专享
+  mineSavingCard:
+    type: bool
+    default: true
+    label: 我的-省钱卡
+  mineGiftCard:
+    type: bool
+    default: true
+    label: 我的-大润发电子购物卡
+mitm:
+  hostnames:
+  - aiguide-yxapp.feiniu.com
+  - capital-yxapp.feiniu.com
+  - cart-yxapp.feiniu.com
+  - membase-yxapp.feiniu.com
+  - member-yxapp.feiniu.com
+  - search-yxapp.feiniu.com
+  - www-yxapp.feiniu.com
+rules:
+- DOMAIN,flume.feiniu.com,REJECT-NO-DROP
+- DOMAIN,rec.sili.tencent.com,REJECT-NO-DROP
+- DOMAIN,wkdcm2.tingyun.com,REJECT-NO-DROP
+- DOMAIN,wkrd.tingyun.com,REJECT-NO-DROP
+- DOMAIN,aisearch.cn-beijing.volces.com,REJECT-NO-DROP
+- DOMAIN-SUFFIX,feiniu.com,DIRECT
+- DOMAIN-SUFFIX,fn-mart.com,DIRECT
+script-sources:
+  src-cdcef4d1e2:
+    url: https://raw.githubusercontent.com/xingjiu29/RT-MART/refs/heads/main/RT-MART.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 大润发优鲜拦截弹窗与榜单
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https?:\/\/(?:www|search|membase|member|capital|aiguide)-yxapp\.feiniu\.com\/(?:home\/(?:popupWindow|floatAdvert|shopCartNewPopu|sendGiftOnLoad|keywords)|voucher\/(?:douyin\/popup|searchVoucherPop)|keySearch\/popVoucherByKeyword|misc\/(?:queryAppComment|smallSurveyQuestion)|aiGuide\/showAiGuide|rankList\/listAll|hotSelling\/secondLeveList|recommend\/(?:memberIndexGoodsList|cartPageRecommend)|goods\/freshMoneyVoucher|onoff\/tencentRecommend\/trackingReport|report\/ad\/activation)\/
+  source: src-cdcef4d1e2
+- id: mod-2
+  name: 大润发优鲜去广告与界面净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(?:www|search|membase|cart)-yxapp\.feiniu\.com\/(?:home\/(?:homePage|memCardBindTip|newComeSelected)|category\/(?:childCategory|firstCategory|aggregateFirstCategory)|storehome\/new\/storeHomeIndex|feedsMouduleSearch\/feedsGoods|keySearch\/searchByKey|misc\/(?:memberIndex|asset|freshMoneyVoucher)|fresh\/monthlyPassCoupon|shopcart\/adminshopcart\/cartget)\/
+  requires-body: true
+  argument: homeNewUser={{arg.homeNewUser}}&mineSavingCard={{arg.mineSavingCard}}&mineGiftCard={{arg.mineGiftCard}}
+  source: src-cdcef4d1e2

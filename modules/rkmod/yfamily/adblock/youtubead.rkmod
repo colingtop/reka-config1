@@ -1,0 +1,62 @@
+# Converted to reka .rkmod from yfamily sgmodule/YouTubeAd.sgmodule
+# Source: https://yfamilys.com/sgmodule/YouTubeAd.sgmodule (original author: Maasea; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-youtubead
+  name:
+    zh-Hans: YouTube去广告
+  description: 支持pip，后台播放
+  version: 1.0.0
+  author: Maasea
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.googlevideo.com'
+  - -redirector*.googlevideo.com
+  - s.youtube.com
+  - www.youtube.com
+  - youtubei.googleapis.com
+rules:
+- AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT
+- AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
+http-rewrites:
+- match: (^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+)
+  action: '302'
+  target: $1$2$3
+- match: ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad
+  action: reject
+  response: '200'
+- match: ^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads
+  action: reject
+  response: '200'
+- match: ^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking)
+  action: reject
+  response: '200'
+- match: ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext
+  action: reject
+  response: '200'
+script-sources:
+  src-04dccae45a:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js
+    interval: 86400
+scripts:
+- id: youtube-response
+  name: youtube.response
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch)
+  requires-body: true
+  binary-body-mode: true
+  argument: '{"lyricLang":"{{arg.歌词翻译语言}}","captionLang":"{{arg.字幕翻译语言}}","blockUpload":{{arg.屏蔽上传按钮}},"blockImmersive":{{arg.屏蔽选段按钮}},"debug":{{arg.启用调试模式}}}'
+  source: src-04dccae45a

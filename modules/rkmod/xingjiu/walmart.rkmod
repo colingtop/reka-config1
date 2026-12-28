@@ -1,0 +1,75 @@
+# Converted to reka .rkmod from xingjiu29/Walmart Walmart.plugin
+# Source: https://raw.githubusercontent.com/xingjiu29/Walmart/main/Walmart.plugin
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V1.32.0 clients=loon dedup=同名重复 (沃尔玛去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-walmart
+  name:
+    zh-Hans: 沃尔玛去广告
+  description: 移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车/我的页推荐瀑布流 我的页领购物卡营销行与体验调研横幅
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Walmart
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - plugin
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  walmart_hide_newcomer:
+    type: bool
+    default: true
+    label: 首页隐藏「新人三单」
+  walmart_hide_card_row:
+    type: bool
+    default: true
+    label: 我的页隐藏「领购物卡」营销行
+mitm:
+  hostnames:
+  - api-hyper.walmartmobile.cn
+rules:
+- AND,((DOMAIN,api-hyper.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,api-hyper.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
+script-sources:
+  src-9b7dc004b5:
+    url: https://raw.githubusercontent.com/xingjiu29/Walmart/refs/heads/main/Walmart.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 沃尔玛去广告
+  api: legacy
+  format: loon
+  'on': http-response
+  pattern: ^https?:\/\/api-hyper\.walmartmobile\.cn\/
+  requires-body: true
+  timeout: 15
+  argument: '[{{arg.walmart_hide_newcomer}},{{arg.walmart_hide_card_row}}]'
+  source: src-9b7dc004b5
+header-rewrites:
+- match: ^https?:\/\/api-hyper\.walmartmobile\.cn\/
+  phase: request
+  op: replace
+  name: Accept-Encoding
+  value: gzip
+- match: ^https?:\/\/api-hyper\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: available-dictionary
+- match: ^https?:\/\/api-hyper\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: Available-Dictionary
+- match: ^https?:\/\/api-hyper\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: x-zstd
+- match: ^https?:\/\/api-hyper\.walmartmobile\.cn\/
+  phase: request
+  op: del
+  name: X-Zstd

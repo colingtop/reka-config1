@@ -1,7 +1,7 @@
 {
  "name": "鲸鲸 reka 模块单独链接清单",
- "updated_at": "2026-12-28T22:05:00+08:00",
- "total": 1097,
+ "updated_at": "2026-12-28T22:05:37+08:00",
+ "total": 1167,
  "note": "每模块一个CDN单独链接，复制cdn_url到reka导入；R4仅登记不推荐，R3凭据/签到隔离慎装。CDN为fastly.jsdelivr.net镜像上游公开仓库。",
  "entries": [
   {
@@ -16788,6 +16788,1017 @@
    "raw_url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/smzdm/Moore/smzdm.sgmodule",
    "mirror_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/rabbit-spec/smzdm.rkmod",
    "source_repo": "Rabbit-Spec/Surge"
+  },
+  {
+   "id": 1098,
+   "name": "阿里巴巴去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/1688@main/1688.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/1688/main/1688.sgmodule",
+   "source_repo": "xingjiu29/1688",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/1688@main/1688.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/1688@main/1688.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/1688.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1099,
+   "name": "霸王茶姬去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/CHAGEE@main/CHAGEE.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.sgmodule",
+   "source_repo": "xingjiu29/CHAGEE",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/CHAGEE@main/CHAGEE.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/CHAGEE@main/CHAGEE.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/CHAGEE@main/CHAGEE.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/chagee.rkmod",
+   "dedup": "同App别名"
+  },
+  {
+   "id": 1100,
+   "name": "百度地图去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/BaiduMap@main/BaiduMap.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule",
+   "source_repo": "xingjiu29/BaiduMap",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BaiduMap@main/BaiduMap.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BaiduMap@main/BaiduMap.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BaiduMap@main/BaiduMap.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/baidumap.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1101,
+   "name": "必胜客去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/PizzaHut@main/PizzaHut.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule",
+   "source_repo": "xingjiu29/PizzaHut",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/PizzaHut@main/PizzaHut.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/PizzaHut@main/PizzaHut.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/PizzaHut@main/PizzaHut.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/pizzahut.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1102,
+   "name": "菜鸟去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Cainiao@main/Cainiao.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.sgmodule",
+   "source_repo": "xingjiu29/Cainiao",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Cainiao@main/Cainiao.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Cainiao@main/Cainiao.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/cainiao.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1103,
+   "name": "大麦去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Damai@main/Damai.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin",
+   "source_repo": "xingjiu29/Damai",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Damai@main/Damai.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/damai.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1104,
+   "name": "大润发优鲜去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/RT-MART@main/RT-MART.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/RT-MART/main/RT-MART.sgmodule",
+   "source_repo": "xingjiu29/RT-MART",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/RT-MART@main/RT-MART.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/RT-MART@main/RT-MART.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/RT-MART@main/RT-MART.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/rt-mart.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1105,
+   "name": "大众点评去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Dianping@main/Dianping.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.sgmodule",
+   "source_repo": "xingjiu29/Dianping",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Dianping@main/Dianping.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Dianping@main/Dianping.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/dianping.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1106,
+   "name": "得物去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Poizon@main/Poizon.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Poizon/main/Poizon.plugin",
+   "source_repo": "xingjiu29/Poizon",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Poizon@main/Poizon.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/poizon.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1107,
+   "name": "飞猪去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Fliggy@main/Fliggy.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.plugin",
+   "source_repo": "xingjiu29/Fliggy",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Fliggy@main/Fliggy.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/fliggy.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1108,
+   "name": "foodpanda去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/foodpanda@main/foodpanda.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/foodpanda/main/foodpanda.plugin",
+   "source_repo": "xingjiu29/foodpanda",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/foodpanda@main/foodpanda.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/foodpanda.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1109,
+   "name": "海底捞去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Haidilao@main/Haidilao.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Haidilao/main/Haidilao.plugin",
+   "source_repo": "xingjiu29/Haidilao",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Haidilao@main/Haidilao.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/haidilao.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1110,
+   "name": "汉堡王中国去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/BurgerKing@main/BurgerKing.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.sgmodule",
+   "source_repo": "xingjiu29/BurgerKing",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BurgerKing@main/BurgerKing.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BurgerKing@main/BurgerKing.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BurgerKing@main/BurgerKing.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/burgerking.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1111,
+   "name": "航旅纵横去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Umetrip@main/umetrip.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Umetrip/main/umetrip.plugin",
+   "source_repo": "xingjiu29/Umetrip",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Umetrip@main/umetrip.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/umetrip.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1112,
+   "name": "盒马去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Freshippo@main/Freshippo.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.sgmodule",
+   "source_repo": "xingjiu29/Freshippo",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Freshippo@main/Freshippo.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Freshippo@main/Freshippo.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Freshippo@main/Freshippo.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/freshippo.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1113,
+   "name": "华住会去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/H-Would-Group@main/H%20Would%20Group.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule",
+   "source_repo": "xingjiu29/H-Would-Group",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/H-Would-Group@main/H%20Would%20Group.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/H-Would-Group@main/H%20Would%20Group.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/H-Would-Group@main/H%20Would%20Group.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/h-would-group.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1114,
+   "name": "锦江荟去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Jin-Jiang-Hotels@main/Jin%20Jiang%20Hotels.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.sgmodule",
+   "source_repo": "xingjiu29/Jin-Jiang-Hotels",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Jin-Jiang-Hotels@main/Jin%20Jiang%20Hotels.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Jin-Jiang-Hotels@main/Jin%20Jiang%20Hotels.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Jin-Jiang-Hotels@main/Jin%20Jiang%20Hotels.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/jin-jiang-hotels.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1115,
+   "name": "肯德基去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/KFC@main/KFC.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.sgmodule",
+   "source_repo": "xingjiu29/KFC",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/KFC@main/KFC.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/KFC@main/KFC.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/KFC@main/KFC.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/kfc.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1116,
+   "name": "麦当劳去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/McDonalds@main/McDonalds.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin",
+   "source_repo": "xingjiu29/McDonalds",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/McDonalds@main/McDonalds.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/mcdonalds.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1117,
+   "name": "猫眼去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Maoyan@main/Maoyan.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.sgmodule",
+   "source_repo": "xingjiu29/Maoyan",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Maoyan@main/Maoyan.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Maoyan@main/Maoyan.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Maoyan@main/Maoyan.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/maoyan.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1118,
+   "name": "拍机堂去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Paijitang@main/Paijitang.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Paijitang/main/Paijitang.plugin",
+   "source_repo": "xingjiu29/Paijitang",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Paijitang@main/Paijitang.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/paijitang.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1119,
+   "name": "瑞幸咖啡去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/LuckinCoffee@main/LuckinCoffee.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.sgmodule",
+   "source_repo": "xingjiu29/LuckinCoffee",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/LuckinCoffee@main/LuckinCoffee.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/LuckinCoffee@main/LuckinCoffee.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/LuckinCoffee@main/LuckinCoffee.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/luckincoffee.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1120,
+   "name": "山姆去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/SamsClub@main/SamsClub.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/SamsClub/main/SamsClub.plugin",
+   "source_repo": "xingjiu29/SamsClub",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/SamsClub@main/SamsClub.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/samsclub.rkmod",
+   "dedup": "同App别名"
+  },
+  {
+   "id": 1121,
+   "name": "首旅如家去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/BTG-Homeinns@main/BTG-Homeinns.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.sgmodule",
+   "source_repo": "xingjiu29/BTG-Homeinns",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BTG-Homeinns@main/BTG-Homeinns.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BTG-Homeinns@main/BTG-Homeinns.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/BTG-Homeinns@main/BTG-Homeinns.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/btg-homeinns.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1122,
+   "name": "淘宝去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Taobao@main/Taobao.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule",
+   "source_repo": "xingjiu29/Taobao",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Taobao@main/Taobao.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Taobao@main/Taobao.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/taobao.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1123,
+   "name": "天猫去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Tmall@main/Tmall.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.plugin",
+   "source_repo": "xingjiu29/Tmall",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Tmall@main/Tmall.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/tmall.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1124,
+   "name": "挖煤姬去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Meruki@main/Meruki.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Meruki/main/Meruki.plugin",
+   "source_repo": "xingjiu29/Meruki",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Meruki@main/Meruki.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meruki.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1125,
+   "name": "沃尔玛去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Walmart@main/Walmart.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Walmart/main/Walmart.plugin",
+   "source_repo": "xingjiu29/Walmart",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Walmart@main/Walmart.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/walmart.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1126,
+   "name": "希尔顿荣誉客会去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Hilton@main/Hilton.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule",
+   "source_repo": "xingjiu29/Hilton",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Hilton@main/Hilton.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Hilton@main/Hilton.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Hilton@main/Hilton.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/hilton.rkmod",
+   "dedup": "同App别名"
+  },
+  {
+   "id": 1127,
+   "name": "星巴克中国去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Starbucks@main/Starbucks.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.plugin",
+   "source_repo": "xingjiu29/Starbucks",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Starbucks@main/Starbucks.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/starbucks.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1128,
+   "name": "亚朵去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Atour@main/Atour.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.sgmodule",
+   "source_repo": "xingjiu29/Atour",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Atour@main/Atour.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Atour@main/Atour.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Atour@main/Atour.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/atour.rkmod",
+   "dedup": "同App别名"
+  },
+  {
+   "id": 1129,
+   "name": "优酷去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Youku@main/Youku.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.sgmodule",
+   "source_repo": "xingjiu29/Youku",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Youku@main/Youku.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Youku@main/Youku.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/youku.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1130,
+   "name": "知乎去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/Zhihu@main/Zhihu.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.sgmodule",
+   "source_repo": "xingjiu29/Zhihu",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Zhihu@main/Zhihu.plugin",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Zhihu@main/Zhihu.sgmodule",
+    "https://fastly.jsdelivr.net/gh/xingjiu29/Zhihu@main/Zhihu.snippet"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/zhihu.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1131,
+   "name": "3HK去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "plugin",
+   "installed": false,
+   "cdn_url": "https://fastly.jsdelivr.net/gh/xingjiu29/3HK@main/3HK.plugin",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/3HK/main/3HK.plugin",
+   "source_repo": "xingjiu29/3HK",
+   "variant_cdn_urls": [
+    "https://fastly.jsdelivr.net/gh/xingjiu29/3HK@main/3HK.plugin"
+   ],
+   "rkmod_cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/3hk.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1132,
+   "name": "美国消费者报告-汽车",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/car.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/car.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/car.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1133,
+   "name": "今日辟谣",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/rumors.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/rumors.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/rumors.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1134,
+   "name": "AppStore限免APP",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/appsdoor.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/appsdoor.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/appsdoor.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1135,
+   "name": "今日平台热榜",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/hotoday.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/hotoday.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/hotoday.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1136,
+   "name": "QQ音乐热歌榜",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/qm.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/qm.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/qm.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1137,
+   "name": "网易云热歌榜",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/nm.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/nm.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/nm.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1138,
+   "name": "酷狗音乐热歌榜",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/km.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/km.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/km.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1139,
+   "name": "Billboard Ranking",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/bb100.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/bb100.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/bb100.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1140,
+   "name": "新书速递",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/book.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/book.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/book.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1141,
+   "name": "热映电影",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/movie.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/movie.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/movie.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1142,
+   "name": "电视剧热度榜",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/tv.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/tv.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/tv.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1143,
+   "name": "今日天气",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/tianqi.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/tianqi.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/tianqi.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1144,
+   "name": "当前汇率",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/rates.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/rates.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/rates.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1145,
+   "name": "汇率-加密货币",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/crypto.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/crypto.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/crypto.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1146,
+   "name": "油价",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/oil.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/oil.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/oil.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1147,
+   "name": "生活指数",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/lifeindex.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/lifeindex.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/lifeindex.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1148,
+   "name": "历史上的今天",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/histoday.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/histoday.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/histoday.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1149,
+   "name": "IP信息",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/ip-api.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/ip-api.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/ip-api.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1150,
+   "name": "流媒体检测",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/media.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/media.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/media.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1151,
+   "name": "ChatGPT检测",
+   "category": "面板",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/gpt.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/gpt.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/gpt.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1152,
+   "name": "机场流量",
+   "category": "面板",
+   "risk": "R3",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/sub.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/sub.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/panel/sub.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1153,
+   "name": "NoAd",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/adblock.rkmod",
+   "raw_url": "https://yfamilys.com/module/AdBlock.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/adblock.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1154,
+   "name": "哔哩哔哩去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/biliad.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/biliad.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/biliad.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1155,
+   "name": "波点音乐",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/bodian.rkmod",
+   "raw_url": "https://yfamilys.com/module/Bodian.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/bodian.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1156,
+   "name": "第一弹",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/dyd.rkmod",
+   "raw_url": "https://yfamilys.com/module/dyd.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/dyd.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1157,
+   "name": "番茄小说",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/fanqie.rkmod",
+   "raw_url": "https://yfamilys.com/module/fanqie.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/fanqie.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1158,
+   "name": "皮皮虾",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/ppx.rkmod",
+   "raw_url": "https://yfamilys.com/module/ppx.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/ppx.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1159,
+   "name": "人人视频去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/rrsp.rkmod",
+   "raw_url": "https://yfamilys.com/module/rrsp.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/rrsp.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1160,
+   "name": "微信公众号去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/wechatad.rkmod",
+   "raw_url": "https://yfamilys.com/module/wechatad.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/wechatad.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1161,
+   "name": "微博去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/weiboad.rkmod",
+   "raw_url": "https://yfamilys.com/module/weiboad.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/weiboad.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1162,
+   "name": "喜马拉雅去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/xmlyad.rkmod",
+   "raw_url": "https://yfamilys.com/module/xmlyad.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/xmlyad.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1163,
+   "name": "知乎",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/zhihublock.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/ZhihuBlock.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/zhihublock.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1164,
+   "name": "微博轻享版去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/weibolitead.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/weibolitead.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/weibolitead.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1165,
+   "name": "人民日报去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/rmrb.rkmod",
+   "raw_url": "https://yfamilys.com/module/rmrb.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/rmrb.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1166,
+   "name": "高德地图去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/gddt.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/gddt.module",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/gddt.rkmod",
+   "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1167,
+   "name": "YouTube去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "rkmod",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/youtubead.rkmod",
+   "raw_url": "https://yfamilys.com/sgmodule/YouTubeAd.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/youtubead.rkmod",
+   "source_repo": "yfamilys.com"
   }
  ]
 }

@@ -1,0 +1,78 @@
+# Converted to reka .rkmod from xingjiu29/Freshippo Freshippo.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 V8.14.0 clients=loon,surge,qx dedup=同名重复 (盒马(fmz200)+盒马去广告(kelee))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-freshippo
+  name:
+    zh-Hans: 盒马去广告
+  description: 移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页 支持自定义我的页
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/Freshippo
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+arguments:
+  mine_hide_member_card:
+    type: bool
+    default: true
+    label: 我的页隐藏「会员卡」
+  mine_hide_toolbar:
+    type: bool
+    default: true
+    label: 我的页隐藏「工具栏」
+  mine_hide_saving_card:
+    type: bool
+    default: true
+    label: 我的-省钱卡
+mitm:
+  hostnames:
+  - acs-m.freshippo.com
+rules:
+- AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,UDP)),REJECT-NO-DROP
+header-rewrites:
+- match: ^https?:\/\/acs-m\.freshippo\.com\/
+  phase: request
+  op: replace
+  name: Accept-Encoding
+  value: gzip
+- match: ^https?:\/\/acs-m\.freshippo\.com\/
+  phase: request
+  op: del
+  name: available-dictionary
+- match: ^https?:\/\/acs-m\.freshippo\.com\/
+  phase: request
+  op: del
+  name: Available-Dictionary
+- match: ^https?:\/\/acs-m\.freshippo\.com\/
+  phase: request
+  op: del
+  name: x-zstd
+- match: ^https?:\/\/acs-m\.freshippo\.com\/
+  phase: request
+  op: del
+  name: X-Zstd
+script-sources:
+  src-5e95fba183:
+    url: https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 盒马去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.(?:render\.(?:querysinglepage|queryindexpage|querysearchpage|querymypage|querytabfeedstream|queryChannelPage|querychannelfeedstream|querynoshopbanner)|sg\.querysinglescene)\/
+  requires-body: true
+  timeout: 15
+  argument: mine_hide_member_card={{arg.mine_hide_member_card}}&mine_hide_saving_card={{arg.mine_hide_saving_card}}&mine_hide_toolbar={{arg.mine_hide_toolbar}}
+  source: src-5e95fba183

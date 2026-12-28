@@ -1,0 +1,67 @@
+# Converted to reka .rkmod from yfamily module/weiboad.module
+# Source: https://yfamilys.com/module/weiboad.module (original author: ddgksf2013; via yfamilys.com, keep attribution)
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-weiboad
+  name:
+    zh-Hans: 微博去广告
+  description: 微博去广告
+  version: 1.0.0
+  author: ddgksf2013
+  homepage: https://yfamilys.com
+  category: adblock
+  tags:
+  - 去广告
+  - yfamilys.com
+  - module
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - '*.uve.weibo.com'
+  - api.weibo.cn
+  - mapi.weibo.com
+  - new.vip.weibo.cn
+script-sources:
+  src-f77a475a88:
+    url: https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js
+    interval: 86400
+  src-4f55004b82:
+    url: https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 微博去广告
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://m?api\.weibo\.c(n|om)/2/(cardlist|searchall|page|messageflow|statuses/(unread_)?friends(/|_)timeline|groups/timeline|statuses/(unread_hot_timeline|extend|video_mixtimeline)|profile/(me|statuses)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|\!/live/media_homelist|comments/build_comments|container/get_item|search/(finder|container_timeline|container_discover))
+  requires-body: true
+  source: src-f77a475a88
+- id: '1'
+  name: 微博去广告1
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)
+  requires-body: true
+  source: src-4f55004b82
+- id: '2'
+  name: 微博去广告2
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https://api.weibo.cn/2/!/client/light_skin
+  requires-body: true
+  source: src-f77a475a88
+- id: '3'
+  name: 微博去广告3
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https://new.vip.weibo.cn/littleskin/preview
+  requires-body: true
+  source: src-f77a475a88

@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/gpt.sgmodule
+# Source: https://yfamilys.com/sgmodule/gpt.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-gpt
+  name:
+    zh-Hans: ChatGPT检测
+  description: ChatGPT检测
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-6e19563ee8:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/gpt.js
+    interval: 86400
+scripts:
+- id: chatgpt
+  name: ChatGPT检测
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=ellipses.bubble.fill&icon-color=#008000
+  source: src-6e19563ee8
+panels:
+- id: chatgpt
+  title: ChatGPT检测
+  content: ''
+  interval: 600
+  script: chatgpt

@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/movie.sgmodule
+# Source: https://yfamilys.com/sgmodule/movie.sgmodule (original author: yfamily; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R2 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-movie
+  name:
+    zh-Hans: 热映电影
+  description: 热映电影面板
+  version: 1.0.0
+  author: yfamily
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-e723acf30a:
+    url: https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/movie.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 热映电影
+  api: legacy
+  format: surge
+  'on': manual
+  argument: icon=film&color=#d66969
+  source: src-e723acf30a
+panels:
+- id: mod
+  title: 热映电影
+  content: ''
+  interval: 600
+  script: mod

@@ -1,0 +1,72 @@
+# Converted to reka .rkmod from xingjiu29/CHAGEE CHAGEE.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9  clients=loon,surge,qx dedup=同App别名 (企迈-QMAI含霸王茶姬(fmz200))
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-chagee
+  name:
+    zh-Hans: 霸王茶姬去广告
+  description: 适配霸王茶姬微信/支付宝小程序、CHAGEE HK 及 CHAGEE 移除开屏广告、弹窗广告、悬浮挂件、首页轮播与活动横幅、点单页横幅、我的页腰部横幅及数据埋点 (不推荐大陆APP使用本插件）
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/CHAGEE
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 同名/同App重复-杏九版
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api-sea.chagee.com
+  - gw.chagee.com
+  - miniapp.qmai.cn
+  - webapiga.qmai.cn
+rules:
+- DOMAIN,upload-tracking-cn.chagee.com,REJECT
+- DOMAIN,logger.qmai.cn,REJECT
+- AND,((DOMAIN,gw.chagee.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,api-sea.chagee.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,miniapp.qmai.cn),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,webapiga.qmai.cn),(PROTOCOL,QUIC)),REJECT
+http-rewrites:
+- match: ^https?:\/\/(?:miniapp|webapiga)\.qmai\.cn\/web\/catering(?:2-apiserver)?\/advertising\/ad\/advertiseExpose(\?|$)
+  action: reject
+  response: '200'
+script-sources:
+  src-39bcdbefc0:
+    url: https://raw.githubusercontent.com/xingjiu29/CHAGEE/refs/heads/main/CHAGEE.js
+    interval: 86400
+scripts:
+- id: chagee
+  name: CHAGEE
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/gw\.chagee\.com\/(?:chagee-navigation-web\/api\/navigation\/decoration\/(?:adslot\/query|pageInfo)|chagee-airhub-config-server\/chagee-airhub-config-server\/config\/queryList)(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-39bcdbefc0
+- id: chagee-hk
+  name: CHAGEE HK
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/(?:miniapp|webapiga)\.qmai\.cn\/web\/(?:catering(?:2-apiserver)?\/(?:advertising\/(?:ad\/advertiseInfo(?:-bw)?|pop-coupon\/detail)|design\/(?:homePage-Config|config-profile))|account-center\/design\/config-profile|cmk-center\/marketing\/canvas\/advert-status)(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-39bcdbefc0
+- id: chagee-global
+  name: CHAGEE Global
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https?:\/\/api-sea\.chagee\.com\/api\/(?:promotion-web\/(?:adv\/page-show|newcomer\/show-img)|navigation\/shoppingGuide\/homePage|marketing-activity-web\/collection-activity\/show-activity)(\?|$)
+  requires-body: true
+  timeout: 10
+  source: src-39bcdbefc0

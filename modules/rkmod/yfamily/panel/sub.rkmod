@@ -1,0 +1,39 @@
+# Converted to reka .rkmod from yfamily sgmodule/sub.sgmodule
+# Source: https://yfamilys.com/sgmodule/sub.sgmodule (original author: mieqq; via yfamilys.com, keep attribution)
+# Category: 面板 Risk: R3 (MITM/remote JS: review before enabling; not installed)
+schema-version: 1
+kind: module
+meta:
+  id: yfamily-sub
+  name:
+    zh-Hans: 机场流量
+  description: 复制该文件内容至本地模块 修改URL encode后的机场节点链接
+  version: 1.0.0
+  author: mieqq
+  homepage: https://yfamilys.com
+  category: tool
+  tags:
+  - 面板
+  - yfamilys.com
+  - sgmodule
+  platforms:
+  - ios
+  - macos
+script-sources:
+  src-615f55d9ca:
+    url: https://raw.githubusercontent.com/mieqq/mieqq/master/sub_info_panel.js
+    interval: 86400
+scripts:
+- id: sub-info
+  name: Sub_info
+  api: legacy
+  format: surge
+  'on': manual
+  argument: url=URL encode后的机场节点链接&reset_day=1&title=Subscription&icon=icloud.circle.fill&color=#0D918D
+  source: src-615f55d9ca
+panels:
+- id: sub-info
+  title: 机场流量
+  content: ''
+  interval: 600
+  script: sub-info
