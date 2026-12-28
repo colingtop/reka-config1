@@ -1,0 +1,198 @@
+# reka 流量 — 主页原生面板
+# GPT 主做设计、Gemini 复核、鲸鲸落地。真实数据：面板内仅 /v1/requests/active 可用（实测其余流量端点 unsupported），
+# 故口径为「活跃连接已传」+ 按连接 ID 差分的「近60秒平均速率（估算）」，不冒充今日累计/瞬时速率。
+# bars 为面板自采样环形缓冲（每60秒一次），无数据标采样积累中，不补假柱。
+
+schema-version: 1
+kind: module
+
+meta:
+  id: reka-traffic-panel
+  name:
+    zh-Hans: reka 流量
+    en: Reka Traffic
+  description: 叙利亚风格流量面板：活跃已传、近60秒平均速率估算、自采样趋势、Top主机、直连代理分布
+  version: "1.0.0"
+  icon: chart.bar.fill
+  category: tool
+  platforms: [ios, macos]
+
+permissions:
+  api: read
+  fetch: []
+
+scripts:
+  - id: reka-traffic-panel-script
+    name: reka 流量面板
+    on: panel
+    api: reka/1
+    timeout: 30
+    code: |
+      function fmtBytes(n) {
+        if (n == null || !isFinite(n)) return '—';
+        const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+        let v = Math.max(0, n), i = 0;
+        while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+        return (i === 0 ? String(Math.round(v)) : v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2)) + ' ' + u[i];
+      }
+      function fmtRate(bps) {
+        if (bps == null || !isFinite(bps)) return '采样中';
+        return fmtBytes(bps) + '/s';
+      }
+      function trunc(s, max) {
+        s = String(s || '未知');
+        return s.length > max ? s.slice(0, max - 1) + '…' : s;
+      }
+      async function safe(p) { try { return await p; } catch (_) { return null; } }
+      export default async function () {
+        const now = Date.now();
+        const pad = (n) => String(n).padStart(2, '0');
+        const d = new Date(now);
+        const timeText = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+        const active = await safe(reka.api('GET', '/v1/requests/active'));
+        const reqs = active && Array.isArray(active.requests) ? active.requests : null;
+        if (!reqs) {
+          return { title: 'reka 流量', icon: 'chart.bar.fill', tone: 'warn', chrome: 'standard',
+            content: '获取失败 · ' + timeText + '\n活跃连接接口无响应，未显示旧数据冒充实时',
+            view: { type: 'vstack', spacing: 8, align: 'leading', children: [
+              { type: 'text', style: 'caption', weight: 'semibold', color: 'good', lines: 1, text: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆' },
+              { type: 'badge', text: '获取失败', tone: 'warn' },
+              { type: 'text', style: 'caption', color: 'secondary', lines: 1, text: '活跃连接接口无响应 · ' + timeText },
+              { type: 'text', style: 'caption', weight: 'semibold', color: 'bad', lines: 1, text: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆' }
+            ] } };
+        }
+        let inB = 0, outB = 0;
+        const cur = {};
+        const hosts = {};
+        const split = { direct: { n: 0, b: 0 }, proxy: { n: 0, b: 0 }, reject: { n: 0, b: 0 } };
+        for (const r of reqs) {
+          const i = r.inBytes || 0, o = r.outBytes || 0;
+          inB += i; outB += o;
+          if (r.id != null) cur[String(r.id)] = [i, o];
+          const host = String(r.URL || '未知').replace(/:\d+$/, '');
+          if (!hosts[host]) hosts[host] = { b: 0, n: 0 };
+          hosts[host].b += i + o; hosts[host].n++;
+          const p = String(r.policyName || '');
+          const k = p === 'DIRECT' ? 'direct' : (p.indexOf('REJECT') === 0 ? 'reject' : 'proxy');
+          split[k].n++; split[k].b += i + o;
+        }
+        // 速率：按连接 ID 差分，只累加正增量；新连接只建基线
+        let rateIn = null, rateOut = null, bars = [];
+        try {
+          const prev = await reka.store.getJSON('traffic-prev-v1');
+          const hist = await reka.store.getJSON('traffic-bars-v1');
+          if (Array.isArray(hist)) bars = hist.filter((v) => isFinite(v) && v >= 0).slice(-11);
+          if (prev && prev.t && prev.map && now - prev.t >= 20000 && now - prev.t <= 300000) {
+            let di = 0, doo = 0;
+            for (const id of Object.keys(cur)) {
+              const p = prev.map[id];
+              if (!p) continue;
+              if (cur[id][0] > p[0]) di += cur[id][0] - p[0];
+              if (cur[id][1] > p[1]) doo += cur[id][1] - p[1];
+            }
+            const sec = (now - prev.t) / 1000;
+            rateIn = di / sec; rateOut = doo / sec;
+            bars.push(Math.round((rateIn + rateOut) / 1024));
+            bars = bars.slice(-12);
+            await reka.store.setJSON('traffic-bars-v1', bars);
+          }
+          const ids = Object.keys(cur).slice(0, 300);
+          const map = {};
+          for (const id of ids) map[id] = cur[id];
+          await reka.store.setJSON('traffic-prev-v1', { t: now, map: map });
+        } catch (_) { /* store 不可用则只显示活跃已传 */ }
+        const top = Object.keys(hosts).map((h) => ({ h: h, b: hosts[h].b, n: hosts[h].n }))
+          .sort((a, b) => b.b - a.b).slice(0, 5);
+        const total = inB + outB;
+        const pct = (b) => total > 0 ? Math.round(b / total * 100) + '%' : '—';
+        const lines = [
+          '活跃连接 ' + reqs.length + ' · 活跃下载已传 ' + fmtBytes(inB) + ' · 活跃上传已传 ' + fmtBytes(outB),
+          '近60秒平均速率（估算）↓ ' + fmtRate(rateIn) + ' ↑ ' + fmtRate(rateOut),
+          '直连 ' + split.direct.n + ' 连接 ' + fmtBytes(split.direct.b) + '（' + pct(split.direct.b) + '）· 代理 ' +
+            split.proxy.n + ' 连接 ' + fmtBytes(split.proxy.b) + '（' + pct(split.proxy.b) + '）· 拒绝 ' + split.reject.n + ' 连接',
+          ...top.map((t, i) => (i + 1) + '. ' + t.h + ' ' + fmtBytes(t.b) + '（' + t.n + ' 连接）'),
+          '口径：活跃连接已传，非今日累计；速率按连接差分估算',
+          '更新时间：' + timeText
+        ];
+        function metric(label, value, color) {
+          return { type: 'vstack', spacing: 2, align: 'leading', padding: 8,
+            background: 'well', cornerRadius: 12, children: [
+              { type: 'text', style: 'caption', color: 'secondary', lines: 1, text: label },
+              { type: 'text', style: 'headline', weight: 'semibold', color: color,
+                monospacedDigits: true, lines: 1, text: value }
+            ] };
+        }
+        function row(label, value, color) {
+          return { type: 'hstack', spacing: 8, align: 'center', children: [
+            { type: 'text', style: 'caption', color: 'secondary', lines: 1,
+              frame: { width: 64 }, text: label },
+            { type: 'text', style: 'body', weight: 'medium', monospacedDigits: true, lines: 1, text: value },
+            { type: 'spacer' },
+            { type: 'text', style: 'caption', weight: 'semibold', color: color || 'primary',
+              monospacedDigits: true, lines: 1, text: '' }
+          ] };
+        }
+        const children = [
+          { type: 'text', style: 'caption', weight: 'semibold', color: 'good', lines: 1, text: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆' },
+          { type: 'hstack', spacing: 8, align: 'center', children: [
+            { type: 'badge', text: '活跃 ' + reqs.length, tone: 'good' },
+            { type: 'text', style: 'caption', color: 'secondary', lines: 1, text: '活跃连接已传 · 非今日累计' },
+            { type: 'spacer' },
+            { type: 'text', style: 'caption', color: 'tertiary', monospacedDigits: true, text: timeText }
+          ] },
+          { type: 'grid', columns: 3, spacing: 8, children: [
+            metric('↓ 下载已传', fmtBytes(inB), 'good'),
+            metric('↑ 上传已传', fmtBytes(outB), 'bad'),
+            metric('◆ 合计已传', fmtBytes(total), 'primary')
+          ] },
+          { type: 'grid', columns: 2, spacing: 8, children: [
+            metric('↓ 近60秒均速估算', fmtRate(rateIn), 'good'),
+            metric('↑ 近60秒均速估算', fmtRate(rateOut), 'bad')
+          ] }
+        ];
+        if (bars.length >= 2) {
+          children.push({ type: 'text', style: 'caption', color: 'secondary', lines: 1,
+            text: '◇ 速率趋势 · 近' + bars.length + '次采样（每60秒，KB/s）' });
+          children.push({ type: 'bars', values: bars, height: 40, highlightLast: true, tone: 'good' });
+        } else {
+          children.push({ type: 'text', style: 'caption', color: 'secondary', lines: 1,
+            text: '◇ 速率趋势采样积累中（每60秒一次）' });
+        }
+        children.push({ type: 'divider' });
+        children.push(row('直连', split.direct.n + ' 连接 · ' + fmtBytes(split.direct.b) + ' · ' + pct(split.direct.b), 'primary'));
+        children.push(row('代理', split.proxy.n + ' 连接 · ' + fmtBytes(split.proxy.b) + ' · ' + pct(split.proxy.b), 'good'));
+        children.push(row('拒绝', split.reject.n + ' 连接 · ' + fmtBytes(split.reject.b), 'bad'));
+        children.push({ type: 'divider' });
+        children.push({ type: 'text', style: 'caption', color: 'secondary', lines: 1, text: '◇ 活跃流量 Top 主机' });
+        for (let i = 0; i < top.length; i++) {
+          children.push({ type: 'hstack', spacing: 8, align: 'center', children: [
+            { type: 'text', style: 'caption', color: 'secondary', lines: 1,
+              frame: { width: 64 }, text: '第' + (i + 1) + '名' },
+            { type: 'text', style: 'body', lines: 1, text: trunc(top[i].h, 26) },
+            { type: 'spacer' },
+            { type: 'text', style: 'caption', weight: 'semibold', color: 'primary',
+              monospacedDigits: true, lines: 1, text: fmtBytes(top[i].b) }
+          ] });
+        }
+        if (!top.length) children.push({ type: 'text', style: 'caption', color: 'secondary', lines: 1, text: '暂无活跃连接' });
+        children.push({ type: 'text', style: 'caption', color: 'secondary', lines: 1,
+          text: '◇ 口径：活跃已传非今日累计 · 速率差分估算 ◇' });
+        children.push({ type: 'text', style: 'caption', weight: 'semibold', color: 'bad', lines: 1, text: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆' });
+        return {
+          title: 'reka 流量',
+          content: lines.join('\n'),
+          icon: 'chart.bar.fill',
+          tone: 'good',
+          chrome: 'standard',
+          view: { type: 'vstack', spacing: 8, align: 'leading', children: children }
+        };
+      }
+
+panels:
+  - id: panel-reka-traffic
+    title: reka 流量
+    content: 点右上角刷新，查看活跃已传、近60秒均速与 Top 主机
+    icon: chart.bar.fill
+    tone: accent
+    script: reka-traffic-panel-script
+    interval: 60

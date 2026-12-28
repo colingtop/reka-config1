@@ -1,0 +1,183 @@
+# reka 健康 — 主页原生面板
+# GPT 主做设计、Gemini 复核、鲸鲸落地。真实数据：内部接口模式/选中节点/活跃连接 + 各组 HTTPS 实测延迟 + 代理出口。
+# 注：面板内 reka.api 不支持 /v1/summary（实测 unsupported），流量为活跃连接字节，失败只标未知/获取失败，不编数。
+
+schema-version: 1
+kind: module
+
+meta:
+  id: reka-health-panel
+  name:
+    zh-Hans: reka 健康
+    en: Reka Health
+  description: 叙利亚风格主页健康面板：绿白黑红、几何纹样、连接模式节点出口流量延迟
+  version: "1.1.0"
+  icon: heart.text.square.fill
+  category: tool
+  platforms: [ios, macos]
+
+permissions:
+  api: read
+  fetch: [ipwho.is, api.ip.sb, ip-api.com, www.gstatic.com]
+
+scripts:
+  - id: reka-health-panel-script
+    name: reka 健康面板
+    on: panel
+    api: reka/1
+    timeout: 30
+    code: |
+      const GROUPS = [
+        ['proxy', 'Proxy', '代理'], ['ai', 'AI 服务', 'AI 服务'], ['media', 'Youtube', '流媒体'],
+        ['telegram', 'Telegram', 'Telegram'], ['final', '兜底', '兜底']
+      ];
+      const MODES = { rule: '规则模式', global: '全局模式', direct: '直连模式' };
+      function fmtBytes(n) {
+        if (n == null || !isFinite(n)) return '—';
+        const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+        let v = Math.max(0, n), i = 0;
+        while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+        return (i === 0 ? String(Math.round(v)) : v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2)) + ' ' + u[i];
+      }
+      function delayInfo(ms) {
+        if (ms == null || !isFinite(ms)) return { text: '未检测', tone: 'secondary' };
+        const v = Math.round(ms);
+        if (v <= 250) return { text: v + ' ms', tone: 'good' };
+        if (v <= 400) return { text: v + ' ms', tone: 'good' };
+        if (v <= 600) return { text: v + ' ms', tone: 'primary' };
+        if (v <= 1000) return { text: v + ' ms', tone: 'warn' };
+        return { text: v + ' ms', tone: 'bad' };
+      }
+      async function safe(p) { try { return await p; } catch (_) { return null; } }
+      async function queryExit() {
+        const providers = [
+          { url: 'https://ipwho.is/?lang=zh-CN', parse: (d) => d && d.success !== false && d.ip ? {
+              ip: d.ip, place: [d.country, d.region, d.city].filter((v, i, a) => v && a.indexOf(v) === i).join(' · '),
+              org: (d.connection && (d.connection.isp || d.connection.org)) || '' } : null },
+          { url: 'https://api.ip.sb/geoip', parse: (d) => d && d.ip ? {
+              ip: d.ip, place: [d.country, d.region, d.city].filter((v, i, a) => v && a.indexOf(v) === i).join(' · '),
+              org: d.organization || d.isp || '' } : null },
+          { url: 'http://ip-api.com/json?lang=zh-CN&fields=status,query,country,regionName,city,isp,org',
+            parse: (d) => d && d.status === 'success' && d.query ? {
+              ip: d.query, place: [d.country, d.regionName, d.city].filter((v, i, a) => v && a.indexOf(v) === i).join(' · '),
+              org: d.isp || d.org || '' } : null }
+        ];
+        const attempts = providers.map(async (p) => {
+          const r = await reka.fetch(p.url, { timeout: 6, policy: 'proxy' });
+          if (!r || r.status >= 400) throw new Error('HTTP ' + (r && r.status));
+          const info = p.parse(await r.json());
+          if (!info) throw new Error('无数据');
+          return info;
+        });
+        try { return await Promise.any(attempts); } catch (_) { return null; }
+      }
+      async function measureLatency(policy) {
+        const t0 = Date.now();
+        try {
+          const r = await reka.fetch('https://www.gstatic.com/generate_204', { timeout: 6, policy: policy });
+          if (!r || r.status >= 400) return null;
+          return Date.now() - t0;
+        } catch (_) { return null; }
+      }
+      export default async function () {
+        const [outbound, active, exit, net, selects, latencies] = await Promise.all([
+          safe(reka.api('GET', '/v1/outbound')),
+          safe(reka.api('GET', '/v1/requests/active')),
+          queryExit(),
+          safe(reka.net.current()),
+          Promise.all(GROUPS.map((g) => safe(reka.api('GET',
+            '/v1/policy_groups/select?group_name=' + encodeURIComponent(g[1]))))),
+          Promise.all(GROUPS.map((g) => measureLatency(g[0])))
+        ]);
+        const modeRaw = outbound && outbound.mode ? outbound.mode : '';
+        const mode = modeRaw ? (MODES[modeRaw] || modeRaw) : '模式未知';
+        const reqs = active && Array.isArray(active.requests) ? active.requests : null;
+        const conns = reqs ? String(reqs.length) : '—';
+        let inBytes = 0, outBytes = 0;
+        if (reqs) for (const r of reqs) { inBytes += r.inBytes || 0; outBytes += r.outBytes || 0; }
+        const dl = reqs ? fmtBytes(inBytes) : '—';
+        const ul = reqs ? fmtBytes(outBytes) : '—';
+        const wifi = net && net.wifi && net.wifi.ssid;
+        const connText = wifi ? 'Wi-Fi · ' + wifi : '本地网络';
+        let statusText, statusTone, tone;
+        if (!modeRaw && !exit) { statusText = '状态未知'; statusTone = 'secondary'; tone = 'warn'; }
+        else if (modeRaw === 'direct') { statusText = '直连模式'; statusTone = 'warn'; tone = 'warn'; }
+        else if (!exit) { statusText = '出口异常'; statusTone = 'bad'; tone = 'error'; }
+        else if (latencies[0] != null && latencies[0] > 1000) { statusText = '延迟较高'; statusTone = 'warn'; tone = 'warn'; }
+        else { statusText = '运行正常'; statusTone = 'good'; tone = 'good'; }
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const timeText = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+        const rows = GROUPS.map((g, i) => ({
+          id: g[0], label: g[2],
+          selected: selects[i] && selects[i].policy ? String(selects[i].policy) : '—',
+          delay: delayInfo(latencies[i])
+        }));
+        const exitText = exit ? ((exit.place ? exit.place + ' · ' : '') + exit.ip) : '获取失败';
+        const lines = [
+          connText + ' · ' + mode,
+          '活跃连接 ' + conns + ' · 活跃下载 ' + dl + ' · 活跃上传 ' + ul,
+          ...rows.map((r) => r.label + '：' + r.selected + '（' + r.delay.text + '）'),
+          '代理出口：' + exitText + (exit && exit.org ? ' · ' + exit.org : ''),
+          '延迟为各组 HTTPS 实测 · 流量为活跃连接字节',
+          '更新时间：' + timeText
+        ];
+        function metric(label, value, color) {
+          return { type: 'vstack', spacing: 2, align: 'leading', padding: 8,
+            background: 'well', cornerRadius: 12, children: [
+              { type: 'text', style: 'caption', color: 'secondary', text: label },
+              { type: 'text', style: 'headline', weight: 'semibold', color: color,
+                monospacedDigits: true, lines: 1, text: value }
+            ] };
+        }
+        const view = { type: 'vstack', spacing: 8, align: 'leading', children: [
+          { type: 'text', style: 'caption', weight: 'semibold', color: 'good', lines: 1, text: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆' },
+          { type: 'hstack', spacing: 8, align: 'center', children: [
+            { type: 'badge', text: statusText, tone: statusTone === 'secondary' ? 'neutral' : statusTone },
+            { type: 'text', style: 'caption', color: 'secondary', lines: 1,
+              text: connText + ' · ' + mode },
+            { type: 'spacer' },
+            { type: 'text', style: 'caption', color: 'tertiary', monospacedDigits: true, text: timeText }
+          ] },
+          { type: 'grid', columns: 3, spacing: 8, children: [
+            metric('◆ 活跃连接', conns, 'primary'),
+            metric('↓ 活跃下载', dl, 'good'),
+            metric('↑ 活跃上传', ul, 'bad')
+          ] },
+          { type: 'divider' },
+          ...rows.map((r) => ({ type: 'hstack', spacing: 8, align: 'center', children: [
+            { type: 'text', style: 'caption', color: 'secondary', lines: 1,
+              frame: { width: 64 }, text: r.label },
+            { type: 'text', style: 'body', weight: 'medium', lines: 1, text: r.selected },
+            { type: 'spacer' },
+            { type: 'text', style: 'caption', weight: 'semibold', color: r.delay.tone,
+              monospacedDigits: true, lines: 1, text: r.delay.text }
+          ] })),
+          { type: 'divider' },
+          { type: 'hstack', spacing: 6, align: 'center', children: [
+            { type: 'icon', symbol: 'globe', size: 14, color: exit ? 'good' : 'bad' },
+            { type: 'text', style: 'caption', color: 'secondary', lines: 1, text: '代理出口' },
+            { type: 'text', style: 'body', lines: 1, text: exitText }
+          ] },
+          { type: 'text', style: 'caption', color: 'secondary', monospacedDigits: true, lines: 1,
+            text: '◇ 延迟 HTTPS 实测 · 流量活跃连接字节 ◇' },
+          { type: 'text', style: 'caption', weight: 'semibold', color: 'bad', lines: 1, text: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆' }
+        ] };
+        return {
+          title: 'reka 健康',
+          content: lines.join('\n'),
+          icon: 'heart.text.square.fill',
+          tone: tone,
+          chrome: 'standard',
+          view: view
+        };
+      }
+
+panels:
+  - id: panel-reka-health
+    title: reka 健康
+    content: 点右上角刷新，查看连接、模式、节点、出口、流量与延迟
+    icon: heart.text.square.fill
+    tone: accent
+    script: reka-health-panel-script
+    interval: 60
