@@ -62,7 +62,7 @@ def main():
     for label, items, required in [
         ("rule_sets", sets, ["id", "name", "source", "behavior", "format", "url", "policy", "order"]),
         ("geosite_geoip", geo, ["type", "category", "policy", "order"]),
-        ("custom", custom, ["id", "file", "policy", "url", "behavior", "format", "order"]),
+        ("custom", custom, ["id", "file", "policy", "url", "behavior", "format"]),
         ("supplement_sources", supplement, ["id", "name", "repo", "readme_url", "clash_domain", "sample_url", "role", "overlap"]),
     ]:
         for it in items:
@@ -71,16 +71,25 @@ def main():
                     problems.append(f"schema缺字段 {label} {it.get('id') or it.get('category')}: {f}")
     for label, keys in [("id", [s["id"] for s in sets + custom]),
                         ("url", [s["url"] for s in sets if s.get("url")]),
-                        ("order", [s["order"] for s in sets + geo + custom if s.get("order")])]:
+                        ("order", [s["order"] for s in sets + geo if s.get("order")])]:
         dup = [k for k, c in Counter(keys).items() if c > 1]
         if dup:
             problems.append(f"{label} 重复: {dup}")
-    expect_custom = {"allowlist-direct": (90, "direct"), "allowlist-proxy": (91, "proxy"),
-                     "reject-extra": (92, "ads"), "ai-extra": (93, "ai"),
-                     "cn-direct-extra": (94, "direct"), "allowlist": (95, "deprecated")}
+    # custom 尚未被 reka 引用: 只记 planned_order 相对序 + referenced=false,不占真实 order;
+    # 旧 allowlist 已停用拆分: deprecated=true/planned=false,无 order/planned_order
+    expect_custom = {"allowlist-direct": (1, "direct"), "allowlist-proxy": (2, "proxy"),
+                     "reject-extra": (3, "ads"), "ai-extra": (4, "ai"),
+                     "cn-direct-extra": (5, "direct")}
     for c in custom:
-        if expect_custom.get(c["id"]) != (c.get("order"), c.get("policy")):
-            problems.append(f"custom order/policy 不符 {c['id']}: {(c.get('order'), c.get('policy'))}")
+        if c["id"] == "allowlist":
+            if not (c.get("deprecated") is True and c.get("planned") is False
+                    and c.get("referenced") is False and "order" not in c
+                    and "planned_order" not in c and c.get("policy") == "deprecated"):
+                problems.append(f"custom allowlist 停用标记不符: {c}")
+        elif expect_custom.get(c["id"]) != (c.get("planned_order"), c.get("policy")) \
+                or c.get("planned") is not True or c.get("referenced") is not False or "order" in c:
+            problems.append(f"custom planned_order/policy 不符 {c['id']}: "
+                            f"{(c.get('planned_order'), c.get('policy'), c.get('planned'), c.get('referenced'))}")
     orders = [s["order"] for s in sets + geo if s.get("order")]
     if orders != sorted(orders) and [s["order"] for s in sets] != sorted(s["order"] for s in sets):
         hints.append("order 与清单排列不一致，核对是否漂移")
