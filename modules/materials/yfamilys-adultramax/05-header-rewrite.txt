@@ -1,0 +1,4 @@
+# yfamilys adultramax 素材拆分 · Header 重写，需 MITM · 风险 R2
+# 来源 https://yfamilys.com/module/adultramax.sgmodule · 冻结 sha256 fc18156e6e14eb67… · 已剔除金融支付/远程脚本
+# 只当素材挑单条用，不整包安装。条数 1
+http-request (?i)^https:\/\/gw\.xiaocantech\.com\/rpc header-replace-regex "methodname" ".*(GetBannerList|IsShowOrderAwardPopup|UserLifeShopList|BrandBannerList|GetPromotionGlobalCfg)" "null"

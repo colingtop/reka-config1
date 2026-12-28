@@ -1,0 +1,184 @@
+{
+ "name": "yfamilys-adultramax (Reference Only)",
+ "source_url": "https://yfamilys.com/module/adultramax.sgmodule",
+ "homepage": "https://yfamilys.com",
+ "status": "material_only_frozen_not_installed_not_converted",
+ "risk": "CRITICAL整包 / 拆分素材 R1-R2 / 排除项 R4隔离",
+ "fetched_at": "2026-12-28T21:50:16+08:00",
+ "source_sha256": "fc18156e6e14eb679ab0b92ae85546bb6a9e2e4e3dfb8b8cadb5ff0f90b29fee",
+ "source_bytes": 964481,
+ "source_lines": 8727,
+ "files": {
+  "01-rules-reject.txt": {
+   "count": 2831,
+   "risk": "R1",
+   "desc": "域名拒绝规则，无需 MITM"
+  },
+  "02-url-rewrite.txt": {
+   "count": 734,
+   "risk": "R2",
+   "desc": "URL 重写，需 MITM"
+  },
+  "03-body-rewrite.txt": {
+   "count": 1810,
+   "risk": "R2",
+   "desc": "Body 重写，需 MITM"
+  },
+  "04-map-local.txt": {
+   "count": 2355,
+   "risk": "R2",
+   "desc": "Map Local，需 MITM"
+  },
+  "05-header-rewrite.txt": {
+   "count": 1,
+   "risk": "R2",
+   "desc": "Header 重写，需 MITM"
+  },
+  "06-general.txt": {
+   "count": 1,
+   "risk": "R2",
+   "desc": "General 段"
+  },
+  "07-mitm-hosts.txt": {
+   "count": 1579,
+   "risk": "R2",
+   "desc": "MITM 主机（已剔金融支付）"
+  }
+ },
+ "stats": {
+  "excluded_financial_[Body Rewrite]": 94,
+  "excluded_financial_[Map Local]": 194,
+  "excluded_financial_[Rule]": 85,
+  "excluded_financial_[URL Rewrite]": 28,
+  "excluded_mitm_financial": 97,
+  "excluded_remote_script": 577,
+  "excluded_remote_script_ref": 1,
+  "total_[Body Rewrite]": 1904,
+  "total_[General]": 1,
+  "total_[Header Rewrite]": 1,
+  "total_[MITM]": 1,
+  "total_[Map Local]": 2550,
+  "total_[Rule]": 2916,
+  "total_[Script]": 577,
+  "total_[URL Rewrite]": 762
+ },
+ "excluded": {
+  "remote_script_lines": 577,
+  "remote_script_names_top": [
+   [
+    "replaceBody",
+    47
+   ],
+   [
+    "cnftp",
+    26
+   ],
+   [
+    "weibo_json",
+    23
+   ],
+   [
+    "netease.adblock",
+    23
+   ],
+   [
+    "zheye.min",
+    16
+   ],
+   [
+    "redbook.ads",
+    16
+   ],
+   [
+    "rrtv_json",
+    13
+   ],
+   [
+    "soul_ads",
+    12
+   ],
+   [
+    "coolapk",
+    11
+   ],
+   [
+    "caiyun_json",
+    11
+   ],
+   [
+    "zhihu",
+    11
+   ],
+   [
+    "smzdm_json",
+    10
+   ],
+   [
+    "didiAds",
+    10
+   ],
+   [
+    "xiaohongshu",
+    10
+   ],
+   [
+    "amap",
+    9
+   ],
+   [
+    "帆书去广告",
+    9
+   ],
+   [
+    "Smzdm",
+    8
+   ],
+   [
+    "wyy",
+    7
+   ],
+   [
+    "goofish",
+    7
+   ],
+   [
+    "PupuSplashAds",
+    6
+   ]
+  ],
+  "note": "远程脚本不存 script-path/pattern 原文；金融支付行不进可用素材，只记计数。",
+  "financial_mitm_hosts_sample": [
+   "*.feidee.*",
+   "*.ssjlicai.*",
+   "acs.m.taobao.com",
+   "acs4miniapp-inner.m.taobao.com",
+   "ad.ysepay.com",
+   "ads.ysepay.com",
+   "adv.ccb.com",
+   "amdc.m.taobao.com",
+   "api-pay.soulapp.cn",
+   "api.51credit.com",
+   "api.feidee.net",
+   "api.m.jd.com",
+   "api.pinduoduo.com",
+   "api.smart.jd.com",
+   "api.waitwaitpay.com",
+   "api.yangkeduo.com",
+   "app.95598pay.com",
+   "audiobookpay.kuwo.cn",
+   "bdsp-x.jd.com",
+   "ccmsupport-sz.tenpay.com",
+   "cdn-pay.kkmh.com",
+   "cdn-xyk-app.bankofbeijing.com.cn",
+   "cdn.jlbank.com.cn",
+   "cdnmobibank.bankofbeijing.com.cn",
+   "cdns.chinastock.com.cn",
+   "cgbank.oss-cn-shenzhen.aliyuncs.com",
+   "choicegw2.eastmoney.com",
+   "community.feidee.com",
+   "creditcard.bankcomm.cn",
+   "creditcard.bankcomm.com"
+  ]
+ },
+ "usage": "哪个 App 开屏没拦住，再从对应分类挑单条干净规则转 .rkmod；禁止整包启用、禁止引入远程 JS、禁止金融支付域名 MITM。"
+}
