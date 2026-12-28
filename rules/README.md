@@ -4,29 +4,37 @@
 
 ## 结构
 
-- `upstream.json`：reka 现用规则引用清单（geosite/geoip 内置分类 + 54 个外部规则集，只记公开 URL 与更新间隔）。
-- `custom/`：自有修正规则，reka 以规则集引用本目录文件（CDN 拉取）。
+- `upstream.json`：reka 现用规则引用清单（geosite/geoip 内置分类 18 + 外部规则集 54 + custom 6，只记公开 URL）。每条带 `policy`（reka 里走哪个组）与 `order`（2026-12-28 云端配置 rules 行号，增删规则后须重对）。`id` 取自 reka rule-sets 键名，`twitter-2` 等 `-2` 后缀是 reka 内同名冲突自动消歧，不是上游命名；改组名可能使 id 漂移，check.py 查重复。
+- `custom/`：自有修正规则，reka 以规则集引用本目录文件（fastly CDN 拉取，地址记在 upstream.json 的 `custom` 段）。
+  - `allowlist-direct.yaml` / `allowlist-proxy.yaml`：误杀放行，拆直连/代理两份（旧 `allowlist.yaml` 已停用，保留空文件兼容旧引用）。
+  - `reject-extra.yaml`：广告/追踪拦截补充。
   - `ai-extra.yaml`：AI 新服务补充（上游 geosite AI 分类未收录时加）。
   - `cn-direct-extra.yaml`：国内服务直连补充（误走代理时加）。
-  - `reject-extra.yaml`：广告/追踪拦截补充。
-  - `allowlist.yaml`：误杀放行（被广告规则误拦的域名）。
-- `scripts/check.py`：探活上游链接、校验 custom YAML、提示零命中/遮蔽风险。
+- `scripts/check.py`：schema/重复校验、探活（原地址与 fastly 镜像分开报，含内容特征抽查防错误页）、custom 遮蔽分析（后缀覆盖、geosite 盖 custom、allowlist/reject 同条降提示）。
 
 ## 来源与许可证
 
 - geosite/geoip：reka 内置分类，源头 MetaCubeX/meta-rules-dat（GPL-3.0）/ v2fly domain-list-community（MIT）。
 - blackmatrix7/ios_rule_script（GPL-2.0）：App 级规则集，只引用单文件不复制内容。
 - kelee（rule.kelee.one）：模块净化规则，只引用。
-- fmz200/wool_scripts：Twitter 规则，只引用。
+- fmz200/wool_scripts：Twitter 规则，只引用；它是唯一 surge-list 格式（其余 classical/yaml），reka 原生支持故保留，format 字段统一命名 `yaml|surge-list`。
 - 本目录自有修正规则为张成个人使用整理。
 
-## 优先级（reka 引用顺序）
+## 优先级
 
-allowlist（放行）> reject-extra > ai-extra / cn-direct-extra > 上游规则集 > geosite/geoip 大分类。custom 只做修正，不复制上游全量。
+层间：allowlist（放行）> reject-extra > ai-extra / cn-direct-extra > geosite/geoip 大分类与上游规则集（按 upstream.json 的 order）。custom 只做修正，不复制上游全量。
+
+层内（custom 之间，check.py 按此序查遮蔽）：allowlist-direct / allowlist-proxy > reject-extra > ai-extra > cn-direct-extra。同条同时出现在 allowlist 与 reject 时 allowlist 在先生效，reject 那条冗余，只提示不报错。
+
+现配置顺序确认（2026-12-28 实查）：geosite `category-ads-all`（order 107）在 `private`（108）之前——广告分类先于局域网直连，局域网域名若被 ads 分类误收会被拦；目前无实测误伤，保持现状，出现误伤再把 private 提前或加 allowlist-direct。`microsoft@cn`（167）与 `microsoft`（168）同走 direct，@cn 是子集、属冗余但无害，保留以便将来 microsoft 改走代理时国内子集仍直连。
+
+## 零命中口径
+
+零命中指规则集/条目在观察窗口内从未被 reka 命中。check.py 本地无命中数据，只能标记嫌疑（遮蔽、geosite 覆盖）；真零命中要接 reka 规则命中统计，观察窗口至少 14 天（覆盖周末与低频 App），窗口内零命中只标记汇报、不自动删，删前人工确认（低频但关键的规则如支付/银行宁可留）。
 
 ## 维护方式
 
-- 每天 09:30 自动检查（只查不改配置）：上游链接探活、custom YAML 校验；正常静默，异常才报。
+- 每天自动检查（只查不改配置）：上游探活、custom 校验与遮蔽提示；正常静默，异常才报。
 - 加规则：张成一句话告诉鲸鲸（如「把 xxx 加 AI」「xxx 被误拦放行」），鲸鲸改 custom 文件、推送、同步云端并验 reka 热重载。
 - 改 reka 配置走既有规矩：云端为准、同步云端、验热重载，本地跟随。
 - 公开库只放公开规则，绝不放订阅链接、密钥、节点信息。

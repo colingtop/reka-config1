@@ -1,584 +1,769 @@
 {
   "generated": "2026-12-28",
-  "note": "reka 现用规则引用清单，只记公开 URL；geosite/geoip 为 reka 内置分类（MetaCubeX/v2fly 系）",
+  "note": "reka 现用规则引用清单，只记公开 URL；order=2026-12-28 云端配置 rules 行号（增删规则后须重对，check.py 校验 order/policy 齐全）；geosite/geoip 为 reka 内置分类（MetaCubeX/v2fly 系）",
   "geosite_geoip": [
     {
       "type": "GEOSITE",
       "category": "openai",
-      "policy": "ai"
+      "policy": "ai",
+      "order": 102
     },
     {
       "type": "GEOSITE",
       "category": "anthropic",
-      "policy": "ai"
+      "policy": "ai",
+      "order": 103
     },
     {
       "type": "GEOSITE",
       "category": "google-gemini",
-      "policy": "ai"
+      "policy": "ai",
+      "order": 104
     },
     {
       "type": "GEOSITE",
       "category": "perplexity",
-      "policy": "ai"
+      "policy": "ai",
+      "order": 105
     },
     {
       "type": "GEOSITE",
       "category": "category-ai-!cn",
-      "policy": "ai"
+      "policy": "ai",
+      "order": 106
     },
     {
       "type": "GEOSITE",
       "category": "category-ads-all",
-      "policy": "ads"
+      "policy": "ads",
+      "order": 107
     },
     {
       "type": "GEOSITE",
       "category": "private",
-      "policy": "direct"
+      "policy": "direct",
+      "order": 108
     },
     {
       "type": "GEOIP",
       "category": "LAN",
-      "policy": "direct"
+      "policy": "direct",
+      "order": 109
     },
     {
       "type": "GEOSITE",
       "category": "youtube",
-      "policy": "media"
+      "policy": "media",
+      "order": 110
     },
     {
       "type": "GEOSITE",
       "category": "netflix",
-      "policy": "国外流媒体"
+      "policy": "国外流媒体",
+      "order": 111
     },
     {
       "type": "GEOSITE",
       "category": "disney",
-      "policy": "国外流媒体"
+      "policy": "国外流媒体",
+      "order": 112
     },
     {
       "type": "GEOSITE",
       "category": "discord",
-      "policy": "国外平台"
+      "policy": "国外平台",
+      "order": 113
     },
     {
       "type": "GEOSITE",
       "category": "apple@cn",
-      "policy": "direct"
+      "policy": "direct",
+      "order": 114
     },
     {
       "type": "GEOSITE",
       "category": "apple",
-      "policy": "apple"
+      "policy": "apple",
+      "order": 115
     },
     {
       "type": "GEOSITE",
       "category": "microsoft@cn",
-      "policy": "direct"
+      "policy": "direct",
+      "order": 167
     },
     {
       "type": "GEOSITE",
       "category": "microsoft",
-      "policy": "direct"
+      "policy": "direct",
+      "order": 168
     },
     {
       "type": "GEOSITE",
       "category": "cn",
-      "policy": "direct"
+      "policy": "direct",
+      "order": 171
     },
     {
       "type": "GEOIP",
       "category": "CN",
-      "policy": "direct"
+      "policy": "direct",
+      "order": 172
     }
   ],
   "rule_sets": [
     {
-      "id": "twitter-2",
-      "name": "Twitter",
-      "source": "fmz200/wool_scripts",
-      "behavior": null,
-      "format": "surge",
-      "url": "https://github.com/fmz200/wool_scripts/raw/main/Loon/rule/Twitter.list",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "抖音",
-      "name": "抖音",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouYin/DouYin.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "google",
-      "name": "Google",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "instagram",
-      "name": "Instagram",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "快手",
-      "name": "快手",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KuaiShou/KuaiShou.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "酷狗-酷我",
-      "name": "酷狗/酷我",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KugouKuwo/KugouKuwo.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "pixiv",
-      "name": "Pixiv",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pixiv/Pixiv.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "reddit",
-      "name": "Reddit",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "spotify",
-      "name": "Spotify",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "telegram-2",
-      "name": "Telegram",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "testflight",
-      "name": "TestFlight",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TestFlight/TestFlight.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "threads",
-      "name": "Threads",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Threads/Threads.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "tiktok",
-      "name": "TikTok",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "wechat",
-      "name": "WeChat",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WeChat/WeChat.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "whatsapp",
-      "name": "Whatsapp",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Whatsapp/Whatsapp.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "咸鱼",
-      "name": "咸鱼",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XianYu/XianYu.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "小红书",
-      "name": "小红书",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "icloud",
-      "name": "iCloud",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/iCloud/iCloud.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "github",
-      "name": "GitHub",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "emby",
-      "name": "Emby",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Emby/Emby.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "豆瓣",
-      "name": "豆瓣",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouBan/DouBan.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "facebook",
-      "name": "Facebook",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://ghproxy.com/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "globalmedia",
-      "name": "GlobalMedia",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "京东",
-      "name": "京东",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/JingDong/JingDong.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "kakaotalk",
-      "name": "KakaoTalk",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KakaoTalk/KakaoTalk.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "lastfm",
-      "name": "LastFM",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/LastFM/LastFM.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "line",
-      "name": "Line",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Line/Line.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "咪咕",
-      "name": "咪咕",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Migu/Migu.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "onedrive",
-      "name": "OneDrive",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OneDrive/OneDrive.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "paypal",
-      "name": "PayPal",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "百度",
-      "name": "百度",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Baidu/Baidu.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "bilibili",
-      "name": "BiliBili",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "chinamedia",
-      "name": "ChinaMedia",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMedia/ChinaMedia.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "proxy-2",
-      "name": "Proxy",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "appstore",
-      "name": "AppStore",
-      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "googlevoice",
-      "name": "GoogleVoice",
+      "id": "转转",
+      "name": "转转",
       "source": "kelee (rule.kelee.one)",
       "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/GoogleVoice.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "hbo",
-      "name": "HBO",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/HBO.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "hulu",
-      "name": "Hulu",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Hulu.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "多邻国",
-      "name": "多邻国",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Duolingo.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "高德地图",
-      "name": "高德地图",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/GaoDe.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "pikpak",
-      "name": "PikPak",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/PikPak.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "pinterest",
-      "name": "Pinterest",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Pinterest.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "protonmail",
-      "name": "Protonmail",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Protonmail.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "siri",
-      "name": "Siri",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Siri.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "snap",
-      "name": "Snap",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Snap.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "taptap",
-      "name": "TapTap",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/TapTap.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "terabox",
-      "name": "TeraBox",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/TeraBox.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "tmdb",
-      "name": "Tmdb",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Tmdb.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "vk",
-      "name": "VK",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/VK.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "微博",
-      "name": "微博",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Weibo.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "携程",
-      "name": "携程",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/XieCheng.yaml",
-      "interval_seconds": 86400
-    },
-    {
-      "id": "优酷",
-      "name": "优酷",
-      "source": "kelee (rule.kelee.one)",
-      "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/Youku.yaml",
-      "interval_seconds": 86400
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/ZhuanZhuan.yaml",
+      "interval_seconds": 86400,
+      "order": 116,
+      "policy": "direct"
     },
     {
       "id": "知乎",
       "name": "知乎",
       "source": "kelee (rule.kelee.one)",
       "behavior": "classical",
-      "format": null,
+      "format": "yaml",
       "url": "https://rule.kelee.one/Clash/Zhihu.yaml",
-      "interval_seconds": 86400
+      "interval_seconds": 86400,
+      "order": 117,
+      "policy": "direct"
     },
     {
-      "id": "转转",
-      "name": "转转",
+      "id": "优酷",
+      "name": "优酷",
       "source": "kelee (rule.kelee.one)",
       "behavior": "classical",
-      "format": null,
-      "url": "https://rule.kelee.one/Clash/ZhuanZhuan.yaml",
-      "interval_seconds": 86400
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Youku.yaml",
+      "interval_seconds": 86400,
+      "order": 118,
+      "policy": "direct"
+    },
+    {
+      "id": "携程",
+      "name": "携程",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/XieCheng.yaml",
+      "interval_seconds": 86400,
+      "order": 119,
+      "policy": "direct"
+    },
+    {
+      "id": "微博",
+      "name": "微博",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Weibo.yaml",
+      "interval_seconds": 86400,
+      "order": 120,
+      "policy": "direct"
+    },
+    {
+      "id": "vk",
+      "name": "VK",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/VK.yaml",
+      "interval_seconds": 86400,
+      "order": 121,
+      "policy": "国外平台"
+    },
+    {
+      "id": "tmdb",
+      "name": "Tmdb",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Tmdb.yaml",
+      "interval_seconds": 86400,
+      "order": 122,
+      "policy": "国外平台"
+    },
+    {
+      "id": "terabox",
+      "name": "TeraBox",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/TeraBox.yaml",
+      "interval_seconds": 86400,
+      "order": 123,
+      "policy": "国外平台"
+    },
+    {
+      "id": "taptap",
+      "name": "TapTap",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/TapTap.yaml",
+      "interval_seconds": 86400,
+      "order": 124,
+      "policy": "direct"
+    },
+    {
+      "id": "snap",
+      "name": "Snap",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Snap.yaml",
+      "interval_seconds": 86400,
+      "order": 125,
+      "policy": "国外平台"
+    },
+    {
+      "id": "siri",
+      "name": "Siri",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Siri.yaml",
+      "interval_seconds": 86400,
+      "order": 126,
+      "policy": "direct"
+    },
+    {
+      "id": "protonmail",
+      "name": "Protonmail",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Protonmail.yaml",
+      "interval_seconds": 86400,
+      "order": 127,
+      "policy": "国外平台"
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Pinterest.yaml",
+      "interval_seconds": 86400,
+      "order": 128,
+      "policy": "国外平台"
+    },
+    {
+      "id": "pikpak",
+      "name": "PikPak",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/PikPak.yaml",
+      "interval_seconds": 86400,
+      "order": 129,
+      "policy": "国外平台"
+    },
+    {
+      "id": "高德地图",
+      "name": "高德地图",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/GaoDe.yaml",
+      "interval_seconds": 86400,
+      "order": 130,
+      "policy": "direct"
+    },
+    {
+      "id": "多邻国",
+      "name": "多邻国",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Duolingo.yaml",
+      "interval_seconds": 86400,
+      "order": 131,
+      "policy": "direct"
+    },
+    {
+      "id": "hulu",
+      "name": "Hulu",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/Hulu.yaml",
+      "interval_seconds": 86400,
+      "order": 132,
+      "policy": "国外流媒体"
+    },
+    {
+      "id": "hbo",
+      "name": "HBO",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/HBO.yaml",
+      "interval_seconds": 86400,
+      "order": 133,
+      "policy": "国外流媒体"
+    },
+    {
+      "id": "googlevoice",
+      "name": "GoogleVoice",
+      "source": "kelee (rule.kelee.one)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://rule.kelee.one/Clash/GoogleVoice.yaml",
+      "interval_seconds": 86400,
+      "order": 134,
+      "policy": "media"
+    },
+    {
+      "id": "appstore",
+      "name": "AppStore",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml",
+      "interval_seconds": 86400,
+      "order": 135,
+      "policy": "direct"
+    },
+    {
+      "id": "bilibili",
+      "name": "BiliBili",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml",
+      "interval_seconds": 86400,
+      "order": 136,
+      "policy": "direct"
+    },
+    {
+      "id": "百度",
+      "name": "百度",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Baidu/Baidu.yaml",
+      "interval_seconds": 86400,
+      "order": 137,
+      "policy": "direct"
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml",
+      "interval_seconds": 86400,
+      "order": 138,
+      "policy": "国外平台"
+    },
+    {
+      "id": "onedrive",
+      "name": "OneDrive",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OneDrive/OneDrive.yaml",
+      "interval_seconds": 86400,
+      "order": 139,
+      "policy": "国外平台"
+    },
+    {
+      "id": "咪咕",
+      "name": "咪咕",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Migu/Migu.yaml",
+      "interval_seconds": 86400,
+      "order": 140,
+      "policy": "direct"
+    },
+    {
+      "id": "line",
+      "name": "Line",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Line/Line.yaml",
+      "interval_seconds": 86400,
+      "order": 141,
+      "policy": "国外平台"
+    },
+    {
+      "id": "lastfm",
+      "name": "LastFM",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/LastFM/LastFM.yaml",
+      "interval_seconds": 86400,
+      "order": 142,
+      "policy": "国外平台"
+    },
+    {
+      "id": "kakaotalk",
+      "name": "KakaoTalk",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KakaoTalk/KakaoTalk.yaml",
+      "interval_seconds": 86400,
+      "order": 143,
+      "policy": "韩国"
+    },
+    {
+      "id": "京东",
+      "name": "京东",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/JingDong/JingDong.yaml",
+      "interval_seconds": 86400,
+      "order": 144,
+      "policy": "direct"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://ghproxy.com/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml",
+      "interval_seconds": 86400,
+      "order": 145,
+      "policy": "instagram-2"
+    },
+    {
+      "id": "豆瓣",
+      "name": "豆瓣",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouBan/DouBan.yaml",
+      "interval_seconds": 86400,
+      "order": 146,
+      "policy": "direct"
+    },
+    {
+      "id": "emby",
+      "name": "Emby",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Emby/Emby.yaml",
+      "interval_seconds": 86400,
+      "order": 147,
+      "policy": "direct"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml",
+      "interval_seconds": 86400,
+      "order": 148,
+      "policy": "github-2"
+    },
+    {
+      "id": "icloud",
+      "name": "iCloud",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/iCloud/iCloud.yaml",
+      "interval_seconds": 86400,
+      "order": 149,
+      "policy": "direct"
+    },
+    {
+      "id": "小红书",
+      "name": "小红书",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml",
+      "interval_seconds": 86400,
+      "order": 150,
+      "policy": "direct"
+    },
+    {
+      "id": "咸鱼",
+      "name": "咸鱼",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XianYu/XianYu.yaml",
+      "interval_seconds": 86400,
+      "order": 151,
+      "policy": "direct"
+    },
+    {
+      "id": "whatsapp",
+      "name": "Whatsapp",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Whatsapp/Whatsapp.yaml",
+      "interval_seconds": 86400,
+      "order": 152,
+      "policy": "final"
+    },
+    {
+      "id": "wechat",
+      "name": "WeChat",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WeChat/WeChat.yaml",
+      "interval_seconds": 86400,
+      "order": 153,
+      "policy": "direct"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml",
+      "interval_seconds": 86400,
+      "order": 154,
+      "policy": "tiktok-2"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Threads/Threads.yaml",
+      "interval_seconds": 86400,
+      "order": 155,
+      "policy": "instagram-2"
+    },
+    {
+      "id": "testflight",
+      "name": "TestFlight",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TestFlight/TestFlight.yaml",
+      "interval_seconds": 86400,
+      "order": 156,
+      "policy": "direct"
+    },
+    {
+      "id": "telegram-2",
+      "name": "Telegram",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml",
+      "interval_seconds": 86400,
+      "order": 157,
+      "policy": "telegram"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml",
+      "interval_seconds": 86400,
+      "order": 158,
+      "policy": "spotify-2"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml",
+      "interval_seconds": 86400,
+      "order": 159,
+      "policy": "media"
+    },
+    {
+      "id": "pixiv",
+      "name": "Pixiv",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pixiv/Pixiv.yaml",
+      "interval_seconds": 86400,
+      "order": 160,
+      "policy": "国外平台"
+    },
+    {
+      "id": "酷狗-酷我",
+      "name": "酷狗/酷我",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KugouKuwo/KugouKuwo.yaml",
+      "interval_seconds": 86400,
+      "order": 161,
+      "policy": "direct"
+    },
+    {
+      "id": "快手",
+      "name": "快手",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KuaiShou/KuaiShou.yaml",
+      "interval_seconds": 86400,
+      "order": 162,
+      "policy": "direct"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml",
+      "interval_seconds": 86400,
+      "order": 163,
+      "policy": "instagram-2"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml",
+      "interval_seconds": 86400,
+      "order": 164,
+      "policy": "media"
+    },
+    {
+      "id": "抖音",
+      "name": "抖音",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouYin/DouYin.yaml",
+      "interval_seconds": 86400,
+      "order": 165,
+      "policy": "direct"
+    },
+    {
+      "id": "twitter-2",
+      "name": "Twitter",
+      "source": "fmz200/wool_scripts",
+      "behavior": "classical",
+      "format": "surge-list",
+      "url": "https://github.com/fmz200/wool_scripts/raw/main/Loon/rule/Twitter.list",
+      "interval_seconds": 86400,
+      "order": 166,
+      "policy": "twitter",
+      "format_note": "唯一 surge list 格式（fmz200 源），reka 原生支持故保留；其余均为 classical/yaml，format 字段统一命名 yaml|surge-list"
+    },
+    {
+      "id": "chinamedia",
+      "name": "ChinaMedia",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMedia/ChinaMedia.yaml",
+      "interval_seconds": 86400,
+      "order": 169,
+      "policy": "direct"
+    },
+    {
+      "id": "globalmedia",
+      "name": "GlobalMedia",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia.yaml",
+      "interval_seconds": 86400,
+      "order": 170,
+      "policy": "国外平台"
+    },
+    {
+      "id": "proxy-2",
+      "name": "Proxy",
+      "source": "blackmatrix7/ios_rule_script (GPL-2.0)",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy.yaml",
+      "interval_seconds": 86400,
+      "order": 173,
+      "policy": "proxy"
+    }
+  ],
+  "schema_version": 2,
+  "id_origin": "id 直接取自 reka rule-sets 键名；twitter-2/telegram-2/proxy-2 等 -2 后缀是 reka 内与同名策略组/规则集冲突时自动消歧生成，不是上游命名。改组名或增删同名组可能使 id 漂移，check.py 查重复，迁移时保留旧 id 映射核对。",
+  "custom": [
+    {
+      "id": "allowlist-direct",
+      "file": "custom/allowlist-direct.yaml",
+      "policy": "direct",
+      "slot": "custom最前（放行直连）",
+      "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/allowlist-direct.yaml",
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    {
+      "id": "allowlist-proxy",
+      "file": "custom/allowlist-proxy.yaml",
+      "policy": "proxy（引用时按需改组）",
+      "slot": "custom最前（放行走代理）",
+      "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/allowlist-proxy.yaml",
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    {
+      "id": "reject-extra",
+      "file": "custom/reject-extra.yaml",
+      "policy": "ads/reject",
+      "slot": "allowlist之后、geosite ads之前",
+      "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/reject-extra.yaml",
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    {
+      "id": "ai-extra",
+      "file": "custom/ai-extra.yaml",
+      "policy": "ai",
+      "slot": "geosite AI分类之前",
+      "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/ai-extra.yaml",
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    {
+      "id": "cn-direct-extra",
+      "file": "custom/cn-direct-extra.yaml",
+      "policy": "direct",
+      "slot": "geosite cn之前",
+      "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/cn-direct-extra.yaml",
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    {
+      "id": "allowlist",
+      "file": "custom/allowlist.yaml",
+      "policy": "deprecated",
+      "slot": "已拆分停用，保留空文件兼容旧引用",
+      "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/allowlist.yaml",
+      "behavior": "classical",
+      "format": "yaml"
     }
   ]
 }

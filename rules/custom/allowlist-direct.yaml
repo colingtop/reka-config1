@@ -1,0 +1,3 @@
+# 误杀放行·直连：被广告规则误拦、需要直连的域名加这里（优先级最高，reka 走 direct）。
+# 格式: DOMAIN-SUFFIX,example.com（只加已验证域名，不编）
+payload: []
