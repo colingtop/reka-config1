@@ -630,9 +630,31 @@ rules:
   - RULE-SET, google, media
   - RULE-SET, 抖音, direct
   - RULE-SET, twitter-2, twitter
+  - RULE-SET, 拼多多, direct
+  - RULE-SET, 滴滴, direct
+  - RULE-SET, 美团, direct
+  - RULE-SET, 支付宝, direct
+  - RULE-SET, 12306, direct
+  - RULE-SET, 网易云音乐, direct
+  - RULE-SET, 腾讯视频, direct
+  - RULE-SET, 爱奇艺, direct
+  - RULE-SET, 中国电信, direct
+  - RULE-SET, 中国移动, direct
+  - RULE-SET, 中国联通, direct
+  - RULE-SET, 斗鱼, direct
+  - RULE-SET, 小米, direct
+  - RULE-SET, 银联, direct
   - GEOSITE, microsoft@cn, direct
   - GEOSITE, microsoft, direct
   - RULE-SET, chinamedia, direct
+  - RULE-SET, amazonprimevideo, 国外流媒体
+  - RULE-SET, appletv, 国外流媒体
+  - RULE-SET, twitch, 国外流媒体
+  - RULE-SET, bahamut, 国外流媒体
+  - RULE-SET, abematv, 国外流媒体
+  - RULE-SET, bilibiliintl, 国外流媒体
+  - RULE-SET, steam, 国外平台
+  - RULE-SET, notion, 国外平台
   - RULE-SET, globalmedia, 国外平台
   - GEOSITE, cn, direct
   - GEOIP, CN, direct, no-resolve
@@ -896,4 +918,25 @@ rule-sets:
   优酷: classical, https://rule.kelee.one/Clash/Youku.yaml, 86400
   知乎: classical, https://rule.kelee.one/Clash/Zhihu.yaml, 86400
   转转: classical, https://rule.kelee.one/Clash/ZhuanZhuan.yaml, 86400
-
+  拼多多: classical, https://rule.kelee.one/Clash/Pinduoduo.yaml, 86400
+  滴滴: classical, https://rule.kelee.one/Clash/DiDi.yaml, 86400
+  美团: classical, https://rule.kelee.one/Clash/MeiTuan.yaml, 86400
+  支付宝: classical, https://rule.kelee.one/Clash/AliPay.yaml, 86400
+  12306: classical, https://rule.kelee.one/Clash/12306.yaml, 86400
+  网易云音乐: classical, https://rule.kelee.one/Clash/NetEaseMusic.yaml, 86400
+  腾讯视频: classical, https://rule.kelee.one/Clash/TencentVideo.yaml, 86400
+  爱奇艺: classical, https://rule.kelee.one/Clash/iQIYI.yaml, 86400
+  中国电信: classical, https://rule.kelee.one/Clash/ChinaTelecom.yaml, 86400
+  中国移动: classical, https://rule.kelee.one/Clash/ChinaMobile.yaml, 86400
+  中国联通: classical, https://rule.kelee.one/Clash/ChinaUnicom.yaml, 86400
+  斗鱼: classical, https://rule.kelee.one/Clash/Douyu.yaml, 86400
+  小米: classical, https://rule.kelee.one/Clash/XiaoMi.yaml, 86400
+  银联: classical, https://rule.kelee.one/Clash/UnionPay.yaml, 86400
+  amazonprimevideo: classical, https://rule.kelee.one/Clash/AmazonPrimeVideo.yaml, 86400
+  appletv: classical, https://rule.kelee.one/Clash/AppleTV.yaml, 86400
+  twitch: classical, https://rule.kelee.one/Clash/Twitch.yaml, 86400
+  bahamut: classical, https://rule.kelee.one/Clash/Bahamut.yaml, 86400
+  abematv: classical, https://rule.kelee.one/Clash/AbemaTV.yaml, 86400
+  bilibiliintl: classical, https://rule.kelee.one/Clash/BiliBiliIntl.yaml, 86400
+  steam: classical, https://rule.kelee.one/Clash/Steam.yaml, 86400
+  notion: classical, https://rule.kelee.one/Clash/Notion.yaml, 86400
