@@ -1,4 +1,4 @@
-# MITM 主机素材 · 风险 R2 · 已剔除金融支付主机
+# MITM 主机素材 · 风险 R4 仅参考不继承 · 已剔除金融支付主机
 # 来源 https://yfamilys.com/module/adultramax.sgmodule · 条数 1579
 # 只挑单 App 需要的主机，别整表启用。
 *-release.wuta-cam.com

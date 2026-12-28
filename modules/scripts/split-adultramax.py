@@ -20,8 +20,8 @@ FIN = re.compile(r"(?i)(bank|alipay|wechatpay|tenpay|unionpay|icbc|ccb\.|abchina
 SECTION_FILE = {
     "[Rule]": ("01-rules-reject.txt", "R1", "域名拒绝规则，无需 MITM"),
     "[URL Rewrite]": ("02-url-rewrite.txt", "R2", "URL 重写，需 MITM"),
-    "[Body Rewrite]": ("03-body-rewrite.txt", "R2", "Body 重写，需 MITM"),
-    "[Map Local]": ("04-map-local.txt", "R2", "Map Local，需 MITM"),
+    "[Body Rewrite]": ("03-body-rewrite.txt", "R3", "Body 重写，需 MITM"),
+    "[Map Local]": ("04-map-local.txt", "R3", "Map Local，需 MITM"),
     "[Header Rewrite]": ("05-header-rewrite.txt", "R2", "Header 重写，需 MITM"),
     "[General]": ("06-general.txt", "R2", "General 段"),
 }
@@ -85,14 +85,14 @@ def main():
         files[fname] = {"count": len(uniq), "risk": risk, "desc": desc}
     mitm_hosts = sorted(set(mitm_hosts))
     (OUT / "07-mitm-hosts.txt").write_text(
-        f"# MITM 主机素材 · 风险 R2 · 已剔除金融支付主机\n# 来源 {SRC_URL} · 条数 {len(mitm_hosts)}\n"
+        f"# MITM 主机素材 · 风险 R4 仅参考不继承 · 已剔除金融支付主机\n# 来源 {SRC_URL} · 条数 {len(mitm_hosts)}\n"
         "# 只挑单 App 需要的主机，别整表启用。\n" + "\n".join(mitm_hosts) + "\n", encoding="utf-8")
-    files["07-mitm-hosts.txt"] = {"count": len(mitm_hosts), "risk": "R2", "desc": "MITM 主机（已剔金融支付）"}
+    files["07-mitm-hosts.txt"] = {"count": len(mitm_hosts), "risk": "R4-reference-only", "desc": "MITM 主机（已剔金融支付）"}
     manifest = {
         "name": "yfamilys-adultramax (Reference Only)",
         "source_url": SRC_URL, "homepage": "https://yfamilys.com",
         "status": "material_only_frozen_not_installed_not_converted",
-        "risk": "CRITICAL整包 / 拆分素材 R1-R2 / 排除项 R4隔离",
+        "risk": "CRITICAL整包 / Rule R1 / URL/Header R2 / Body/MapLocal R3只参考 / MITM与排除项 R4隔离",
         "fetched_at": datetime.now(CST).isoformat(timespec="seconds"),
         "source_sha256": sha, "source_bytes": len(raw), "source_lines": len(text.splitlines()),
         "files": files, "stats": dict(sorted(stats.items())),

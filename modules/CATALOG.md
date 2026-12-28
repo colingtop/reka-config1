@@ -30,4 +30,4 @@
 
 ## 素材库（非候选，不安装）
 
-- `materials/yfamilys-adultramax/`：融合巨包拆分素材，R1 规则 / R2 重写与 MITM 主机，金融支付与 577 条远程脚本 R4 隔离排除。只挑单条，禁止整包启用。
+- `materials/yfamilys-adultramax/`：融合巨包拆分素材，R1 规则 / R2 URL·Header / R3 Body·MapLocal只参考 / R4 MITM隔离，金融支付与 577 条远程脚本 R4 隔离排除。只挑单条，禁止整包启用。

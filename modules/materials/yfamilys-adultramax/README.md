@@ -5,7 +5,7 @@
 > 这里按段拆开存，只供挑单条干净规则；金融支付与远程脚本已排除并标注。
 
 - 来源：https://yfamilys.com/module/adultramax.sgmodule（2026-12-28 张成点名登记）
-- 冻结：2026-12-28T21:50:16+08:00 · 964481 字节 · 8727 行 · sha256 `fc18156e6e14eb67…`
+- 冻结：2026-12-28T21:55:34+08:00 · 964481 字节 · 8727 行 · sha256 `fc18156e6e14eb67…`
 - 状态：素材冻结，不自动更新、不安装、不整包转换
 
 ## 分类（优化后）
@@ -14,11 +14,11 @@
 |---|---|---|---|
 | `01-rules-reject.txt` | 域名拒绝规则，无需 MITM | R1 | 2831 |
 | `02-url-rewrite.txt` | URL 重写，需 MITM | R2 | 734 |
-| `03-body-rewrite.txt` | Body 重写，需 MITM | R2 | 1810 |
-| `04-map-local.txt` | Map Local，需 MITM | R2 | 2355 |
+| `03-body-rewrite.txt` | Body 重写，需 MITM | R3 | 1810 |
+| `04-map-local.txt` | Map Local，需 MITM | R3 | 2355 |
 | `05-header-rewrite.txt` | Header 重写，需 MITM | R2 | 1 |
 | `06-general.txt` | General 段 | R2 | 1 |
-| `07-mitm-hosts.txt` | MITM 主机（已剔金融支付） | R2 | 1579 |
+| `07-mitm-hosts.txt` | MITM 主机（已剔金融支付） | R4-reference-only | 1579 |
 
 ## 排除项（R4 隔离，只记计数）
 

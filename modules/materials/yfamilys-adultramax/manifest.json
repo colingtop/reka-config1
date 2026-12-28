@@ -3,8 +3,8 @@
  "source_url": "https://yfamilys.com/module/adultramax.sgmodule",
  "homepage": "https://yfamilys.com",
  "status": "material_only_frozen_not_installed_not_converted",
- "risk": "CRITICAL整包 / 拆分素材 R1-R2 / 排除项 R4隔离",
- "fetched_at": "2026-12-28T21:50:16+08:00",
+ "risk": "CRITICAL整包 / Rule R1 / URL/Header R2 / Body/MapLocal R3只参考 / MITM与排除项 R4隔离",
+ "fetched_at": "2026-12-28T21:55:34+08:00",
  "source_sha256": "fc18156e6e14eb679ab0b92ae85546bb6a9e2e4e3dfb8b8cadb5ff0f90b29fee",
  "source_bytes": 964481,
  "source_lines": 8727,
@@ -21,12 +21,12 @@
   },
   "03-body-rewrite.txt": {
    "count": 1810,
-   "risk": "R2",
+   "risk": "R3",
    "desc": "Body 重写，需 MITM"
   },
   "04-map-local.txt": {
    "count": 2355,
-   "risk": "R2",
+   "risk": "R3",
    "desc": "Map Local，需 MITM"
   },
   "05-header-rewrite.txt": {
@@ -41,7 +41,7 @@
   },
   "07-mitm-hosts.txt": {
    "count": 1579,
-   "risk": "R2",
+   "risk": "R4-reference-only",
    "desc": "MITM 主机（已剔金融支付）"
   }
  },

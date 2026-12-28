@@ -1,4 +1,4 @@
-# yfamilys adultramax 素材拆分 · Map Local，需 MITM · 风险 R2
+# yfamilys adultramax 素材拆分 · Map Local，需 MITM · 风险 R3
 # 来源 https://yfamilys.com/module/adultramax.sgmodule · 冻结 sha256 fc18156e6e14eb67… · 已剔除金融支付/远程脚本
 # 只当素材挑单条用，不整包安装。条数 2355
 https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) data-type=text data=" " status-code=200
