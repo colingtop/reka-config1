@@ -785,5 +785,20 @@
       "planned": true,
       "order_basis": "计划插入位（reka尚未引用custom，引用时按此序插入rules并重对行号）"
     }
+  ],
+  "supplement_sources": [
+    {
+      "id": "shuntrules",
+      "name": "luestr/ShuntRules",
+      "repo": "https://github.com/luestr/ShuntRules",
+      "readme_url": "https://raw.githubusercontent.com/luestr/ShuntRules/main/README.md",
+      "clash_domain": "rule.kelee.one",
+      "clash_url_template": "https://rule.kelee.one/Clash/{name}.yaml",
+      "sample_url": "https://rule.kelee.one/Clash/Telegram.yaml",
+      "sample_format": "yaml",
+      "role": "补充源（只盯更新与缺项补齐，不替换主力 geosite/geoip + blackmatrix7，reka 配置未引用）",
+      "overlap": "数据源来自 blackmatrix7/ios_rule_script（其 README 明示），与现用 blackmatrix7 App 级规则大量重叠；现用 kelee 规则亦走 rule.kelee.one 同域。价值在合并式 App 规则目录与缺哪个 App 补哪个，全量替换无收益。",
+      "added": "2026-12-28"
+    }
   ]
 }

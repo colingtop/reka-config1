@@ -29,6 +29,9 @@ def content_ok(body, fmt):
             return False, "yaml 无 payload:"
         n = sum(1 for l in text.splitlines() if l.strip().startswith("- "))
         return (n > 0), f"payload条目抽查={n}"
+    if fmt == "markdown":
+        ok = ("规则目录" in text or "ShuntRules" in text) and "rule.kelee.one" in text
+        return ok, f"markdown特征={'有' if ok else '缺'} 长度={len(body)}"
     n = sum(1 for l in text.splitlines() if RULE_LINE.match(l.strip()))
     return (n > 0), f"规则行抽查={n}"
 
@@ -52,13 +55,15 @@ def main():
     problems, hints = [], []
     data = json.load(open(os.path.join(ROOT, "upstream.json")))
     sets, geo, custom = data.get("rule_sets", []), data.get("geosite_geoip", []), data.get("custom", [])
-    print(f"upstream rule_sets={len(sets)} geosite_geoip={len(geo)} custom={len(custom)}")
+    supplement = data.get("supplement_sources", [])
+    print(f"upstream rule_sets={len(sets)} geosite_geoip={len(geo)} custom={len(custom)} supplement={len(supplement)}")
 
     # ---- schema / 重复 ----
     for label, items, required in [
         ("rule_sets", sets, ["id", "name", "source", "behavior", "format", "url", "policy", "order"]),
         ("geosite_geoip", geo, ["type", "category", "policy", "order"]),
         ("custom", custom, ["id", "file", "policy", "url", "behavior", "format", "order"]),
+        ("supplement_sources", supplement, ["id", "name", "repo", "readme_url", "clash_domain", "sample_url", "role", "overlap"]),
     ]:
         for it in items:
             for f in required:
@@ -163,6 +168,17 @@ def main():
                     problems.append(f"探活原地址失败 {s['id']}（{detail}）——reka 拉原址，镜像通也不算好")
             else:
                 hints.append(f"探活镜像失败 {s['id']}（{detail}）——原地址通，reka 拉取不受影响")
+        # 补充源探活：README + 代表性 Clash 规则，内容特征校验；失败报异常（盯更新用途）
+        for s in supplement:
+            for label, u, fmt in [("README", s["readme_url"], "markdown"),
+                                  ("代表规则", s["sample_url"], s.get("sample_format", "yaml"))]:
+                try:
+                    st, body = fetch(u)
+                    ok, why = content_ok(body, fmt)
+                    if not (st == 200 and ok):
+                        problems.append(f"补充源探活失败 {s['id']} {label}（{st} {why}）")
+                except Exception as e:
+                    problems.append(f"补充源探活失败 {s['id']} {label}（{str(e)[:60]}）")
     if hints:
         print("提示:")
         for h in hints: print(" -", h)

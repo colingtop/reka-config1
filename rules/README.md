@@ -18,6 +18,7 @@
 - geosite/geoip：reka 内置分类，源头 MetaCubeX/meta-rules-dat（GPL-3.0）/ v2fly domain-list-community（MIT）。
 - blackmatrix7/ios_rule_script（GPL-2.0）：App 级规则集，只引用单文件不复制内容。
 - kelee（rule.kelee.one）：模块净化规则，只引用。
+- luestr/ShuntRules（补充源，2026-12-28 纳入盯着）：App 级合并规则目录，Clash 链接走 rule.kelee.one；数据源来自 blackmatrix7/ios_rule_script，与现用 blackmatrix7 大量重叠，只作补充源盯更新/缺项补齐，不替换主力、reka 未引用，清单记在 upstream.json 的 `supplement_sources`，check.py 每日探活其 README 与代表性 Clash 规则。
 - fmz200/wool_scripts：Twitter 规则，只引用；它是唯一 surge-list 格式（其余 classical/yaml），reka 原生支持故保留，format 字段统一命名 `yaml|surge-list`。
 - 本目录自有修正规则为张成个人使用整理。
 
