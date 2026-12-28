@@ -10,7 +10,8 @@
   - `reject-extra.yaml`：广告/追踪拦截补充。
   - `ai-extra.yaml`：AI 新服务补充（上游 geosite AI 分类未收录时加）。
   - `cn-direct-extra.yaml`：国内服务直连补充（误走代理时加）。
-- `scripts/check.py`：schema/重复校验、探活（原地址与 fastly 镜像分开报，含内容特征抽查防错误页）、custom 遮蔽分析（后缀覆盖、geosite 盖 custom、allowlist/reject 同条降提示）。
+- `scripts/check.py`：schema/重复校验、探活（原地址与 fastly 镜像分开报，含内容特征抽查防错误页；custom 的 CDN 地址也探）、custom 遮蔽分析（后缀覆盖、geosite 盖 custom、allowlist/reject 同条降提示）。探活分级：reka 拉原地址，原地址失败镜像通也算异常（清单标 `mirror_fallback` 的除外），原地址通镜像失败只提示。geosite 覆盖只比 DOMAIN/DOMAIN-SUFFIX 后缀，keyword/IP 条目不在此查，未报不等于不冗余。
+- custom 的 `order` 90–95 是计划插入位（reka 尚未引用，引用时按此序插入并重对行号），`policy` 为确切组名：allowlist-direct/cn-direct-extra→direct、allowlist-proxy→proxy、reject-extra→ads、ai-extra→ai。
 
 ## 来源与许可证
 

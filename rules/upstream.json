@@ -440,7 +440,9 @@
       "url": "https://ghproxy.com/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml",
       "interval_seconds": 86400,
       "order": 145,
-      "policy": "instagram-2"
+      "policy": "instagram-2",
+      "mirror_url": "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Facebook/Facebook.yaml",
+      "url_note": "reka现用ghproxy原地址；建议改jsdelivr镜像统一来源，改配置前清单保留原址探活、镜像作对照"
     },
     {
       "id": "豆瓣",
@@ -718,25 +720,34 @@
       "slot": "custom最前（放行直连）",
       "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/allowlist-direct.yaml",
       "behavior": "classical",
-      "format": "yaml"
+      "format": "yaml",
+      "order": 90,
+      "planned": true,
+      "order_basis": "计划插入位（reka尚未引用custom，引用时按此序插入rules并重对行号）"
     },
     {
       "id": "allowlist-proxy",
       "file": "custom/allowlist-proxy.yaml",
-      "policy": "proxy（引用时按需改组）",
+      "policy": "proxy",
       "slot": "custom最前（放行走代理）",
       "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/allowlist-proxy.yaml",
       "behavior": "classical",
-      "format": "yaml"
+      "format": "yaml",
+      "order": 91,
+      "planned": true,
+      "order_basis": "计划插入位（reka尚未引用custom，引用时按此序插入rules并重对行号）"
     },
     {
       "id": "reject-extra",
       "file": "custom/reject-extra.yaml",
-      "policy": "ads/reject",
+      "policy": "ads",
       "slot": "allowlist之后、geosite ads之前",
       "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/reject-extra.yaml",
       "behavior": "classical",
-      "format": "yaml"
+      "format": "yaml",
+      "order": 92,
+      "planned": true,
+      "order_basis": "计划插入位（reka尚未引用custom，引用时按此序插入rules并重对行号）"
     },
     {
       "id": "ai-extra",
@@ -745,7 +756,10 @@
       "slot": "geosite AI分类之前",
       "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/ai-extra.yaml",
       "behavior": "classical",
-      "format": "yaml"
+      "format": "yaml",
+      "order": 93,
+      "planned": true,
+      "order_basis": "计划插入位（reka尚未引用custom，引用时按此序插入rules并重对行号）"
     },
     {
       "id": "cn-direct-extra",
@@ -754,7 +768,10 @@
       "slot": "geosite cn之前",
       "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/cn-direct-extra.yaml",
       "behavior": "classical",
-      "format": "yaml"
+      "format": "yaml",
+      "order": 94,
+      "planned": true,
+      "order_basis": "计划插入位（reka尚未引用custom，引用时按此序插入rules并重对行号）"
     },
     {
       "id": "allowlist",
@@ -763,7 +780,10 @@
       "slot": "已拆分停用，保留空文件兼容旧引用",
       "url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/rules/custom/allowlist.yaml",
       "behavior": "classical",
-      "format": "yaml"
+      "format": "yaml",
+      "order": 95,
+      "planned": true,
+      "order_basis": "计划插入位（reka尚未引用custom，引用时按此序插入rules并重对行号）"
     }
   ]
 }

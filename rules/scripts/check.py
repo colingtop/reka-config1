@@ -58,7 +58,7 @@ def main():
     for label, items, required in [
         ("rule_sets", sets, ["id", "name", "source", "behavior", "format", "url", "policy", "order"]),
         ("geosite_geoip", geo, ["type", "category", "policy", "order"]),
-        ("custom", custom, ["id", "file", "policy", "url", "behavior", "format"]),
+        ("custom", custom, ["id", "file", "policy", "url", "behavior", "format", "order"]),
     ]:
         for it in items:
             for f in required:
@@ -66,10 +66,16 @@ def main():
                     problems.append(f"schema缺字段 {label} {it.get('id') or it.get('category')}: {f}")
     for label, keys in [("id", [s["id"] for s in sets + custom]),
                         ("url", [s["url"] for s in sets if s.get("url")]),
-                        ("order", [s["order"] for s in sets + geo if s.get("order")])]:
+                        ("order", [s["order"] for s in sets + geo + custom if s.get("order")])]:
         dup = [k for k, c in Counter(keys).items() if c > 1]
         if dup:
             problems.append(f"{label} 重复: {dup}")
+    expect_custom = {"allowlist-direct": (90, "direct"), "allowlist-proxy": (91, "proxy"),
+                     "reject-extra": (92, "ads"), "ai-extra": (93, "ai"),
+                     "cn-direct-extra": (94, "direct"), "allowlist": (95, "deprecated")}
+    for c in custom:
+        if expect_custom.get(c["id"]) != (c.get("order"), c.get("policy")):
+            problems.append(f"custom order/policy 不符 {c['id']}: {(c.get('order'), c.get('policy'))}")
     orders = [s["order"] for s in sets + geo if s.get("order")]
     if orders != sorted(orders) and [s["order"] for s in sets] != sorted(s["order"] for s in sets):
         hints.append("order 与清单排列不一致，核对是否漂移")
@@ -109,14 +115,17 @@ def main():
                     hints.append(f"遮蔽 {fn} 的 {entry} 被在先的 {f2} 后缀 {d2} 覆盖")
             seen.append((entry, fn, kind, dom))
     # geosite 盖 custom（custom 非空且联网时，拉 cn/ads/ai 分类后缀集比对）
+    # 边界：custom 侧 DOMAIN/DOMAIN-SUFFIX 都查是否被 geosite 后缀覆盖；geosite 侧只取 +.
+    # 后缀条目，精确域名/keyword/IP 规则未纳入，custom 的 keyword/IP 条目也不查——未报不等于不冗余。
     custom_doms = [(fn, e, suffix_of(e)[1]) for fn in layer for e in payloads.get(fn, []) if suffix_of(e)[1]]
     if custom_doms and not dry:
         for cat, fn_scope in [("cn", "cn-direct-extra.yaml"), ("category-ads-all", "reject-extra.yaml"),
                               ("category-ai-!cn", "ai-extra.yaml")]:
             try:
                 _, body = fetch(f"https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/{cat}.yaml", 8 << 20)
-                suffixes = [l.strip()[3:].strip() for l in body.decode("utf-8", "ignore").splitlines()
+                suffixes = [l.strip()[4:].strip().strip("'\"") for l in body.decode("utf-8", "ignore").splitlines()
                             if l.strip().startswith("- +.")]
+                suffixes = [s for s in suffixes if s and not s.startswith(".")]
                 sset = set(suffixes)
                 for fn, entry, dom in custom_doms:
                     if fn != fn_scope:
@@ -128,25 +137,32 @@ def main():
                 hints.append(f"geosite:{cat} 覆盖检查未跑成: {str(e)[:60]}")
 
     # ---- 探活：原地址与镜像分开报 ----
+    # 分级：reka 拉的是原地址。原地址失败、镜像通 = 异常（除非清单标 mirror_fallback=true 表示配置已镜像回退）；
+    # 原地址通、镜像失败 = 提示。custom 的 CDN 地址同样探（空 payload 骨架允许）。
     if not dry:
-        for s in sets:
+        for s in sets + custom:
             url, fmt = s["url"], s.get("format")
-            mir = mirror_of(url)
+            mir = s.get("mirror_url") or mirror_of(url)
             results = {}
             for label, u in [("原地址", url)] + ([("镜像", mir)] if mir else []):
                 try:
                     st, body = fetch(u)
                     ok, why = content_ok(body, fmt)
+                    if not ok and s in custom and re.search(r"(?m)^payload:\s*\[\]\s*$", body.decode("utf-8", "ignore")):
+                        ok, why = True, "空payload骨架"
                     results[label] = (st == 200 and ok, f"{st} {why}")
                 except Exception as e:
                     results[label] = (False, str(e)[:60])
             if all(v[0] for v in results.values()):
                 continue
             detail = "；".join(f"{k}:{v[1]}" for k, v in results.items())
-            if any(v[0] for v in results.values()):
-                hints.append(f"探活部分失败 {s['id']}（{detail}）——有一路通，reka 拉取不受影响但留意")
+            if not results["原地址"][0]:
+                if s.get("mirror_fallback") is True and results.get("镜像", (False,))[0]:
+                    hints.append(f"探活原地址失败 {s['id']}（{detail}）——配置已镜像回退，留意原址恢复")
+                else:
+                    problems.append(f"探活原地址失败 {s['id']}（{detail}）——reka 拉原址，镜像通也不算好")
             else:
-                problems.append(f"探活全失败 {s['id']}（{detail}）")
+                hints.append(f"探活镜像失败 {s['id']}（{detail}）——原地址通，reka 拉取不受影响")
     if hints:
         print("提示:")
         for h in hints: print(" -", h)
