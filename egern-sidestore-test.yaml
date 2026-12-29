@@ -1,0 +1,1392 @@
+# Egern SideStore 回环试验版：正式版 egern.yaml + vif_hairpin_addresses 回流 10.7.0.1（来源 t.me/egern_app/875532 附件名与公开多源，未入官方配置示例，真机验证前勿覆盖正式配置）
+# Egern 版：完整复刻 reka 云端基线（43 组/双机场花云主力 ENET 备用/规则顺序/DNS）
+# 导入：工具 -> ... -> 下载配置 -> 粘贴本文件直链
+# 填订阅：策略组 -> 主力机场 把「你的花云订阅地址」换花云订阅；备用机场 把「你的ENET订阅地址」换 ENET 订阅。订阅只填手机本地，勿发聊天/勿写进公开库
+# 不开整份 auto_update（防公开库新版冲掉本地已填订阅）；订阅与规则集各自 update_interval 日更
+# 差异：Egern 无 GEOSITE/category、pre-matching、exclude-filter、组分类；GEOSITE 换 Surge .list/手列，广告全集换 BanAD，详见仓库说明
+# 2026-12-29 修复：ENET 香港全带 2x，备用机场 external 不再排除 2x（否则 flatten 的备用香港为空）；备用其他地区仍自排 2x。香港父组主力优先，2x 仅主力全挂时接管
+ipv6: false
+vif_hairpin_addresses:
+  - 10.7.0.1
+proxy_latency_test_url: http://www.gstatic.com/generate_204
+block_quic: false  # reka udp-fallback=reject 无直接等价，GPT 建议首版不强制，见 notes
+real_ip_domains:
+  - '*.lan'
+  - '*.localdomain'
+  - '*.example'
+  - '*.invalid'
+  - '*.localhost'
+  - '*.test'
+  - '*.local'
+  - '*.home.arpa'
+  - '*.ts.net'
+  - '*.tailscale.com'
+  - 'time.*.com'
+  - 'time.*.gov'
+  - 'time.*.edu.cn'
+  - 'time.*.apple.com'
+  - 'time1.*.com'
+  - 'time2.*.com'
+  - 'time3.*.com'
+  - 'time4.*.com'
+  - 'time5.*.com'
+  - 'time6.*.com'
+  - 'time7.*.com'
+  - 'ntp.*.com'
+  - 'ntp1.*.com'
+  - 'ntp2.*.com'
+  - 'ntp3.*.com'
+  - 'ntp4.*.com'
+  - 'ntp5.*.com'
+  - 'ntp6.*.com'
+  - 'ntp7.*.com'
+  - '*.time.edu.cn'
+  - '*.ntp.org.cn'
+  - '*.pool.ntp.org'  # 原 +.pool.ntp.org，根域覆盖未验证
+  - 'time1.cloud.tencent.com'
+  - 'stun.*.*'
+  - 'stun.*.*.*'
+  - 'swscan.apple.com'
+  - 'mesu.apple.com'
+  - 'music.163.com'
+  - '*.music.163.com'
+  - '*.126.net'
+  - 'musicapi.taihe.com'
+  - 'music.taihe.com'
+  - 'songsearch.kugou.com'
+  - 'trackercdn.kugou.com'
+  - '*.kuwo.cn'
+  - 'api-jooxtt.sanook.com'
+  - 'api.joox.com'
+  - 'y.qq.com'
+  - '*.y.qq.com'
+  - 'streamoc.music.tc.qq.com'
+  - 'mobileoc.music.tc.qq.com'
+  - 'isure.stream.qqmusic.qq.com'
+  - 'dl.stream.qqmusic.qq.com'
+  - 'aqqmusic.tc.qq.com'
+  - 'amobile.music.tc.qq.com'
+  - 'localhost.ptlogin2.qq.com'
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  - '*.xiami.com'
+  - '*.music.migu.cn'
+  - 'music.migu.cn'
+  - '*.wotgame.cn'  # 原 +.wotgame.cn，根域覆盖未验证
+  - '*.wggames.cn'  # 原 +.wggames.cn，根域覆盖未验证
+  - '*.wowsgame.cn'  # 原 +.wowsgame.cn，根域覆盖未验证
+  - '*.wargaming.net'  # 原 +.wargaming.net，根域覆盖未验证
+  - '*.*.*.srv.nintendo.net'
+  - '*.*.stun.playstation.net'
+  - 'xbox.*.*.microsoft.com'
+  - '*.*.xboxlive.com'
+  - '*.ipv6.microsoft.com'
+  - 'teredo.*.*.*'
+  - 'teredo.*.*'
+  - 'speedtest.cros.wr.pvp.net'
+  - '*.jjvip8.com'  # 原 +.jjvip8.com，根域覆盖未验证
+  - 'www.douyu.com'
+  - 'activityapi.huya.com'
+  - 'activityapi.huya.com.w.cdngslb.com'
+  - 'www.bilibili.com'
+  - 'api.bilibili.com'
+  - 'a.w.bilicdn1.com'
+  - '*.apt-agent.com'  # 原 +.apt-agent.com，根域覆盖未验证
+  - '*.aws-agent.biz'  # 原 +.aws-agent.biz，根域覆盖未验证
+policy_groups:
+  - select:
+      name: "Proxy"
+      policies:
+        - "香港节点"
+        - "美国节点"
+        - "日本节点"
+        - "韩国节点"
+        - "台湾节点"
+        - "新加坡节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png"
+  - select:
+      name: "手动双机场"
+      policies:
+        - "主力香港节点"
+        - "备用香港节点"
+        - "主力日本节点"
+        - "备用日本节点"
+        - "主力新加坡节点"
+        - "备用新加坡节点"
+        - "主力台湾节点"
+        - "备用台湾节点"
+        - "主力美国节点"
+        - "备用美国节点"
+        - "主力韩国节点"
+        - "备用韩国节点"
+        - "主力英国节点"
+        - "备用英国节点"
+        - "主力其他地区节点"
+        - "备用其他地区节点"
+        - "主力机场"
+        - "备用机场"
+      icon: "🎛️"
+  - fallback:
+      name: "AI 服务"
+      policies:
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "台湾节点"
+      interval: 60
+      timeout: 5
+      latency_test_url: "http://www.gstatic.com/generate_204"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png"
+  - select:
+      name: "Youtube"
+      policies:
+        - "Proxy"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png"
+  - select:
+      name: "Telegram"
+      policies:
+        - "新加坡节点"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png"
+  - select:
+      name: "Apple 服务"
+      policies:
+        - "DIRECT"
+        - "Proxy"
+        - "香港节点"
+        - "美国节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png"
+  - select:
+      name: "广告拦截"
+      policies:
+        - "REJECT"
+        - "DIRECT"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Advertising.png"
+  - select:
+      name: "Twitter"
+      policies:
+        - "Proxy"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png"
+  - select:
+      name: "Instagram"
+      policies:
+        - "Proxy"
+        - "新加坡节点"
+        - "台湾节点"
+        - "美国节点"
+        - "日本节点"
+        - "香港节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Instagram.png"
+  - fallback:
+      name: "TikTok"
+      policies:
+        - "新加坡节点"
+        - "台湾节点"
+        - "日本节点"
+        - "美国节点"
+      interval: 60
+      timeout: 5
+      latency_test_url: "http://www.gstatic.com/generate_204"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png"
+  - select:
+      name: "Spotify"
+      policies:
+        - "DIRECT"
+        - "Proxy"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png"
+  - select:
+      name: "Github"
+      policies:
+        - "Proxy"
+        - "香港节点"
+        - "日本节点"
+        - "台湾节点"
+        - "美国节点"
+        - "新加坡节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png"
+  - select:
+      name: "Google"
+      policies:
+        - "Proxy"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/04ProxySoft/google(2).png"
+  - select:
+      name: "国外流媒体"
+      policies:
+        - "Proxy"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png"
+  - select:
+      name: "国外平台"
+      policies:
+        - "Proxy"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png"
+  - select:
+      name: "Emby"
+      policies:
+        - "DIRECT"
+        - "Proxy"
+        - "香港节点"
+        - "台湾节点"
+        - "日本节点"
+        - "新加坡节点"
+        - "美国节点"
+        - "韩国节点"
+        - "其他地区节点"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Emby.png"
+  - fallback:
+      name: "兜底"
+      policies:
+        - "主力日本节点"
+        - "备用日本节点"
+        - "主力新加坡节点"
+        - "备用新加坡节点"
+        - "主力台湾节点"
+        - "备用台湾节点"
+        - "主力美国节点"
+        - "备用美国节点"
+        - "主力机场"
+        - "备用机场"
+      interval: 60
+      timeout: 5
+      latency_test_url: "http://www.gstatic.com/generate_204"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png"
+  - smart:
+      name: "香港节点"
+      policies:
+        - "主力香港节点"
+        - "备用香港节点"
+      priorities:
+        "^主力": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png"
+  - smart:
+      name: "美国节点"
+      policies:
+        - "主力美国节点"
+        - "备用美国节点"
+      priorities:
+        "^主力": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png"
+  - smart:
+      name: "日本节点"
+      policies:
+        - "主力日本节点"
+        - "备用日本节点"
+      priorities:
+        "^主力": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png"
+  - smart:
+      name: "台湾节点"
+      policies:
+        - "主力台湾节点"
+        - "备用台湾节点"
+      priorities:
+        "^主力": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png"
+  - smart:
+      name: "韩国节点"
+      policies:
+        - "主力韩国节点"
+        - "备用韩国节点"
+      priorities:
+        "^主力": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png"
+  - smart:
+      name: "新加坡节点"
+      policies:
+        - "主力新加坡节点"
+        - "备用新加坡节点"
+      priorities:
+        "^主力": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png"
+  - smart:
+      name: "英国节点"
+      policies:
+        - "主力英国节点"
+        - "备用英国节点"
+      priorities:
+        "^主力": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png"
+  - external:
+      name: "主力机场"
+      type: "fallback"
+      urls:
+        - "你的花云订阅地址"
+      filter: "(?i)^(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*IEPL.*$"
+      interval: 60
+      timeout: 5
+      update_interval: 86400
+      latency_test_url: "http://www.gstatic.com/generate_204"
+      icon: "https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Flower.png"
+  - external:
+      name: "备用机场"
+      type: "fallback"
+      urls:
+        - "你的ENET订阅地址"
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      interval: 60
+      timeout: 5
+      update_interval: 86400
+      latency_test_url: "http://www.gstatic.com/generate_204"
+      icon: "https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Enet.png"
+  - smart:
+      name: "主力香港节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?=.*(?:港|HK|Hong\\s*Kong|🇭🇰))(?=.*IEPL)(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      priorities:
+        "实验性": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png"
+  - smart:
+      name: "备用香港节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice))(?=.*(?:港|HK|Hong\\s*Kong|🇭🇰)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png"
+  - smart:
+      name: "主力美国节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?=.*(?:美|US|USA|United\\s*States|America|Los\\s*Angeles|San\\s*Jose|Seattle|New\\s*York|🇺🇸))(?=.*IEPL)(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      priorities:
+        "实验性": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png"
+  - smart:
+      name: "备用美国节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice))(?=.*(?:美|US|USA|United\\s*States|America|Los\\s*Angeles|San\\s*Jose|Seattle|New\\s*York|🇺🇸)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png"
+  - smart:
+      name: "主力日本节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?=.*(?:日本|JP|Japan|Tokyo|Osaka|🇯🇵))(?=.*IEPL)(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      priorities:
+        "实验性": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png"
+  - smart:
+      name: "备用日本节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice))(?=.*(?:日本|JP|Japan|Tokyo|Osaka|🇯🇵)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png"
+  - smart:
+      name: "主力台湾节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?=.*(?:台|TW|Taiwan|Taipei|🇹🇼))(?=.*IEPL)(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png"
+  - smart:
+      name: "备用台湾节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice))(?=.*(?:台|TW|Taiwan|Taipei|🇹🇼)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png"
+  - smart:
+      name: "主力韩国节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?=.*(?:韩|KR|Korea|🇰🇷|首尔))(?=.*IEPL)(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png"
+  - smart:
+      name: "备用韩国节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice))(?=.*(?:韩|KR|Korea|🇰🇷|首尔)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png"
+  - smart:
+      name: "主力新加坡节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?=.*(?:新加坡|狮城|SG|Singapore|🇸🇬))(?=.*IEPL)(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      priorities:
+        "实验性": 0.5
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png"
+  - smart:
+      name: "备用新加坡节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice))(?=.*(?:新加坡|狮城|SG|Singapore|🇸🇬)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png"
+  - smart:
+      name: "主力英国节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?=.*(?:英国|UK|Britain|London|🇬🇧|伦敦))(?=.*IEPL)(?!.*(?:流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png"
+  - smart:
+      name: "备用英国节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice))(?=.*(?:英国|UK|Britain|London|🇬🇧|伦敦)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png"
+  - smart:
+      name: "主力其他地区节点"
+      policies:
+        - "主力机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:实验性|2x|(?:港|HK|Hong\\s*Kong|🇭🇰)|(?:美|US|USA|United\\s*States|America|Los\\s*Angeles|San\\s*Jose|Seattle|New\\s*York|🇺🇸)|(?:日本|JP|Japan|Tokyo|Osaka|🇯🇵)|(?:台|TW|Taiwan|Taipei|🇹🇼)|(?:韩|KR|Korea|🇰🇷|首尔)|(?:新加坡|狮城|SG|Singapore|🇸🇬)|(?:英国|UK|Britain|London|🇬🇧|伦敦)|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*(?=IEPL).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png"
+  - smart:
+      name: "备用其他地区节点"
+      policies:
+        - "备用机场"
+      flatten: true
+      filter: "(?i)^(?!.*(?:IEPL|2x|(?:港|HK|Hong\\s*Kong|🇭🇰)|(?:美|US|USA|United\\s*States|America|Los\\s*Angeles|San\\s*Jose|Seattle|New\\s*York|🇺🇸)|(?:日本|JP|Japan|Tokyo|Osaka|🇯🇵)|(?:台|TW|Taiwan|Taipei|🇹🇼)|(?:韩|KR|Korea|🇰🇷|首尔)|(?:新加坡|狮城|SG|Singapore|🇸🇬)|(?:英国|UK|Britain|London|🇬🇧|伦敦)|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png"
+  - fallback:
+      name: "其他地区节点"
+      policies:
+        - "主力其他地区节点"
+        - "备用其他地区节点"
+      interval: 60
+      timeout: 5
+      latency_test_url: "http://www.gstatic.com/generate_204"
+      icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png"
+dns:
+  bootstrap:
+    - 223.5.5.5
+    - 119.29.29.29
+  upstreams:
+    direct:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    final:
+      - https://1.1.1.1/dns-query
+      - https://8.8.8.8/dns-query
+  forward:
+    - domain_suffix:
+        match: "tailscale.com"
+        value: direct
+    - domain_suffix:
+        match: "ts.net"
+        value: direct
+    - domain_suffix:
+        match: "cn"
+        value: direct
+    - domain_wildcard:
+        match: "*"
+        value: final
+  proxy_nameservers:
+    - 223.5.5.5
+    - 119.29.29.29
+rules:
+  # 原 pre-matching：Egern 无等价，保持顺序首中（差异见 notes）
+  - domain_keyword:
+      match: "stun"
+      policy: "REJECT"
+  # 原 pre-matching：Egern 无等价，保持顺序首中（差异见 notes）
+  - domain_suffix:
+      match: "ads.bytedance.com"
+      policy: "REJECT"
+  - domain_suffix:
+      match: "tailscale.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "ts.net"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "100.64.0.0/10"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "ad.toutiao.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ad.xiaomi.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.oppomobile.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "e.kuaishou.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ad.qq.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "pgdt.gtimg.cn"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "adsmind.gdtimg.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.tiktok.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads-api.tiktok.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "an.facebook.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads-twitter.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads-api.twitter.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.pinterest.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.snapchat.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.reddit.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "amazon-adsystem.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.yahoo.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "admob.googleapis.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "api-adservices.apple.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "iadsdk.apple.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "app-ads-services.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "adcolony.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "applovin.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ironsrc.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "unityads.unity3d.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "vungle.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "chartboost.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "inmobi.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "mintegral.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "pangle.io"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "sigmob.cn"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "beizi.biz"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "anythinktech.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "adukwai.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "tanx.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "alimama.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "cupid.iqiyi.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ad.weibo.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.zhihu.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.jd.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.taobao.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "ads.pinduoduo.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "mobads.baidu.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "cpro.baidu.com"
+      policy: "广告拦截"
+  - domain_suffix:
+      match: "pos.baidu.com"
+      policy: "广告拦截"
+  - domain:
+      match: "api.mixpanel.com"
+      policy: "Telegram"
+  - domain:
+      match: "events-gateway.ncdev.site"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "cdn-telegram.org"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "comments.app"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "contest.com"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "graph.org"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "imem.app"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "iturrit.com"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "legra.ph"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "mbrx.app"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "quiz.directory"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "stel.com"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "swiftgram.app"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "t.me"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "tdesktop.com"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telega.one"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telegra.ph"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telegram-cdn.org"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telegram.dog"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telegram.me"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telegram.org"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telegram.space"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telegramdownload.com"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "telesco.pe"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "tg.dev"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "tx.me"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "usercontent.dev"
+      policy: "Telegram"
+  - domain_suffix:
+      match: "walletbot.me"
+      policy: "Telegram"
+  - domain_keyword:
+      match: "nicegram"
+      policy: "Telegram"
+  - domain_keyword:
+      match: "telegram"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "149.154.160.0/20"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "185.76.151.0/24"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "194.221.250.50/32"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "5.28.192.0/18"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "91.105.192.0/23"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "91.108.12.0/22"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "91.108.16.0/22"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "91.108.20.0/22"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "91.108.4.0/22"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "91.108.56.0/22"
+      policy: "Telegram"
+  - ip_cidr:
+      match: "91.108.8.0/22"
+      policy: "Telegram"
+  - ip_cidr6:
+      match: "2001:67c:4e8::/48"
+      policy: "Telegram"
+  - ip_cidr6:
+      match: "2001:b28:f23c::/48"
+      policy: "Telegram"
+  - ip_cidr6:
+      match: "2001:b28:f23d::/48"
+      policy: "Telegram"
+  - ip_cidr6:
+      match: "2001:b28:f23f::/48"
+      policy: "Telegram"
+  - ip_cidr6:
+      match: "2a0a:f280::/32"
+      policy: "Telegram"
+  - asn:
+      match: "AS211157"
+      policy: "Telegram"
+  - asn:
+      match: "AS44907"
+      policy: "Telegram"
+  - asn:
+      match: "AS59930"
+      policy: "Telegram"
+  - asn:
+      match: "AS62014"
+      policy: "Telegram"
+  - asn:
+      match: "AS62041"
+      policy: "Telegram"
+  # GEOSITE openai 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/OpenAI/OpenAI.list"
+      update_interval: 86400
+      policy: "AI 服务"
+  # GEOSITE anthropic 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Claude/Claude.list"
+      update_interval: 86400
+      policy: "AI 服务"
+  # GEOSITE google-gemini 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Gemini/Gemini.list"
+      update_interval: 86400
+      policy: "AI 服务"
+  # GEOSITE perplexity 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - domain_suffix:
+      match: "perplexity.ai"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "pplx.ai"
+      policy: "AI 服务"
+  # GEOSITE category-ai-!cn 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - domain_suffix:
+      match: "poe.com"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "huggingface.co"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "hf.co"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "mistral.ai"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "cohere.com"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "grok.com"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "x.ai"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "meta.ai"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "character.ai"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "cursor.com"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "cursor.sh"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "openai.com"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "chatgpt.com"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "anthropic.com"
+      policy: "AI 服务"
+  - domain_suffix:
+      match: "claude.ai"
+      policy: "AI 服务"
+  # GEOSITE category-ads-all 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/BanAD.list"
+      update_interval: 86400
+      policy: "广告拦截"
+  # GEOSITE private 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - domain_suffix:
+      match: "localhost"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "local"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "lan"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "home.arpa"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "in-addr.arpa"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "ip6.arpa"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "ts.net"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tailscale.com"
+      policy: "DIRECT"
+  # GEOIP LAN 展开为私有/本地段（GPT 集合，非严格等价）
+  - ip_cidr:
+      match: "0.0.0.0/8"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "10.0.0.0/8"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "127.0.0.0/8"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "169.254.0.0/16"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "172.16.0.0/12"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "192.168.0.0/16"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "100.64.0.0/10"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "224.0.0.0/4"
+      policy: "DIRECT"
+  - ip_cidr:
+      match: "255.255.255.255/32"
+      policy: "DIRECT"
+  - ip_cidr6:
+      match: "::1/128"
+      policy: "DIRECT"
+  - ip_cidr6:
+      match: "fc00::/7"
+      policy: "DIRECT"
+  - ip_cidr6:
+      match: "fe80::/10"
+      policy: "DIRECT"
+  - ip_cidr6:
+      match: "ff00::/8"
+      policy: "DIRECT"
+  # GEOSITE youtube 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/YouTube/YouTube.list"
+      update_interval: 86400
+      policy: "Youtube"
+  # GEOSITE netflix 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Netflix/Netflix.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # GEOSITE disney 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Disney/Disney.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # GEOSITE discord 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Discord/Discord.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee appletv：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/AppleTV/AppleTV.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # GEOSITE apple@cn 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - domain_suffix:
+      match: "apple.com.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "icloud.com.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "mzstatic.com.cn"
+      policy: "DIRECT"
+  # GEOSITE apple 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Apple/Apple.list"
+      update_interval: 86400
+      policy: "Apple 服务"
+  # 原 kelee 转转：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ZhuanZhuan/ZhuanZhuan.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 知乎：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Zhihu/Zhihu.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 优酷：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Youku/Youku.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 携程：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/XieCheng/XieCheng.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 微博：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Weibo/Weibo.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee vk：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/VK/VK.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee tmdb：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Tmdb/Tmdb.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee terabox：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/TeraBox/TeraBox.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee taptap：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/TapTap/TapTap.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee snap：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Snap/Snap.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee siri：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Siri/Siri.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee protonmail：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Protonmail/Protonmail.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee pinterest：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Pinterest/Pinterest.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee pikpak：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/PikPak/PikPak.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee 高德地图：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/GaoDe/GaoDe.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 多邻国：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Duolingo/Duolingo.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee hulu：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Hulu/Hulu.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # 原 kelee hbo：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/HBO/HBO.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # 原 kelee googlevoice：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/GoogleVoice/GoogleVoice.list"
+      update_interval: 86400
+      policy: "Youtube"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/AppStore/AppStore.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee bilibiliintl：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/BiliBiliIntl/BiliBiliIntl.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/BiliBili/BiliBili.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Baidu/Baidu.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/PayPal/PayPal.list"
+      update_interval: 86400
+      policy: "国外平台"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/OneDrive/OneDrive.list"
+      update_interval: 86400
+      policy: "国外平台"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Migu/Migu.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Line/Line.list"
+      update_interval: 86400
+      policy: "国外平台"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/LastFM/LastFM.list"
+      update_interval: 86400
+      policy: "国外平台"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/KakaoTalk/KakaoTalk.list"
+      update_interval: 86400
+      policy: "韩国节点"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/JingDong/JingDong.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Facebook/Facebook.list"
+      update_interval: 86400
+      policy: "Instagram"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/DouBan/DouBan.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Emby/Emby.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/GitHub/GitHub.list"
+      update_interval: 86400
+      policy: "Github"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/iCloud/iCloud.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/XiaoHongShu/XiaoHongShu.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/XianYu/XianYu.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Whatsapp/Whatsapp.list"
+      update_interval: 86400
+      policy: "兜底"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/WeChat/WeChat.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/TikTok/TikTok.list"
+      update_interval: 86400
+      policy: "TikTok"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Threads/Threads.list"
+      update_interval: 86400
+      policy: "Instagram"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/TestFlight/TestFlight.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Telegram/Telegram.list"
+      update_interval: 86400
+      policy: "Telegram"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Spotify/Spotify.list"
+      update_interval: 86400
+      policy: "Spotify"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Reddit/Reddit.list"
+      update_interval: 86400
+      policy: "Youtube"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Pixiv/Pixiv.list"
+      update_interval: 86400
+      policy: "国外平台"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/KugouKuwo/KugouKuwo.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/KuaiShou/KuaiShou.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Instagram/Instagram.list"
+      update_interval: 86400
+      policy: "Instagram"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Google/Google.list"
+      update_interval: 86400
+      policy: "Youtube"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/DouYin/DouYin.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Twitter/Twitter.list"
+      update_interval: 86400
+      policy: "Twitter"
+  # 原 kelee 拼多多：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Pinduoduo/Pinduoduo.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 滴滴：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/DiDi/DiDi.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 美团：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/MeiTuan/MeiTuan.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 支付宝：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/AliPay/AliPay.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 12306：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/12306/12306.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 网易云音乐：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/NetEaseMusic/NetEaseMusic.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 腾讯视频：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/TencentVideo/TencentVideo.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 爱奇艺：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/iQIYI/iQIYI.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 中国电信：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaTelecom/ChinaTelecom.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 中国移动：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaMobile/ChinaMobile.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 中国联通：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaUnicom/ChinaUnicom.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 斗鱼：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Douyu/Douyu.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 小米：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/XiaoMi/XiaoMi.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee 银联：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/UnionPay/UnionPay.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # GEOSITE microsoft@cn 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - domain_suffix:
+      match: "microsoft.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "partner.microsoftonline.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "chinacloudapi.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "office365.cn"
+      policy: "DIRECT"
+  # GEOSITE microsoft 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Microsoft/Microsoft.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaMedia/ChinaMedia.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  # 原 kelee amazonprimevideo：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/AmazonPrimeVideo/AmazonPrimeVideo.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # 原 kelee twitch：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Twitch/Twitch.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # 原 kelee bahamut：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Bahamut/Bahamut.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # 原 kelee abematv：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/AbemaTV/AbemaTV.list"
+      update_interval: 86400
+      policy: "国外流媒体"
+  # 原 kelee steam：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Steam/Steam.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # 原 kelee notion：kelee 源 403 且 Clash YAML 格式未承诺，换 blackmatrix7 Surge 同名 .list（Gemini 复核 P0）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Notion/Notion.list"
+      update_interval: 86400
+      policy: "国外平台"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/GlobalMedia/GlobalMedia.list"
+      update_interval: 86400
+      policy: "国外平台"
+  # GEOSITE cn 无原生等价，替代如下（未逐个实测存在性/覆盖）
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/China/China.list"
+      update_interval: 86400
+      policy: "DIRECT"
+  - geoip:
+      match: "CN"
+      no_resolve: true
+      policy: "DIRECT"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Proxy/Proxy.list"
+      update_interval: 86400
+      policy: "Proxy"
+  - default:
+      policy: "兜底"
