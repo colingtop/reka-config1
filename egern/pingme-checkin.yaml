@@ -21,13 +21,15 @@ scriptings:
   - http_request:
       name: "PingMe 获取签到参数"
       match: '^https://api\.pingmeapp\.net/app/queryBalanceAndBonus'
-      script_url: "https://cdn.jsdelivr.net/gh/colingtop/reka-config1@main/egern/pingme-checkin.js"
+      script_url: "https://cdn.jsdelivr.net/gh/colingtop/reka-config1@main/egern/pingme-checkin-v2.js"
       timeout: 30
+      update_interval: 3600
   - schedule:
       name: "PingMe 签到"
       cron: "30 8,20 * * *"
-      script_url: "https://cdn.jsdelivr.net/gh/colingtop/reka-config1@main/egern/pingme-checkin.js"
+      script_url: "https://cdn.jsdelivr.net/gh/colingtop/reka-config1@main/egern/pingme-checkin-v2.js"
       timeout: 300
+      update_interval: 3600
 mitm:
   hostnames:
     - "api.pingmeapp.net"
