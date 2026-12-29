@@ -1,6 +1,7 @@
 # Egern 版：完整复刻 reka 云端基线（43 组/双机场花云主力 ENET 备用/规则顺序/DNS）
 # 导入：工具 -> ... -> 下载配置 -> 粘贴本文件直链
 # 填订阅：策略组 -> 主力机场 把「你的花云订阅地址」换花云订阅；备用机场 把「你的ENET订阅地址」换 ENET 订阅。订阅只填手机本地，勿发聊天/勿写进公开库
+# 分离试验版 v2 标记：策略组顶部新增「标记v2·已更新」组；看到它=auto_update 已拉到 v2，再看订阅节点还在不在
 # 分离试验版 v1：auto_update + default_subscription_group=主力机场，测订阅能否与整份配置分离保留；另存第二份测试，勿覆盖现有配置
 # 试法：导入后主力/备用填订阅确认节点数 -> 回复鲸鲸推 v2 标记 -> 等>=10分钟看标记到没到、订阅还在不在
 # 订阅与规则集各自 update_interval 日更
@@ -97,6 +98,11 @@ real_ip_domains:
   - '*.apt-agent.com'  # 原 +.apt-agent.com，根域覆盖未验证
   - '*.aws-agent.biz'  # 原 +.aws-agent.biz，根域覆盖未验证
 policy_groups:
+  - select:
+      name: "标记v2·已更新"
+      policies:
+        - "DIRECT"
+      icon: "🧪"
   - select:
       name: "Proxy"
       policies:
