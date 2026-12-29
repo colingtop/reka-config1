@@ -3,6 +3,7 @@
 # 填订阅：策略组 -> 主力机场 把「你的花云订阅地址」换花云订阅；备用机场 把「你的ENET订阅地址」换 ENET 订阅。订阅只填手机本地，勿发聊天/勿写进公开库
 # 不开整份 auto_update（防公开库新版冲掉本地已填订阅）；订阅与规则集各自 update_interval 日更
 # 差异：Egern 无 GEOSITE/category、pre-matching、exclude-filter、组分类；GEOSITE 换 Surge .list/手列，广告全集换 BanAD，详见仓库说明
+# 2026-12-29 修复：ENET 香港全带 2x，备用机场 external 不再排除 2x（否则 flatten 的备用香港为空）；备用其他地区仍自排 2x。香港父组主力优先，2x 仅主力全挂时接管
 ipv6: false
 proxy_latency_test_url: http://www.gstatic.com/generate_204
 block_quic: false  # reka udp-fallback=reject 无直接等价，GPT 建议首版不强制，见 notes
@@ -371,7 +372,7 @@ policy_groups:
       type: "fallback"
       urls:
         - "你的ENET订阅地址"
-      filter: "(?i)^(?!.*(?:IEPL|2x|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
+      filter: "(?i)^(?!.*(?:IEPL|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)).*$"
       interval: 60
       timeout: 5
       update_interval: 86400
