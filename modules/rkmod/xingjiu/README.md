@@ -1,8 +1,8 @@
-# 杏九 XinG9 — reka .rkmod（34）
+# 杏九 XinG9 — reka .rkmod（35）
 
-来源 https://xingjiu29.github.io/XinG9/ （data/plugins.json，2026-12-28 抓取，站上 generatedAt 2026-12-28T09:05:54Z）。优先 Surge sgmodule（20），无 Surge 用 Loon plugin（14）；15 个另有 QX snippet 已登记变体未转换。全部去广告、R2（MITM+远程JS，拍机堂无JS为MITM+Body改写），未安装，装前看 Import Report。
+来源 https://xingjiu29.github.io/XinG9/ （data/plugins.json，2026-12-28 抓取，站上 generatedAt 2026-12-28T09:05:54Z）。优先 Surge sgmodule（21），无 Surge 用 Loon plugin（14）；16 个另有 QX snippet 已登记变体未转换。全部去广告、R2（MITM+远程JS，拍机堂无JS为MITM+Body改写），未安装，装前看 Import Report。
 
-去重（对现有1097）：净新增App 10 · 同名重复 20 · 同App别名 4；重复的保留杏九版单独目录，不覆盖旧版。
+去重（对现有1097）：净新增App 10 · 同名重复 21 · 同App别名 4；重复的保留杏九版单独目录，不覆盖旧版。
 
 - [3HK去广告](https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/3hk.rkmod) · 去广告 · R2 · OK · plugin · 净新增（现有1097无同App）
 - [foodpanda去广告](https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/foodpanda.rkmod) · 去广告 · R2 · OK · plugin · 净新增（现有1097无同App）
@@ -38,3 +38,4 @@
 - [飞猪去广告](https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/fliggy.rkmod) · 去广告 · R2 · OK · plugin · 同名重复（飞猪(fmz200)+飞猪旅行去广告(kelee)）
 - [首旅如家去广告](https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/btg-homeinns.rkmod) · 去广告 · R2 · OK · sgmodule · 同名重复（首旅如家(fmz200)）
 - [麦当劳去广告](https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/mcdonalds.rkmod) · 去广告 · R2 · OK · plugin · 同名重复（麦当劳(fmz200)）
+- [美团外卖去广告](https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod) · 去广告 · R2 · OK · sgmodule · 同名重复（美团 & 美团外卖(fmz200)）· 2026-12-29 新增 · [fastly](https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod) · [源](https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.sgmodule)

@@ -1,7 +1,7 @@
 {
  "name": "鲸鲸 reka 模块单独链接清单",
- "updated_at": "2026-12-28T22:05:37+08:00",
- "total": 1167,
+ "updated_at": "2026-12-29T10:20:06+08:00",
+ "total": 1168,
  "note": "每模块一个CDN单独链接，复制cdn_url到reka导入；R4仅登记不推荐，R3凭据/签到隔离慎装。CDN为fastly.jsdelivr.net镜像上游公开仓库。",
  "entries": [
   {
@@ -17799,6 +17799,24 @@
    "raw_url": "https://yfamilys.com/sgmodule/YouTubeAd.sgmodule",
    "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/youtubead.rkmod",
    "source_repo": "yfamilys.com"
+  },
+  {
+   "id": 1168,
+   "name": "美团外卖去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod",
+   "source_repo": "xingjiu29/Meituan-Waimai",
+   "variant_cdn_urls": [
+    "https://cdn.jsdmirror.com/gh/xingjiu29/Meituan-Waimai@main/Meituan%20Waimai.plugin",
+    "https://cdn.jsdmirror.com/gh/xingjiu29/Meituan-Waimai@main/Meituan%20Waimai.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod",
+   "dedup": "同名重复"
   }
  ]
 }

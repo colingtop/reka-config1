@@ -25227,6 +25227,32 @@
   "dedup_note": "现有1097无同App"
  },
  {
+  "name": "美团外卖去广告",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "xingjiu29/Meituan-Waimai",
+  "source_path": "Meituan Waimai.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/xingjiu/meituan-waimai.rkmod",
+  "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod",
+  "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod",
+  "counts": {
+   "rules": 50,
+   "http-rewrites": 5,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 6,
+   "map-local": 0,
+   "arguments": 7
+  },
+  "mitm_hosts": 12,
+  "dedup": "同名重复",
+  "dedup_note": "美团 & 美团外卖(fmz200)"
+ },
+ {
   "name": "美国消费者报告-汽车",
   "category": "面板",
   "risk": "R2",

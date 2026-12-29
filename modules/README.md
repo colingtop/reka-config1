@@ -31,8 +31,8 @@
 - 改 reka 配置走既有规矩：云端为准、同步云端、验热重载。
 ## 候选库（2026-12-28 收集）
 
-- `catalog.json` + `CATALOG.md`：8 个公开上游去重后 1167 个适合 reka 的候选模块，分类/风险/现装匹配齐全，只登记未安装。
-- `LINKS.md` + `links/`：1167 个候选每模块单独 CDN 链接，按分类分文件；`links.txt` 每行名称+链接，`links.json` 结构化清单。
-- `rkmod/`：1167 个候选全部转换成 reka 原生 `.rkmod`，按上游库分类（kelee 274 / fmz200 717 / moli-x 45 / sparkle 15 / maasea 7 / rabbit-spec 39 / xingjiu 34 / yfamily 36），每模块单独 CDN 链接见 `rkmod/<库>/README.md`；转换报告 `rkmod-report.json`，转换器 `scripts/convert.py`。未安装，装前看 Import Report。
+- `catalog.json` + `CATALOG.md`：8 个公开上游去重后 1168 个适合 reka 的候选模块，分类/风险/现装匹配齐全，只登记未安装。
+- `LINKS.md` + `links/`：1168 个候选每模块单独 CDN 链接，按分类分文件；`links.txt` 每行名称+链接，`links.json` 结构化清单。
+- `rkmod/`：1168 个候选全部转换成 reka 原生 `.rkmod`，按上游库分类（kelee 274 / fmz200 717 / moli-x 45 / sparkle 15 / maasea 7 / rabbit-spec 39 / xingjiu 35 / yfamily 36），每模块单独 CDN 链接见 `rkmod/<库>/README.md`；转换报告 `rkmod-report.json`，转换器 `scripts/convert.py`。未安装，装前看 Import Report。
 - `rkmod/yfamily/`：yfamily（yfamilys.com）只收面板 21 + 纯去广告 15，解锁/签到/凭据/融合巨包隔离登记 `rkmod/yfamily/REGISTRY.md`；同步脚本 `scripts/sync-yfamily.py`。
 - `materials/yfamilys-adultramax/`：yfamilys 去广告巨包拆分素材（2026-12-28 登记），按段分类，金融支付与远程脚本已排除标注，只挑单条用，不整包安装/转换。拆分器 `scripts/split-adultramax.py`。
