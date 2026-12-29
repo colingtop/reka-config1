@@ -1,0 +1,33 @@
+# PingMe 签到（Egern/松鼠原生模块）
+# 导入：Egern 工具 -> 模块 -> + -> 粘贴本文件直链（推送公开库后生效，路径验收时定）
+# 用法：启用模块 + 开 MITM 并信任 Egern CA -> 开 VPN 打开 PingMe 进「我的」抓参（收到通知即成功）
+# 之后每天 08:30、20:30 自动签到+视频奖励，结果发通知。凭据只存本机 storage，不进仓库
+# 逻辑来源：ZenmoFeiShi/Qx 原作、fmz200/wool_scripts（奶思修改），Egern 原生重写
+name: "PingMe 签到"
+description: "PingMe 每日自动签到+视频奖励，每天 08:30/20:30。先开 MITM 打开 PingMe 抓参一次"
+author: "鲸鲸（逻辑源自 ZenmoFeiShi / fmz200）"
+icon: "checkmark.seal.fill"
+env_schema:
+  PINGME_VIDEO:
+    name: "视频奖励"
+    description: "是否顺带做 5 次视频奖励"
+    options:
+      - "true"
+      - "false"
+  PINGME_CAPTURE:
+    name: "手动参数（可选）"
+    description: "一般留空自动抓参；仅抓参不生效时才填，勿发给任何人"
+scriptings:
+  - http_request:
+      name: "PingMe 获取签到参数"
+      match: '^https://api\.pingmeapp\.net/app/queryBalanceAndBonus'
+      script_url: "https://cdn.jsdelivr.net/gh/colingtop/reka-config1@main/egern/pingme-checkin.js"
+      timeout: 30
+  - schedule:
+      name: "PingMe 签到"
+      cron: "30 8,20 * * *"
+      script_url: "https://cdn.jsdelivr.net/gh/colingtop/reka-config1@main/egern/pingme-checkin.js"
+      timeout: 300
+mitm:
+  hostnames:
+    - "api.pingmeapp.net"
