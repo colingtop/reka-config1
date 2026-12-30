@@ -8,7 +8,7 @@ icon: "bus.fill"
 rules:
   - domain:
       match: "ad.chelaile.net.cn"
-    policy: REJECT
+      policy: REJECT
 url_rewrites:
   - match: '^https://cdn\.web\.chelaile\.net\.cn/info-flow/index\.html\?'
     location: "http://reject/"
