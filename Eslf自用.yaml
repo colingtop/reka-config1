@@ -160,7 +160,21 @@ dns:
   - https://dns.alidns.com/dns-query#direct
   - https://doh.pub/dns-query#direct
 groups:
-  proxy: select, hk, us, jp, 韩国, tw, sg, other, name=代理, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+  proxy:
+    type: select
+    members:
+    - hk
+    - us
+    - jp
+    - 韩国
+    - tw
+    - sg
+    - other
+    name: 代理
+    category: 分流
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Surge.png
   apple:
     name: 苹果
     type: select
@@ -177,7 +191,7 @@ groups:
     - other
     card:
       icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Apple_Arcade.png
   ai:
     name: AI服务
     type: fallback
@@ -193,7 +207,82 @@ groups:
     lazy: false
     card:
       icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/ChatGPT.png
+  telegram:
+    type: select
+    members:
+    - sg
+    - hk
+    - tw
+    - jp
+    name: 电报
+    category: 分流
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram_X.png
+  netflix:
+    name: 奈飞
+    type: select
+    category: 分流
+    members:
+    - proxy
+    - hk
+    - us
+    - jp
+    - 韩国
+    - tw
+    - sg
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/奈飞.png
+  disney:
+    name: 迪士尼
+    type: select
+    category: 分流
+    members:
+    - proxy
+    - hk
+    - us
+    - jp
+    - 韩国
+    - tw
+    - sg
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Disney.png
+  media:
+    type: select
+    members:
+    - proxy
+    - hk
+    - tw
+    - jp
+    - sg
+    - us
+    - 韩国
+    - other
+    name: 油管
+    category: 分流
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/油管.png
+  spotify-2:
+    name: 声田
+    type: select
+    category: 分流
+    members:
+    - direct
+    - proxy
+    - hk
+    - tw
+    - jp
+    - sg
+    - us
+    - 韩国
+    - other
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/声田.png
   paypal:
     name: 贝宝
     type: select
@@ -205,8 +294,23 @@ groups:
     - us
     card:
       icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
-  国外流媒体: select, proxy, hk, tw, jp, sg, us, 韩国, other, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ForeignMedia.png, name=全球媒体
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/贝宝.png
+  国外流媒体:
+    type: select
+    members:
+    - proxy
+    - hk
+    - tw
+    - jp
+    - sg
+    - us
+    - 韩国
+    - other
+    category: 分流
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/全球媒体.png
+    name: 全球媒体
   google-2:
     name: 谷歌
     type: select
@@ -223,7 +327,7 @@ groups:
     - other
     card:
       icon:
-        image: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google(2).png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
   microsoft:
     name: 微软
     type: select
@@ -235,10 +339,67 @@ groups:
     - us
     card:
       icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-  media: select, proxy, hk, tw, jp, sg, us, 韩国, other, name=YouTube, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
-  telegram: select, sg, hk, tw, jp, name=Telegram, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
-  twitter: select, proxy, hk, tw, jp, sg, us, 韩国, other, name=Twitter, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Windows.png
+  tiktok-2:
+    name: 抖音国际
+    type: fallback
+    category: 分流
+    members:
+    - sg
+    - tw
+    - jp
+    - us
+    url: http://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/抖音国际.png
+  bilibili:
+    name: 哔哩哔哩
+    type: select
+    category: 分流
+    members:
+    - direct
+    - proxy
+    - hk
+    - tw
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Bilibili.png
+  game:
+    name: 游戏
+    type: select
+    category: 分流
+    members:
+    - direct
+    - proxy
+    - hk
+    - us
+    - jp
+    - 韩国
+    - tw
+    - sg
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/游戏.png
+  twitter:
+    type: select
+    members:
+    - proxy
+    - hk
+    - tw
+    - jp
+    - sg
+    - us
+    - 韩国
+    - other
+    name: Twitter
+    category: 分流
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
   instagram-2:
     name: Instagram
     type: select
@@ -255,52 +416,22 @@ groups:
     card:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Instagram.png
-  tiktok-2:
-    name: 抖音国际
-    type: fallback
-    category: 分流
-    members:
-    - sg
-    - tw
-    - jp
-    - us
-    url: http://www.gstatic.com/generate_204
-    interval: 60
-    timeout: 5000
-    lazy: false
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png
-  bilibili:
-    name: 哔哩哔哩
+  github-2:
     type: select
-    category: 分流
     members:
-    - direct
     - proxy
     - hk
-    - tw
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bilibili.png
-  spotify-2:
-    name: Spotify
-    type: select
-    category: 分流
-    members:
-    - direct
-    - proxy
-    - hk
-    - tw
     - jp
-    - sg
+    - tw
     - us
+    - sg
     - 韩国
     - other
+    name: GitHub
+    category: 分流
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
-  github-2: select, proxy, hk, jp, tw, us, sg, 韩国, other, name=GitHub, category=分流, card-image=https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
   emby-2:
     name: Emby
     type: select
@@ -318,8 +449,32 @@ groups:
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
-  国外平台: select, proxy, hk, tw, jp, sg, us, 韩国, other, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png, name=海外平台
-  ads: select, reject, direct, name=广告拦截, category=分流, card-image=https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Advertising.png
+  国外平台:
+    type: select
+    members:
+    - proxy
+    - hk
+    - tw
+    - jp
+    - sg
+    - us
+    - 韩国
+    - other
+    category: 分流
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+    name: 海外平台
+  ads:
+    type: select
+    members:
+    - reject
+    - direct
+    name: 广告拦截
+    category: 分流
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Advertising.png
   manual-dual:
     name: 手动双机场
     type: select
@@ -369,7 +524,7 @@ groups:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
   hk:
-    name: 香港
+    name: 香港节点
     type: smart
     category: 地区
     members:
@@ -381,50 +536,9 @@ groups:
     policy-priority: 主力:0.5
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
-  jp:
-    name: 日本
-    type: smart
-    category: 地区
-    members:
-    - jp-hua
-    - jp-enet
-    timeout: 5000
-    benchmark-disabled: false
-    region: JP
-    policy-priority: 主力:0.5
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
-  sg:
-    name: 新加坡
-    type: smart
-    category: 地区
-    members:
-    - sg-hua
-    - sg-enet
-    timeout: 5000
-    benchmark-disabled: false
-    region: SG
-    policy-priority: 主力:0.5
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
-  tw:
-    name: 台湾
-    type: smart
-    category: 地区
-    members:
-    - tw-hua
-    - tw-enet
-    timeout: 5000
-    benchmark-disabled: false
-    policy-priority: 主力:0.5
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Country-Hong_Kong.png
   us:
-    name: 美国
+    name: 美国节点
     type: smart
     category: 地区
     members:
@@ -436,9 +550,36 @@ groups:
     policy-priority: 主力:0.5
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Country-United_States.png
+  jp:
+    name: 日本节点
+    type: smart
+    category: 地区
+    members:
+    - jp-hua
+    - jp-enet
+    timeout: 5000
+    benchmark-disabled: false
+    region: JP
+    policy-priority: 主力:0.5
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Country-Japan.png
+  tw:
+    name: 台湾节点
+    type: smart
+    category: 地区
+    members:
+    - tw-hua
+    - tw-enet
+    timeout: 5000
+    benchmark-disabled: false
+    policy-priority: 主力:0.5
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Country-China.png
   韩国:
-    name: 韩国
+    name: 韩国节点
     type: smart
     category: 地区
     members:
@@ -450,9 +591,23 @@ groups:
     policy-priority: 主力:0.5
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Country-South_Korea.png
+  sg:
+    name: 新加坡节点
+    type: smart
+    category: 地区
+    members:
+    - sg-hua
+    - sg-enet
+    timeout: 5000
+    benchmark-disabled: false
+    region: SG
+    policy-priority: 主力:0.5
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Country-Singapore.png
   uk:
-    name: 英国
+    name: 英国节点
     type: smart
     category: 地区
     members:
@@ -480,7 +635,7 @@ groups:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
   auto-hua:
-    name: 主力·花云
+    name: 主力机场
     type: fallback
     category: 机场
     include-all: true
@@ -488,9 +643,9 @@ groups:
     timeout: 5000
     card:
       icon:
-        image: https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Flower.png
+        image: https://raw.githubusercontent.com/Orz-3/mini/master/Alpha/Enet.png
   auto-enet:
-    name: 备用·ENET
+    name: 备用机场
     type: fallback
     category: 机场
     include-all: true
@@ -501,9 +656,9 @@ groups:
     lazy: false
     card:
       icon:
-        image: https://cdn.jsdelivr.net/gh/Orz-3/mini@master/Color/Enet.png
+        image: https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Universal/Final.png
   hk-hua:
-    name: 主力·香港
+    name: 主力香港节点
     type: smart
     category: 其他
     include-all: true
@@ -515,97 +670,8 @@ groups:
     card:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
-  hk-enet:
-    name: 备用·香港
-    type: smart
-    category: 其他
-    include-all: true
-    filter: (?i)(港|HK|Hong\s*Kong|🇭🇰)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
-    timeout: 5000
-    benchmark-disabled: false
-    region: HK
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
-  jp-hua:
-    name: 主力·日本
-    type: smart
-    category: 其他
-    include-all: true
-    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵).*IEPL
-    timeout: 5000
-    benchmark-disabled: false
-    region: JP
-    policy-priority: 实验性:0.5
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
-  jp-enet:
-    name: 备用·日本
-    type: smart
-    category: 其他
-    include-all: true
-    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
-    timeout: 5000
-    benchmark-disabled: false
-    region: JP
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
-  sg-hua:
-    name: 主力·新加坡
-    type: smart
-    category: 其他
-    include-all: true
-    filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬).*IEPL
-    timeout: 5000
-    benchmark-disabled: false
-    region: SG
-    policy-priority: 实验性:0.5
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
-  sg-enet:
-    name: 备用·新加坡
-    type: smart
-    category: 其他
-    include-all: true
-    filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
-    timeout: 5000
-    benchmark-disabled: false
-    region: SG
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
-  tw-hua:
-    name: 主力·台湾
-    type: smart
-    category: 其他
-    include-all: true
-    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼).*IEPL
-    timeout: 5000
-    benchmark-disabled: false
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
-  tw-enet:
-    name: 备用·台湾
-    type: smart
-    category: 其他
-    include-all: true
-    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼)
-    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
-    timeout: 5000
-    benchmark-disabled: false
-    region: TW
-    card:
-      icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
   us-hua:
-    name: 主力·美国
+    name: 主力美国节点
     type: smart
     category: 其他
     include-all: true
@@ -617,8 +683,70 @@ groups:
     card:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+  jp-hua:
+    name: 主力日本节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: JP
+    policy-priority: 实验性:0.5
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+  tw-hua:
+    name: 主力台湾节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+  kr-hua:
+    name: 主力韩国节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(韩|KR|Korea|🇰🇷|首尔).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: KR
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+  sg-hua:
+    name: 主力新加坡节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬).*IEPL
+    timeout: 5000
+    benchmark-disabled: false
+    region: SG
+    policy-priority: 实验性:0.5
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+  hk-enet:
+    name: 备用香港节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(港|HK|Hong\s*Kong|🇭🇰)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: HK
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
   us-enet:
-    name: 备用·美国
+    name: 备用美国节点
     type: smart
     category: 其他
     include-all: true
@@ -630,20 +758,34 @@ groups:
     card:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
-  kr-hua:
-    name: 主力·韩国
+  jp-enet:
+    name: 备用日本节点
     type: smart
     category: 其他
     include-all: true
-    filter: (?i)(韩|KR|Korea|🇰🇷|首尔).*IEPL
+    filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
     timeout: 5000
     benchmark-disabled: false
-    region: KR
+    region: JP
     card:
       icon:
-        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+  tw-enet:
+    name: 备用台湾节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: TW
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
   kr-enet:
-    name: 备用·韩国
+    name: 备用韩国节点
     type: smart
     category: 其他
     include-all: true
@@ -655,8 +797,21 @@ groups:
     card:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+  sg-enet:
+    name: 备用新加坡节点
+    type: smart
+    category: 其他
+    include-all: true
+    filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬)
+    exclude-filter: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+    timeout: 5000
+    benchmark-disabled: false
+    region: SG
+    card:
+      icon:
+        image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
   uk-hua:
-    name: 主力·英国
+    name: 主力英国节点
     type: smart
     category: 其他
     include-all: true
@@ -668,7 +823,7 @@ groups:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
   uk-enet:
-    name: 备用·英国
+    name: 备用英国节点
     type: smart
     category: 其他
     include-all: true
@@ -681,7 +836,7 @@ groups:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
   other-hua:
-    name: 主力·其他
+    name: 主力其他节点
     type: smart
     category: 其他
     include-all: true
@@ -693,7 +848,7 @@ groups:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
   other-enet:
-    name: 备用·其他
+    name: 备用其他节点
     type: smart
     category: 其他
     include-all: true
@@ -703,6 +858,14 @@ groups:
     card:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
+  muse:
+    name: muse
+    type: select
+    category: 其他
+    members:
+    - jp
+    - proxy
+    - direct
 rules:
 - DOMAIN-KEYWORD, stun, reject, pre-matching
 - DOMAIN-SUFFIX, ads.bytedance.com, reject, pre-matching
@@ -714,6 +877,9 @@ rules:
 - DOMAIN-SUFFIX, ads.oppomobile.com, ads
 - DOMAIN-SUFFIX, e.kuaishou.com, ads
 - DOMAIN-SUFFIX, ad.qq.com, ads
+- RULE-SET, steam, game
+- DOMAIN-SUFFIX, disneyplus.com, disney
+- GEOSITE, netflix, netflix
 - DOMAIN-SUFFIX, pgdt.gtimg.cn, ads
 - DOMAIN-SUFFIX, adsmind.gdtimg.com, ads
 - DOMAIN-SUFFIX, ads.tiktok.com, ads
