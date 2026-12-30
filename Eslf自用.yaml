@@ -179,7 +179,7 @@ groups:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
   ai:
-    name: AI 服务
+    name: AI服务
     type: fallback
     category: 分流
     members:
@@ -256,7 +256,7 @@ groups:
       icon:
         image: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Instagram.png
   tiktok-2:
-    name: TikTok
+    name: 抖音国际
     type: fallback
     category: 分流
     members:
