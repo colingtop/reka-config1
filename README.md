@@ -3,7 +3,7 @@
 
 # 🐳 鲸鲸 · reka-config1
 
-**reka 配置 · 分流规则 · 模块仓库 · FlClash**
+**reka 配置 · Surge 专用 · Egern 松鼠 · 分流规则 · 模块仓库 · FlClash**
 
 [![reka](https://img.shields.io/badge/reka-脱敏配置-2563EB?style=flat-square)](https://github.com/colingtop/reka-config1)
 [![Rules](https://img.shields.io/badge/外部规则集-76-0891B2?style=flat-square)](https://github.com/colingtop/reka-config1)
@@ -38,6 +38,8 @@
 | 我想要…… | 入口 |
 | :--- | :--- |
 | 查看 reka 配置结构 | [🐳 reka 配置](#reka) |
+| 使用 Surge 配置 | [⚡ Surge 专用](./surge/) |
+| 使用 Egern 松鼠配置 | [🐿️ egern.yaml](./egern.yaml) |
 | 查找分流规则 | [📘 规则仓库](./rules/) |
 | 查看现装模块 | [🧩 现装清单](./modules/modules.json) |
 | 浏览全部候选模块 | [📚 候选目录](./modules/CATALOG.md) |
