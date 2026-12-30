@@ -75,31 +75,6 @@ dns:
 groups:
   proxy: select, hk, us, jp, 韩国, tw, sg, other, name=Proxy, category=分流, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
 
-  manual-dual:
-    name: 手动双机场
-    type: select
-    category: 分流
-    members:
-      - hk-hua
-      - hk-enet
-      - jp-hua
-      - jp-enet
-      - sg-hua
-      - sg-enet
-      - tw-hua
-      - tw-enet
-      - us-hua
-      - us-enet
-      - kr-hua
-      - kr-enet
-      - uk-hua
-      - uk-enet
-      - other-hua
-      - other-enet
-      - auto-hua
-      - auto-enet
-    card: { icon: { emoji: 🎛️ } }
-
   ai:
     name: AI 服务
     type: fallback
