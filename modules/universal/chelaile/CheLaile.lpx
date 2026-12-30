@@ -1,0 +1,24 @@
+#!name=车来了去广告（通用版）
+#!desc=开屏/首页信息流广告拦截，源自 kelee + fmz200 公开模块合并。需 MITM 并信任 CA；导入后杀 App 清缓存再看。
+#!author=鲸鲸（源自 kelee/fmz200）
+#!icon=https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/icon/Chelaile.png
+
+[Rule]
+DOMAIN,ad.chelaile.net.cn,REJECT
+DOMAIN-SUFFIX,atrace.chelaile.net.cn,REJECT
+
+[Rewrite]
+^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html\? reject
+^https:\/\/image3\.chelaile\.net\.cn\/hw6u6LYY\.png$ reject-img
+^https:\/\/pic1\.chelaile\.net\.cn\/adv\/ reject-img
+^https:\/\/api\.chelaile\.net\.cn\/adpub\/ reject
+^https:\/\/api\.chelaile\.net\.cn\/goocity\/advert\/ reject
+^https:\/\/web\.chelaile\.net\.cn\/api\/adpub\/ reject
+^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/listByPos\? reject
+^https:\/\/web\.chelaile\.net\.cn\/api\/operative_position\/infoflow\/getInfo\? reject
+^https:\/\/api\.chelaile\.net\.cn\/led-weather\/v\d\/condition_brief\? reject
+^https:\/\/api\.chelaile\.net\.cn\/goocity\/config\/notices\? reject
+^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\? reject
+
+[MitM]
+hostname = api.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn, pic1.chelaile.net.cn, web.chelaile.net.cn

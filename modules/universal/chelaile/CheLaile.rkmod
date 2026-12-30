@@ -1,0 +1,80 @@
+# 车来了去广告通用版 reka 格式，源自 kelee + fmz200 公开模块合并
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: universal-chelaile-remove-ads
+  name:
+    zh-Hans: 车来了去广告（通用版）
+  description: 清洗配置，移除开屏广告、首页金刚位、文章推荐，精简我的页面。
+  version: 1.0.0
+  author: 可莉🅥
+  homepage: https://github.com/fkingikelee/fkikelee
+  category: adblock
+  tags:
+  - 去广告
+  - fkingikelee/fkikelee
+  - lpx
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - api.chelaile.net.cn
+  - cdn.web.chelaile.net.cn
+  - image3.chelaile.net.cn
+  - pic1.chelaile.net.cn
+  - web.chelaile.net.cn
+rules:
+- DOMAIN, ad.chelaile.net.cn, REJECT
+- DOMAIN-SUFFIX, atrace.chelaile.net.cn, REJECT
+http-rewrites:
+- match: ^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html\?
+  action: reject
+  response: error
+- match: ^https:\/\/image3\.chelaile\.net\.cn\/hw6u6LYY\.png$
+  action: reject
+  response: gif
+- match: ^https:\/\/pic1\.chelaile\.net\.cn\/adv\/
+  action: reject
+  response: gif
+- match: ^https:\/\/api\.chelaile\.net\.cn\/adpub\/
+  action: reject
+  response: error
+- match: ^https:\/\/api\.chelaile\.net\.cn\/goocity\/advert\/
+  action: reject
+  response: error
+- match: ^https:\/\/web\.chelaile\.net\.cn\/api\/adpub\/
+  action: reject
+  response: error
+map-local:
+- match: ^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/home\?
+  data-type: json
+  data: '**YGKJ{"jsonr":{"status":"00","data":{"advertList":[{"id":106,"title":"站点地图","iconUrl":"https://image3.chelaile.net.cn/89iIqxaM.png","linkUrl":"","adType":5,"showRedDot":0,"updateTime":0,"appId":"","appPath":"","bubbleOrder":0,"h5Type":0},{"id":1,"title":"地铁","iconUrl":"https://image3.chelaile.net.cn/rewrLCWY.png","linkUrl":"https://web.chelaile.net.cn/metro/index.html?h5_stats_referer=icon","adType":2,"showRedDot":0,"updateTime":0,"appId":"","appPath":"","bubbleOrder":0,"h5Type":0}]}}}YGKJ##'
+- match: ^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/listByPos\?
+  data-type: json
+  data: '**YGKJ{}YGKJ##'
+- match: ^https:\/\/web\.chelaile\.net\.cn\/api\/operative_position\/infoflow\/getInfo\?
+  data-type: json
+  data: '**YGKJ{}YGKJ##'
+- match: ^https:\/\/api\.chelaile\.net\.cn\/led-weather\/v\d\/condition_brief\?
+  data-type: json
+  data: '**YGKJ{}YGKJ##'
+- match: ^https:\/\/api\.chelaile\.net\.cn\/goocity\/config\/notices\?
+  data-type: json
+  data: '**YGKJ{}YGKJ##'
+- match: ^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\?
+  data-type: json
+  data: '**YGKJ{}YGKJ##'
+script-sources:
+  src-2338704814:
+    url: https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Chelaile/Chelaile_remove_ads.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 清洗配置
+  api: legacy
+  format: loon
+  'on': http-response
+  requires-body: true
+  source: src-2338704814
