@@ -1,0 +1,138 @@
+# 网络诊断雷达 — reka 原生面板（鲸鲸自制，GPT 方案 / Gemini 复核）
+# 真数据：出口经代理实查，失败标获取失败不编数；风险无分时按特征估算并标注。
+schema-version: 1
+kind: module
+meta:
+  id: reka-net-radar
+  name:
+    zh-Hans: 网络诊断雷达
+  description: 出口/延迟/纯净度/流媒体6/AI6 可达检测，中文 reka 风格
+  version: "1.0.0"
+  icon: waveform.path.ecg
+  category: tool
+  platforms: [ios, macos]
+permissions:
+  api: read
+  fetch: [ipwho.is, ip-api.com, proxycheck.io, www.gstatic.com, www.netflix.com, www.disneyplus.com, open.spotify.com, www.tiktok.com, www.youtube.com, www.primevideo.com, chatgpt.com, claude.ai, gemini.google.com, chat.deepseek.com, grok.com, muse.ai]
+scripts:
+  - id: reka-net-radar-script
+    name: 网络诊断雷达
+    on: panel
+    api: reka/1
+    timeout: 30
+    code: |
+      function pad(n){return String(n).padStart(2,'0');}
+      function timeText(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+      async function safe(p){try{return await p;}catch(_){return null;}}
+      async function getJSON(url,timeout){try{var r=await reka.fetch(url,{timeout:timeout||6,policy:'proxy'});if(!r||r.status>=400)return null;return await r.json();}catch(_){return null;}}
+      async function exitInfo(){
+        var w=await getJSON('https://ipwho.is/?lang=zh-CN',6);
+        if(!w||!w.ip)return null;
+        var info={ip:w.ip,country:w.country||'',code:w.country_code||'',region:w.region||'',city:w.city||'',
+          isp:(w.connection&&(w.connection.isp||w.connection.org))||'',asn:(w.connection&&w.connection.asn)?('AS'+w.connection.asn):'',
+          type:(w.connection&&w.connection.type)||'',proxy:null,hosting:null,mobile:null,risk:null};
+        var a=await getJSON('http://ip-api.com/json/'+encodeURIComponent(w.ip)+'?lang=zh-CN&fields=status,country,regionName,city,isp,org,as,proxy,hosting,mobile',6);
+        if(a&&a.status==='success'){info.proxy=!!a.proxy;info.hosting=!!a.hosting;info.mobile=!!a.mobile;if(!info.isp)info.isp=a.isp||a.org||'';}
+        var p=await getJSON('https://proxycheck.io/v2/'+encodeURIComponent(w.ip)+'?vpn=1&asn=1&risk=1',6);
+        if(p&&p[w.ip]&&p[w.ip].risk!=null)info.risk=Number(p[w.ip].risk);
+        return info;
+      }
+      function typeText(i){
+        if(i.hosting||i.type==='hosting')return '机房网络';
+        if(i.mobile)return '移动网络';
+        if(i.type==='residential'||i.type==='isp')return '疑似住宅';
+        if(i.hosting===false&&i.proxy===false)return '疑似住宅';
+        return '类型未知';
+      }
+      function riskInfo(i){
+        if(i.risk!=null&&isFinite(i.risk)){var v=Math.max(0,Math.min(100,Math.round(i.risk)));
+          return {value:v,purity:100-v,label:v<=10?'极低风险':v<=30?'较低风险':v<=50?'中等风险':v<=75?'较高风险':'高风险',
+            tone:v<=30?'good':v<=50?'warn':'bad',source:'proxycheck 风险分'};}
+        var v2=null;
+        if(i.proxy)v2=65;else if(i.hosting||i.type==='hosting')v2=45;else if(i.hosting===false)v2=15;
+        if(v2==null)return {value:null,purity:null,label:'风险未知',tone:'neutral',source:'数据源无风险分'};
+        return {value:v2,purity:100-v2,label:v2<=30?'较低风险（估算）':v2<=50?'中等风险（估算）':'较高风险（估算）',
+          tone:v2<=30?'good':v2<=50?'warn':'bad',source:'按机房/代理特征估算'};
+      }
+      function metric(label,value,color){return {type:'vstack',spacing:2,align:'leading',padding:8,background:'well',cornerRadius:12,children:[
+        {type:'text',style:'caption',color:'secondary',lines:1,text:label},
+        {type:'text',style:'headline',weight:'semibold',color:color||'primary',monospacedDigits:true,lines:1,text:value}]};}
+      function row(label,value){return {type:'hstack',spacing:8,align:'center',children:[
+        {type:'text',style:'caption',color:'secondary',lines:1,frame:{width:64},text:label},
+        {type:'text',style:'body',weight:'medium',lines:1,text:value||'未知'}]};}
+
+      var MEDIA=[['Netflix','https://www.netflix.com/title/81280792'],['Disney+','https://www.disneyplus.com/'],
+        ['Spotify','https://open.spotify.com/'],['TikTok','https://www.tiktok.com/'],
+        ['YouTube','https://www.youtube.com/premium'],['Prime','https://www.primevideo.com/']];
+      var AI=[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/'],['Gemini','https://gemini.google.com/app'],
+        ['DeepSeek','https://chat.deepseek.com/'],['Grok','https://grok.com/'],['Muse','https://muse.ai/']];
+      async function probe(item){
+        var t0=Date.now();
+        try{var r=await reka.fetch(item[1],{timeout:5,policy:'proxy'});
+          if(!r)return {name:item[0],ok:null,label:'未知',ms:null};
+          var ms=Date.now()-t0;var s=r.status;
+          if(s===451)return {name:item[0],ok:false,label:'地区受限',ms:ms};
+          if(s===429)return {name:item[0],ok:null,label:'限频',ms:ms};
+          if(s===403||s===503)return {name:item[0],ok:false,label:'受限/验证',ms:ms};
+          if(s>=200&&s<400)return {name:item[0],ok:true,label:ms+'ms',ms:ms};
+          return {name:item[0],ok:false,label:'异常 '+s,ms:ms};
+        }catch(_){return {name:item[0],ok:null,label:'超时',ms:null};}
+      }
+      async function latency(){
+        var vals=[];
+        for(var k=0;k<3;k++){var t0=Date.now();
+          try{var r=await reka.fetch('https://www.gstatic.com/generate_204',{timeout:4,policy:'proxy'});
+            if(r&&r.status<400)vals.push(Date.now()-t0);}catch(_){}}
+        if(!vals.length)return null;vals.sort(function(a,b){return a-b;});return vals[Math.floor(vals.length/2)];
+      }
+      function svcGrid(list){return {type:'grid',columns:3,spacing:8,children:list.map(function(s){
+        return {type:'vstack',spacing:2,align:'leading',padding:8,background:'well',cornerRadius:12,children:[
+          {type:'text',style:'body',weight:'semibold',lines:1,text:s.name},
+          {type:'text',style:'caption',weight:'semibold',color:s.ok===true?'good':s.ok===false?'bad':'secondary',
+            monospacedDigits:true,lines:1,text:(s.ok===true?'✓ ':s.ok===false?'✕ ':'? ')+s.label}]};})};}
+      export default async function(){
+        var t=timeText();
+        var res=await Promise.all([exitInfo(),latency(),
+          Promise.all(MEDIA.map(probe)),Promise.all(AI.map(probe)),
+          safe(reka.api('GET','/v1/outbound'))]);
+        var i=res[0],lat=res[1],media=res[2],ai=res[3],out=res[4];
+        var mode=out&&out.mode?({rule:'规则模式',global:'全局模式',direct:'直连模式'}[out.mode]||out.mode):'模式未知';
+        var r=i?riskInfo(i):{purity:null,label:'风险未知'};
+        var mOk=media.filter(function(s){return s.ok===true;}).length;
+        var aOk=ai.filter(function(s){return s.ok===true;}).length;
+        var children=[
+          {type:'hstack',spacing:8,align:'center',children:[
+            {type:'badge',text:mode,tone:'good'},
+            {type:'text',style:'caption',color:'secondary',lines:1,text:i?(i.country+' · '+typeText(i)):'出口未知'},
+            {type:'spacer'},
+            {type:'text',style:'caption',color:'tertiary',monospacedDigits:true,text:t}]},
+          {type:'grid',columns:3,spacing:8,children:[
+            metric('出口 IP',i?i.ip:'获取失败','primary'),
+            metric('HTTP 延迟',lat==null?'—':lat+' ms',lat!=null&&lat<=250?'good':'warn'),
+            metric('纯净度',r.purity==null?'—':r.purity+' 分',r.purity!=null&&r.purity>=70?'good':'warn')]},
+          {type:'divider'},
+          {type:'hstack',spacing:8,align:'center',children:[
+            {type:'text',style:'body',weight:'semibold',text:'流媒体'},
+            {type:'spacer'},
+            {type:'text',style:'caption',weight:'semibold',color:'good',text:mOk+'/6 可达'}]},
+          svcGrid(media),
+          {type:'hstack',spacing:8,align:'center',children:[
+            {type:'text',style:'body',weight:'semibold',text:'AI 服务'},
+            {type:'spacer'},
+            {type:'text',style:'caption',weight:'semibold',color:'good',text:aOk+'/6 可达'}]},
+          svcGrid(ai),
+          {type:'text',style:'caption',color:'secondary',text:'可达不代表完整解锁 · 延迟为 HTTPS 实测中位数 · '+t}
+        ];
+        return {title:'网络诊断雷达',icon:'waveform.path.ecg',tone:'good',chrome:'standard',
+          content:['出口 '+(i?i.ip:'失败'),'延迟 '+(lat==null?'—':lat+'ms'),'纯净度 '+(r.purity==null?'—':r.purity),
+            '流媒体 '+mOk+'/6','AI '+aOk+'/6','更新 '+t].join('\n'),
+          view:{type:'vstack',spacing:8,align:'leading',children:children}};
+      }
+panels:
+  - id: panel-reka-net-radar
+    title: 网络诊断雷达
+    content: 点刷新实测，标检测时间
+    icon: waveform.path.ecg
+    tone: accent
+    script: reka-net-radar-script
+    interval: 900
