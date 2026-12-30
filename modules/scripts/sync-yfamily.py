@@ -235,14 +235,22 @@ def update_indexes(entries, report):
     _save("rkmod-report.json", rep)
     # links.json / links.txt
     links = _load("links.json")
+    # Preserve existing yfamily ids (keyed by cdn_url) so reruns are idempotent
+    # even after other libraries append entries with higher ids.
+    old_yfamily_ids = {e["cdn_url"]: e["id"] for e in links["entries"]
+                       if e.get("source_repo") == "yfamilys.com"}
     links["entries"] = [e for e in links["entries"] if e.get("source_repo") != "yfamilys.com"]
-    next_id = max((e["id"] for e in links["entries"]), default=0) + 1
+    next_id = max([e["id"] for e in links["entries"]] + list(old_yfamily_ids.values()),
+                  default=0) + 1
     for r in report:
-        links["entries"].append({"id": next_id, "name": r["name"], "category": r["category"],
+        entry_id = old_yfamily_ids.get(r["cdn_url"])
+        if entry_id is None:
+            entry_id = next_id; next_id += 1
+        links["entries"].append({"id": entry_id, "name": r["name"], "category": r["category"],
                                  "risk": r["risk"], "format": "rkmod", "installed": False,
                                  "cdn_url": r["cdn_url"], "raw_url": r["source_url"],
                                  "mirror_url": r["mirror_url"], "source_repo": "yfamilys.com"})
-        next_id += 1
+    links["entries"].sort(key=lambda e: e["id"])
     links["total"] = len(links["entries"])
     old = links.get("updated_at"); links["updated_at"] = old
     if _save("links.json", links):
