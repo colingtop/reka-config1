@@ -1,7 +1,7 @@
 {
  "name": "鲸鲸 reka 模块单独链接清单",
- "updated_at": "2026-12-31T15:20:00+08:00",
- "total": 1171,
+ "updated_at": "2026-12-31T21:32:00+08:00",
+ "total": 1172,
  "note": "每模块一个CDN单独链接，复制cdn_url到reka导入；R4仅登记不推荐，R3凭据/签到隔离慎装。CDN为fastly.jsdelivr.net镜像上游公开仓库。",
  "entries": [
   {
@@ -17866,6 +17866,19 @@
    "source_repo": "lylywayr/NetWork-Module",
    "note": "张成收藏登记2026-12-31；仅登记上游链接，未复制原文、未转制、未安装",
    "mirror_url": "https://fastly.jsdelivr.net/gh/lylywayr/NetWork-Module@main/Surge/%E6%A8%A1%E5%9D%97-%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96/%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96.sgmodule"
+  },
+  {
+   "id": 1172,
+   "name": "阿里云盘签到 (lowking/yfamily)",
+   "category": "签到任务",
+   "risk": "R3",
+   "format": "module",
+   "installed": false,
+   "cdn_url": "https://yfamilys.com/module/aliyun.module",
+   "raw_url": "https://yfamilys.com/module/aliyun.module",
+   "source_repo": "yfamilys.com",
+   "note": "张成收藏登记2026-12-31；yfamily/lowking；含签到与凭据抓取，未审计，仅登记上游链接，未复制原文、未转制、未安装；与#1058 Moli-X版同名不同源",
+   "mirror_url": "https://yfamilys.com/module/aliyun.module"
   }
  ]
 }

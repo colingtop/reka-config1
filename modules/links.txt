@@ -1169,3 +1169,4 @@ YouTube去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/module
 神州租车去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/car-inc.rkmod
 小象超市去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod
 中国联通 · 签到抽奖	https://cdn.jsdmirror.com/gh/lylywayr/NetWork-Module@main/Surge/%E6%A8%A1%E5%9D%97-%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96/%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96.sgmodule
+阿里云盘签到 (lowking/yfamily)	https://yfamilys.com/module/aliyun.module
