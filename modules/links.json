@@ -1,7 +1,7 @@
 {
  "name": "鲸鲸 reka 模块单独链接清单",
- "updated_at": "2026-12-31T10:20:01+08:00",
- "total": 1170,
+ "updated_at": "2026-12-31T15:20:00+08:00",
+ "total": 1171,
  "note": "每模块一个CDN单独链接，复制cdn_url到reka导入；R4仅登记不推荐，R3凭据/签到隔离慎装。CDN为fastly.jsdelivr.net镜像上游公开仓库。",
  "entries": [
   {
@@ -17853,6 +17853,19 @@
    ],
    "rkmod_cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod",
    "dedup": "同名重复"
+  },
+  {
+   "id": 1171,
+   "name": "中国联通 · 签到抽奖",
+   "category": "签到任务",
+   "risk": "R3",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/lylywayr/NetWork-Module@main/Surge/%E6%A8%A1%E5%9D%97-%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96/%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96.sgmodule",
+   "raw_url": "https://raw.githubusercontent.com/lylywayr/NetWork-Module/main/Surge/%E6%A8%A1%E5%9D%97-%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96/%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96.sgmodule",
+   "source_repo": "lylywayr/NetWork-Module",
+   "note": "张成收藏登记2026-12-31；仅登记上游链接，未复制原文、未转制、未安装",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/lylywayr/NetWork-Module@main/Surge/%E6%A8%A1%E5%9D%97-%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96/%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0%E6%8A%BD%E5%A5%96.sgmodule"
   }
  ]
 }

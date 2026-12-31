@@ -32,3 +32,7 @@
 
 - `rkmod/yfamily/`：yfamily（yfamilys.com）只收面板 21 + 纯去广告 15，解锁/签到/凭据/融合巨包隔离登记 `rkmod/yfamily/REGISTRY.md`；同步脚本 `scripts/sync-yfamily.py`。
 - `materials/yfamilys-adultramax/`：融合巨包拆分素材，R1 规则 / R2 URL·Header / R3 Body·MapLocal只参考 / R4 MITM隔离，金融支付与 577 条远程脚本 R4 隔离排除。只挑单条，禁止整包启用。
+
+## 手动收藏隔离登记（非候选计数）
+
+- `中国联通 · 签到抽奖`（lylywayr/NetWork-Module，Surge）：张成 2026-12-31 收藏，登记在 `links/签到任务.md` #1171；未审计、未转制、未安装，不计入 1170 候选。
