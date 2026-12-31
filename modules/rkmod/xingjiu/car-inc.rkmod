@@ -1,0 +1,52 @@
+# Converted to reka .rkmod from xingjiu29/CAR-Inc. CAR Inc.sgmodule
+# Source: https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.sgmodule
+# Category: 去广告 Risk: R2 (MITM/remote JS: review before enabling)
+# 杏九 XinG9 clients=loon,surge dedup=净新增 (现有无同App)
+schema-version: 1
+kind: module
+meta:
+  id: xingjiu-car-inc
+  name:
+    zh-Hans: 神州租车去广告
+  description: 移除开屏广告、首页弹窗、推荐瀑布流、轮播推广及我的页推广模块
+  version: 1.0.0
+  author: 杏九
+  homepage: https://github.com/xingjiu29/CAR-Inc.
+  category: adblock
+  tags:
+  - 去广告
+  - 杏九 XinG9
+  - sgmodule
+  - 净新增-杏九版
+  platforms:
+  - ios
+  - macos
+mitm:
+  hostnames:
+  - apiproxy.zuche.com
+rules:
+- DOMAIN,lcweb.zuche.com,REJECT
+- DOMAIN,dualstack-logs.amap.com,REJECT
+script-sources:
+  src-f0b4ecf7c9:
+    url: https://raw.githubusercontent.com/xingjiu29/CAR-Inc./refs/heads/main/CAR%20Inc.js
+    interval: 86400
+scripts:
+- id: mod
+  name: 神州租车请求净化
+  api: legacy
+  format: surge
+  'on': http-request
+  pattern: ^https:\/\/apiproxy\.zuche\.com\/(resource\/common\/refreshKey|resource\/cardes\/toufang\/marketing\/v\d+|resource\/carrctapi\/(home\/(newUserPopup|carlifeTile|topOrderModelList)\/v\d+|homeButton\/couponTips\/v\d+|homeBookCardButton\/smartDriveTips\/v\d+|order\/(homeFeed|smartDriveHomeFeed)\/v\d+|earlybird\/suspension\/packet\/v\d+|bi\/sendBiMsg\/v\d+)|action\/carrctapi\/brand\/area\/advertising\/v\d+|resource\/cucapi\/app\/(base\/homePagePopup|nps\/homePagePop|goods\/marketing))
+  requires-body: true
+  timeout: 10
+  source: src-f0b4ecf7c9
+- id: mod-2
+  name: 神州租车响应净化
+  api: legacy
+  format: surge
+  'on': http-response
+  pattern: ^https:\/\/apiproxy\.zuche\.com\/(resource\/common\/refreshKey|resource\/carrctapi\/(order\/homeCommonTips\/v\d+|home\/(quickLink|theme)\/v\d+|account\/commonService\/v\d+|homeTabInfo\/v\d+)|action\/carrctapi\/(order\/hometab\/v\d+|account\/personal\/Info\/v\d+))
+  requires-body: true
+  timeout: 10
+  source: src-f0b4ecf7c9

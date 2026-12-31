@@ -1,7 +1,7 @@
 {
  "name": "鲸鲸 reka 模块单独链接清单",
- "updated_at": "2026-12-29T10:20:06+08:00",
- "total": 1168,
+ "updated_at": "2026-12-31T10:20:01+08:00",
+ "total": 1170,
  "note": "每模块一个CDN单独链接，复制cdn_url到reka导入；R4仅登记不推荐，R3凭据/签到隔离慎装。CDN为fastly.jsdelivr.net镜像上游公开仓库。",
  "entries": [
   {
@@ -17816,6 +17816,42 @@
     "https://cdn.jsdmirror.com/gh/xingjiu29/Meituan-Waimai@main/Meituan%20Waimai.sgmodule"
    ],
    "rkmod_cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod",
+   "dedup": "同名重复"
+  },
+  {
+   "id": 1169,
+   "name": "神州租车去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/car-inc.rkmod",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/car-inc.rkmod",
+   "source_repo": "xingjiu29/CAR-Inc.",
+   "variant_cdn_urls": [
+    "https://cdn.jsdmirror.com/gh/xingjiu29/CAR-Inc.@main/CAR%20Inc.plugin",
+    "https://cdn.jsdmirror.com/gh/xingjiu29/CAR-Inc.@main/CAR%20Inc.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/car-inc.rkmod",
+   "dedup": "净新增"
+  },
+  {
+   "id": 1170,
+   "name": "小象超市去广告",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod",
+   "raw_url": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.sgmodule",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod",
+   "source_repo": "xingjiu29/Xiaoxiang-Supermarket",
+   "variant_cdn_urls": [
+    "https://cdn.jsdmirror.com/gh/xingjiu29/Xiaoxiang-Supermarket@main/Xiaoxiang%20Supermarket.plugin",
+    "https://cdn.jsdmirror.com/gh/xingjiu29/Xiaoxiang-Supermarket@main/Xiaoxiang%20Supermarket.sgmodule"
+   ],
+   "rkmod_cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod",
    "dedup": "同名重复"
   }
  ]

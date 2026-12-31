@@ -4632,9 +4632,10 @@
    "header-rewrites": 0,
    "body-rewrites": 0,
    "scripts": 1,
-   "map-local": 0
+   "map-local": 0,
+   "arguments": 0
   },
-  "mitm_hosts": 1
+  "mitm_hosts": 2
  },
  {
   "name": "YouTube去广告",
@@ -24989,7 +24990,7 @@
   "rkmod_path": "modules/rkmod/xingjiu/taobao.rkmod",
   "cdn_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/taobao.rkmod",
   "counts": {
-   "rules": 17,
+   "rules": 20,
    "http-rewrites": 1,
    "header-rewrites": 10,
    "body-rewrites": 0,
@@ -24997,7 +24998,7 @@
    "map-local": 15,
    "arguments": 24
   },
-  "mitm_hosts": 6,
+  "mitm_hosts": 5,
   "dedup": "同名重复",
   "dedup_note": "淘宝(fmz200)+淘宝去广告(kelee)"
  },
@@ -25251,6 +25252,58 @@
   "mitm_hosts": 12,
   "dedup": "同名重复",
   "dedup_note": "美团 & 美团外卖(fmz200)"
+ },
+ {
+  "name": "神州租车去广告",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "xingjiu29/CAR-Inc.",
+  "source_path": "CAR Inc.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/xingjiu/car-inc.rkmod",
+  "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/car-inc.rkmod",
+  "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/car-inc.rkmod",
+  "counts": {
+   "rules": 2,
+   "http-rewrites": 0,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "arguments": 0
+  },
+  "mitm_hosts": 1,
+  "dedup": "净新增",
+  "dedup_note": "现有无同App"
+ },
+ {
+  "name": "小象超市去广告",
+  "category": "去广告",
+  "risk": "R2",
+  "format": "sgmodule",
+  "source_repo": "xingjiu29/Xiaoxiang-Supermarket",
+  "source_path": "Xiaoxiang Supermarket.sgmodule",
+  "source_url": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.sgmodule",
+  "status": "OK",
+  "warnings": [],
+  "rkmod_path": "modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod",
+  "cdn_url": "https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod",
+  "mirror_url": "https://fastly.jsdelivr.net/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod",
+  "counts": {
+   "rules": 36,
+   "http-rewrites": 2,
+   "header-rewrites": 0,
+   "body-rewrites": 0,
+   "scripts": 2,
+   "map-local": 0,
+   "arguments": 0
+  },
+  "mitm_hosts": 7,
+  "dedup": "同名重复",
+  "dedup_note": "小象超市(fmz200)+小象超市去广告(kelee)"
  },
  {
   "name": "美国消费者报告-汽车",

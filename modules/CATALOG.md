@@ -4,15 +4,15 @@
 
 ## 规模
 
-- 上游 8 个公开库（杏九为每App一仓）：可莉 `fkingikelee/fkikelee`、Maasea `Maasea/sgmodule`、奶思 `fmz200/wool_scripts`、Moli-X `Moli-X/Resources`、Sparkle `kokoryh/Sparkle`、Rabbit-Spec `Rabbit-Spec/Surge`（Master，Panel/Spec 39 个 sgmodule）、杏九 `xingjiu29/XinG9`（35 个App去广告，Loon 全有/Surge 21/QX 16）、yfamily `yfamilys.com`（只收面板+纯去广告 36，余隔离登记）
-- 原始文件 2602 个，跨格式/同名去重后 **1168** 个候选（杏九35个单独目录保留，净新增App 10/同名重复21/同App别名4）（`catalog.json`，含变体链接）
-- 分类：去广告 998 · 功能增强 62 · 工具 54 · 解锁 23 · 面板 21 · 凭据获取 8 · 签到任务 2
-- 格式：sgmodule 827 · lpx 274 · plugin 53 · module 14 （reka 官方支持 .rkmod/.sgmodule/.plugin/.stoverride/rewrite；.lpx 现装用；.module 未测）
+- 上游 8 个公开库（杏九为每App一仓）：可莉 `fkingikelee/fkikelee`、Maasea `Maasea/sgmodule`、奶思 `fmz200/wool_scripts`、Moli-X `Moli-X/Resources`、Sparkle `kokoryh/Sparkle`、Rabbit-Spec `Rabbit-Spec/Surge`（Master，Panel/Spec 39 个 sgmodule）、杏九 `xingjiu29/XinG9`（37 个App去广告，Loon 全有/Surge 23/QX 18）、yfamily `yfamilys.com`（只收面板+纯去广告 36，余隔离登记）
+- 原始文件 2602 个，跨格式/同名去重后 **1170** 个候选（杏九37个单独目录保留，净新增App 11/同名重复22/同App别名4）（`catalog.json`，含变体链接）
+- 分类：去广告 1000 · 功能增强 62 · 工具 54 · 解锁 23 · 面板 21 · 凭据获取 8 · 签到任务 2
+- 格式：sgmodule 829 · lpx 274 · plugin 53 · module 14 （reka 官方支持 .rkmod/.sgmodule/.plugin/.stoverride/rewrite；.lpx 现装用；.module 未测）
 - 与现装 76 个匹配 25 个（`installed: true`），其余为候选
 
 ## 风险口径（GPT 分级 + Gemini 复核）
 
-- R2 中风险 1061（杏九35全R2：MITM+远程JS，拍机堂无JS）：多含 MITM/远程 JS，装前看 Import Report 的 MITM 主机范围
+- R2 中风险 1063（杏九37全R2：MITM+远程JS，拍机堂无JS）：多含 MITM/远程 JS，装前看 Import Report 的 MITM 主机范围
 - R3 高风险 9：cookie/token 抓取、签到定时任务，默认隔离禁用
 - R4 极高风险 22：VIP/解锁类，仅登记不推荐安装
 - 分类基于模块头部抓取（1052/1071 成功），非全文审计；可导入不等于安全/有效

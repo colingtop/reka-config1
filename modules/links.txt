@@ -1166,3 +1166,5 @@ NoAd	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfam
 高德地图去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/gddt.rkmod
 YouTube去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/yfamily/adblock/youtubead.rkmod
 美团外卖去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/meituan-waimai.rkmod
+神州租车去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/car-inc.rkmod
+小象超市去广告	https://cdn.jsdmirror.com/gh/colingtop/reka-config1@main/modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod

@@ -8,7 +8,7 @@ meta:
   id: xingjiu-taobao
   name:
     zh-Hans: 淘宝去广告
-  description: 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流；已兼容淘宝全球版
+  description: 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流
   version: 1.0.0
   author: 杏九
   homepage: https://github.com/xingjiu29/Taobao
@@ -22,119 +22,121 @@ meta:
   - ios
   - macos
 arguments:
-  hide_home_icon_bar:
-    type: bool
-    default: true
-    label: 首页-金刚区图标栏
-  tab_hide_shangou:
-    type: bool
-    default: false
-    label: 首页-顶栏-闪购
-  tab_hide_guobu:
-    type: bool
-    default: true
-    label: 首页-顶栏-国补
-  tab_hide_double12:
-    type: bool
-    default: true
-    label: 首页-顶栏-双12与大促
-  tab_hide_fliggy:
-    type: bool
-    default: true
-    label: 首页-顶栏-飞猪
-  tab_hide_chuanda:
-    type: bool
-    default: true
-    label: 首页-顶栏-穿搭
-  tab_hide_jujia:
-    type: bool
-    default: true
-    label: 首页-顶栏-居家
-  tab_hide_meishi:
-    type: bool
-    default: true
-    label: 首页-顶栏-美食
-  tab_hide_shuma:
-    type: bool
-    default: true
-    label: 首页-顶栏-数码
-  tab_hide_xinpin:
-    type: bool
-    default: true
-    label: 首页-顶栏-新品
-  tab_hide_yundong:
-    type: bool
-    default: true
-    label: 首页-顶栏-运动
-  tab_hide_meizhuang:
-    type: bool
-    default: true
-    label: 首页-顶栏-美妆
-  tab_hide_huwai:
-    type: bool
-    default: true
-    label: 首页-顶栏-户外
-  tab_hide_muying:
-    type: bool
-    default: true
-    label: 首页-顶栏-母婴
-  tab_hide_qiche:
-    type: bool
-    default: true
-    label: 首页-顶栏-汽车
-  tab_hide_yuanchandi:
-    type: bool
-    default: true
-    label: 首页-顶栏-原产地
-  tab_hide_shepin:
-    type: bool
-    default: true
-    label: 首页-顶栏-奢品
-  tab_hide_chaowan:
-    type: bool
-    default: true
-    label: 首页-顶栏-潮玩
-  tab_hide_shuangdan:
-    type: bool
-    default: true
-    label: 首页-顶栏-双旦礼遇
-  tab_hide_chongwu:
-    type: bool
-    default: true
-    label: 首页-顶栏-宠物
-  tab_hide_chaojilijian:
-    type: bool
-    default: true
-    label: 首页-顶栏-超级立减
-  tab_hide_shengqianzhou:
-    type: bool
-    default: true
-    label: 首页-顶栏-省钱周
-  tab_hide_unknown:
-    type: bool
-    default: true
-    label: 首页-顶栏-未知新频道
-  mine_hide_coupon_card:
-    type: bool
-    default: true
-    label: 我的-领券中心
+  hide-home-icon-bar-true:
+    type: string
+    default: ''
+    label: hide_home_icon_bar:true
+  tab-hide-shangou-false:
+    type: string
+    default: ''
+    label: tab_hide_shangou:false
+  tab-hide-chaojilijian-true:
+    type: string
+    default: ''
+    label: tab_hide_chaojilijian:true
+  tab-hide-shengqianzhou-true:
+    type: string
+    default: ''
+    label: tab_hide_shengqianzhou:true
+  tab-hide-unknown-true:
+    type: string
+    default: ''
+    label: tab_hide_unknown:true
+  tab-hide-guobu-true:
+    type: string
+    default: ''
+    label: tab_hide_guobu:true
+  tab-hide-double12-true:
+    type: string
+    default: ''
+    label: tab_hide_double12:true
+  tab-hide-fliggy-true:
+    type: string
+    default: ''
+    label: tab_hide_fliggy:true
+  tab-hide-chuanda-true:
+    type: string
+    default: ''
+    label: tab_hide_chuanda:true
+  tab-hide-jujia-true:
+    type: string
+    default: ''
+    label: tab_hide_jujia:true
+  tab-hide-meishi-true:
+    type: string
+    default: ''
+    label: tab_hide_meishi:true
+  tab-hide-shuma-true:
+    type: string
+    default: ''
+    label: tab_hide_shuma:true
+  tab-hide-xinpin-true:
+    type: string
+    default: ''
+    label: tab_hide_xinpin:true
+  tab-hide-yundong-true:
+    type: string
+    default: ''
+    label: tab_hide_yundong:true
+  tab-hide-meizhuang-true:
+    type: string
+    default: ''
+    label: tab_hide_meizhuang:true
+  tab-hide-huwai-true:
+    type: string
+    default: ''
+    label: tab_hide_huwai:true
+  tab-hide-muying-true:
+    type: string
+    default: ''
+    label: tab_hide_muying:true
+  tab-hide-qiche-true:
+    type: string
+    default: ''
+    label: tab_hide_qiche:true
+  tab-hide-yuanchandi-true:
+    type: string
+    default: ''
+    label: tab_hide_yuanchandi:true
+  tab-hide-shepin-true:
+    type: string
+    default: ''
+    label: tab_hide_shepin:true
+  tab-hide-chaowan-true:
+    type: string
+    default: ''
+    label: tab_hide_chaowan:true
+  tab-hide-shuangdan-true:
+    type: string
+    default: ''
+    label: tab_hide_shuangdan:true
+  tab-hide-chongwu-true:
+    type: string
+    default: ''
+    label: tab_hide_chongwu:true
+  mine-hide-coupon-card-true:
+    type: string
+    default: ''
+    label: mine_hide_coupon_card:true
 mitm:
   hostnames:
-  - '*.gds.alibabadns.com'
   - acs.m.taobao.com
   - guide-acs.m.taobao.com
   - poplayer.template.alibaba.com
   - trade-acs.m.taobao.com
   - waimai-guide.ele.me
 rules:
-- AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT
-- AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-- AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT
-- AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-- AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 - AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-- AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,poplayer.template.alibaba.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+- AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+- AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 - AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC)),REJECT
+- AND,((PROTOCOL,QUIC),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve)))),REJECT
+- AND,((DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve)))),REJECT
 - DOMAIN,atoken.m.taobao.com,DIRECT
 - DOMAIN,ossgw.alicdn.com,DIRECT
 - DOMAIN,hudong.alicdn.com,DIRECT

@@ -1,6 +1,6 @@
 {
  "name": "鲸鲸 reka 模块候选库",
- "updated_at": "2026-12-29T10:20:06+08:00",
+ "updated_at": "2026-12-31T10:20:01+08:00",
  "note": "公开上游收集索引，未安装未确认；installed=true 为与现装76个按名称/链接匹配。风险按GPT分级、Gemini复核要点标记，头部抓取分类，非全文审计。R4仅登记不推荐安装，R3默认禁用隔离。",
  "upstreams": [
   {
@@ -29,19 +29,19 @@
   },
   {
    "repo": "xingjiu29/XinG9",
-   "note": "杏九 XinG9 仓库，35个App去广告，Loon全有/Surge 21/QX 16，rkmod/xingjiu/"
+   "note": "杏九 XinG9 仓库，37个App去广告，Loon全有/Surge 23/QX 18，rkmod/xingjiu/"
   },
   {
    "repo": "yfamilys.com",
    "note": "yfamily 聚合站，只收面板+纯去广告，解锁/签到/凭据/融合巨包隔离登记"
   }
  ],
- "total_candidates": 1168,
+ "total_candidates": 1170,
  "installed_matched": 25,
  "categories": {
   "凭据获取": 8,
   "功能增强": 62,
-  "去广告": 998,
+  "去广告": 1000,
   "工具": 54,
   "签到任务": 2,
   "解锁": 23,
@@ -49,12 +49,12 @@
  },
  "risks": {
   "R3": 18,
-  "R2": 1127,
+  "R2": 1129,
   "R4": 23
  },
  "formats": {
   "lpx": 274,
-  "sgmodule": 827,
+  "sgmodule": 829,
   "plugin": 53,
   "module": 14
  },
@@ -6252,7 +6252,7 @@
   {
    "name": "X(Twitter)网页版去广告",
    "description": "移除网页版 X (Twitter) 广告。",
-   "author": "奶思",
+   "author": "奶思[https://github.com/fmz200]",
    "category": "去广告",
    "risk": "R2",
    "tags": [
@@ -34560,7 +34560,7 @@
   },
   {
    "name": "淘宝去广告",
-   "description": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流；已兼容淘宝全球版",
+   "description": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流",
    "author": "杏九",
    "category": "去广告",
    "risk": "R2",
@@ -34915,6 +34915,82 @@
    "dedup": "同名重复",
    "dedup_note": "美团 & 美团外卖(fmz200)",
    "rkmod_path": "modules/rkmod/xingjiu/meituan-waimai.rkmod"
+  },
+  {
+   "name": "神州租车去广告",
+   "description": "移除开屏广告、首页弹窗、推荐瀑布流、轮播推广及我的页推广模块",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "xingjiu29/CAR-Inc.",
+   "source_path": "CAR Inc.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.sgmodule",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "xingjiu29/CAR-Inc.",
+     "path": "CAR Inc.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.plugin"
+    },
+    {
+     "repo": "xingjiu29/CAR-Inc.",
+     "path": "CAR Inc.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/CAR-Inc.",
+     "path": "CAR Inc.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "净新增",
+   "dedup_note": "现有无同App",
+   "rkmod_path": "modules/rkmod/xingjiu/car-inc.rkmod"
+  },
+  {
+   "name": "小象超市去广告",
+   "description": "移除开屏广告、全量弹窗与福利中心浮标、底栏会员红球与活动底图、首页金刚位角标/年货节大横幅/限时秒杀/严选好物/信息流轮播广告卡、搜索框轮播词/搜索发现/热搜榜单、购物车与我的页你可能想买、我的页会员卡/资产行/运营推广/企业采购批发价角标/中部横幅",
+   "author": "杏九",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "sgmodule",
+   "source_repo": "xingjiu29/Xiaoxiang-Supermarket",
+   "source_path": "Xiaoxiang Supermarket.sgmodule",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.sgmodule",
+   "tags": [
+    "MITM",
+    "REMOTE-JS"
+   ],
+   "compat": "IMPORTABLE",
+   "installed": false,
+   "variants": [
+    {
+     "repo": "xingjiu29/Xiaoxiang-Supermarket",
+     "path": "Xiaoxiang Supermarket.plugin",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.plugin"
+    },
+    {
+     "repo": "xingjiu29/Xiaoxiang-Supermarket",
+     "path": "Xiaoxiang Supermarket.sgmodule",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.sgmodule"
+    },
+    {
+     "repo": "xingjiu29/Xiaoxiang-Supermarket",
+     "path": "Xiaoxiang Supermarket.snippet",
+     "url": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.snippet"
+    }
+   ],
+   "header_fetched": true,
+   "dedup": "同名重复",
+   "dedup_note": "小象超市(fmz200)+小象超市去广告(kelee)",
+   "rkmod_path": "modules/rkmod/xingjiu/xiaoxiang-supermarket.rkmod"
   },
   {
    "name": "美国消费者报告-汽车",
