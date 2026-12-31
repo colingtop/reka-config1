@@ -1,0 +1,24 @@
+# WPS Cookie 抓取（Egern/松鼠原生模块）
+# 导入：Egern 工具 -> 模块 -> + -> 粘贴本文件直链 -> 启用
+# 抓参：开 MITM 信任 CA + 开 VPN，打开 WPS 进任务中心/福利中心停留1秒，收到通知即成功
+# 注：松鼠版只抓 cookie 存本机（原签到脚本与 Egern ctx 不兼容，未直搬）；签到请用 Surge/Loon/reka 版
+name: "WPS Cookie 抓取"
+description: "打开 WPS 进任务中心/福利中心抓 wps_sid 存本机，多账号按 uid 去重。先点自检看通知"
+author: "鲸鲸（逻辑源自 MaYIHEI）"
+icon: "key.fill"
+scriptings:
+  - http_request:
+      name: "WPS Cookie 抓取"
+      match: '^https://personal-act\.wps\.cn/activity-rubik/activity/page_info'
+      script_url: "https://raw.githubusercontent.com/colingtop/reka-config1/main/modules/universal/wps/wps-cookie-egern.js"
+      timeout: 30
+      body_required: false
+      update_interval: 300
+  - generic:
+      name: "WPS Cookie 自检"
+      script_url: "https://raw.githubusercontent.com/colingtop/reka-config1/main/modules/universal/wps/wps-cookie-egern.js"
+      timeout: 30
+      update_interval: 300
+mitm:
+  hostnames:
+    - "personal-act.wps.cn"
