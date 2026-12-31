@@ -1,6 +1,6 @@
 {
  "name": "鲸鲸 reka 模块候选库",
- "updated_at": "2026-12-31T15:20:00+08:00",
+ "updated_at": "2027-01-01T07:10:00+08:00",
  "note": "公开上游收集索引，未安装未确认；installed=true 为与现装76个按名称/链接匹配。风险按GPT分级、Gemini复核要点标记，头部抓取分类，非全文审计。R4仅登记不推荐安装，R3默认禁用隔离。",
  "upstreams": [
   {
@@ -34,6 +34,26 @@
   {
    "repo": "yfamilys.com",
    "note": "yfamily 聚合站，只收面板+纯去广告，解锁/签到/凭据/融合巨包隔离登记"
+  },
+  {
+   "repo": "sub-store-org/Sub-Store",
+   "note": "开发类收藏2027-01-01：官方Surge模块，只登记链接，未计入1170候选转换；每日同步查差异"
+  },
+  {
+   "repo": "Script-Hub-Org/Script-Hub",
+   "note": "开发类收藏2027-01-01：官方Surge模块，只登记链接，未计入1170候选转换；每日同步查差异"
+  },
+  {
+   "repo": "chavyleung/scripts",
+   "note": "开发类收藏2027-01-01：BoxJS官方Surge模块，只登记链接，未计入1170候选转换；每日同步查差异"
+  },
+  {
+   "repo": "yisaings/surge",
+   "note": "开发类收藏2027-01-01：loopback/NodeSeek(R3隔离)，只登记链接，未计入1170候选转换；每日同步查差异"
+  },
+  {
+   "repo": "zhiaon/Modules",
+   "note": "开发类收藏2027-01-01：域名采集/运行监控/版本雷达等，只登记链接，未计入1170候选转换；每日同步查差异"
   }
  ],
  "total_candidates": 1170,

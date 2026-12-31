@@ -37,3 +37,4 @@
 
 - `中国联通 · 签到抽奖`（lylywayr/NetWork-Module，Surge）：张成 2026-12-31 收藏，登记在 `links/签到任务.md` #1171；未审计、未转制、未安装，不计入 1170 候选。
 - `阿里云盘签到 (lowking/yfamily)`（yfamilys.com，module）：张成 2026-12-31 收藏，登记在 `links/签到任务.md` #1172；R3 未审计、未转制、未安装，不计入 1170 候选。
+- `开发类收藏（12个）`（2027-01-01）：登记在 `links/开发.md` #1173–#1184，官方源优先（Sub-Store/Script-Hub/BoxJS 官方 Surge 版 + yisaings loopback + zhiaon 开发工具）；R3 三个（版本更新雷达/API余额总览/NodeSeek签到）隔离登记；未复制原文、未转制、未安装，不计入 1170 候选。每日同步：5 个新上游已登记进 `catalog.json` upstreams，随现有每日 04:30 上游差异检查，不新建定时任务；严禁 Lanxu/hub.kelee.one 源。
