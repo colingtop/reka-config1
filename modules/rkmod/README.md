@@ -12,4 +12,4 @@
 - [杏九 XinG9](xingjiu/README.md)：37 个（净新增App 11 / 同名重复 22 / 同App别名 4）
 
 - [yfamily](yfamily/README.md)：36 个（面板 21 / 去广告 15，隔离登记见 yfamily/REGISTRY.md）
-状态：{'OK': 1113, 'WARN': 55}。明细 `../rkmod-report.json`，转换器 `../scripts/convert.py`。
+状态：{'OK': 1115, 'WARN': 55}。明细 `../rkmod-report.json`，转换器 `../scripts/convert.py`。
