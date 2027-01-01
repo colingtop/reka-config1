@@ -1,0 +1,51 @@
+# Reka DNS 池（优化版，导入时自动重建）
+schema-version: 1
+
+dns:
+  rules:
+    - DOMAIN-SUFFIX, ts.net, 组网
+    - DOMAIN-SUFFIX, tailscale.com, 国内
+    - RULE-SET, apns, 国际
+    - RULE-SET, apple, 国内
+    - RULE-SET, cn, 国内
+    - PATTERN, *.cn, 国内
+  respect-rules: true
+  prefer-h3: true
+  use-hosts: false
+  final: 国际
+  bootstrap: [223.5.5.5, 119.29.29.29]
+  direct: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  ipv6: false
+  fake-ip:
+    enabled: true
+    ttl: 60
+    exclude:
+      - +.ts.net
+      - +.tailscale.com
+      - +.lan
+      - +.local
+      - +.localdomain
+      - +.home.arpa
+      - +.msftconnecttest.com
+      - +.msftncsi.com
+      - time.*.com
+      - time.*.gov
+      - time.*.apple.com
+      - ntp.*.com
+      - +.pool.ntp.org
+      - stun.*.*
+      - stun.*.*.*
+      - +.stun.playstation.net
+      - +.srv.nintendo.net
+      - xbox.*.microsoft.com
+      - +.xboxlive.com
+  upstreams:
+    组网: tailscale://
+    国内: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+    国际: [https://cloudflare-dns.com/dns-query, https://dns.google/dns-query]
+  proxy-server: 国内
+
+rule-sets:
+  cn: domain, https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs, 86400
+  apns: classical, https://cdn.jsdmirror.com/gh/QuixoticHeart/rule-set@ruleset/surge/apns.list, 86400
+  apple: domain, https://cdn.jsdmirror.com/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs, 86400
