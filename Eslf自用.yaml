@@ -86,6 +86,13 @@ groups:
     lazy: false
     card: { icon: { image: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/AI.png } }
 
+  gemini:
+    name: Gemini
+    type: select
+    category: 分流
+    members: [us, jp, sg, tw]
+    card: { icon: { image: https://cdn.jsdmirror.com/gh/lige47/QuanX-icon-rule@main/icon/04ProxySoft/gemini.png } }
+
   media: select, proxy, hk, tw, jp, sg, us, 韩国, other, name=Youtube, category=分流, card-image=https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
   telegram: select, sg, hk, tw, jp, name=Telegram, category=分流, card-image=https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
 
@@ -552,9 +559,14 @@ rules:
   - IP-ASN, 59930, telegram, no-resolve
   - IP-ASN, 62014, telegram, no-resolve
   - IP-ASN, 62041, telegram, no-resolve
+  - DOMAIN, cloudcode-pa.googleapis.com, gemini
+  - DOMAIN, daily-cloudcode-pa.googleapis.com, gemini
+  - DOMAIN, cloudaicompanion.googleapis.com, gemini
+  - DOMAIN, generativelanguage.googleapis.com, gemini
+  - DOMAIN, gemini.google.com, gemini
   - GEOSITE, openai, ai
   - GEOSITE, anthropic, ai
-  - GEOSITE, google-gemini, ai
+  - GEOSITE, google-gemini, gemini
   - GEOSITE, perplexity, ai
   - GEOSITE, category-ai-!cn, ai
   - GEOSITE, category-ads-all, ads
