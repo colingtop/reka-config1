@@ -213,6 +213,22 @@ def _save(name, data):
     return False
 
 
+def _save_index(name, data, now):
+    """Save index JSON only on semantic change (ignore updated_at and key
+    order), so a no-change rerun does not churn the file/timestamp."""
+    p = ROOT / name
+    if p.exists():
+        old = json.loads(p.read_text(encoding="utf-8"))
+        a = {k: v for k, v in old.items() if k != "updated_at"}
+        b = {k: v for k, v in data.items() if k != "updated_at"}
+        if a == b:
+            data["updated_at"] = old.get("updated_at")
+            return False
+    data["updated_at"] = now
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True
+
+
 def update_indexes(entries, report):
     import datetime
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds")
@@ -227,9 +243,7 @@ def update_indexes(entries, report):
     cat["categories"] = dict(collections.Counter(e["category"] for e in cat["entries"]))
     cat["risks"] = dict(collections.Counter(e["risk"] for e in cat["entries"]))
     cat["formats"] = dict(collections.Counter(e["format"] for e in cat["entries"]))
-    old = cat.get("updated_at"); cat["updated_at"] = old
-    if _save("catalog.json", cat):
-        cat["updated_at"] = now; _save("catalog.json", cat)
+    _save_index("catalog.json", cat, now)
     # rkmod-report.json
     rep = [r for r in _load("rkmod-report.json") if r["source_repo"] != "yfamilys.com"] + report
     _save("rkmod-report.json", rep)
@@ -237,9 +251,18 @@ def update_indexes(entries, report):
     links = _load("links.json")
     # Preserve existing yfamily ids (keyed by cdn_url) so reruns are idempotent
     # even after other libraries append entries with higher ids.
+    # Manual registrations (note present, format != rkmod, cdn not among the
+    # converted report) are link-only collections, never deleted here:
+    # e.g. id1172 阿里云盘签到 (R3, source_repo=yfamilys.com).
+    report_cdns = {r["cdn_url"] for r in report}
+    def _is_manual(e):
+        return (e.get("source_repo") == "yfamilys.com" and e.get("note")
+                and e.get("format") != "rkmod"
+                and e.get("cdn_url") not in report_cdns)
     old_yfamily_ids = {e["cdn_url"]: e["id"] for e in links["entries"]
-                       if e.get("source_repo") == "yfamilys.com"}
-    links["entries"] = [e for e in links["entries"] if e.get("source_repo") != "yfamilys.com"]
+                       if e.get("source_repo") == "yfamilys.com" and not _is_manual(e)}
+    links["entries"] = [e for e in links["entries"]
+                        if e.get("source_repo") != "yfamilys.com" or _is_manual(e)]
     next_id = max([e["id"] for e in links["entries"]] + list(old_yfamily_ids.values()),
                   default=0) + 1
     for r in report:
@@ -252,9 +275,7 @@ def update_indexes(entries, report):
                                  "mirror_url": r["mirror_url"], "source_repo": "yfamilys.com"})
     links["entries"].sort(key=lambda e: e["id"])
     links["total"] = len(links["entries"])
-    old = links.get("updated_at"); links["updated_at"] = old
-    if _save("links.json", links):
-        links["updated_at"] = now; _save("links.json", links)
+    _save_index("links.json", links, now)
     txt = "".join(f"{e['name']}\t{e['cdn_url']}\n" for e in links["entries"])
     p = ROOT / "links.txt"
     if not p.exists() or p.read_text(encoding="utf-8") != txt:
@@ -276,10 +297,12 @@ def update_indexes(entries, report):
                      f"[fastly]({r['mirror_url']}) · [源]({r['source_url']})\n")
         if not p.exists() or p.read_text(encoding="utf-8") != text:
             p.write_text(text, encoding="utf-8")
-    # LINKS.md counts
+    # LINKS.md counts: link-registry scope (candidates + manual + dev
+    # collections), not catalog candidate scope.
+    link_cats = dict(collections.Counter(e["category"] for e in links["entries"]))
     p = ROOT / "LINKS.md"; text = p.read_text(encoding="utf-8")
-    text = re.sub(r"共 \d+ 个", f"共 {cat['total_candidates']} 个", text, count=1)
-    for catname, n in cat["categories"].items():
+    text = re.sub(r"共 \d+ 个", f"共 {len(links['entries'])} 个", text, count=1)
+    for catname, n in link_cats.items():
         if re.search(rf"\[{catname}（\d+个）\]", text):
             text = re.sub(rf"\[{catname}（\d+个）\]", f"[{catname}（{n}个）]", text)
         else:
@@ -297,13 +320,17 @@ def update_indexes(entries, report):
     text = re.sub(r"状态：\{[^}]*\}", f"状态：{status}", text)
     p.write_text(text, encoding="utf-8")
     # README.md / CATALOG.md counts + yfamily bullet
-    total, nup = cat["total_candidates"], len(cat["upstreams"])
+    # Candidate upstreams exclude link-only collection upstreams
+    # (note contains 只登记链接, e.g. the 5 dev-collection repos).
+    total = cat["total_candidates"]
+    nup = sum(1 for u in cat["upstreams"] if "只登记链接" not in u.get("note", ""))
+    nlinks = len(links["entries"])
     np_ = sum(1 for r in report if "/panel/" in r["rkmod_path"])
     ybullet = (f"- `rkmod/yfamily/`：yfamily（yfamilys.com）只收面板 {np_} + 纯去广告 {len(report)-np_}，"
                "解锁/签到/凭据/融合巨包隔离登记 `rkmod/yfamily/REGISTRY.md`；同步脚本 `scripts/sync-yfamily.py`。")
     p = ROOT / "README.md"; text = p.read_text(encoding="utf-8")
     text = re.sub(r"：\d+ 个公开上游去重后 \d+ 个", f"：{nup} 个公开上游去重后 {total} 个", text)
-    text = re.sub(r"- `LINKS\.md` \+ `links/`：\d+ 个", f"- `LINKS.md` + `links/`：{total} 个", text)
+    text = re.sub(r"- `LINKS\.md` \+ `links/`：\d+ 个", f"- `LINKS.md` + `links/`：{nlinks} 个", text)
     text = re.sub(r"- `rkmod/`：\d+ 个候选", f"- `rkmod/`：{total} 个候选", text)
     if "yfamily " not in text.split("rkmod/`：", 1)[-1].split("）", 1)[0]:
         text = re.sub(r"(xingjiu \d+|rabbit-spec \d+)(）)", rf"\1 / yfamily {len(report)}\2", text, count=1)
