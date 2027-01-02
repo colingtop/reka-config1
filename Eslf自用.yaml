@@ -157,7 +157,7 @@ groups:
     name: 兜底
     type: fallback
     category: 分流
-    members: [jp-hua, jp-enet, sg-hua, sg-enet, tw-hua, tw-enet, us-hua, us-enet, auto-hua, auto-enet]
+    members: [hk-hua, hk-enet, jp-hua, jp-enet, kr-hua, kr-enet, sg-hua, sg-enet, tw-hua, tw-enet, us-hua, us-enet, auto-hua, auto-enet]
     url: http://www.gstatic.com/generate_204
     interval: 60
     timeout: 5000
@@ -459,107 +459,14 @@ groups:
     card: { icon: { image: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Global.png } }
 
 rules:
-  - DOMAIN-KEYWORD, stun, reject, pre-matching
+  - PROTOCOL, STUN, reject
   - DOMAIN-SUFFIX, ads.bytedance.com, reject, pre-matching
   - DOMAIN-SUFFIX, tailscale.com, direct
   - DOMAIN-SUFFIX, ts.net, direct
   - IP-CIDR, 100.64.0.0/10, direct, no-resolve
-  - DOMAIN-SUFFIX, ad.toutiao.com, ads
-  - DOMAIN-SUFFIX, ad.xiaomi.com, ads
-  - DOMAIN-SUFFIX, ads.oppomobile.com, ads
-  - DOMAIN-SUFFIX, e.kuaishou.com, ads
-  - DOMAIN-SUFFIX, ad.qq.com, ads
-  - DOMAIN-SUFFIX, pgdt.gtimg.cn, ads
-  - DOMAIN-SUFFIX, adsmind.gdtimg.com, ads
-  - DOMAIN-SUFFIX, ads.tiktok.com, ads
-  - DOMAIN-SUFFIX, ads-api.tiktok.com, ads
-  - DOMAIN-SUFFIX, an.facebook.com, ads
-  - DOMAIN-SUFFIX, ads-twitter.com, ads
-  - DOMAIN-SUFFIX, ads-api.twitter.com, ads
-  - DOMAIN-SUFFIX, ads.pinterest.com, ads
-  - DOMAIN-SUFFIX, ads.snapchat.com, ads
-  - DOMAIN-SUFFIX, ads.reddit.com, ads
-  - DOMAIN-SUFFIX, amazon-adsystem.com, ads
-  - DOMAIN-SUFFIX, ads.yahoo.com, ads
-  - DOMAIN-SUFFIX, admob.googleapis.com, ads
-  - DOMAIN-SUFFIX, api-adservices.apple.com, ads
-  - DOMAIN-SUFFIX, iadsdk.apple.com, ads
-  - DOMAIN-SUFFIX, app-ads-services.com, ads
-  - DOMAIN-SUFFIX, adcolony.com, ads
-  - DOMAIN-SUFFIX, applovin.com, ads
-  - DOMAIN-SUFFIX, ironsrc.com, ads
-  - DOMAIN-SUFFIX, unityads.unity3d.com, ads
-  - DOMAIN-SUFFIX, vungle.com, ads
-  - DOMAIN-SUFFIX, chartboost.com, ads
-  - DOMAIN-SUFFIX, inmobi.com, ads
-  - DOMAIN-SUFFIX, mintegral.com, ads
-  - DOMAIN-SUFFIX, pangle.io, ads
-  - DOMAIN-SUFFIX, sigmob.cn, ads
-  - DOMAIN-SUFFIX, beizi.biz, ads
-  - DOMAIN-SUFFIX, anythinktech.com, ads
-  - DOMAIN-SUFFIX, adukwai.com, ads
-  - DOMAIN-SUFFIX, tanx.com, ads
-  - DOMAIN-SUFFIX, alimama.com, ads
-  - DOMAIN-SUFFIX, cupid.iqiyi.com, ads
-  - DOMAIN-SUFFIX, ad.weibo.com, ads
-  - DOMAIN-SUFFIX, ads.zhihu.com, ads
-  - DOMAIN-SUFFIX, ads.jd.com, ads
-  - DOMAIN-SUFFIX, ads.taobao.com, ads
-  - DOMAIN-SUFFIX, ads.pinduoduo.com, ads
-  - DOMAIN-SUFFIX, mobads.baidu.com, ads
-  - DOMAIN-SUFFIX, cpro.baidu.com, ads
-  - DOMAIN-SUFFIX, pos.baidu.com, ads
-  - DOMAIN, api.mixpanel.com, telegram
-  - DOMAIN, events-gateway.ncdev.site, telegram
-  - DOMAIN-SUFFIX, cdn-telegram.org, telegram
-  - DOMAIN-SUFFIX, comments.app, telegram
-  - DOMAIN-SUFFIX, contest.com, telegram
-  - DOMAIN-SUFFIX, graph.org, telegram
-  - DOMAIN-SUFFIX, imem.app, telegram
-  - DOMAIN-SUFFIX, iturrit.com, telegram
-  - DOMAIN-SUFFIX, legra.ph, telegram
-  - DOMAIN-SUFFIX, mbrx.app, telegram
-  - DOMAIN-SUFFIX, quiz.directory, telegram
-  - DOMAIN-SUFFIX, stel.com, telegram
-  - DOMAIN-SUFFIX, swiftgram.app, telegram
-  - DOMAIN-SUFFIX, t.me, telegram
-  - DOMAIN-SUFFIX, tdesktop.com, telegram
-  - DOMAIN-SUFFIX, telega.one, telegram
-  - DOMAIN-SUFFIX, telegra.ph, telegram
-  - DOMAIN-SUFFIX, telegram-cdn.org, telegram
-  - DOMAIN-SUFFIX, telegram.dog, telegram
-  - DOMAIN-SUFFIX, telegram.me, telegram
-  - DOMAIN-SUFFIX, telegram.org, telegram
-  - DOMAIN-SUFFIX, telegram.space, telegram
-  - DOMAIN-SUFFIX, telegramdownload.com, telegram
-  - DOMAIN-SUFFIX, telesco.pe, telegram
-  - DOMAIN-SUFFIX, tg.dev, telegram
-  - DOMAIN-SUFFIX, tx.me, telegram
-  - DOMAIN-SUFFIX, usercontent.dev, telegram
-  - DOMAIN-SUFFIX, walletbot.me, telegram
-  - DOMAIN-KEYWORD, nicegram, telegram
-  - DOMAIN-KEYWORD, telegram, telegram
-  - IP-CIDR, 149.154.160.0/20, telegram, no-resolve
-  - IP-CIDR, 185.76.151.0/24, telegram, no-resolve
-  - IP-CIDR, 194.221.250.50/32, telegram, no-resolve
-  - IP-CIDR, 5.28.192.0/18, telegram, no-resolve
-  - IP-CIDR, 91.105.192.0/23, telegram, no-resolve
-  - IP-CIDR, 91.108.12.0/22, telegram, no-resolve
-  - IP-CIDR, 91.108.16.0/22, telegram, no-resolve
-  - IP-CIDR, 91.108.20.0/22, telegram, no-resolve
-  - IP-CIDR, 91.108.4.0/22, telegram, no-resolve
-  - IP-CIDR, 91.108.56.0/22, telegram, no-resolve
-  - IP-CIDR, 91.108.8.0/22, telegram, no-resolve
-  - IP-CIDR, 2001:67c:4e8::/48, telegram, no-resolve
-  - IP-CIDR, 2001:b28:f23c::/48, telegram, no-resolve
-  - IP-CIDR, 2001:b28:f23d::/48, telegram, no-resolve
-  - IP-CIDR, 2001:b28:f23f::/48, telegram, no-resolve
-  - IP-CIDR, 2a0a:f280::/32, telegram, no-resolve
-  - IP-ASN, 211157, telegram, no-resolve
-  - IP-ASN, 44907, telegram, no-resolve
-  - IP-ASN, 59930, telegram, no-resolve
-  - IP-ASN, 62014, telegram, no-resolve
-  - IP-ASN, 62041, telegram, no-resolve
+  - GEOSITE, category-ads-all, ads
+  - RULE-SET, local-ads, ads
+  - RULE-SET, local-telegram, telegram, no-resolve
   - DOMAIN, cloudcode-pa.googleapis.com, gemini
   - DOMAIN, daily-cloudcode-pa.googleapis.com, gemini
   - DOMAIN, cloudaicompanion.googleapis.com, gemini
@@ -570,7 +477,6 @@ rules:
   - GEOSITE, google-gemini, gemini
   - GEOSITE, perplexity, ai
   - GEOSITE, category-ai-!cn, ai
-  - GEOSITE, category-ads-all, ads
   - GEOSITE, private, direct
   - GEOIP, LAN, direct, no-resolve
   - GEOSITE, youtube, media
@@ -581,10 +487,6 @@ rules:
   - GEOSITE, apple@cn, direct
   - GEOSITE, apple, apple
   - RULE-SET, 转转, direct
-  - RULE-SET, 知乎, direct
-  - RULE-SET, 优酷, direct
-  - RULE-SET, 携程, direct
-  - RULE-SET, 微博, direct
   - RULE-SET, vk, 国外平台
   - RULE-SET, tmdb, 国外平台
   - RULE-SET, terabox, 国外平台
@@ -594,7 +496,6 @@ rules:
   - RULE-SET, protonmail, 国外平台
   - RULE-SET, pinterest, 国外平台
   - RULE-SET, pikpak, 国外平台
-  - RULE-SET, 高德地图, direct
   - RULE-SET, 多邻国, direct
   - RULE-SET, hulu, 国外流媒体
   - RULE-SET, hbo, 国外流媒体
@@ -602,52 +503,37 @@ rules:
   - RULE-SET, appstore, direct
   - RULE-SET, bilibiliintl, 国外流媒体
   - RULE-SET, bilibili, direct
-  - RULE-SET, 百度, direct
   - RULE-SET, paypal, 国外平台
   - RULE-SET, onedrive, 国外平台
   - RULE-SET, 咪咕, direct
   - RULE-SET, line, 国外平台
   - RULE-SET, lastfm, 国外平台
   - RULE-SET, kakaotalk, 韩国
-  - RULE-SET, 京东, direct
   - RULE-SET, facebook, instagram-2
-  - RULE-SET, 豆瓣, direct
-  - RULE-SET, emby, direct
+  - RULE-SET, emby, emby-2
   - RULE-SET, github, github-2
   - RULE-SET, icloud, direct
-  - RULE-SET, 小红书, direct
-  - RULE-SET, 咸鱼, direct
-  - RULE-SET, whatsapp, final
+  - RULE-SET, whatsapp, 国外平台
   - RULE-SET, wechat, direct
   - RULE-SET, tiktok, tiktok-2
   - RULE-SET, threads, instagram-2
   - RULE-SET, testflight, direct
   - RULE-SET, telegram-2, telegram
   - RULE-SET, spotify, spotify-2
-  - RULE-SET, reddit, media
+  - RULE-SET, reddit, 国外平台
   - RULE-SET, pixiv, 国外平台
   - RULE-SET, 酷狗-酷我, direct
   - RULE-SET, 快手, direct
   - RULE-SET, instagram, instagram-2
-  - RULE-SET, google, media
-  - RULE-SET, 抖音, direct
+  - RULE-SET, google, google-2
   - RULE-SET, twitter-2, twitter
-  - RULE-SET, 拼多多, direct
-  - RULE-SET, 滴滴, direct
-  - RULE-SET, 美团, direct
-  - RULE-SET, 支付宝, direct
-  - RULE-SET, 12306, direct
   - RULE-SET, 网易云音乐, direct
-  - RULE-SET, 腾讯视频, direct
-  - RULE-SET, 爱奇艺, direct
   - RULE-SET, 中国电信, direct
   - RULE-SET, 中国移动, direct
   - RULE-SET, 中国联通, direct
-  - RULE-SET, 斗鱼, direct
-  - RULE-SET, 小米, direct
   - RULE-SET, 银联, direct
   - GEOSITE, microsoft@cn, direct
-  - GEOSITE, microsoft, direct
+  - GEOSITE, microsoft, proxy
   - RULE-SET, chinamedia, direct
   - RULE-SET, amazonprimevideo, 国外流媒体
   - RULE-SET, twitch, 国外流媒体
@@ -656,187 +542,175 @@ rules:
   - RULE-SET, steam, 国外平台
   - RULE-SET, notion, 国外平台
   - RULE-SET, globalmedia, 国外平台
+  - RULE-SET, proxy-2, proxy
   - GEOSITE, cn, direct
   - GEOIP, CN, direct, no-resolve
-  - RULE-SET, proxy-2, proxy
   - MATCH, final
-
 rule-sets:
   twitter-2:
     name: Twitter
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml
     interval: 86400
-
-  抖音: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouYin/DouYin.yaml, 86400
 
   google:
     name: Google
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml
     interval: 86400
 
   instagram:
     name: Instagram
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml
     interval: 86400
 
-  快手: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KuaiShou/KuaiShou.yaml, 86400
+  快手: classical, https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KuaiShou/KuaiShou.yaml, 86400
 
   酷狗-酷我:
     name: 酷狗/酷我
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KugouKuwo/KugouKuwo.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KugouKuwo/KugouKuwo.yaml
     interval: 86400
 
   pixiv:
     name: Pixiv
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pixiv/Pixiv.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pixiv/Pixiv.yaml
     interval: 86400
 
   reddit:
     name: Reddit
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml
     interval: 86400
 
   spotify:
     name: Spotify
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
     interval: 86400
 
   telegram-2:
     name: Telegram
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
     interval: 86400
 
   testflight:
     name: TestFlight
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TestFlight/TestFlight.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TestFlight/TestFlight.yaml
     interval: 86400
 
   threads:
     name: Threads
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Threads/Threads.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Threads/Threads.yaml
     interval: 86400
 
   tiktok:
     name: TikTok
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml
     interval: 86400
 
   wechat:
     name: WeChat
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WeChat/WeChat.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WeChat/WeChat.yaml
     interval: 86400
 
   whatsapp:
     name: Whatsapp
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Whatsapp/Whatsapp.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Whatsapp/Whatsapp.yaml
     interval: 86400
-
-  咸鱼: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XianYu/XianYu.yaml, 86400
-  小红书: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml, 86400
 
   icloud:
     name: iCloud
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/iCloud/iCloud.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/iCloud/iCloud.yaml
     interval: 86400
 
   github:
     name: GitHub
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml
     interval: 86400
 
   emby:
     name: Emby
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Emby/Emby.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Emby/Emby.yaml
     interval: 86400
-
-  豆瓣: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouBan/DouBan.yaml, 86400
 
   facebook:
     name: Facebook
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Facebook/Facebook.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Facebook/Facebook.yaml
     interval: 86400
 
   globalmedia:
     name: GlobalMedia
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia.yaml
     interval: 86400
-
-  京东: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/JingDong/JingDong.yaml, 86400
 
   kakaotalk:
     name: KakaoTalk
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KakaoTalk/KakaoTalk.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KakaoTalk/KakaoTalk.yaml
     interval: 86400
 
   lastfm:
     name: LastFM
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/LastFM/LastFM.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/LastFM/LastFM.yaml
     interval: 86400
 
   line:
     name: Line
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Line/Line.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Line/Line.yaml
     interval: 86400
 
-  咪咕: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Migu/Migu.yaml, 86400
+  咪咕: classical, https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Migu/Migu.yaml, 86400
 
   onedrive:
     name: OneDrive
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OneDrive/OneDrive.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OneDrive/OneDrive.yaml
     interval: 86400
 
   paypal:
     name: PayPal
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml
     interval: 86400
-
-  百度: classical, https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Baidu/Baidu.yaml, 86400
 
   bilibili:
     name: BiliBili
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml
     interval: 86400
 
   chinamedia:
     name: ChinaMedia
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMedia/ChinaMedia.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMedia/ChinaMedia.yaml
     interval: 86400
 
   proxy-2:
     name: Proxy
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy.yaml
     interval: 86400
 
   appstore:
     name: AppStore
     behavior: classical
-    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml
     interval: 86400
 
   googlevoice:
@@ -858,8 +732,6 @@ rule-sets:
     interval: 86400
 
   多邻国: classical, https://rule.kelee.one/Clash/Duolingo.yaml, 86400
-  高德地图: classical, https://rule.kelee.one/Clash/GaoDe.yaml, 86400
-
   pikpak:
     name: PikPak
     behavior: classical
@@ -914,24 +786,11 @@ rule-sets:
     url: https://rule.kelee.one/Clash/VK.yaml
     interval: 86400
 
-  微博: classical, https://rule.kelee.one/Clash/Weibo.yaml, 86400
-  携程: classical, https://rule.kelee.one/Clash/XieCheng.yaml, 86400
-  优酷: classical, https://rule.kelee.one/Clash/Youku.yaml, 86400
-  知乎: classical, https://rule.kelee.one/Clash/Zhihu.yaml, 86400
   转转: classical, https://rule.kelee.one/Clash/ZhuanZhuan.yaml, 86400
-  拼多多: classical, https://rule.kelee.one/Clash/Pinduoduo.yaml, 86400
-  滴滴: classical, https://rule.kelee.one/Clash/DiDi.yaml, 86400
-  美团: classical, https://rule.kelee.one/Clash/MeiTuan.yaml, 86400
-  支付宝: classical, https://rule.kelee.one/Clash/AliPay.yaml, 86400
-  12306: classical, https://rule.kelee.one/Clash/12306.yaml, 86400
   网易云音乐: classical, https://rule.kelee.one/Clash/NetEaseMusic.yaml, 86400
-  腾讯视频: classical, https://rule.kelee.one/Clash/TencentVideo.yaml, 86400
-  爱奇艺: classical, https://rule.kelee.one/Clash/iQIYI.yaml, 86400
   中国电信: classical, https://rule.kelee.one/Clash/ChinaTelecom.yaml, 86400
   中国移动: classical, https://rule.kelee.one/Clash/ChinaMobile.yaml, 86400
   中国联通: classical, https://rule.kelee.one/Clash/ChinaUnicom.yaml, 86400
-  斗鱼: classical, https://rule.kelee.one/Clash/Douyu.yaml, 86400
-  小米: classical, https://rule.kelee.one/Clash/XiaoMi.yaml, 86400
   银联: classical, https://rule.kelee.one/Clash/UnionPay.yaml, 86400
   amazonprimevideo: classical, https://rule.kelee.one/Clash/AmazonPrimeVideo.yaml, 86400
   appletv: classical, https://rule.kelee.one/Clash/AppleTV.yaml, 86400
@@ -941,3 +800,109 @@ rule-sets:
   bilibiliintl: classical, https://rule.kelee.one/Clash/BiliBiliIntl.yaml, 86400
   steam: classical, https://rule.kelee.one/Clash/Steam.yaml, 86400
   notion: classical, https://rule.kelee.one/Clash/Notion.yaml, 86400
+
+  local-ads:
+    name: 本地广告
+    behavior: classical
+    entries:
+      - DOMAIN-SUFFIX, ad.toutiao.com
+      - DOMAIN-SUFFIX, ad.xiaomi.com
+      - DOMAIN-SUFFIX, ads.oppomobile.com
+      - DOMAIN-SUFFIX, e.kuaishou.com
+      - DOMAIN-SUFFIX, ad.qq.com
+      - DOMAIN-SUFFIX, pgdt.gtimg.cn
+      - DOMAIN-SUFFIX, adsmind.gdtimg.com
+      - DOMAIN-SUFFIX, ads.tiktok.com
+      - DOMAIN-SUFFIX, ads-api.tiktok.com
+      - DOMAIN-SUFFIX, an.facebook.com
+      - DOMAIN-SUFFIX, ads-twitter.com
+      - DOMAIN-SUFFIX, ads-api.twitter.com
+      - DOMAIN-SUFFIX, ads.pinterest.com
+      - DOMAIN-SUFFIX, ads.snapchat.com
+      - DOMAIN-SUFFIX, ads.reddit.com
+      - DOMAIN-SUFFIX, amazon-adsystem.com
+      - DOMAIN-SUFFIX, ads.yahoo.com
+      - DOMAIN-SUFFIX, admob.googleapis.com
+      - DOMAIN-SUFFIX, api-adservices.apple.com
+      - DOMAIN-SUFFIX, iadsdk.apple.com
+      - DOMAIN-SUFFIX, app-ads-services.com
+      - DOMAIN-SUFFIX, adcolony.com
+      - DOMAIN-SUFFIX, applovin.com
+      - DOMAIN-SUFFIX, ironsrc.com
+      - DOMAIN-SUFFIX, unityads.unity3d.com
+      - DOMAIN-SUFFIX, vungle.com
+      - DOMAIN-SUFFIX, chartboost.com
+      - DOMAIN-SUFFIX, inmobi.com
+      - DOMAIN-SUFFIX, mintegral.com
+      - DOMAIN-SUFFIX, pangle.io
+      - DOMAIN-SUFFIX, sigmob.cn
+      - DOMAIN-SUFFIX, beizi.biz
+      - DOMAIN-SUFFIX, anythinktech.com
+      - DOMAIN-SUFFIX, adukwai.com
+      - DOMAIN-SUFFIX, tanx.com
+      - DOMAIN-SUFFIX, alimama.com
+      - DOMAIN-SUFFIX, cupid.iqiyi.com
+      - DOMAIN-SUFFIX, ad.weibo.com
+      - DOMAIN-SUFFIX, ads.zhihu.com
+      - DOMAIN-SUFFIX, ads.jd.com
+      - DOMAIN-SUFFIX, ads.taobao.com
+      - DOMAIN-SUFFIX, ads.pinduoduo.com
+      - DOMAIN-SUFFIX, mobads.baidu.com
+      - DOMAIN-SUFFIX, cpro.baidu.com
+      - DOMAIN-SUFFIX, pos.baidu.com
+
+  local-telegram:
+    name: 本地Telegram
+    behavior: classical
+    entries:
+      - DOMAIN, api.mixpanel.com
+      - DOMAIN, events-gateway.ncdev.site
+      - DOMAIN-SUFFIX, cdn-telegram.org
+      - DOMAIN-SUFFIX, comments.app
+      - DOMAIN-SUFFIX, contest.com
+      - DOMAIN-SUFFIX, graph.org
+      - DOMAIN-SUFFIX, imem.app
+      - DOMAIN-SUFFIX, iturrit.com
+      - DOMAIN-SUFFIX, legra.ph
+      - DOMAIN-SUFFIX, mbrx.app
+      - DOMAIN-SUFFIX, quiz.directory
+      - DOMAIN-SUFFIX, stel.com
+      - DOMAIN-SUFFIX, swiftgram.app
+      - DOMAIN-SUFFIX, t.me
+      - DOMAIN-SUFFIX, tdesktop.com
+      - DOMAIN-SUFFIX, telega.one
+      - DOMAIN-SUFFIX, telegra.ph
+      - DOMAIN-SUFFIX, telegram-cdn.org
+      - DOMAIN-SUFFIX, telegram.dog
+      - DOMAIN-SUFFIX, telegram.me
+      - DOMAIN-SUFFIX, telegram.org
+      - DOMAIN-SUFFIX, telegram.space
+      - DOMAIN-SUFFIX, telegramdownload.com
+      - DOMAIN-SUFFIX, telesco.pe
+      - DOMAIN-SUFFIX, tg.dev
+      - DOMAIN-SUFFIX, tx.me
+      - DOMAIN-SUFFIX, usercontent.dev
+      - DOMAIN-SUFFIX, walletbot.me
+      - DOMAIN-KEYWORD, nicegram
+      - DOMAIN-KEYWORD
+      - IP-CIDR, 149.154.160.0/20
+      - IP-CIDR, 185.76.151.0/24
+      - IP-CIDR, 194.221.250.50/32
+      - IP-CIDR, 5.28.192.0/18
+      - IP-CIDR, 91.105.192.0/23
+      - IP-CIDR, 91.108.12.0/22
+      - IP-CIDR, 91.108.16.0/22
+      - IP-CIDR, 91.108.20.0/22
+      - IP-CIDR, 91.108.4.0/22
+      - IP-CIDR, 91.108.56.0/22
+      - IP-CIDR, 91.108.8.0/22
+      - IP-CIDR, 2001:67c:4e8::/48
+      - IP-CIDR, 2001:b28:f23c::/48
+      - IP-CIDR, 2001:b28:f23d::/48
+      - IP-CIDR, 2001:b28:f23f::/48
+      - IP-CIDR, 2a0a:f280::/32
+      - IP-ASN, 211157
+      - IP-ASN, 44907
+      - IP-ASN, 59930
+      - IP-ASN, 62014
+      - IP-ASN, 62041
