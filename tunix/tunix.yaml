@@ -1,0 +1,1085 @@
+# Tunix 配置 — 由 reka 仓库云同步配置复刻（2027-01-02）
+# 订阅为占位，导入前替换 providers 两个 url 为自己的订阅链接（勿公开含订阅版）
+version: 1
+general:
+  mode: rule
+  ipv6: false
+  test-url: http://www.gstatic.com/generate_204
+dns:
+  servers:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  policy:
+  - match:
+    - +.ts.net
+    servers:
+    - 100.100.100.100
+  - match:
+    - +.openai.com
+    - +.chatgpt.com
+    - +.claude.ai
+    - +.anthropic.com
+    servers:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  - match:
+    - +.cn
+    servers:
+    - https://223.5.5.5/dns-query#via=DIRECT
+    - https://1.12.12.12/dns-query#via=DIRECT
+  hosts:
+    91612bj3-b76c.aws-agent.biz: 76996bj6-09x5.apt-agent.com
+    b96c5sh0-fde6.aws-agent.biz: 18233sh6-02d1.apt-agent.com
+    fde93gz6-1y61.aws-agent.biz: 89571gz6-06k1.apt-agent.com
+  fake-ip:
+    exclude:
+    - +.lan
+    - +.localdomain
+    - +.example
+    - +.invalid
+    - +.localhost
+    - +.test
+    - +.local
+    - +.home.arpa
+    - +.ts.net
+    - +.tailscale.com
+    - time.*.com
+    - time.*.gov
+    - time.*.edu.cn
+    - time.*.apple.com
+    - time1.*.com
+    - time2.*.com
+    - time3.*.com
+    - time4.*.com
+    - time5.*.com
+    - time6.*.com
+    - time7.*.com
+    - ntp.*.com
+    - ntp1.*.com
+    - ntp2.*.com
+    - ntp3.*.com
+    - ntp4.*.com
+    - ntp5.*.com
+    - ntp6.*.com
+    - ntp7.*.com
+    - +.time.edu.cn
+    - +.ntp.org.cn
+    - +.pool.ntp.org
+    - time1.cloud.tencent.com
+    - stun.*.*
+    - stun.*.*.*
+    - swscan.apple.com
+    - mesu.apple.com
+    - music.163.com
+    - +.music.163.com
+    - +.126.net
+    - musicapi.taihe.com
+    - music.taihe.com
+    - songsearch.kugou.com
+    - trackercdn.kugou.com
+    - +.kuwo.cn
+    - api-jooxtt.sanook.com
+    - api.joox.com
+    - y.qq.com
+    - +.y.qq.com
+    - streamoc.music.tc.qq.com
+    - mobileoc.music.tc.qq.com
+    - isure.stream.qqmusic.qq.com
+    - dl.stream.qqmusic.qq.com
+    - aqqmusic.tc.qq.com
+    - amobile.music.tc.qq.com
+    - localhost.ptlogin2.qq.com
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+    - +.xiami.com
+    - +.music.migu.cn
+    - music.migu.cn
+    - +.wotgame.cn
+    - +.wggames.cn
+    - +.wowsgame.cn
+    - +.wargaming.net
+    - +.*.*.srv.nintendo.net
+    - +.*.stun.playstation.net
+    - xbox.*.*.microsoft.com
+    - +.*.xboxlive.com
+    - +.ipv6.microsoft.com
+    - teredo.*.*.*
+    - teredo.*.*
+    - speedtest.cros.wr.pvp.net
+    - +.jjvip8.com
+    - www.douyu.com
+    - activityapi.huya.com
+    - activityapi.huya.com.w.cdngslb.com
+    - www.bilibili.com
+    - api.bilibili.com
+    - a.w.bilicdn1.com
+    - +.apt-agent.com
+    - +.aws-agent.biz
+providers:
+- name: 花云主力
+  url: https://example.com/huayun-subscription
+  format: auto
+  interval: 1d
+- name: ENET备用
+  url: https://example.com/enet-subscription
+  format: auto
+  interval: 1d
+groups:
+- name: Proxy
+  type: select
+  members:
+  - 香港节点
+  - 美国节点
+  - 日本节点
+  - 韩国节点
+  - 台湾节点
+  - 新加坡节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
+- name: AI 服务
+  type: fallback
+  members:
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 台湾节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/AI.png
+  test:
+    url: http://www.gstatic.com/generate_204
+    interval: 60s
+    timeout: 5s
+    lazy: false
+- name: Gemini
+  type: select
+  members:
+  - 美国节点
+  - 日本节点
+  - 新加坡节点
+  - 台湾节点
+  icon: https://cdn.jsdmirror.com/gh/lige47/QuanX-icon-rule@main/icon/04ProxySoft/gemini.png
+- name: Youtube
+  type: select
+  members:
+  - Proxy
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
+- name: Telegram
+  type: select
+  members:
+  - 新加坡节点
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
+- name: Apple 服务
+  type: select
+  members:
+  - DIRECT
+  - Proxy
+  - 香港节点
+  - 美国节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Apple.png
+- name: 广告拦截
+  type: select
+  members:
+  - REJECT
+  - DIRECT
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Advertising.png
+- name: Twitter
+  type: select
+  members:
+  - Proxy
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Twitter.png
+- name: Instagram
+  type: select
+  members:
+  - Proxy
+  - 新加坡节点
+  - 台湾节点
+  - 美国节点
+  - 日本节点
+  - 香港节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Instagram.png
+- name: TikTok
+  type: fallback
+  members:
+  - 新加坡节点
+  - 台湾节点
+  - 日本节点
+  - 美国节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
+  test:
+    url: http://www.gstatic.com/generate_204
+    interval: 60s
+    timeout: 5s
+    lazy: false
+- name: Spotify
+  type: select
+  members:
+  - DIRECT
+  - Proxy
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
+- name: Github
+  type: select
+  members:
+  - Proxy
+  - 香港节点
+  - 日本节点
+  - 台湾节点
+  - 美国节点
+  - 新加坡节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
+- name: Google
+  type: select
+  members:
+  - Proxy
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/lige47/QuanX-icon-rule@main/icon/04ProxySoft/google(2).png
+- name: 国外流媒体
+  type: select
+  members:
+  - Proxy
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png
+- name: 国外平台
+  type: select
+  members:
+  - Proxy
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Global.png
+- name: Emby
+  type: select
+  members:
+  - DIRECT
+  - Proxy
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 韩国节点
+  - 其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Emby.png
+- name: 兜底
+  type: fallback
+  members:
+  - 主力香港节点
+  - 备用香港节点
+  - 主力日本节点
+  - 备用日本节点
+  - 主力韩国节点
+  - 备用韩国节点
+  - 主力新加坡节点
+  - 备用新加坡节点
+  - 主力台湾节点
+  - 备用台湾节点
+  - 主力美国节点
+  - 备用美国节点
+  - 主力机场
+  - 备用机场
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Final.png
+  test:
+    url: http://www.gstatic.com/generate_204
+    interval: 60s
+    timeout: 5s
+    lazy: false
+- name: 香港节点
+  type: smart
+  members:
+  - 主力香港节点
+  - 备用香港节点
+  prefer: order
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+  test:
+    timeout: 5s
+- name: 美国节点
+  type: smart
+  members:
+  - 主力美国节点
+  - 备用美国节点
+  prefer: order
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+  test:
+    timeout: 5s
+- name: 日本节点
+  type: smart
+  members:
+  - 主力日本节点
+  - 备用日本节点
+  prefer: order
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+  test:
+    timeout: 5s
+- name: 台湾节点
+  type: smart
+  members:
+  - 主力台湾节点
+  - 备用台湾节点
+  prefer: order
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+  test:
+    timeout: 5s
+- name: 韩国节点
+  type: smart
+  members:
+  - 主力韩国节点
+  - 备用韩国节点
+  prefer: order
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+  test:
+    timeout: 5s
+- name: 新加坡节点
+  type: smart
+  members:
+  - 主力新加坡节点
+  - 备用新加坡节点
+  prefer: order
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+  test:
+    timeout: 5s
+- name: 英国节点
+  type: smart
+  members:
+  - 主力英国节点
+  - 备用英国节点
+  prefer: order
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
+  test:
+    timeout: 5s
+- name: 主力机场
+  type: fallback
+  from:
+  - 花云主力
+  filter: IEPL
+  icon: https://cdn.jsdmirror.com/gh/Orz-3/mini@master/Color/Flower.png
+  test:
+    timeout: 5s
+- name: 备用机场
+  type: fallback
+  from:
+  - ENET备用
+  exclude: (?i)(2x|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Orz-3/mini@master/Color/Enet.png
+  test:
+    url: http://www.gstatic.com/generate_204
+    interval: 60s
+    timeout: 5s
+    lazy: false
+- name: 主力香港节点
+  type: smart
+  from:
+  - 花云主力
+  filter: (?i)(港|HK|Hong\s*Kong|🇭🇰).*IEPL
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+  test:
+    timeout: 5s
+- name: 备用香港节点
+  type: smart
+  from:
+  - ENET备用
+  filter: (?i)(港|HK|Hong\s*Kong|🇭🇰)
+  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+  test:
+    timeout: 5s
+- name: 主力美国节点
+  type: smart
+  from:
+  - 花云主力
+  filter: (?i)(美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸).*IEPL
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+  test:
+    timeout: 5s
+- name: 备用美国节点
+  type: smart
+  from:
+  - ENET备用
+  filter: (?i)(美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸)
+  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+  test:
+    timeout: 5s
+- name: 主力日本节点
+  type: smart
+  from:
+  - 花云主力
+  filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵).*IEPL
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+  test:
+    timeout: 5s
+- name: 备用日本节点
+  type: smart
+  from:
+  - ENET备用
+  filter: (?i)(日本|JP|Japan|Tokyo|Osaka|🇯🇵)
+  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+  test:
+    timeout: 5s
+- name: 主力台湾节点
+  type: smart
+  from:
+  - 花云主力
+  filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼).*IEPL
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+  test:
+    timeout: 5s
+- name: 备用台湾节点
+  type: smart
+  from:
+  - ENET备用
+  filter: (?i)(台|TW|Taiwan|Taipei|🇹🇼)
+  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+  test:
+    timeout: 5s
+- name: 主力韩国节点
+  type: smart
+  from:
+  - 花云主力
+  filter: (?i)(韩|KR|Korea|🇰🇷|首尔).*IEPL
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+  test:
+    timeout: 5s
+- name: 备用韩国节点
+  type: smart
+  from:
+  - ENET备用
+  filter: (?i)(韩|KR|Korea|🇰🇷|首尔)
+  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+  test:
+    timeout: 5s
+- name: 主力新加坡节点
+  type: smart
+  from:
+  - 花云主力
+  filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬).*IEPL
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+  test:
+    timeout: 5s
+- name: 备用新加坡节点
+  type: smart
+  from:
+  - ENET备用
+  filter: (?i)(新加坡|狮城|SG|Singapore|🇸🇬)
+  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+  test:
+    timeout: 5s
+- name: 主力英国节点
+  type: smart
+  from:
+  - 花云主力
+  filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦).*IEPL
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
+  test:
+    timeout: 5s
+- name: 备用英国节点
+  type: smart
+  from:
+  - ENET备用
+  filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦)
+  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
+  test:
+    timeout: 5s
+- name: 主力其他地区节点
+  type: smart
+  from:
+  - 花云主力
+  filter: IEPL
+  exclude: (?i)(实验性|2x|港|HK|Hong\s*Kong|🇭🇰|台|TW|Taiwan|Taipei|🇹🇼|日|JP|Japan|Tokyo|Osaka|🇯🇵|新加坡|狮城|SG|Singapore|🇸🇬|美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸|英国|UK|Britain|London|🇬🇧|伦敦|韩|KR|Korea|🇰🇷|首尔|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Global.png
+  test:
+    timeout: 5s
+- name: 备用其他地区节点
+  type: smart
+  from:
+  - ENET备用
+  exclude: (?i)(2x|港|HK|Hong\s*Kong|🇭🇰|台|TW|Taiwan|Taipei|🇹🇼|日|JP|Japan|Tokyo|Osaka|🇯🇵|新加坡|狮城|SG|Singapore|🇸🇬|美|US|USA|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|New\s*York|🇺🇸|英国|UK|Britain|London|🇬🇧|伦敦|韩|KR|Korea|🇰🇷|首尔|流量|到期|过期|重置|套餐|官网|网址|更新|订阅|测试|通知|公告|客服|群|失联|倍率说明|剩余|expire|traffic|reset|info|notice|IEPL)
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Global.png
+  test:
+    timeout: 5s
+- name: 其他地区节点
+  type: fallback
+  members:
+  - 主力其他地区节点
+  - 备用其他地区节点
+  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Global.png
+  test:
+    url: http://www.gstatic.com/generate_204
+    interval: 60s
+    timeout: 5s
+    lazy: false
+group-order:
+- Proxy
+- AI 服务
+- Gemini
+- Youtube
+- Telegram
+- Apple 服务
+- 广告拦截
+- Twitter
+- Instagram
+- TikTok
+- Spotify
+- Github
+- Google
+- 国外流媒体
+- 国外平台
+- Emby
+- 兜底
+- 香港节点
+- 美国节点
+- 日本节点
+- 台湾节点
+- 韩国节点
+- 新加坡节点
+- 英国节点
+- 主力机场
+- 备用机场
+- 主力香港节点
+- 备用香港节点
+- 主力美国节点
+- 备用美国节点
+- 主力日本节点
+- 备用日本节点
+- 主力台湾节点
+- 备用台湾节点
+- 主力韩国节点
+- 备用韩国节点
+- 主力新加坡节点
+- 备用新加坡节点
+- 主力英国节点
+- 备用英国节点
+- 主力其他地区节点
+- 备用其他地区节点
+- 其他地区节点
+rule-sets:
+  twitter-2:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  google:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  instagram:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  快手:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KuaiShou/KuaiShou.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  酷狗-酷我:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KugouKuwo/KugouKuwo.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  pixiv:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pixiv/Pixiv.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  reddit:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  spotify:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  telegram-2:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  testflight:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TestFlight/TestFlight.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  threads:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Threads/Threads.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  tiktok:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  wechat:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/WeChat/WeChat.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  whatsapp:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Whatsapp/Whatsapp.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  icloud:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/iCloud/iCloud.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  github:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  emby:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Emby/Emby.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  facebook:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Facebook/Facebook.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  globalmedia:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  kakaotalk:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/KakaoTalk/KakaoTalk.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  lastfm:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/LastFM/LastFM.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  line:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Line/Line.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  咪咕:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Migu/Migu.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  onedrive:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OneDrive/OneDrive.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  paypal:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  bilibili:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  chinamedia:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMedia/ChinaMedia.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  proxy-2:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  appstore:
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppStore/AppStore.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  googlevoice:
+    url: https://rule.kelee.one/Clash/GoogleVoice.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  hbo:
+    url: https://rule.kelee.one/Clash/HBO.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  hulu:
+    url: https://rule.kelee.one/Clash/Hulu.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  多邻国:
+    url: https://rule.kelee.one/Clash/Duolingo.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  pikpak:
+    url: https://rule.kelee.one/Clash/PikPak.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  pinterest:
+    url: https://rule.kelee.one/Clash/Pinterest.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  protonmail:
+    url: https://rule.kelee.one/Clash/Protonmail.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  siri:
+    url: https://rule.kelee.one/Clash/Siri.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  snap:
+    url: https://rule.kelee.one/Clash/Snap.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  taptap:
+    url: https://rule.kelee.one/Clash/TapTap.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  terabox:
+    url: https://rule.kelee.one/Clash/TeraBox.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  tmdb:
+    url: https://rule.kelee.one/Clash/Tmdb.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  vk:
+    url: https://rule.kelee.one/Clash/VK.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  转转:
+    url: https://rule.kelee.one/Clash/ZhuanZhuan.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  网易云音乐:
+    url: https://rule.kelee.one/Clash/NetEaseMusic.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  中国电信:
+    url: https://rule.kelee.one/Clash/ChinaTelecom.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  中国移动:
+    url: https://rule.kelee.one/Clash/ChinaMobile.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  中国联通:
+    url: https://rule.kelee.one/Clash/ChinaUnicom.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  银联:
+    url: https://rule.kelee.one/Clash/UnionPay.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  amazonprimevideo:
+    url: https://rule.kelee.one/Clash/AmazonPrimeVideo.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  appletv:
+    url: https://rule.kelee.one/Clash/AppleTV.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  twitch:
+    url: https://rule.kelee.one/Clash/Twitch.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  bahamut:
+    url: https://rule.kelee.one/Clash/Bahamut.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  abematv:
+    url: https://rule.kelee.one/Clash/AbemaTV.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  bilibiliintl:
+    url: https://rule.kelee.one/Clash/BiliBiliIntl.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  steam:
+    url: https://rule.kelee.one/Clash/Steam.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  notion:
+    url: https://rule.kelee.one/Clash/Notion.yaml
+    format: clash-yaml
+    behavior: classical
+    interval: 1d
+  local-ads:
+    payload:
+    - DOMAIN-SUFFIX, ad.toutiao.com
+    - DOMAIN-SUFFIX, ad.xiaomi.com
+    - DOMAIN-SUFFIX, ads.oppomobile.com
+    - DOMAIN-SUFFIX, e.kuaishou.com
+    - DOMAIN-SUFFIX, ad.qq.com
+    - DOMAIN-SUFFIX, pgdt.gtimg.cn
+    - DOMAIN-SUFFIX, adsmind.gdtimg.com
+    - DOMAIN-SUFFIX, ads.tiktok.com
+    - DOMAIN-SUFFIX, ads-api.tiktok.com
+    - DOMAIN-SUFFIX, an.facebook.com
+    - DOMAIN-SUFFIX, ads-twitter.com
+    - DOMAIN-SUFFIX, ads-api.twitter.com
+    - DOMAIN-SUFFIX, ads.pinterest.com
+    - DOMAIN-SUFFIX, ads.snapchat.com
+    - DOMAIN-SUFFIX, ads.reddit.com
+    - DOMAIN-SUFFIX, amazon-adsystem.com
+    - DOMAIN-SUFFIX, ads.yahoo.com
+    - DOMAIN-SUFFIX, admob.googleapis.com
+    - DOMAIN-SUFFIX, api-adservices.apple.com
+    - DOMAIN-SUFFIX, iadsdk.apple.com
+    - DOMAIN-SUFFIX, app-ads-services.com
+    - DOMAIN-SUFFIX, adcolony.com
+    - DOMAIN-SUFFIX, applovin.com
+    - DOMAIN-SUFFIX, ironsrc.com
+    - DOMAIN-SUFFIX, unityads.unity3d.com
+    - DOMAIN-SUFFIX, vungle.com
+    - DOMAIN-SUFFIX, chartboost.com
+    - DOMAIN-SUFFIX, inmobi.com
+    - DOMAIN-SUFFIX, mintegral.com
+    - DOMAIN-SUFFIX, pangle.io
+    - DOMAIN-SUFFIX, sigmob.cn
+    - DOMAIN-SUFFIX, beizi.biz
+    - DOMAIN-SUFFIX, anythinktech.com
+    - DOMAIN-SUFFIX, adukwai.com
+    - DOMAIN-SUFFIX, tanx.com
+    - DOMAIN-SUFFIX, alimama.com
+    - DOMAIN-SUFFIX, cupid.iqiyi.com
+    - DOMAIN-SUFFIX, ad.weibo.com
+    - DOMAIN-SUFFIX, ads.zhihu.com
+    - DOMAIN-SUFFIX, ads.jd.com
+    - DOMAIN-SUFFIX, ads.taobao.com
+    - DOMAIN-SUFFIX, ads.pinduoduo.com
+    - DOMAIN-SUFFIX, mobads.baidu.com
+    - DOMAIN-SUFFIX, cpro.baidu.com
+    - DOMAIN-SUFFIX, pos.baidu.com
+    behavior: classical
+  local-telegram:
+    payload:
+    - DOMAIN, api.mixpanel.com
+    - DOMAIN, events-gateway.ncdev.site
+    - DOMAIN-SUFFIX, cdn-telegram.org
+    - DOMAIN-SUFFIX, comments.app
+    - DOMAIN-SUFFIX, contest.com
+    - DOMAIN-SUFFIX, graph.org
+    - DOMAIN-SUFFIX, imem.app
+    - DOMAIN-SUFFIX, iturrit.com
+    - DOMAIN-SUFFIX, legra.ph
+    - DOMAIN-SUFFIX, mbrx.app
+    - DOMAIN-SUFFIX, quiz.directory
+    - DOMAIN-SUFFIX, stel.com
+    - DOMAIN-SUFFIX, swiftgram.app
+    - DOMAIN-SUFFIX, t.me
+    - DOMAIN-SUFFIX, tdesktop.com
+    - DOMAIN-SUFFIX, telega.one
+    - DOMAIN-SUFFIX, telegra.ph
+    - DOMAIN-SUFFIX, telegram-cdn.org
+    - DOMAIN-SUFFIX, telegram.dog
+    - DOMAIN-SUFFIX, telegram.me
+    - DOMAIN-SUFFIX, telegram.org
+    - DOMAIN-SUFFIX, telegram.space
+    - DOMAIN-SUFFIX, telegramdownload.com
+    - DOMAIN-SUFFIX, telesco.pe
+    - DOMAIN-SUFFIX, tg.dev
+    - DOMAIN-SUFFIX, tx.me
+    - DOMAIN-SUFFIX, usercontent.dev
+    - DOMAIN-SUFFIX, walletbot.me
+    - DOMAIN-KEYWORD, nicegram
+    - DOMAIN-KEYWORD, telegram
+    - IP-CIDR, 149.154.160.0/20
+    - IP-CIDR, 185.76.151.0/24
+    - IP-CIDR, 194.221.250.50/32
+    - IP-CIDR, 5.28.192.0/18
+    - IP-CIDR, 91.105.192.0/23
+    - IP-CIDR, 91.108.12.0/22
+    - IP-CIDR, 91.108.16.0/22
+    - IP-CIDR, 91.108.20.0/22
+    - IP-CIDR, 91.108.4.0/22
+    - IP-CIDR, 91.108.56.0/22
+    - IP-CIDR, 91.108.8.0/22
+    - IP-CIDR, 2001:67c:4e8::/48
+    - IP-CIDR, 2001:b28:f23c::/48
+    - IP-CIDR, 2001:b28:f23d::/48
+    - IP-CIDR, 2001:b28:f23f::/48
+    - IP-CIDR, 2a0a:f280::/32
+    - IP-ASN, 211157
+    - IP-ASN, 44907
+    - IP-ASN, 59930
+    - IP-ASN, 62014
+    - IP-ASN, 62041
+    behavior: classical
+rules:
+- PROTOCOL,STUN,REJECT
+- DOMAIN-SUFFIX,ads.bytedance.com,REJECT
+- DOMAIN-SUFFIX,tailscale.com,DIRECT
+- DOMAIN-SUFFIX,ts.net,DIRECT
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- GEOSITE,category-ads-all,广告拦截
+- RULE-SET,local-ads,广告拦截
+- RULE-SET,local-telegram,Telegram,no-resolve
+- DOMAIN,cloudcode-pa.googleapis.com,Gemini
+- DOMAIN,daily-cloudcode-pa.googleapis.com,Gemini
+- DOMAIN,cloudaicompanion.googleapis.com,Gemini
+- DOMAIN,generativelanguage.googleapis.com,Gemini
+- DOMAIN,gemini.google.com,Gemini
+- GEOSITE,openai,AI 服务
+- GEOSITE,anthropic,AI 服务
+- GEOSITE,google-gemini,Gemini
+- GEOSITE,perplexity,AI 服务
+- GEOSITE,category-ai-!cn,AI 服务
+- GEOSITE,private,DIRECT
+- GEOIP,LAN,DIRECT,no-resolve
+- GEOSITE,youtube,Youtube
+- GEOSITE,netflix,国外流媒体
+- GEOSITE,disney,国外流媒体
+- GEOSITE,discord,国外平台
+- RULE-SET,appletv,国外流媒体
+- GEOSITE,apple@cn,DIRECT
+- GEOSITE,apple,Apple 服务
+- RULE-SET,转转,DIRECT
+- RULE-SET,vk,国外平台
+- RULE-SET,tmdb,国外平台
+- RULE-SET,terabox,国外平台
+- RULE-SET,taptap,DIRECT
+- RULE-SET,snap,国外平台
+- RULE-SET,siri,DIRECT
+- RULE-SET,protonmail,国外平台
+- RULE-SET,pinterest,国外平台
+- RULE-SET,pikpak,国外平台
+- RULE-SET,多邻国,DIRECT
+- RULE-SET,hulu,国外流媒体
+- RULE-SET,hbo,国外流媒体
+- RULE-SET,googlevoice,Youtube
+- RULE-SET,appstore,DIRECT
+- RULE-SET,bilibiliintl,国外流媒体
+- RULE-SET,bilibili,DIRECT
+- RULE-SET,paypal,国外平台
+- RULE-SET,onedrive,国外平台
+- RULE-SET,咪咕,DIRECT
+- RULE-SET,line,国外平台
+- RULE-SET,lastfm,国外平台
+- RULE-SET,kakaotalk,韩国节点
+- RULE-SET,facebook,Instagram
+- RULE-SET,emby,Emby
+- RULE-SET,github,Github
+- RULE-SET,icloud,DIRECT
+- RULE-SET,whatsapp,国外平台
+- RULE-SET,wechat,DIRECT
+- RULE-SET,tiktok,TikTok
+- RULE-SET,threads,Instagram
+- RULE-SET,testflight,DIRECT
+- RULE-SET,telegram-2,Telegram
+- RULE-SET,spotify,Spotify
+- RULE-SET,reddit,国外平台
+- RULE-SET,pixiv,国外平台
+- RULE-SET,酷狗-酷我,DIRECT
+- RULE-SET,快手,DIRECT
+- RULE-SET,instagram,Instagram
+- RULE-SET,google,Google
+- RULE-SET,twitter-2,Twitter
+- RULE-SET,网易云音乐,DIRECT
+- RULE-SET,中国电信,DIRECT
+- RULE-SET,中国移动,DIRECT
+- RULE-SET,中国联通,DIRECT
+- RULE-SET,银联,DIRECT
+- GEOSITE,microsoft@cn,DIRECT
+- GEOSITE,microsoft,Proxy
+- RULE-SET,chinamedia,DIRECT
+- RULE-SET,amazonprimevideo,国外流媒体
+- RULE-SET,twitch,国外流媒体
+- RULE-SET,bahamut,国外流媒体
+- RULE-SET,abematv,国外流媒体
+- RULE-SET,steam,国外平台
+- RULE-SET,notion,国外平台
+- RULE-SET,globalmedia,国外平台
+- RULE-SET,proxy-2,Proxy
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT,no-resolve
+- FINAL,兜底
+tests:
+- host: www.baidu.com
+  expect: DIRECT
+- host: www.google.com
+  expect: Google
+- host: chatgpt.com
+  expect: AI 服务
+- host: gemini.google.com
+  expect: Gemini
