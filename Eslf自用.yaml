@@ -884,7 +884,7 @@ rule-sets:
       - DOMAIN-SUFFIX, usercontent.dev
       - DOMAIN-SUFFIX, walletbot.me
       - DOMAIN-KEYWORD, nicegram
-      - DOMAIN-KEYWORD
+      - DOMAIN-KEYWORD, telegram
       - IP-CIDR, 149.154.160.0/20
       - IP-CIDR, 185.76.151.0/24
       - IP-CIDR, 194.221.250.50/32
