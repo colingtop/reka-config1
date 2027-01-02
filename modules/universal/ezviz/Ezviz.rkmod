@@ -1,0 +1,36 @@
+# 萤石云签到抓参通用版 reka 格式
+# Category: 签到任务 Risk: R2 (MITM/remote JS: review before enabling)
+schema-version: 1
+kind: module
+meta:
+  id: universal-ezviz-checkin-capture
+  name:
+    zh-Hans: 萤石云签到抓参（通用版·待确认接口）
+  description: 打开萤石云进我的/任务页抓疑似登录凭据存本机。无可靠公开签到接口，cron只提醒不自动签到。需MITM信任CA。
+  version: 1.0.0
+  author: 鲸鲸
+  category: checkin
+  tags: [签到任务, 萤石云]
+  platforms: [ios, macos]
+mitm:
+  hostnames: ["*.ys7.com", "*.ezvizlife.com"]
+script-sources:
+  ezviz-capture: {url: https://raw.githubusercontent.com/colingtop/reka-config1/main/modules/universal/ezviz/ezviz-capture.js, interval: 86400}
+  ezviz-remind: {url: https://raw.githubusercontent.com/colingtop/reka-config1/main/modules/universal/ezviz/ezviz-remind.js, interval: 86400}
+scripts:
+- id: capture
+  name: 萤石云抓参
+  api: legacy
+  format: loon
+  'on': http-request
+  match: ^https://[^/]*\.(ys7\.com|ezvizlife\.com)/
+  requires-body: false
+  source: ezviz-capture
+- id: remind
+  name: 萤石云签到提醒
+  api: legacy
+  format: loon
+  'on': cron
+  cronexp: 0 10 * * *
+  timeout: 60
+  source: ezviz-remind

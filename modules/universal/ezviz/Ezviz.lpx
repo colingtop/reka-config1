@@ -1,0 +1,10 @@
+#!name=萤石云签到抓参（通用版·待确认接口）
+#!desc=打开萤石云进我的/任务页抓疑似登录凭据存本机。无可靠公开签到接口，cron只提醒不自动签到。需MITM信任CA。
+#!author=鲸鲸
+
+[Script]
+request if ${url} ~= /^https://[^/]*\.(ys7\.com|ezvizlife\.com)//i then script("https://raw.githubusercontent.com/colingtop/reka-config1/main/modules/universal/ezviz/ezviz-capture.js") with tag="萤石云抓参"
+cron "0 10 * * *" then script("https://raw.githubusercontent.com/colingtop/reka-config1/main/modules/universal/ezviz/ezviz-remind.js") with tag="萤石云签到提醒", timeout=60
+
+[MitM]
+hostname = *.ys7.com, *.ezvizlife.com
