@@ -1,7 +1,7 @@
 {
  "name": "鲸鲸 reka 模块单独链接清单",
- "updated_at": "2027-01-01T07:10:00+08:00",
- "total": 1184,
+ "updated_at": "2027-01-02T07:50:00+08:00",
+ "total": 1190,
  "note": "每模块一个CDN单独链接，复制cdn_url到reka导入；R4仅登记不推荐，R3凭据/签到隔离慎装。CDN为fastly.jsdelivr.net镜像上游公开仓库。",
  "entries": [
   {
@@ -18035,6 +18035,84 @@
    "source_repo": "yisaings/surge",
    "note": "张成开发类收藏登记2027-01-01；NodeSeek签到，含Token抓取+cron，脚本为Sliverkiss gist；隔离登记未安装；仅登记上游链接，未复制原文、未转制、未安装；纳入每日同步上游差异检查",
    "mirror_url": "https://fastly.jsdelivr.net/gh/yisaings/surge@main/nodeseek/NodeSeekDailyBonus.sgmodule"
+  },
+  {
+   "id": 1185,
+   "name": "Badoo去广告 (devchristian1337)",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "lpx",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/Badoo.lpx",
+   "raw_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Badoo.lpx",
+   "source_repo": "devchristian1337/loon-plugins",
+   "note": "张成收藏登记2027-01-02；MIT公开仓devchristian1337/loon-plugins；拦Badoo广告SDK，保留Google激励视频；需MITM两个Google广告域名；仅登记上游链接，未复制原文、未转制、未安装；纳入每日同步上游差异检查",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/devchristian1337/loon-plugins@main/Plugins/Badoo.lpx"
+  },
+  {
+   "id": 1186,
+   "name": "Tinder去广告 (devchristian1337)",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "lpx",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/Tinder.lpx",
+   "raw_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Tinder.lpx",
+   "source_repo": "devchristian1337/loon-plugins",
+   "note": "张成收藏登记2027-01-02；MIT公开仓devchristian1337/loon-plugins；去卡片流广告与Gold/Platinum推销弹窗，不解锁付费功能；需MITM api.gotinder.com；仅登记上游链接，未复制原文、未转制、未安装；纳入每日同步上游差异检查",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/devchristian1337/loon-plugins@main/Plugins/Tinder.lpx"
+  },
+  {
+   "id": 1187,
+   "name": "X网页版去广告 (devchristian1337)",
+   "category": "去广告",
+   "risk": "R2",
+   "format": "lpx",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/X.lpx",
+   "raw_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/X.lpx",
+   "source_repo": "devchristian1337/loon-plugins",
+   "note": "张成收藏登记2027-01-02；MIT公开仓devchristian1337/loon-plugins；仅X网页版/主屏Web App去推广帖，原生App证书锁定不支持；MITM仅x.com；仅登记上游链接，未复制原文、未转制、未安装；纳入每日同步上游差异检查",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/devchristian1337/loon-plugins@main/Plugins/X.lpx"
+  },
+  {
+   "id": 1188,
+   "name": "Spotify去广告及解锁Premium (devchristian1337)（隔离登记）",
+   "category": "解锁",
+   "risk": "R3",
+   "format": "lpx",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/Spotify.lpx",
+   "raw_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Spotify.lpx",
+   "source_repo": "devchristian1337/loon-plugins",
+   "note": "⚠️R3隔离：含解锁部分Premium付费功能；张成收藏登记2027-01-02；MIT公开仓devchristian1337/loon-plugins；仅隔离登记上游链接，未复制脚本原文、未转制、未安装、不推荐安装；纳入每日同步上游差异检查",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/devchristian1337/loon-plugins@main/Plugins/Spotify.lpx"
+  },
+  {
+   "id": 1189,
+   "name": "SoundCloud解锁Go+ (devchristian1337)（隔离登记）",
+   "category": "解锁",
+   "risk": "R3",
+   "format": "lpx",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/SoundCloud.lpx",
+   "raw_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/SoundCloud.lpx",
+   "source_repo": "devchristian1337/loon-plugins",
+   "note": "⚠️R3隔离：解锁SoundCloud Go+付费功能；张成收藏登记2027-01-02；MIT公开仓devchristian1337/loon-plugins；仅隔离登记上游链接，未复制脚本原文、未转制、未安装、不推荐安装；纳入每日同步上游差异检查",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/devchristian1337/loon-plugins@main/Plugins/SoundCloud.lpx"
+  },
+  {
+   "id": 1190,
+   "name": "YouTube去广告及后台播放 (devchristian1337)（隔离登记）",
+   "category": "解锁",
+   "risk": "R3",
+   "format": "lpx",
+   "installed": false,
+   "cdn_url": "https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/YouTube.lpx",
+   "raw_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/YouTube.lpx",
+   "source_repo": "devchristian1337/loon-plugins",
+   "note": "⚠️R3隔离：含后台播放等Premium功能；张成收藏登记2027-01-02；MIT公开仓devchristian1337/loon-plugins；仅隔离登记上游链接，未复制脚本原文、未转制、未安装、不推荐安装；纳入每日同步上游差异检查",
+   "mirror_url": "https://fastly.jsdelivr.net/gh/devchristian1337/loon-plugins@main/Plugins/YouTube.lpx"
   }
  ]
 }

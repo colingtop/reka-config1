@@ -1182,3 +1182,9 @@ CF IP 优选工具	https://cdn.jsdmirror.com/gh/zhiaon/Modules@main/cf-ip-optimi
 API余额总览	https://cdn.jsdmirror.com/gh/zhiaon/Modules@main/api-balance-overview.sgmodule
 TestFlight 多链接名额监控	https://cdn.jsdmirror.com/gh/zhiaon/Modules@main/tf-monitor.sgmodule
 NodeSeek 每日签到	https://cdn.jsdmirror.com/gh/yisaings/surge@main/nodeseek/NodeSeekDailyBonus.sgmodule
+Badoo去广告 (devchristian1337)	https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/Badoo.lpx
+Tinder去广告 (devchristian1337)	https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/Tinder.lpx
+X网页版去广告 (devchristian1337)	https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/X.lpx
+Spotify去广告及解锁Premium (devchristian1337)（隔离登记）	https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/Spotify.lpx
+SoundCloud解锁Go+ (devchristian1337)（隔离登记）	https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/SoundCloud.lpx
+YouTube去广告及后台播放 (devchristian1337)（隔离登记）	https://cdn.jsdmirror.com/gh/devchristian1337/loon-plugins@main/Plugins/YouTube.lpx

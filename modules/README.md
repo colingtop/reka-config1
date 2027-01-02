@@ -32,10 +32,11 @@
 ## 候选库（2026-12-28 收集）
 
 - `catalog.json` + `CATALOG.md`：8 个公开上游去重后 1170 个适合 reka 的候选模块，分类/风险/现装匹配齐全，只登记未安装。
-- `LINKS.md` + `links/`：1184 个登记每模块单独 CDN 链接（1170 候选 + 2 手动收藏隔离登记 + 12 开发类收藏），按分类分文件；`links.txt` 每行名称+链接，`links.json` 结构化清单。
+- `LINKS.md` + `links/`：1190 个登记每模块单独 CDN 链接（1170 候选 + 2 手动收藏隔离登记 + 12 开发类收藏 + 6 loon-plugins收藏），按分类分文件；`links.txt` 每行名称+链接，`links.json` 结构化清单。
 - `rkmod/`：1170 个候选全部转换成 reka 原生 `.rkmod`，按上游库分类（kelee 274 / fmz200 717 / moli-x 45 / sparkle 15 / maasea 7 / rabbit-spec 39 / xingjiu 37 / yfamily 36），每模块单独 CDN 链接见 `rkmod/<库>/README.md`；转换报告 `rkmod-report.json`，转换器 `scripts/convert.py`。未安装，装前看 Import Report。
 - `rkmod/yfamily/`：yfamily（yfamilys.com）只收面板 21 + 纯去广告 15，解锁/签到/凭据/融合巨包隔离登记 `rkmod/yfamily/REGISTRY.md`；同步脚本 `scripts/sync-yfamily.py`。
 - `materials/yfamilys-adultramax/`：yfamilys 去广告巨包拆分素材（2026-12-28 登记），按段分类，金融支付与远程脚本已排除标注，只挑单条用，不整包安装/转换。拆分器 `scripts/split-adultramax.py`。
 - 收藏登记（2026-12-31）：`中国联通 · 签到抽奖`（Surge，lylywayr/NetWork-Module）登记在 `links/签到任务.md` #1171，仅上游链接，未复制原文、未转制通用版、未安装；rkmod 转换数仍 1170。
 - 收藏登记（2026-12-31）：`阿里云盘签到 (lowking/yfamily)`（yfamilys.com）登记在 `links/签到任务.md` #1172，仅上游链接，未复制原文、未转制、未安装；rkmod 转换数仍 1170。
 - 开发类收藏（2027-01-01）：12 个登记在 `links/开发.md` #1173–#1184（官方 Sub-Store/Script-Hub/BoxJS Surge 版、loopback、域名采集、运行监控、版本雷达、GitHub 429、CF IP 优选、API 余额、TF 监控、NodeSeek 签到 R3 隔离）；仅上游链接，未复制原文、未转制、未安装；rkmod 转换数仍 1170。每日同步：新上游登记进 `catalog.json` upstreams，随现有每日 04:30 上游差异检查更新，不新建定时任务，只进仓库不自动安装。
+- loon-plugins收藏（2027-01-02）：devchristian1337/loon-plugins（MIT）6 个登记 #1185–#1190（Badoo/Tinder/X网页版去广告 R2；Spotify/SoundCloud/YouTube 含解锁 R3 隔离）；仅上游链接，未复制原文、未转制、未安装；rkmod 转换数仍 1170。每日同步：上游登记进 `catalog.json` upstreams，随现有每日 04:30 上游差异检查，不新建定时任务，只进仓库不自动安装。
