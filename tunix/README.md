@@ -1,6 +1,6 @@
 # Tunix 配置（reka 复刻）
 
-由 reka 仓库云同步配置复刻（2027-01-02）：43 组 / 87 条规则 / 58 个规则集，双机场主力花云（IEPL）/备用 ENET 分开筛选，DNS IP 版加密 DoH 分流，ts.net 走 MagicDNS 100.100.100.100。
+由 reka 仓库云同步配置复刻（2027-01-02）：36 组 / 83 条规则 / 57 个规则集（2027-01-02 精简：Youtube 并入国外流媒体，Twitter/Github/Google 并入国外平台，删无引用英国组及主备英国子组，AI 三条 GEOSITE 由 category-ai-!cn 覆盖删去，Telegram 两集并集为 local-telegram，兜底改指地区组+双机场），双机场主力花云（IEPL）/备用 ENET 分开筛选，DNS IP 版加密 DoH 分流，ts.net 走 MagicDNS 100.100.100.100。
 
 ## 导入前必改
 

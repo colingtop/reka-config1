@@ -1,4 +1,4 @@
-# Tunix 配置 — 由 reka 仓库云同步配置复刻（2027-01-02）
+# Tunix 配置 — 由 reka 仓库云同步配置复刻，2027-01-02 精简版（合并 Youtube/Twitter/Github/Google 组，删英国组）
 # 订阅为占位，导入前替换 providers 两个 url 为自己的订阅链接（勿公开含订阅版）
 version: 1
 general:
@@ -157,18 +157,6 @@ groups:
   - 新加坡节点
   - 台湾节点
   icon: https://cdn.jsdmirror.com/gh/lige47/QuanX-icon-rule@main/icon/04ProxySoft/gemini.png
-- name: Youtube
-  type: select
-  members:
-  - Proxy
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 美国节点
-  - 韩国节点
-  - 其他地区节点
-  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
 - name: Telegram
   type: select
   members:
@@ -196,18 +184,6 @@ groups:
   - REJECT
   - DIRECT
   icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Advertising.png
-- name: Twitter
-  type: select
-  members:
-  - Proxy
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 美国节点
-  - 韩国节点
-  - 其他地区节点
-  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Twitter.png
 - name: Instagram
   type: select
   members:
@@ -246,30 +222,6 @@ groups:
   - 韩国节点
   - 其他地区节点
   icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
-- name: Github
-  type: select
-  members:
-  - Proxy
-  - 香港节点
-  - 日本节点
-  - 台湾节点
-  - 美国节点
-  - 新加坡节点
-  - 韩国节点
-  - 其他地区节点
-  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
-- name: Google
-  type: select
-  members:
-  - Proxy
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 美国节点
-  - 韩国节点
-  - 其他地区节点
-  icon: https://cdn.jsdmirror.com/gh/lige47/QuanX-icon-rule@main/icon/04ProxySoft/google(2).png
 - name: 国外流媒体
   type: select
   members:
@@ -310,18 +262,12 @@ groups:
 - name: 兜底
   type: fallback
   members:
-  - 主力香港节点
-  - 备用香港节点
-  - 主力日本节点
-  - 备用日本节点
-  - 主力韩国节点
-  - 备用韩国节点
-  - 主力新加坡节点
-  - 备用新加坡节点
-  - 主力台湾节点
-  - 备用台湾节点
-  - 主力美国节点
-  - 备用美国节点
+  - 香港节点
+  - 日本节点
+  - 韩国节点
+  - 新加坡节点
+  - 台湾节点
+  - 美国节点
   - 主力机场
   - 备用机场
   icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Final.png
@@ -382,15 +328,6 @@ groups:
   - 备用新加坡节点
   prefer: order
   icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
-  test:
-    timeout: 5s
-- name: 英国节点
-  type: smart
-  members:
-  - 主力英国节点
-  - 备用英国节点
-  prefer: order
-  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
   test:
     timeout: 5s
 - name: 主力机场
@@ -514,23 +451,6 @@ groups:
   icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
   test:
     timeout: 5s
-- name: 主力英国节点
-  type: smart
-  from:
-  - 花云主力
-  filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦).*IEPL
-  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
-  test:
-    timeout: 5s
-- name: 备用英国节点
-  type: smart
-  from:
-  - ENET备用
-  filter: (?i)(英国|UK|Britain|London|🇬🇧|伦敦)
-  exclude: (?i)(流量|到期|过期|重置|套餐|官网|剩余|expire|traffic|IEPL)
-  icon: https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
-  test:
-    timeout: 5s
 - name: 主力其他地区节点
   type: smart
   from:
@@ -563,16 +483,12 @@ group-order:
 - Proxy
 - AI 服务
 - Gemini
-- Youtube
 - Telegram
 - Apple 服务
 - 广告拦截
-- Twitter
 - Instagram
 - TikTok
 - Spotify
-- Github
-- Google
 - 国外流媒体
 - 国外平台
 - Emby
@@ -583,7 +499,6 @@ group-order:
 - 台湾节点
 - 韩国节点
 - 新加坡节点
-- 英国节点
 - 主力机场
 - 备用机场
 - 主力香港节点
@@ -598,8 +513,6 @@ group-order:
 - 备用韩国节点
 - 主力新加坡节点
 - 备用新加坡节点
-- 主力英国节点
-- 备用英国节点
 - 主力其他地区节点
 - 备用其他地区节点
 - 其他地区节点
@@ -641,11 +554,6 @@ rule-sets:
     interval: 1d
   spotify:
     url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
-    format: clash-yaml
-    behavior: classical
-    interval: 1d
-  telegram-2:
-    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
@@ -985,6 +893,16 @@ rule-sets:
     - IP-ASN, 59930
     - IP-ASN, 62014
     - IP-ASN, 62041
+    - DOMAIN,api.imem.app
+    - DOMAIN,api.swiftgram.app
+    - IP-CIDR,109.239.140.0/24
+    - IP-CIDR,139.59.210.98/32
+    - IP-CIDR,196.55.216.167/32
+    - IP-CIDR,91.108.0.0/16
+    - IP-CIDR6,2001:67c:4e8::/48
+    - IP-CIDR6,2001:b28:f23c::/47
+    - IP-CIDR6,2001:b28:f23f::/48
+    - IP-CIDR6,2a0a:f280::/29
     behavior: classical
 rules:
 - PROTOCOL,STUN,REJECT
@@ -1000,14 +918,11 @@ rules:
 - DOMAIN,cloudaicompanion.googleapis.com,Gemini
 - DOMAIN,generativelanguage.googleapis.com,Gemini
 - DOMAIN,gemini.google.com,Gemini
-- GEOSITE,openai,AI 服务
-- GEOSITE,anthropic,AI 服务
 - GEOSITE,google-gemini,Gemini
-- GEOSITE,perplexity,AI 服务
 - GEOSITE,category-ai-!cn,AI 服务
 - GEOSITE,private,DIRECT
 - GEOIP,LAN,DIRECT,no-resolve
-- GEOSITE,youtube,Youtube
+- GEOSITE,youtube,国外流媒体
 - GEOSITE,netflix,国外流媒体
 - GEOSITE,disney,国外流媒体
 - GEOSITE,discord,国外平台
@@ -1027,7 +942,7 @@ rules:
 - RULE-SET,多邻国,DIRECT
 - RULE-SET,hulu,国外流媒体
 - RULE-SET,hbo,国外流媒体
-- RULE-SET,googlevoice,Youtube
+- RULE-SET,googlevoice,国外流媒体
 - RULE-SET,appstore,DIRECT
 - RULE-SET,bilibiliintl,国外流媒体
 - RULE-SET,bilibili,DIRECT
@@ -1039,22 +954,21 @@ rules:
 - RULE-SET,kakaotalk,韩国节点
 - RULE-SET,facebook,Instagram
 - RULE-SET,emby,Emby
-- RULE-SET,github,Github
+- RULE-SET,github,国外平台
 - RULE-SET,icloud,DIRECT
 - RULE-SET,whatsapp,国外平台
 - RULE-SET,wechat,DIRECT
 - RULE-SET,tiktok,TikTok
 - RULE-SET,threads,Instagram
 - RULE-SET,testflight,DIRECT
-- RULE-SET,telegram-2,Telegram
 - RULE-SET,spotify,Spotify
 - RULE-SET,reddit,国外平台
 - RULE-SET,pixiv,国外平台
 - RULE-SET,酷狗-酷我,DIRECT
 - RULE-SET,快手,DIRECT
 - RULE-SET,instagram,Instagram
-- RULE-SET,google,Google
-- RULE-SET,twitter-2,Twitter
+- RULE-SET,google,国外平台
+- RULE-SET,twitter-2,国外平台
 - RULE-SET,网易云音乐,DIRECT
 - RULE-SET,中国电信,DIRECT
 - RULE-SET,中国移动,DIRECT
@@ -1078,7 +992,7 @@ tests:
 - host: www.baidu.com
   expect: DIRECT
 - host: www.google.com
-  expect: Google
+  expect: 国外平台
 - host: chatgpt.com
   expect: AI 服务
 - host: gemini.google.com
