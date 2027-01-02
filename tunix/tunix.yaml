@@ -750,137 +750,137 @@ rule-sets:
     behavior: classical
     interval: 1d
   googlevoice:
-    url: https://rule.kelee.one/Clash/GoogleVoice.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GoogleVoice/GoogleVoice.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   hbo:
-    url: https://rule.kelee.one/Clash/HBO.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/HBO/HBO.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   hulu:
-    url: https://rule.kelee.one/Clash/Hulu.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Hulu/Hulu.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   多邻国:
-    url: https://rule.kelee.one/Clash/Duolingo.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Duolingo/Duolingo.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   pikpak:
-    url: https://rule.kelee.one/Clash/PikPak.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PikPak/PikPak.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   pinterest:
-    url: https://rule.kelee.one/Clash/Pinterest.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pinterest/Pinterest.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   protonmail:
-    url: https://rule.kelee.one/Clash/Protonmail.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Protonmail/Protonmail.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   siri:
-    url: https://rule.kelee.one/Clash/Siri.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Siri/Siri.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   snap:
-    url: https://rule.kelee.one/Clash/Snap.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Snap/Snap.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   taptap:
-    url: https://rule.kelee.one/Clash/TapTap.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TapTap/TapTap.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   terabox:
-    url: https://rule.kelee.one/Clash/TeraBox.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TeraBox/TeraBox.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   tmdb:
-    url: https://rule.kelee.one/Clash/Tmdb.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Tmdb/Tmdb.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   vk:
-    url: https://rule.kelee.one/Clash/VK.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/VK/VK.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   转转:
-    url: https://rule.kelee.one/Clash/ZhuanZhuan.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ZhuanZhuan/ZhuanZhuan.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   网易云音乐:
-    url: https://rule.kelee.one/Clash/NetEaseMusic.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/NetEaseMusic/NetEaseMusic.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   中国电信:
-    url: https://rule.kelee.one/Clash/ChinaTelecom.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaTelecom/ChinaTelecom.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   中国移动:
-    url: https://rule.kelee.one/Clash/ChinaMobile.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMobile/ChinaMobile.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   中国联通:
-    url: https://rule.kelee.one/Clash/ChinaUnicom.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaUnicom/ChinaUnicom.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   银联:
-    url: https://rule.kelee.one/Clash/UnionPay.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/UnionPay/UnionPay.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   amazonprimevideo:
-    url: https://rule.kelee.one/Clash/AmazonPrimeVideo.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AmazonPrimeVideo/AmazonPrimeVideo.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   appletv:
-    url: https://rule.kelee.one/Clash/AppleTV.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AppleTV/AppleTV.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   twitch:
-    url: https://rule.kelee.one/Clash/Twitch.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitch/Twitch.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   bahamut:
-    url: https://rule.kelee.one/Clash/Bahamut.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Bahamut/Bahamut.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   abematv:
-    url: https://rule.kelee.one/Clash/AbemaTV.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AbemaTV/AbemaTV.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   bilibiliintl:
-    url: https://rule.kelee.one/Clash/BiliBiliIntl.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBiliIntl/BiliBiliIntl.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   steam:
-    url: https://rule.kelee.one/Clash/Steam.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Steam/Steam.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
   notion:
-    url: https://rule.kelee.one/Clash/Notion.yaml
+    url: https://cdn.jsdmirror.com/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Notion/Notion.yaml
     format: clash-yaml
     behavior: classical
     interval: 1d
