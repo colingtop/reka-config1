@@ -46,7 +46,7 @@ dns:
   ipv6: false
   max-concurrent-upstreams: 2
   nameserver: [https://1.1.1.1/dns-query#final, https://8.8.8.8/dns-query#final]
-  proxy-server-nameserver: [udp://223.5.5.5:53, udp://119.29.29.29:53]
+  proxy-server-nameserver: [https://223.5.5.5/dns-query#direct, https://1.12.12.12/dns-query#direct]
   use-hosts: true
   use-system-hosts: false
   default-nameserver: [223.5.5.5, 119.29.29.29]
@@ -55,11 +55,11 @@ dns:
       pattern: +.口.com
       servers: [https://223.5.5.5/dns-query]
     - pattern: +.tailscale.com
-      servers: [https://dns.alidns.com/dns-query#direct, https://doh.pub/dns-query#direct]
+      servers: [https://1.1.1.1/dns-query#final, https://8.8.8.8/dns-query#final]
     - pattern: +.ts.net
       servers: [udp://100.100.100.100:53]
     - pattern: geosite:cn
-      servers: [https://dns.alidns.com/dns-query#direct, https://doh.pub/dns-query#direct]
+      servers: [https://223.5.5.5/dns-query#direct, https://1.12.12.12/dns-query#direct]
     - pattern: +.openai.com
       servers: [https://1.1.1.1/dns-query#jp, https://8.8.8.8/dns-query#jp]
     - pattern: +.chatgpt.com
@@ -71,7 +71,7 @@ dns:
     - pattern: geosite:geolocation-!cn
       servers: [https://1.1.1.1/dns-query#final, https://8.8.8.8/dns-query#final]
   respect-rules: true
-  direct-nameserver: [https://dns.alidns.com/dns-query#direct, https://doh.pub/dns-query#direct]
+  direct-nameserver: [https://223.5.5.5/dns-query#direct, https://1.12.12.12/dns-query#direct]
 
 groups:
   proxy: select, hk, us, jp, 韩国, tw, sg, other, name=Proxy, category=分流, card-image=https://cdn.jsdmirror.com/gh/Koolson/Qure@master/IconSet/Color/Proxy.png

@@ -4,7 +4,7 @@ schema-version: 1
 dns:
   rules:
     - DOMAIN-SUFFIX, ts.net, 组网
-    - DOMAIN-SUFFIX, tailscale.com, 国内
+    - DOMAIN-SUFFIX, tailscale.com, 国际
     - RULE-SET, apns, 国际
     - RULE-SET, apple, 国内
     - RULE-SET, cn, 国内
@@ -14,7 +14,7 @@ dns:
   use-hosts: false
   final: 国际
   bootstrap: [223.5.5.5, 119.29.29.29]
-  direct: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  direct: [https://223.5.5.5/dns-query, https://1.12.12.12/dns-query]
   ipv6: false
   fake-ip:
     enabled: true
@@ -41,8 +41,8 @@ dns:
       - +.xboxlive.com
   upstreams:
     组网: tailscale://
-    国内: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-    国际: [https://cloudflare-dns.com/dns-query, https://dns.google/dns-query]
+    国内: [https://223.5.5.5/dns-query, https://1.12.12.12/dns-query]
+    国际: [https://1.1.1.1/dns-query, https://8.8.8.8/dns-query]
   proxy-server: 国内
 
 rule-sets:
